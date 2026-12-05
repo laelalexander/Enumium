@@ -1,0 +1,770 @@
+{
+ "machines": [
+  {
+   "id": "tm-440",
+   "make": "Tormach",
+   "model": "PCNC 440",
+   "family": "mill",
+   "asset_tag": null,
+   "serial": null,
+   "axes": [
+    {
+     "name": "X",
+     "kind": "linear",
+     "travel_mm": 254.0,
+     "min_mm": 0.0,
+     "max_mm": 254.0,
+     "home": "max",
+     "vmax_mm_min": 3429.0,
+     "accel_mm_s2": 381.0,
+     "drive": {
+      "type": "ball screw",
+      "motor": "stepper"
+     },
+     "published": {
+      "travel_in": 10,
+      "max_ipm": 135,
+      "accel_in_s2": 15
+     },
+     "source": "kin"
+    },
+    {
+     "name": "Y",
+     "kind": "linear",
+     "travel_mm": 158.75,
+     "min_mm": 0.0,
+     "max_mm": 158.75,
+     "home": "max",
+     "vmax_mm_min": 3429.0,
+     "accel_mm_s2": 381.0,
+     "drive": {
+      "type": "ball screw",
+      "motor": "stepper"
+     },
+     "published": {
+      "travel_in": 6.25,
+      "max_ipm": 135,
+      "accel_in_s2": 15
+     },
+     "source": "kin"
+    },
+    {
+     "name": "Z",
+     "kind": "linear",
+     "travel_mm": 254.0,
+     "min_mm": 0.0,
+     "max_mm": 254.0,
+     "home": "max",
+     "vmax_mm_min": 2794.0,
+     "accel_mm_s2": 381.0,
+     "drive": {
+      "type": "ball screw",
+      "motor": "stepper"
+     },
+     "published": {
+      "travel_in": 10,
+      "max_ipm": 110,
+      "accel_in_s2": 15
+     },
+     "source": "kin"
+    }
+   ],
+   "spindle": {
+    "kind": "milling",
+    "taper": "R8",
+    "power_kw": 0.56,
+    "drive": "Poly-V belt, two pulley ranges",
+    "ranges": [
+     {
+      "name": "low",
+      "min_rpm": 300,
+      "max_rpm": 4500
+     },
+     {
+      "name": "high",
+      "min_rpm": 650,
+      "max_rpm": 10000
+     }
+    ],
+    "reversible": true,
+    "rigid_tap": false,
+    "source": "440"
+   },
+   "work": {
+    "table_mm": [
+     457.2,
+     160.0
+    ],
+    "t_slots": {
+     "count": 3,
+     "width_mm": 9.53
+    },
+    "max_table_load_kg": 68,
+    "spindle_nose_to_table_max_mm": 304.8,
+    "spindle_to_column_mm": 165.1,
+    "source": "440"
+   },
+   "tooling": {
+    "changer": null,
+    "tool_table_size": 1000,
+    "assumed": true,
+    "note": "Manual tool change with Tormach Tooling System assumed until the user confirms options."
+   },
+   "coolant": {
+    "flood": true,
+    "mist": true,
+    "assumed": true
+   },
+   "accuracy": {
+    "resolution_mm": 0.00254,
+    "positional_mm_per_254mm": 0.0406,
+    "source": "440"
+   },
+   "power": {
+    "phase": 1,
+    "volts": 115,
+    "breaker_a": 15,
+    "hz": [
+     50,
+     60
+    ],
+    "source": "440"
+   },
+   "physical": {
+    "footprint_mm": [
+     1066.8,
+     914.4
+    ],
+    "height_mm": 1828.8,
+    "mass_kg": 272,
+    "source": "440"
+   },
+   "controller": {
+    "original": "Tormach PathPilot (not used or copied)",
+    "twin": "NERO ShopCtl twin controller"
+   },
+   "sources": [
+    {
+     "id": "kin",
+     "title": "Tormach knowledge base, Machine Kinematics (Max Feed, Travel Limits, Accelerations)",
+     "url": "https://tormach.atlassian.net/wiki/spaces/IMK/pages/3352756231/Machine+Kinematics+Max+Feed+Travel+Limits+Accelerations"
+    },
+    {
+     "id": "440",
+     "title": "Tormach knowledge base, PCNC 440 machine specifications",
+     "url": "https://knowledgebase.tormach.com/pcnc-440/machine-specifications"
+    }
+   ]
+  },
+  {
+   "id": "tm-1100mx",
+   "make": "Tormach",
+   "model": "1100MX",
+   "family": "mill",
+   "asset_tag": null,
+   "serial": null,
+   "axes": [
+    {
+     "name": "X",
+     "kind": "linear",
+     "travel_mm": 457.2,
+     "min_mm": 0.0,
+     "max_mm": 457.2,
+     "home": "max",
+     "vmax_mm_min": 7620.0,
+     "accel_mm_s2": 762.0,
+     "drive": {
+      "type": "ball screw",
+      "motor": "servo"
+     },
+     "published": {
+      "travel_in": 18,
+      "max_ipm": 300,
+      "accel_in_s2": 30
+     },
+     "source": "kin"
+    },
+    {
+     "name": "Y",
+     "kind": "linear",
+     "travel_mm": 279.4,
+     "min_mm": 0.0,
+     "max_mm": 279.4,
+     "home": "max",
+     "vmax_mm_min": 7620.0,
+     "accel_mm_s2": 762.0,
+     "drive": {
+      "type": "ball screw",
+      "motor": "servo"
+     },
+     "published": {
+      "travel_in": 11,
+      "max_ipm": 300,
+      "accel_in_s2": 30
+     },
+     "source": "kin"
+    },
+    {
+     "name": "Z",
+     "kind": "linear",
+     "travel_mm": 412.75,
+     "min_mm": 0.0,
+     "max_mm": 412.75,
+     "home": "max",
+     "vmax_mm_min": 5842.0,
+     "accel_mm_s2": 485.1,
+     "drive": {
+      "type": "ball screw",
+      "motor": "servo"
+     },
+     "published": {
+      "travel_in": 16.25,
+      "max_ipm": 230,
+      "accel_in_s2": 19.1
+     },
+     "source": "kin"
+    }
+   ],
+   "spindle": {
+    "kind": "milling",
+    "taper": "BT30",
+    "power_kw": 1.5,
+    "drive": "Poly-V belt, two pulley ranges",
+    "ranges": [
+     {
+      "name": "low",
+      "min_rpm": 70,
+      "max_rpm": 2000
+     },
+     {
+      "name": "high",
+      "min_rpm": 250,
+      "max_rpm": 10000
+     }
+    ],
+    "reversible": true,
+    "rigid_tap": true,
+    "source": "1100mx"
+   },
+   "work": {
+    "table_mm": [
+     863.6,
+     241.3
+    ],
+    "t_slots": {
+     "count": 3,
+     "width_mm": 15.88
+    },
+    "max_table_load_kg": 227,
+    "spindle_nose_to_table_max_mm": 457.2,
+    "spindle_to_column_mm": 279.4,
+    "source": "1100mx",
+    "note": "One Tormach page gives 17.25 in (438 mm) nose-to-table; the KB page gives 18 in. Measure."
+   },
+   "tooling": {
+    "changer": {
+     "type": "carousel ATC",
+     "pockets": 10,
+     "assumed": true,
+     "note": "ATC listed as an option; pocket count assumed until the user confirms."
+    },
+    "tool_table_size": 1000
+   },
+   "coolant": {
+    "flood": true,
+    "mist": true,
+    "note": "Smart Cool option",
+    "assumed": true
+   },
+   "accuracy": {
+    "resolution_mm": 0.00254,
+    "positional_mm_per_ft": 0.033,
+    "ballscrew_mm_per_ft": 0.0152,
+    "source": "1100mx"
+   },
+   "power": {
+    "phase": 1,
+    "volts": 230,
+    "breaker_a": 20,
+    "hz": [
+     50,
+     60
+    ],
+    "plug": "NEMA 6-20P",
+    "source": "1100mx_tech"
+   },
+   "physical": {
+    "footprint_mm": [
+     1752.6,
+     1435.1
+    ],
+    "height_mm": 2438.4,
+    "mass_kg": 726,
+    "mass_with_atc_kg": 840,
+    "source": "1100mx_tech"
+   },
+   "fourth_axis": {
+    "fitted": false,
+    "assumed": true,
+    "note": "4th axis is an option; set fitted=true if present."
+   },
+   "controller": {
+    "original": "Tormach PathPilot (not used or copied)",
+    "twin": "NERO ShopCtl twin controller"
+   },
+   "sources": [
+    {
+     "id": "kin",
+     "title": "Tormach knowledge base, Machine Kinematics (Max Feed, Travel Limits, Accelerations)",
+     "url": "https://tormach.atlassian.net/wiki/spaces/IMK/pages/3352756231/Machine+Kinematics+Max+Feed+Travel+Limits+Accelerations"
+    },
+    {
+     "id": "1100mx",
+     "title": "Tormach knowledge base, 1100MX machine specifications",
+     "url": "https://tormach.atlassian.net/wiki/spaces/1100MX/pages/3659694082/1100MX+Machine+Specifications"
+    },
+    {
+     "id": "1100mx_tech",
+     "title": "Tormach 1100MX technical specifications",
+     "url": "https://tormach.com/support/mill/1100mx-technical-specifications"
+    }
+   ]
+  },
+  {
+   "id": "tm-24r",
+   "make": "Tormach",
+   "model": "24R",
+   "family": "router",
+   "asset_tag": null,
+   "serial": null,
+   "axes": [
+    {
+     "name": "X",
+     "kind": "linear",
+     "travel_mm": 628.65,
+     "min_mm": 0.0,
+     "max_mm": 628.65,
+     "home": "max",
+     "vmax_mm_min": 5080.0,
+     "accel_mm_s2": 1524.0,
+     "drive": {
+      "type": "ball screw 16 mm",
+      "motor": "stepper"
+     },
+     "published": {
+      "travel_in": 24.75,
+      "max_ipm": 200,
+      "accel_in_s2": 60
+     },
+     "source": "kin"
+    },
+    {
+     "name": "Y",
+     "kind": "linear",
+     "travel_mm": 1416.05,
+     "min_mm": 0.0,
+     "max_mm": 1416.05,
+     "home": "max",
+     "vmax_mm_min": 5080.0,
+     "accel_mm_s2": 1524.0,
+     "drive": {
+      "type": "ball screw 16 mm",
+      "motor": "stepper"
+     },
+     "published": {
+      "travel_in": 55.75,
+      "max_ipm": 200,
+      "accel_in_s2": 60
+     },
+     "source": "kin"
+    },
+    {
+     "name": "Z",
+     "kind": "linear",
+     "travel_mm": 170.18,
+     "min_mm": 0.0,
+     "max_mm": 170.18,
+     "home": "max",
+     "vmax_mm_min": 5080.0,
+     "accel_mm_s2": 381.0,
+     "drive": {
+      "type": "ball screw 16 mm",
+      "motor": "stepper"
+     },
+     "published": {
+      "travel_in": 6.7,
+      "max_ipm": 200,
+      "accel_in_s2": 15
+     },
+     "source": "kin"
+    }
+   ],
+   "spindle": {
+    "kind": "router electrospindle",
+    "taper": "ER20 collet",
+    "power_kw": 1.5,
+    "drive": "direct, liquid cooled",
+    "ranges": [
+     {
+      "name": "single",
+      "min_rpm": 10000,
+      "max_rpm": 24000
+     }
+    ],
+    "reversible": true,
+    "rigid_tap": false,
+    "source": "24r"
+   },
+   "work": {
+    "table_mm": [
+     678.2,
+     1651.0
+    ],
+    "table_type": "integrated vacuum table",
+    "gantry_clearance_mm": 154,
+    "source": "24r",
+    "spindle_nose_to_table_max_mm": 200,
+    "assumed_fields": [
+     "spindle_nose_to_table_max_mm"
+    ],
+    "note": "Nose-to-table at Z home is not published; 200 mm assumed (Z travel 170 mm + 30 mm). Measure."
+   },
+   "tooling": {
+    "changer": null,
+    "tool_table_size": 1000,
+    "assumed": true,
+    "note": "Tormach sells an ATC for the 24R; assumed not fitted until the user confirms."
+   },
+   "accuracy": {
+    "resolution_mm": 0.00635,
+    "ballscrew_mm_per_300mm": 0.05,
+    "repeatability_mm": 0.0254,
+    "source": "24r"
+   },
+   "power": {
+    "phase": 1,
+    "volts": 115,
+    "breaker_a": 15,
+    "hz": [
+     50,
+     60
+    ],
+    "source": "24r"
+   },
+   "physical": {
+    "footprint_mm": [
+     1803.4,
+     990.6
+    ],
+    "height_mm": 1955.8,
+    "mass_kg": 408,
+    "source": "24r",
+    "construction": "cast iron base, welded steel stand, aluminum gantry bridge and supports"
+   },
+   "vacuum": {
+    "fitted": true,
+    "assumed": true
+   },
+   "controller": {
+    "original": "Tormach PathPilot (not used or copied)",
+    "twin": "NERO ShopCtl twin controller"
+   },
+   "sources": [
+    {
+     "id": "kin",
+     "title": "Tormach knowledge base, Machine Kinematics (Max Feed, Travel Limits, Accelerations)",
+     "url": "https://tormach.atlassian.net/wiki/spaces/IMK/pages/3352756231/Machine+Kinematics+Max+Feed+Travel+Limits+Accelerations"
+    },
+    {
+     "id": "24r",
+     "title": "Tormach knowledge base, 24R machine specifications",
+     "url": "https://knowledgebase.tormach.com/24r/machine-specifications"
+    }
+   ]
+  },
+  {
+   "id": "tm-8l",
+   "make": "Tormach",
+   "model": "8L",
+   "family": "lathe",
+   "asset_tag": null,
+   "serial": null,
+   "axes": [
+    {
+     "name": "X",
+     "kind": "linear",
+     "travel_mm": 114.3,
+     "min_mm": -5.0,
+     "max_mm": 109.3,
+     "home": "max",
+     "vmax_mm_min": 3810.0,
+     "accel_mm_s2": 762.0,
+     "drive": {
+      "type": "ball screw",
+      "motor": "stepper",
+      "assumed": true
+     },
+     "published": {
+      "travel_in": 4.5,
+      "max_ipm": 150,
+      "accel_in_s2": 30
+     },
+     "source": "kin",
+     "note": "X is tool-tip radius from the spindle axis (-5 mm lets tools cross centre). The KB spec page says 10 in, the kinematics table 4.5 in; 4.5 in used. Measure."
+    },
+    {
+     "name": "Z",
+     "kind": "linear",
+     "travel_mm": 254.0,
+     "min_mm": 0.0,
+     "max_mm": 254.0,
+     "home": "max",
+     "vmax_mm_min": 3810.0,
+     "accel_mm_s2": 762.0,
+     "drive": {
+      "type": "ball screw",
+      "motor": "stepper",
+      "assumed": true
+     },
+     "published": {
+      "travel_in": 10,
+      "max_ipm": 150,
+      "accel_in_s2": 30
+     },
+     "source": "kin"
+    }
+   ],
+   "spindle": {
+    "kind": "lathe headstock",
+    "bore_mm": 25.4,
+    "power_kw": null,
+    "power_note": "Read from motor nameplate",
+    "ranges": [
+     {
+      "name": "low",
+      "min_rpm": 180,
+      "max_rpm": 2500
+     },
+     {
+      "name": "high",
+      "min_rpm": 350,
+      "max_rpm": 5000
+     }
+    ],
+    "reversible": true,
+    "css": true,
+    "source": "8l"
+   },
+   "work": {
+    "swing_over_bed_mm": 203.2,
+    "swing_over_carriage_mm": 101.6,
+    "max_length_with_tailstock_mm": 254,
+    "table_mm": [
+     190.5,
+     101.6
+    ],
+    "source": "8l"
+   },
+   "tailstock": {
+    "taper": "MT2",
+    "quill_dia_mm": 22.86,
+    "quill_travel_mm": 55.88,
+    "source": "8l"
+   },
+   "tooling": {
+    "changer": null,
+    "kind": "gang plate / quick-change tool post",
+    "assumed": true,
+    "tool_table_size": 99
+   },
+   "coolant": {
+    "flood": true,
+    "tank_l": 23,
+    "source": "8l"
+   },
+   "power": {
+    "phase": 1,
+    "volts": 115,
+    "breaker_a": 15,
+    "hz": [
+     50,
+     60
+    ],
+    "source": "8l"
+   },
+   "physical": {
+    "footprint_mm": [
+     1066.8,
+     914.4
+    ],
+    "height_mm": 1320.8,
+    "mass_kg": 272,
+    "source": "8l",
+    "note": "KB lists height as 52 in (1.8 m); the inch figure is used."
+   },
+   "program": {
+    "diameter_mode": true
+   },
+   "controller": {
+    "original": "Tormach PathPilot (not used or copied)",
+    "twin": "NERO ShopCtl twin controller"
+   },
+   "sources": [
+    {
+     "id": "kin",
+     "title": "Tormach knowledge base, Machine Kinematics (Max Feed, Travel Limits, Accelerations)",
+     "url": "https://tormach.atlassian.net/wiki/spaces/IMK/pages/3352756231/Machine+Kinematics+Max+Feed+Travel+Limits+Accelerations"
+    },
+    {
+     "id": "8l",
+     "title": "Tormach knowledge base, 8L machine specifications",
+     "url": "https://knowledgebase.tormach.com/8l/machine-specifications"
+    }
+   ]
+  },
+  {
+   "id": "tm-1300pl",
+   "make": "Tormach",
+   "model": "1300PL",
+   "family": "plasma",
+   "asset_tag": null,
+   "serial": null,
+   "axes": [
+    {
+     "name": "X",
+     "kind": "linear",
+     "travel_mm": 1231.9,
+     "min_mm": 0.0,
+     "max_mm": 1231.9,
+     "home": "max",
+     "vmax_mm_min": 25400.0,
+     "accel_mm_s2": 762.0,
+     "drive": {
+      "type": "rack, planetary gearbox",
+      "motor": "servo"
+     },
+     "published": {
+      "travel_in": 48.5,
+      "max_ipm": 1000,
+      "accel_in_s2": 30
+     },
+     "source": "1300pl",
+     "rapid_mm_min": 30480.0,
+     "note": "Kinematics table gives 1200 IPM; spec sheet 1000 IPM cut max."
+    },
+    {
+     "name": "Y",
+     "kind": "linear",
+     "travel_mm": 1270.0,
+     "min_mm": 0.0,
+     "max_mm": 1270.0,
+     "home": "max",
+     "vmax_mm_min": 25400.0,
+     "accel_mm_s2": 762.0,
+     "drive": {
+      "type": "5 mm HTD belt",
+      "motor": "servo"
+     },
+     "published": {
+      "travel_in": 50,
+      "max_ipm": 1000,
+      "accel_in_s2": 30
+     },
+     "source": "1300pl",
+     "rapid_mm_min": 30480.0
+    },
+    {
+     "name": "Z",
+     "kind": "linear",
+     "travel_mm": 99.06,
+     "min_mm": 0.0,
+     "max_mm": 99.06,
+     "home": "max",
+     "vmax_mm_min": 3048.0,
+     "accel_mm_s2": 762.0,
+     "drive": {
+      "type": "lead screw (floating head)",
+      "motor": "NEMA 23 stepper"
+     },
+     "published": {
+      "travel_in": 3.9,
+      "max_ipm": 120,
+      "accel_in_s2": 30
+     },
+     "source": "1300pl",
+     "note": "Kinematics table gives Z 90 IPM; spec sheet 120 IPM."
+    }
+   ],
+   "torch": {
+    "sources": [
+     "Hypertherm Powermax45 XP",
+     "Powermax65 SYNC",
+     "Powermax85 SYNC",
+     "Powermax105 SYNC"
+    ],
+    "fitted": "Powermax45 XP",
+    "assumed": true,
+    "thc": "digital, velocity locking",
+    "floating_head": true,
+    "breakaway": true,
+    "air_psi": [
+     90,
+     120
+    ],
+    "air_cfm": 6.7,
+    "source": "1300pl"
+   },
+   "work": {
+    "table_mm": [
+     1300,
+     1300
+    ],
+    "table_type": "water table",
+    "water_l": 223,
+    "max_material_kg": 340,
+    "source": "1300pl"
+   },
+   "accuracy": {
+    "resolution_mm": 0.0127,
+    "repeatability_mm": 0.0254,
+    "positional_mm_per_300mm": 0.13,
+    "source": "1300pl"
+   },
+   "power": {
+    "phase": 1,
+    "volts": 230,
+    "breaker_a": 20,
+    "hz": [
+     50,
+     60
+    ],
+    "source": "1300pl"
+   },
+   "physical": {
+    "footprint_mm": [
+     1981.2,
+     1778.0
+    ],
+    "height_mm": 1397,
+    "mass_kg": 559,
+    "source": "1300pl"
+   },
+   "controller": {
+    "original": "Tormach PathPilot (not used or copied)",
+    "twin": "NERO ShopCtl twin controller"
+   },
+   "sources": [
+    {
+     "id": "kin",
+     "title": "Tormach knowledge base, Machine Kinematics (Max Feed, Travel Limits, Accelerations)",
+     "url": "https://tormach.atlassian.net/wiki/spaces/IMK/pages/3352756231/Machine+Kinematics+Max+Feed+Travel+Limits+Accelerations"
+    },
+    {
+     "id": "1300pl",
+     "title": "Tormach 1300PL plasma table technical specifications",
+     "url": "https://tormach.com/support/plasma/1300pl-plasma-table-technical-specifications"
+    }
+   ]
+  }
+ ]
+}

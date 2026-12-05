@@ -1,0 +1,58 @@
+(NERO ShopCtl demo - 1100MX - 6061 plate 180 x 120 x 20 mm on parallels)
+(Work zero: G54 X0 Y0 plate centre, Z0 table; plate top Z30 incl. 10 mm parallels)
+G21 G17 G90 G94 G40 G49 G80
+T1 M6 (12 mm end mill)
+G43 H1
+S8000 M3
+M8
+G0 X-90 Y-56 Z40
+G0 Z31
+G1 Z28 F1200
+(outside profile, climb)
+G1 X80 Y-56 F2000
+G2 X86 Y-50 R6
+G1 Y50
+G2 X80 Y56 R6
+G1 X-80
+G2 X-86 Y50 R6
+G1 Y-50
+G2 X-80 Y-56 R6
+G1 Z24 F1200
+G1 X80 F2000
+G2 X86 Y-50 R6
+G1 Y50
+G2 X80 Y56 R6
+G1 X-80
+G2 X-86 Y50 R6
+G1 Y-50
+G2 X-80 Y-56 R6
+G0 Z40
+(circular boss pocket, helical entry)
+G0 X0 Y0
+G0 Z31
+G1 X10 F1500
+G3 X10 Y0 I-10 J0 Z27 P2 F800
+G3 X10 Y0 I-10 J0
+G0 Z45
+T3 M6 (6.8 mm drill for M8)
+G43 H3
+S3000 M3
+G0 X-60 Y-35 Z40
+G98 G81 X-60 Y-35 Z12 R32 F250
+X60
+Y35
+X-60
+G80
+T4 M6 (M8x1.25 rigid tap)
+G43 H4
+S600 M3
+G98 G84 X-60 Y-35 Z15 R33 F750
+X60
+Y35
+X-60
+G80
+M9 M5
+G0 Z60
+G28 G91 Z0
+G90
+M30

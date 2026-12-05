@@ -1,0 +1,196 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "nero-shop/machine-state",
+ "title": "MachineState",
+ "description": "Live state of one machine (twin or real). Published at up to 10 Hz on topic shop/<machine_id>/state.",
+ "type": "object",
+ "required": [
+  "machine_id",
+  "ts",
+  "source",
+  "mode"
+ ],
+ "properties": {
+  "machine_id": {
+   "type": "string"
+  },
+  "ts": {
+   "type": "string",
+   "format": "date-time"
+  },
+  "source": {
+   "enum": [
+    "twin",
+    "hardware"
+   ]
+  },
+  "mode": {
+   "enum": [
+    "OFF",
+    "ESTOP",
+    "NOT_HOMED",
+    "IDLE",
+    "HOMING",
+    "RUN",
+    "HOLD",
+    "ALARM",
+    "MANUAL"
+   ]
+  },
+  "units": {
+   "enum": [
+    "mm",
+    "in"
+   ]
+  },
+  "pos_machine": {
+   "type": "object",
+   "properties": {
+    "X": {
+     "type": "number"
+    },
+    "Y": {
+     "type": "number"
+    },
+    "Z": {
+     "type": "number"
+    },
+    "A": {
+     "type": "number"
+    }
+   },
+   "additionalProperties": false
+  },
+  "pos_work": {
+   "type": "object",
+   "properties": {
+    "X": {
+     "type": "number"
+    },
+    "Y": {
+     "type": "number"
+    },
+    "Z": {
+     "type": "number"
+    },
+    "A": {
+     "type": "number"
+    }
+   },
+   "additionalProperties": false
+  },
+  "wcs": {
+   "type": "string",
+   "pattern": "^G5[4-9](\\.1)?$"
+  },
+  "feed": {
+   "type": "object",
+   "properties": {
+    "commanded_mm_min": {
+     "type": "number"
+    },
+    "actual_mm_min": {
+     "type": "number"
+    },
+    "override_pct": {
+     "type": "number"
+    }
+   }
+  },
+  "spindle": {
+   "type": "object",
+   "properties": {
+    "rpm_cmd": {
+     "type": "number"
+    },
+    "rpm": {
+     "type": "number"
+    },
+    "dir": {
+     "enum": [
+      "CW",
+      "CCW",
+      "OFF"
+     ]
+    },
+    "load_pct": {
+     "type": "number"
+    },
+    "range": {
+     "type": "string"
+    }
+   }
+  },
+  "torch": {
+   "type": "object",
+   "description": "Plasma only",
+   "properties": {
+    "on": {
+     "type": "boolean"
+    },
+    "arc_ok": {
+     "type": "boolean"
+    },
+    "arc_v": {
+     "type": "number"
+    },
+    "thc_active": {
+     "type": "boolean"
+    }
+   }
+  },
+  "tool": {
+   "type": "object",
+   "properties": {
+    "number": {
+     "type": "integer"
+    },
+    "length_mm": {
+     "type": "number"
+    },
+    "diameter_mm": {
+     "type": "number"
+    }
+   }
+  },
+  "coolant": {
+   "type": "object",
+   "properties": {
+    "flood": {
+     "type": "boolean"
+    },
+    "mist": {
+     "type": "boolean"
+    }
+   }
+  },
+  "program": {
+   "type": "object",
+   "properties": {
+    "job_id": {
+     "type": "string"
+    },
+    "name": {
+     "type": "string"
+    },
+    "line": {
+     "type": "integer"
+    },
+    "progress": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "eta_s": {
+     "type": "number"
+    }
+   }
+  },
+  "alarms": {
+   "type": "array",
+   "items": {
+    "$ref": "nero-shop/event"
+   }
+  }
+ }
+}

@@ -1,0 +1,10 @@
+{
+ "shop": "Main shop",
+ "machines": [
+  "tm-440",
+  "tm-1100mx",
+  "tm-24r",
+  "tm-8l",
+  "tm-1300pl"
+ ]
+}

@@ -1,0 +1,51 @@
+{
+ "tm-1100mx": {
+  "files": {
+   "frame.glb": 516668,
+   "saddle.glb": 93776,
+   "table.glb": 100068,
+   "head.glb": 200144,
+   "tool.glb": 13916,
+   "atc.glb": 145008
+  },
+  "total_bytes": 1069580
+ },
+ "tm-1300pl": {
+  "files": {
+   "frame.glb": 372296,
+   "gantry.glb": 251868,
+   "carriage.glb": 125808,
+   "torch.glb": 120520
+  },
+  "total_bytes": 870492
+ },
+ "tm-24r": {
+  "files": {
+   "frame.glb": 586648,
+   "gantry.glb": 207488,
+   "carriage.glb": 81248,
+   "head.glb": 125188,
+   "tool.glb": 7172
+  },
+  "total_bytes": 1007744
+ },
+ "tm-440": {
+  "files": {
+   "frame.glb": 513736,
+   "saddle.glb": 90228,
+   "table.glb": 96572,
+   "head.glb": 200928,
+   "tool.glb": 13748
+  },
+  "total_bytes": 915212
+ },
+ "tm-8l": {
+  "files": {
+   "frame.glb": 475400,
+   "spindle.glb": 58652,
+   "carriage.glb": 128036,
+   "cross_slide.glb": 91992
+  },
+  "total_bytes": 754080
+ }
+}

@@ -1,0 +1,174 @@
+{
+ "id": "tm-1100mx",
+ "make": "Tormach",
+ "model": "1100MX",
+ "family": "mill",
+ "asset_tag": null,
+ "serial": null,
+ "axes": [
+  {
+   "name": "X",
+   "kind": "linear",
+   "travel_mm": 457.2,
+   "min_mm": 0.0,
+   "max_mm": 457.2,
+   "home": "max",
+   "vmax_mm_min": 7620.0,
+   "accel_mm_s2": 762.0,
+   "drive": {
+    "type": "ball screw",
+    "motor": "servo"
+   },
+   "published": {
+    "travel_in": 18,
+    "max_ipm": 300,
+    "accel_in_s2": 30
+   },
+   "source": "kin"
+  },
+  {
+   "name": "Y",
+   "kind": "linear",
+   "travel_mm": 279.4,
+   "min_mm": 0.0,
+   "max_mm": 279.4,
+   "home": "max",
+   "vmax_mm_min": 7620.0,
+   "accel_mm_s2": 762.0,
+   "drive": {
+    "type": "ball screw",
+    "motor": "servo"
+   },
+   "published": {
+    "travel_in": 11,
+    "max_ipm": 300,
+    "accel_in_s2": 30
+   },
+   "source": "kin"
+  },
+  {
+   "name": "Z",
+   "kind": "linear",
+   "travel_mm": 412.75,
+   "min_mm": 0.0,
+   "max_mm": 412.75,
+   "home": "max",
+   "vmax_mm_min": 5842.0,
+   "accel_mm_s2": 485.1,
+   "drive": {
+    "type": "ball screw",
+    "motor": "servo"
+   },
+   "published": {
+    "travel_in": 16.25,
+    "max_ipm": 230,
+    "accel_in_s2": 19.1
+   },
+   "source": "kin"
+  }
+ ],
+ "spindle": {
+  "kind": "milling",
+  "taper": "BT30",
+  "power_kw": 1.5,
+  "drive": "Poly-V belt, two pulley ranges",
+  "ranges": [
+   {
+    "name": "low",
+    "min_rpm": 70,
+    "max_rpm": 2000
+   },
+   {
+    "name": "high",
+    "min_rpm": 250,
+    "max_rpm": 10000
+   }
+  ],
+  "reversible": true,
+  "rigid_tap": true,
+  "source": "1100mx"
+ },
+ "work": {
+  "table_mm": [
+   863.6,
+   241.3
+  ],
+  "t_slots": {
+   "count": 3,
+   "width_mm": 15.88
+  },
+  "max_table_load_kg": 227,
+  "spindle_nose_to_table_max_mm": 457.2,
+  "spindle_to_column_mm": 279.4,
+  "source": "1100mx",
+  "note": "One Tormach page gives 17.25 in (438 mm) nose-to-table; the KB page gives 18 in. Measure."
+ },
+ "tooling": {
+  "changer": {
+   "type": "carousel ATC",
+   "pockets": 10,
+   "assumed": true,
+   "note": "ATC listed as an option; pocket count assumed until the user confirms."
+  },
+  "tool_table_size": 1000
+ },
+ "coolant": {
+  "flood": true,
+  "mist": true,
+  "note": "Smart Cool option",
+  "assumed": true
+ },
+ "accuracy": {
+  "resolution_mm": 0.00254,
+  "positional_mm_per_ft": 0.033,
+  "ballscrew_mm_per_ft": 0.0152,
+  "source": "1100mx"
+ },
+ "power": {
+  "phase": 1,
+  "volts": 230,
+  "breaker_a": 20,
+  "hz": [
+   50,
+   60
+  ],
+  "plug": "NEMA 6-20P",
+  "source": "1100mx_tech"
+ },
+ "physical": {
+  "footprint_mm": [
+   1752.6,
+   1435.1
+  ],
+  "height_mm": 2438.4,
+  "mass_kg": 726,
+  "mass_with_atc_kg": 840,
+  "source": "1100mx_tech"
+ },
+ "fourth_axis": {
+  "fitted": false,
+  "assumed": true,
+  "note": "4th axis is an option; set fitted=true if present."
+ },
+ "controller": {
+  "original": "Tormach PathPilot (not used or copied)",
+  "twin": "NERO ShopCtl twin controller"
+ },
+ "sources": [
+  {
+   "id": "kin",
+   "title": "Tormach knowledge base, Machine Kinematics (Max Feed, Travel Limits, Accelerations)",
+   "url": "https://tormach.atlassian.net/wiki/spaces/IMK/pages/3352756231/Machine+Kinematics+Max+Feed+Travel+Limits+Accelerations"
+  },
+  {
+   "id": "1100mx",
+   "title": "Tormach knowledge base, 1100MX machine specifications",
+   "url": "https://tormach.atlassian.net/wiki/spaces/1100MX/pages/3659694082/1100MX+Machine+Specifications"
+  },
+  {
+   "id": "1100mx_tech",
+   "title": "Tormach 1100MX technical specifications",
+   "url": "https://tormach.com/support/mill/1100mx-technical-specifications"
+  }
+ ]
+}

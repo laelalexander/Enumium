@@ -1,0 +1,63 @@
+{
+ "machine_id": "tm-24r",
+ "units": "mm",
+ "table_top_z": 920,
+ "groups": [
+  {
+   "name": "frame",
+   "file": "frame.glb",
+   "axis": null
+  },
+  {
+   "name": "gantry",
+   "file": "gantry.glb",
+   "axis": "Y",
+   "sign": 1,
+   "zero": "mid"
+  },
+  {
+   "name": "carriage",
+   "file": "carriage.glb",
+   "axis": "X",
+   "sign": 1,
+   "zero": "mid",
+   "rides_on": "gantry"
+  },
+  {
+   "name": "head",
+   "file": "head.glb",
+   "axis": "Z",
+   "sign": 1,
+   "zero": "max",
+   "rides_on": "carriage"
+  },
+  {
+   "name": "tool",
+   "file": "tool.glb",
+   "axis": "Z",
+   "sign": 1,
+   "zero": "max",
+   "at_nose": 1120,
+   "spins": true,
+   "rides_on": "carriage"
+  }
+ ],
+ "tool_z_at_home": 1120,
+ "spindle_axis": [
+  0,
+  -125
+ ],
+ "bbox_mm": [
+  [
+   -599.1,
+   -1045.5,
+   -30.0
+  ],
+  [
+   1001.4,
+   1245.5,
+   1590.0
+  ]
+ ],
+ "grade": "CONCEPT (published envelope; castings and covers styled until measured)"
+}

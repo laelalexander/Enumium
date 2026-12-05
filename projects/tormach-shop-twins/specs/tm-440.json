@@ -1,0 +1,156 @@
+{
+ "id": "tm-440",
+ "make": "Tormach",
+ "model": "PCNC 440",
+ "family": "mill",
+ "asset_tag": null,
+ "serial": null,
+ "axes": [
+  {
+   "name": "X",
+   "kind": "linear",
+   "travel_mm": 254.0,
+   "min_mm": 0.0,
+   "max_mm": 254.0,
+   "home": "max",
+   "vmax_mm_min": 3429.0,
+   "accel_mm_s2": 381.0,
+   "drive": {
+    "type": "ball screw",
+    "motor": "stepper"
+   },
+   "published": {
+    "travel_in": 10,
+    "max_ipm": 135,
+    "accel_in_s2": 15
+   },
+   "source": "kin"
+  },
+  {
+   "name": "Y",
+   "kind": "linear",
+   "travel_mm": 158.75,
+   "min_mm": 0.0,
+   "max_mm": 158.75,
+   "home": "max",
+   "vmax_mm_min": 3429.0,
+   "accel_mm_s2": 381.0,
+   "drive": {
+    "type": "ball screw",
+    "motor": "stepper"
+   },
+   "published": {
+    "travel_in": 6.25,
+    "max_ipm": 135,
+    "accel_in_s2": 15
+   },
+   "source": "kin"
+  },
+  {
+   "name": "Z",
+   "kind": "linear",
+   "travel_mm": 254.0,
+   "min_mm": 0.0,
+   "max_mm": 254.0,
+   "home": "max",
+   "vmax_mm_min": 2794.0,
+   "accel_mm_s2": 381.0,
+   "drive": {
+    "type": "ball screw",
+    "motor": "stepper"
+   },
+   "published": {
+    "travel_in": 10,
+    "max_ipm": 110,
+    "accel_in_s2": 15
+   },
+   "source": "kin"
+  }
+ ],
+ "spindle": {
+  "kind": "milling",
+  "taper": "R8",
+  "power_kw": 0.56,
+  "drive": "Poly-V belt, two pulley ranges",
+  "ranges": [
+   {
+    "name": "low",
+    "min_rpm": 300,
+    "max_rpm": 4500
+   },
+   {
+    "name": "high",
+    "min_rpm": 650,
+    "max_rpm": 10000
+   }
+  ],
+  "reversible": true,
+  "rigid_tap": false,
+  "source": "440"
+ },
+ "work": {
+  "table_mm": [
+   457.2,
+   160.0
+  ],
+  "t_slots": {
+   "count": 3,
+   "width_mm": 9.53
+  },
+  "max_table_load_kg": 68,
+  "spindle_nose_to_table_max_mm": 304.8,
+  "spindle_to_column_mm": 165.1,
+  "source": "440"
+ },
+ "tooling": {
+  "changer": null,
+  "tool_table_size": 1000,
+  "assumed": true,
+  "note": "Manual tool change with Tormach Tooling System assumed until the user confirms options."
+ },
+ "coolant": {
+  "flood": true,
+  "mist": true,
+  "assumed": true
+ },
+ "accuracy": {
+  "resolution_mm": 0.00254,
+  "positional_mm_per_254mm": 0.0406,
+  "source": "440"
+ },
+ "power": {
+  "phase": 1,
+  "volts": 115,
+  "breaker_a": 15,
+  "hz": [
+   50,
+   60
+  ],
+  "source": "440"
+ },
+ "physical": {
+  "footprint_mm": [
+   1066.8,
+   914.4
+  ],
+  "height_mm": 1828.8,
+  "mass_kg": 272,
+  "source": "440"
+ },
+ "controller": {
+  "original": "Tormach PathPilot (not used or copied)",
+  "twin": "NERO ShopCtl twin controller"
+ },
+ "sources": [
+  {
+   "id": "kin",
+   "title": "Tormach knowledge base, Machine Kinematics (Max Feed, Travel Limits, Accelerations)",
+   "url": "https://tormach.atlassian.net/wiki/spaces/IMK/pages/3352756231/Machine+Kinematics+Max+Feed+Travel+Limits+Accelerations"
+  },
+  {
+   "id": "440",
+   "title": "Tormach knowledge base, PCNC 440 machine specifications",
+   "url": "https://knowledgebase.tormach.com/pcnc-440/machine-specifications"
+  }
+ ]
+}

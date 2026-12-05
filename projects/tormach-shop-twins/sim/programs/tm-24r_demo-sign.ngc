@@ -1,0 +1,47 @@
+(NERO ShopCtl demo - 24R router - 19 mm MDF sign blank 600 x 400)
+(Work zero: G54 X0 Y0 table centre, Z0 spoilboard; sheet top Z19)
+G21 G17 G90 G94
+T1 M6 (6 mm upcut)
+G43 H1
+S18000 M3
+G0 X-290 Y-190 Z25
+G0 Z20
+(border pocket ring 6 mm deep)
+G1 Z16 F1000
+G1 X290 F3800
+G1 Y190
+G1 X-290
+G1 Y-190
+G1 Z13 F1000
+G1 X290 F3800
+G1 Y190
+G1 X-290
+G1 Y-190
+G0 Z25
+(cut-out with tabs omitted for demo, 3 passes)
+G0 X-305 Y-205
+G1 Z12 F1000
+G1 X305 F3000
+G1 Y205
+G1 X-305
+G1 Y-205
+G1 Z6 F1000
+G1 X305 F3000
+G1 Y205
+G1 X-305
+G1 Y-205
+G1 Z0.3 F1000
+G1 X305 F2500
+G1 Y205
+G1 X-305
+G1 Y-205
+G0 Z30
+(round medallion)
+G0 X0 Y-100
+G1 Z15 F800
+G2 X0 Y-100 I0 J100 F3000
+G0 Z30
+M5
+G28 G91 Z0
+G90
+M30

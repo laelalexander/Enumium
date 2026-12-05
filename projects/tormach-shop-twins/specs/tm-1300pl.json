@@ -1,0 +1,144 @@
+{
+ "id": "tm-1300pl",
+ "make": "Tormach",
+ "model": "1300PL",
+ "family": "plasma",
+ "asset_tag": null,
+ "serial": null,
+ "axes": [
+  {
+   "name": "X",
+   "kind": "linear",
+   "travel_mm": 1231.9,
+   "min_mm": 0.0,
+   "max_mm": 1231.9,
+   "home": "max",
+   "vmax_mm_min": 25400.0,
+   "accel_mm_s2": 762.0,
+   "drive": {
+    "type": "rack, planetary gearbox",
+    "motor": "servo"
+   },
+   "published": {
+    "travel_in": 48.5,
+    "max_ipm": 1000,
+    "accel_in_s2": 30
+   },
+   "source": "1300pl",
+   "rapid_mm_min": 30480.0,
+   "note": "Kinematics table gives 1200 IPM; spec sheet 1000 IPM cut max."
+  },
+  {
+   "name": "Y",
+   "kind": "linear",
+   "travel_mm": 1270.0,
+   "min_mm": 0.0,
+   "max_mm": 1270.0,
+   "home": "max",
+   "vmax_mm_min": 25400.0,
+   "accel_mm_s2": 762.0,
+   "drive": {
+    "type": "5 mm HTD belt",
+    "motor": "servo"
+   },
+   "published": {
+    "travel_in": 50,
+    "max_ipm": 1000,
+    "accel_in_s2": 30
+   },
+   "source": "1300pl",
+   "rapid_mm_min": 30480.0
+  },
+  {
+   "name": "Z",
+   "kind": "linear",
+   "travel_mm": 99.06,
+   "min_mm": 0.0,
+   "max_mm": 99.06,
+   "home": "max",
+   "vmax_mm_min": 3048.0,
+   "accel_mm_s2": 762.0,
+   "drive": {
+    "type": "lead screw (floating head)",
+    "motor": "NEMA 23 stepper"
+   },
+   "published": {
+    "travel_in": 3.9,
+    "max_ipm": 120,
+    "accel_in_s2": 30
+   },
+   "source": "1300pl",
+   "note": "Kinematics table gives Z 90 IPM; spec sheet 120 IPM."
+  }
+ ],
+ "torch": {
+  "sources": [
+   "Hypertherm Powermax45 XP",
+   "Powermax65 SYNC",
+   "Powermax85 SYNC",
+   "Powermax105 SYNC"
+  ],
+  "fitted": "Powermax45 XP",
+  "assumed": true,
+  "thc": "digital, velocity locking",
+  "floating_head": true,
+  "breakaway": true,
+  "air_psi": [
+   90,
+   120
+  ],
+  "air_cfm": 6.7,
+  "source": "1300pl"
+ },
+ "work": {
+  "table_mm": [
+   1300,
+   1300
+  ],
+  "table_type": "water table",
+  "water_l": 223,
+  "max_material_kg": 340,
+  "source": "1300pl"
+ },
+ "accuracy": {
+  "resolution_mm": 0.0127,
+  "repeatability_mm": 0.0254,
+  "positional_mm_per_300mm": 0.13,
+  "source": "1300pl"
+ },
+ "power": {
+  "phase": 1,
+  "volts": 230,
+  "breaker_a": 20,
+  "hz": [
+   50,
+   60
+  ],
+  "source": "1300pl"
+ },
+ "physical": {
+  "footprint_mm": [
+   1981.2,
+   1778.0
+  ],
+  "height_mm": 1397,
+  "mass_kg": 559,
+  "source": "1300pl"
+ },
+ "controller": {
+  "original": "Tormach PathPilot (not used or copied)",
+  "twin": "NERO ShopCtl twin controller"
+ },
+ "sources": [
+  {
+   "id": "kin",
+   "title": "Tormach knowledge base, Machine Kinematics (Max Feed, Travel Limits, Accelerations)",
+   "url": "https://tormach.atlassian.net/wiki/spaces/IMK/pages/3352756231/Machine+Kinematics+Max+Feed+Travel+Limits+Accelerations"
+  },
+  {
+   "id": "1300pl",
+   "title": "Tormach 1300PL plasma table technical specifications",
+   "url": "https://tormach.com/support/plasma/1300pl-plasma-table-technical-specifications"
+  }
+ ]
+}

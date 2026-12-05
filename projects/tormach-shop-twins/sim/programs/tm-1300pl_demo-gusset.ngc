@@ -1,0 +1,40 @@
+(NERO ShopCtl demo - 1300PL - 6 mm mild steel gusset, Powermax45 XP 45 A)
+(Work zero: G54 X0 Y0 sheet corner + 25 mm, Z0 sheet top)
+G21 G17 G90 G94
+F2900
+(hole 1: 20 mm, lead-in from centre)
+G0 X60 Y60
+G0 Z3.8
+M3
+G4 P0.5
+G1 Z1.5 F1200
+G1 X66 Y60 F1600
+G3 X66 Y60 I-6 J0 F1600
+G0 Z15
+M5
+(hole 2)
+G0 X200 Y60
+G0 Z3.8
+M3
+G4 P0.5
+G1 Z1.5 F1200
+G1 X206 Y60 F1600
+G3 X206 Y60 I-6 J0
+G0 Z15
+M5
+(outside profile, triangle gusset 250 x 250 with 45 deg hypotenuse)
+G0 X-8 Y-2
+G0 Z3.8
+M3
+G4 P0.5
+G1 Z1.5 F1200
+G1 X0 Y0 F2900
+G1 X260 Y0
+G1 X260 Y20
+G1 X20 Y260
+G1 X0 Y260
+G1 X0 Y0
+G0 Z25
+M5
+G0 X0 Y0
+M30

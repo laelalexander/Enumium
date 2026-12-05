@@ -1,0 +1,44 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "nero-shop/event",
+ "title": "Event",
+ "description": "Alarm, warning or info from a machine. Topic shop/<machine_id>/events.",
+ "type": "object",
+ "required": [
+  "machine_id",
+  "ts",
+  "severity",
+  "code",
+  "message"
+ ],
+ "properties": {
+  "machine_id": {
+   "type": "string"
+  },
+  "ts": {
+   "type": "string",
+   "format": "date-time"
+  },
+  "severity": {
+   "enum": [
+    "info",
+    "warning",
+    "alarm",
+    "estop"
+   ]
+  },
+  "code": {
+   "type": "string",
+   "description": "e.g. SOFT_LIMIT, GCODE_ERROR, SPINDLE_RANGE, TOOL_MISSING, ARC_LOST"
+  },
+  "message": {
+   "type": "string"
+  },
+  "line": {
+   "type": "integer"
+  },
+  "job_id": {
+   "type": "string"
+  }
+ }
+}

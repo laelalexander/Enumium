@@ -1,0 +1,66 @@
+{
+ "machine_id": "tm-1100mx",
+ "units": "mm",
+ "table_top_z": 1235.0,
+ "groups": [
+  {
+   "name": "frame",
+   "file": "frame.glb",
+   "axis": null
+  },
+  {
+   "name": "saddle",
+   "file": "saddle.glb",
+   "axis": "Y",
+   "sign": -1,
+   "zero": "mid"
+  },
+  {
+   "name": "table",
+   "file": "table.glb",
+   "axis": "X",
+   "sign": -1,
+   "zero": "mid",
+   "rides_on": "saddle"
+  },
+  {
+   "name": "head",
+   "file": "head.glb",
+   "axis": "Z",
+   "sign": 1,
+   "zero": "max"
+  },
+  {
+   "name": "tool",
+   "file": "tool.glb",
+   "axis": "Z",
+   "sign": 1,
+   "zero": "max",
+   "at_nose": 1692.2,
+   "spins": true
+  },
+  {
+   "name": "atc",
+   "file": "atc.glb",
+   "axis": null
+  }
+ ],
+ "tool_z_at_home": 1692.2,
+ "spindle_axis": [
+  0,
+  0
+ ],
+ "bbox_mm": [
+  [
+   -630.0,
+   -953.7,
+   -60.0
+  ],
+  [
+   1188.2,
+   870.0,
+   2562.2
+  ]
+ ],
+ "grade": "CONCEPT (published envelope; castings and covers styled until measured)"
+}
