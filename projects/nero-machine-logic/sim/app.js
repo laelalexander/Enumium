@@ -115,7 +115,10 @@ async function loadMachineScene(id) {
       if (/monitor|console_screen/i.test(n)) grow('monitor', o); else if (/e-?stop/i.test(n)) { grow('estop', o); o.visible = false; } });
     root.traverse((o) => { if (o.isMesh || !/operator.?console/i.test(o.name)) return; const b = new THREE.Box3().setFromObject(o); if (b.isEmpty()) return; const sz = b.getSize(new THREE.Vector3()); if (sz.y < Math.max(sz.x, sz.z) * 0.3) grow('shelf', o); });
     if (Object.keys(bx).length) consoleBoxes = bx; }
-  try { sc.station = buildStation(THREE, { m, rig, fn: S.functions.machines?.[id] ?? {}, cv, root, consoleBoxes }); } catch (e) { console.warn('operator station', e); }
+  const CTL = ['main_power_switch', 'main_power_switch_handle', 'estop', 'estop_collar', 'reset', 'console_screen', 'jog_shuttle', 'jog_shuttle_ring', 'oiler', 'oiler_body', 'oiler_plunger', 'air_regulator', 'cycle_start', 'feed_hold', 'stop'];
+  const named = {}; root.traverse((o) => { if (CTL.includes(o.name) && !named[o.name]) named[o.name] = o; });
+  if (named.estop) for (const k of ['estop', 'estop_collar']) named[k]?.traverse((x) => { x.visible = true; });
+  try { sc.station = buildStation(THREE, { m, rig, fn: S.functions.machines?.[id] ?? {}, cv, root, consoleBoxes, named }); } catch (e) { console.warn('operator station', e); }
   if (m.family === 'plasma') {
     const glow = new THREE.PointLight(0x7fc8ff, 0, 0.6); const spark = new THREE.Mesh(new THREE.SphereGeometry(0.006, 12, 8), new THREE.MeshBasicMaterial({ color: 0xcfe9ff }));
     spark.visible = false; root.add(glow); root.add(spark); sc.arc = { glow, spark };
@@ -273,7 +276,7 @@ function showPart(obj) {
   sc.pickBox = new THREE.BoxHelper(obj, 0xf07a1a); scene.add(sc.pickBox); sc.pickObj = obj;
   const refs = (p.manual_refs ?? p.manual ?? p.refs ?? []); const list = Array.isArray(refs) ? refs : [refs];
   const man = list.filter(Boolean).map((r) => typeof r === 'string' ? `<div class="hint">Manual: ${esc(r)}</div>` : `<div>${r.file ? `<a href="./${esc(r.file)}#page=${r.page ?? 1}" target="_blank" rel="noopener">${esc(r.doc ?? 'Manual')}${r.page ? `, page ${r.page}` : ''}${r.section ? ` (${esc(r.section)})` : ''}</a>` : `<span class="hint">Manual: ${esc(r.doc ?? '')}${r.page ? `, page ${r.page}` : ''}${r.section ? ` (${esc(r.section)})` : ''}</span>`}</div>`).join('');
-  el.innerHTML = `<button class="x" title="Close">×</button><b>${esc(p.name ?? '')}</b>${p.pn ? ` <span class="chip">PN ${esc(p.pn)}</span>` : ''}${p.class ? ` <span class="chip">${esc(p.class)}</span>` : ''}
+  el.innerHTML = `<button class="x" title="Close">×</button><b>${esc(p.name ?? '')}</b>${p.pn ? ` <span class="chip">PN ${esc(p.pn)}</span>` : ''}${(p.class ?? p.cls) ? ` <span class="chip">${esc(p.class ?? p.cls)}</span>` : ''}
     ${p.assembly ? `<div class="hint">${esc(p.assembly)}</div>` : ''}${p.what ? `<p>${esc(p.what)}</p>` : ''}${p.care ? `<p class="care">Care: ${esc(p.care)}</p>` : ''}${p.tool ? `<p>Tool: ${esc(typeof p.tool === 'string' ? p.tool : Object.values(p.tool).join(', '))}</p>` : ''}
     ${man}${p.src === 'section' ? `<div class="hint">Detailed part numbers and manual pages for this machine are being added.</div>` : ''}`;
   el.hidden = false; el.querySelector('.x').onclick = hidePart;
@@ -288,14 +291,15 @@ function stationAction(a) {
   else if (a === 'air') { (S.checks[id] ??= {}).air = !S.checks[id].air; }
   else if (a === 'dust') c.setDust(!c.dust.manual);
   else if (a === 'vacuum') { (S.vacuum ??= {})[id] = !S.vacuum[id]; }
+  else if (a === 'jog') { document.querySelector('#ptabs [data-p=setup]')?.click(); }
   else if (a === 'grease') c.alarm('GREASE', S.functions.machines?.[id]?.lubrication?.how ?? 'Grease schedule', undefined, 'info');
   renderAlarms(); renderStatus(); renderReady();
 }
 { // click a part of the machine to use it; hover shows what it is
   const ray = new THREE.Raycaster(); const ndc = new THREE.Vector2(); let down = null;
-  const pick = (e) => { const sc = S.scenes[S.cur]; if (!sc?.station || S.view !== 'machine') return null; const b = canvas.getBoundingClientRect(); ndc.set(((e.clientX - b.left) / b.width) * 2 - 1, -((e.clientY - b.top) / b.height) * 2 + 1); ray.setFromCamera(ndc, camera); return ray.intersectObjects(sc.station.clickables, true)[0]?.object ?? null; };
+  const pick = (e) => { const sc = S.scenes[S.cur]; if (!sc?.station || S.view !== 'machine') return null; const b = canvas.getBoundingClientRect(); ndc.set(((e.clientX - b.left) / b.width) * 2 - 1, -((e.clientY - b.top) / b.height) * 2 + 1); ray.setFromCamera(ndc, camera); const h = ray.intersectObjects(sc.station.clickables, true)[0]; S.lastUv = h?.uv ?? null; return h?.object ?? null; };
   canvas.addEventListener('pointerdown', (e) => { down = [e.clientX, e.clientY]; });
-  canvas.addEventListener('pointerup', (e) => { if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 5) return; const o = pick(e); if (o?.userData.action) return stationAction(o.userData.action); const hit = pickMachine(e); if (hit) showPart(hit); else hidePart(); });
+  canvas.addEventListener('pointerup', (e) => { if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 5) return; const o = pick(e); if (o?.userData.action) { const a = o.userData.action === 'screen' ? S.scenes[S.cur].station.screenButton(S.lastUv) : o.userData.action; if (a) stationAction(a); if (S.scenes[S.cur].parts && o.userData.action !== 'screen') showPart(o); return; } const hit = pickMachine(e); if (hit) showPart(hit); else hidePart(); });
   let hv = 0; canvas.addEventListener('pointermove', (e) => { if (e.buttons || performance.now() - hv < 80) return; hv = performance.now(); const o = pick(e); canvas.style.cursor = o ? 'pointer' : ''; canvas.title = o?.userData.tip ?? ''; });
 }
 
@@ -393,7 +397,10 @@ function frame(view) {
     if (m.family === 'mill') { const t = new THREE.Vector3(); sc.groups.table.holder.getWorldPosition(t); target = cv(0, 0, r.table_top_z + 30).add(t.sub(sc.groups.table.base)); pos = target.clone().add(new THREE.Vector3(-0.32, 0.26, 0.48)); }
     else if (m.family === 'lathe') { const sp = r.groups.find((g) => g.name === 'spindle'); target = cv(-120, 0, sp.centre[2]); pos = target.clone().add(new THREE.Vector3(0.1, 0.25, 0.42)); }
     else { target = cv(0, -150, (r.table_top_z ?? r.slat_top_z) + 10); pos = target.clone().add(new THREE.Vector3(-0.9, 1.25, 1.35)); }
-  } else if (view === 'station' && sc.station) { target = new THREE.Vector3(); sc.station.station.getWorldPosition(target); target.y += 0.15; pos = target.clone().add(new THREE.Vector3(-0.5, 0.45, 1.3)); }
+  } else if (view === 'station' && sc.station) { const st = sc.station.station; target = new THREE.Box3().setFromObject(st).getCenter(new THREE.Vector3());
+    let nrm = null; st.traverse((x) => { if (!nrm && x.isMesh && x.geometry.attributes.normal && /screen/i.test(x.name + (x.parent?.name ?? ''))) { nrm = new THREE.Vector3().fromBufferAttribute(x.geometry.attributes.normal, 0).transformDirection(x.matrixWorld); } });
+    if (nrm) { if (nrm.dot(new THREE.Vector3(0, 0, 1).add(new THREE.Vector3(-0.3, 0, 0))) < 0) nrm.negate(); target.y -= 0.15; pos = target.clone().addScaledVector(nrm, 1.1).add(new THREE.Vector3(0, 0.2, 0)); }
+    else { target.y += 0.15; pos = target.clone().add(new THREE.Vector3(-0.5, 0.45, 1.3)); } }
   else pos = c.clone().add(new THREE.Vector3(-size * 0.85, size * 0.62, size * 1.1));
   camera.position.copy(pos); controls.target.copy(target); controls.update();
 }
@@ -1175,5 +1182,5 @@ async function boot() {
     requestAnimationFrame(loop);
   } catch (e) { TL.onRetry = () => location.reload(); TL.fail(e.message, e.file, e.status); console.error(e); }
 }
-window.__nml = S;
+window.__nml = S; window.__nmlDbg = { showPart, partFor, stationAction };
 boot();

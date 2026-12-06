@@ -14,10 +14,14 @@ function label(T, text, wMm = 120, color = '#e8edf2', bg = 'rgba(12,15,19,0.85)'
   return s;
 }
 
-export function buildStation(T, { m, rig, fn, cv, root, consoleBoxes = null }) {
+export function buildStation(T, { m, rig, fn, cv, root, consoleBoxes = null, named = {} }) {
+  const N = named ?? {};
   const B = rig.bbox_mm ?? [[-800, -800, 0], [800, 800, 1800]]; const floor = Math.min(0, B[0][2]);
   const grp = new T.Group(); grp.name = 'nero-station'; root.add(grp);
   const clickables = []; const parts = {};
+  // a control that exists in the machine model itself: clicking it acts, and the part card can describe it
+  const own = (o) => { o.traverse((x) => { if (x.isMesh && !x.userData.ownMat) { x.material = x.material.clone(); x.userData.ownMat = true; } }); return o; };
+  const glowNode = (o, on, color, k = 1) => o?.traverse((x) => { if (x.isMesh) { x.material.emissive?.set(color); x.material.emissiveIntensity = on ? k : 0; } });
   const box = (w, d, h, mat) => new T.Mesh(new T.BoxGeometry(w / 1000, h / 1000, d / 1000), mat);
   const cyl = (r, h, mat, seg = 28) => new T.Mesh(new T.CylinderGeometry(r / 1000, r / 1000, h / 1000, seg), mat);
   const at = (o, x, y, z) => { o.position.copy(cv(x, y, z)); return o; };
@@ -25,53 +29,67 @@ export function buildStation(T, { m, rig, fn, cv, root, consoleBoxes = null }) {
   const grey = MAT(T, 0x3a4048), dark = MAT(T, 0x1b1f24), steel = MAT(T, 0x9aa3ad, { m: 0.8, r: 0.35 }), yellow = MAT(T, 0xf2c230);
 
   // ---------------------------------------------------------------- main power disconnect, on the side of the machine
+  if (N.main_power_switch) { for (const o of [N.main_power_switch, N.main_power_switch_handle].filter(Boolean)) click(o, 'power', 'Main disconnect: turn to switch the machine on or off'); }
+  else {
   const disc = new T.Group(); at(disc, B[1][0] + 4, (B[0][1] + B[1][1]) / 2 - 150, 1150); disc.rotation.y = Math.PI / 2; grp.add(disc);
   disc.add(at(box(160, 90, 220, MAT(T, 0x8c939b)), 0, 0, 0)); disc.add(at(box(120, 6, 120, yellow), 0, -47, 20));
   const handle = new T.Group(); handle.add(at(box(22, 30, 110, MAT(T, 0xc8262c)), 0, 0, 0)); handle.add(at(cyl(26, 30, MAT(T, 0xc8262c)), 0, 0, 0)); handle.children[1].rotation.x = Math.PI / 2;
   at(handle, 0, -65, 20); disc.add(handle); parts.handle = handle;
   { const dl = label(T, 'MAIN POWER', 150); at(dl, 0, -51, -80); disc.add(dl); }
   click(disc, 'power', 'Main power switch: turn to switch the machine on or off');
+  }
 
   // ---------------------------------------------------------------- the machine's own console: buttons, E-stop, live screen, stack light
   // console: { shelf, monitor, estop } boxes (scene units) of the model's console parts; the controls are fitted onto it
-  const cb = consoleBoxes ?? {}; const pod = new T.Group(); grp.add(pod); let st = pod;
-  const shelf = cb.shelf ?? cb.monitor; const sTop = shelf ? new T.Vector3(shelf.getCenter(new T.Vector3()).x, shelf.max.y, shelf.getCenter(new T.Vector3()).z) : cv(B[1][0] + 300, B[0][1] + 200, 1100);
-  pod.position.copy(sTop); pod.position.y += 0.02;
-  pod.add(box(240, 110, 40, MAT(T, 0x2a3038)));
-  const btn = (x, y, color, act, tip, txt) => {
-    const g = new T.Group(); g.add(cyl(15, 8, steel)); const cap = cyl(11, 12, MAT(T, color, { e: color, ei: 0.05 })); cap.position.y = 0.007; g.add(cap); g.userData.cap = cap;
-    at(g, x, y, 22); pod.add(g); click(g, act, tip); const l = label(T, txt, 60); l.rotation.x = -Math.PI / 2; at(l, x, y - 26, 20.5); pod.add(l); return g;
-  };
-  parts.start = btn(-85, 15, 0x23b04f, 'start', 'Cycle start', 'CYCLE START');
-  parts.hold = btn(-30, 15, 0xf0b429, 'hold', 'Feed hold', 'FEED HOLD');
-  parts.stop = btn(25, 15, 0x30353b, 'stop', 'Stop the program', 'STOP');
-  parts.reset = btn(80, 15, 0x2f7de1, 'reset', 'Reset (after the E-stop is released)', 'RESET');
-  // E-stop: on the model's E-stop position when there is one
-  const es = new T.Group(); es.add(cyl(30, 6, yellow)); const mush = cyl(22, 18, MAT(T, 0xd21f26, { e: 0x400000 })); mush.position.y = 0.014; es.add(mush); es.userData.cap = mush;
-  if (cb.estop) { es.position.copy(cb.estop.getCenter(new T.Vector3())); grp.add(es); } else { at(es, 0, -30, 22); pod.add(es); }
-  click(es, 'estop', 'E-stop: press to stop everything; click again to release it'); parts.estop = es;
-  // live status page drawn on the monitor's screen face
-  const scv = document.createElement('canvas'); scv.width = 640; scv.height = 384; const stex = new T.CanvasTexture(scv); parts.screen = { canvas: scv, tex: stex, t: 1 };
-  if (cb.monitor) {
-    const mb = cb.monitor; const sz = mb.getSize(new T.Vector3()); const c = mb.getCenter(new T.Vector3()); const thinX = sz.x < sz.z;
-    const w = (thinX ? sz.z : sz.x) * 0.92, h = sz.y * 0.9; const glass = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ map: stex, side: T.DoubleSide }));
-    if (thinX) { const out = c.x >= 0 ? 1 : -1; glass.position.set(out > 0 ? mb.max.x + 0.002 : mb.min.x - 0.002, c.y, c.z); glass.rotation.y = out * Math.PI / 2; }
-    else { glass.position.set(c.x, c.y, mb.max.z + 0.002); }
-    grp.add(glass);
-    // stack light on top of the monitor
-    const stack = new T.Group(); stack.position.set(c.x + (thinX ? 0 : w / 2 - 0.03), mb.max.y, c.z + (thinX ? w / 2 - 0.03 : 0)); grp.add(stack);
-    stack.add(Object.assign(cyl(8, 60, grey), {})); stack.children[0].position.y = 0.03;
-    parts.lamps = [0x22c55e, 0xf59e0b, 0xef4444].map((col, k) => { const l = cyl(20, 34, MAT(T, col, { e: col, ei: 0, t: 0.92 })); l.position.y = 0.075 + k * 0.036; stack.add(l); return l; });
+  if (N.console_screen) { // the machine's real console: screen with on-screen buttons, E-stop and Reset on the operator box
+    const scv = document.createElement('canvas'); scv.width = 640; scv.height = 512; const stex = new T.CanvasTexture(scv); stex.colorSpace = T.SRGBColorSpace ?? stex.colorSpace; stex.flipY = false; // this screen's UV runs top-down
+    N.console_screen.traverse((x) => { if (x.isMesh) x.material = new T.MeshBasicMaterial({ map: stex, toneMapped: false }); });
+    parts.screen = { canvas: scv, tex: stex, t: 1, buttons: true }; click(N.console_screen, 'screen', 'Touch screen: Cycle start, Feed hold, Stop and Reset are at the bottom');
+    if (N.estop) { own(N.estop); click(N.estop, 'estop', 'E-stop: press to stop everything; click again to release it and reset'); parts.estopModel = N.estop; }
+    if (N.reset) { own(N.reset); click(N.reset, 'reset', 'Reset (after the E-stop is released)'); parts.resetModel = N.reset; }
+    for (const o of [N.jog_shuttle, N.jog_shuttle_ring].filter(Boolean)) click(o, 'jog', 'Jog shuttle: jog the axes (opens the jog panel)');
   } else {
-    const screen = new T.Group(); pod.add(screen); screen.position.set(0, 0.25, -0.03); screen.add(box(420, 30, 260, dark));
-    const glass = new T.Mesh(new T.PlaneGeometry(0.39, 0.234), new T.MeshBasicMaterial({ map: stex })); glass.position.z = 0.016; screen.add(glass);
-    const stack = new T.Group(); stack.position.set(0.2, 0.38, -0.03); pod.add(stack);
-    parts.lamps = [0x22c55e, 0xf59e0b, 0xef4444].map((col, k) => { const l = cyl(20, 34, MAT(T, col, { e: col, ei: 0, t: 0.92 })); l.position.y = k * 0.036; stack.add(l); return l; });
-  }
+  const cb = consoleBoxes ?? {}; const pod = new T.Group(); grp.add(pod); parts.pod = pod;
+    const shelf = cb.shelf ?? cb.monitor; const sTop = shelf ? new T.Vector3(shelf.getCenter(new T.Vector3()).x, shelf.max.y, shelf.getCenter(new T.Vector3()).z) : cv(B[1][0] + 300, B[0][1] + 200, 1100);
+    pod.position.copy(sTop); pod.position.y += 0.02;
+    pod.add(box(240, 110, 40, MAT(T, 0x2a3038)));
+    const btn = (x, y, color, act, tip, txt) => {
+      const g = new T.Group(); g.add(cyl(15, 8, steel)); const cap = cyl(11, 12, MAT(T, color, { e: color, ei: 0.05 })); cap.position.y = 0.007; g.add(cap); g.userData.cap = cap;
+      at(g, x, y, 22); pod.add(g); click(g, act, tip); const l = label(T, txt, 60); l.rotation.x = -Math.PI / 2; at(l, x, y - 26, 20.5); pod.add(l); return g;
+    };
+    parts.start = btn(-85, 15, 0x23b04f, 'start', 'Cycle start', 'CYCLE START');
+    parts.hold = btn(-30, 15, 0xf0b429, 'hold', 'Feed hold', 'FEED HOLD');
+    parts.stop = btn(25, 15, 0x30353b, 'stop', 'Stop the program', 'STOP');
+    parts.reset = btn(80, 15, 0x2f7de1, 'reset', 'Reset (after the E-stop is released)', 'RESET');
+    // E-stop: on the model's E-stop position when there is one
+    const es = new T.Group(); es.add(cyl(30, 6, yellow)); const mush = cyl(22, 18, MAT(T, 0xd21f26, { e: 0x400000 })); mush.position.y = 0.014; es.add(mush); es.userData.cap = mush;
+    if (cb.estop) { es.position.copy(cb.estop.getCenter(new T.Vector3())); grp.add(es); } else { at(es, 0, -30, 22); pod.add(es); }
+    click(es, 'estop', 'E-stop: press to stop everything; click again to release it'); parts.estop = es;
+    // live status page drawn on the monitor's screen face
+    const scv = document.createElement('canvas'); scv.width = 640; scv.height = 384; const stex = new T.CanvasTexture(scv); parts.screen = { canvas: scv, tex: stex, t: 1 };
+    if (cb.monitor) {
+      const mb = cb.monitor; const sz = mb.getSize(new T.Vector3()); const c = mb.getCenter(new T.Vector3()); const thinX = sz.x < sz.z;
+      const w = (thinX ? sz.z : sz.x) * 0.92, h = sz.y * 0.9; const glass = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ map: stex, side: T.DoubleSide }));
+      if (thinX) { const out = c.x >= 0 ? 1 : -1; glass.position.set(out > 0 ? mb.max.x + 0.002 : mb.min.x - 0.002, c.y, c.z); glass.rotation.y = out * Math.PI / 2; }
+      else { glass.position.set(c.x, c.y, mb.max.z + 0.002); }
+      grp.add(glass);
+      // stack light on top of the monitor
+      const stack = new T.Group(); stack.position.set(c.x + (thinX ? 0 : w / 2 - 0.03), mb.max.y, c.z + (thinX ? w / 2 - 0.03 : 0)); grp.add(stack);
+      stack.add(Object.assign(cyl(8, 60, grey), {})); stack.children[0].position.y = 0.03;
+      parts.lamps = [0x22c55e, 0xf59e0b, 0xef4444].map((col, k) => { const l = cyl(20, 34, MAT(T, col, { e: col, ei: 0, t: 0.92 })); l.position.y = 0.075 + k * 0.036; stack.add(l); return l; });
+    } else {
+      const screen = new T.Group(); pod.add(screen); screen.position.set(0, 0.25, -0.03); screen.add(box(420, 30, 260, dark));
+      const glass = new T.Mesh(new T.PlaneGeometry(0.39, 0.234), new T.MeshBasicMaterial({ map: stex })); glass.position.z = 0.016; screen.add(glass);
+      const stack = new T.Group(); stack.position.set(0.2, 0.38, -0.03); pod.add(stack);
+      parts.lamps = [0x22c55e, 0xf59e0b, 0xef4444].map((col, k) => { const l = cyl(20, 34, MAT(T, col, { e: col, ei: 0, t: 0.92 })); l.position.y = k * 0.036; stack.add(l); return l; });
+    }
 
+  }
   // ---------------------------------------------------------------- on the machine
   const lu = fn.lubrication; const fam = m.family;
-  if (lu?.kind === 'manual oiler') { // reservoir and pull plunger at the front left of the machine
+  if (N.oiler || N.oiler_plunger) { const o = N.oiler ?? N.oiler_plunger; for (const x of [N.oiler, N.oiler_body, N.oiler_plunger].filter(Boolean)) click(x, 'oil', `Way oiler: pull the plunger, hold 2 s, release (${lu?.oil ?? 'way oil'})`);
+    const glow = new T.PointLight(0xffb020, 0, 0.6); o.updateWorldMatrix(true, false); new T.Box3().setFromObject(o).getCenter(glow.position); grp.add(glow); parts.oilGlow = glow; parts.plungerModel = N.oiler_plunger ?? null; }
+  else if (lu?.kind === 'manual oiler') { // reservoir and pull plunger at the front left of the machine
     const ox = B[0][0] + 140, oy = B[0][1] + 120, oz = (rig.table_top_z ?? rig.centre_z ?? 1000) - 140;
     const og = new T.Group(); at(og, ox, oy, oz); grp.add(og);
     og.add(at(box(90, 70, 40, grey), 0, 0, -20)); og.add(at(cyl(32, 130, MAT(T, 0xe0b040, { t: 0.55, r: 0.1 })), 0, 0, 65));
@@ -86,7 +104,8 @@ export function buildStation(T, { m, rig, fn, cv, root, consoleBoxes = null }) {
     click(gg, 'grease', `Ball-screw grease ports: ${lu.how}`);
   }
   const air = fn.services?.air;
-  if (air?.required) { // filter-regulator with a gauge on the left side of the frame
+  if (N.air_regulator) click(N.air_regulator, 'air', `Compressed air: ${air?.what ?? 'air supply'}. Click when the air is on.`);
+  else if (air?.required) { // filter-regulator with a gauge on the left side of the frame
     const ag = new T.Group(); at(ag, B[0][0] + 60, B[0][1] + 420, 1150); grp.add(ag);
     ag.add(at(box(70, 70, 70, grey), 0, 0, 0)); ag.add(at(cyl(26, 90, MAT(T, 0xcfd8e0, { t: 0.5 })), 0, 0, -90));
     const gauge = cyl(34, 18, MAT(T, 0xf4f4f0)); gauge.rotation.x = Math.PI / 2; at(gauge, 0, -50, 50); ag.add(gauge);
@@ -115,31 +134,35 @@ export function buildStation(T, { m, rig, fn, cv, root, consoleBoxes = null }) {
   if ((hasFlood || hasMist) && fam !== 'plasma') { const nz = new T.Group(); const pipe = cyl(6, 120, MAT(T, 0x2b6cb0)); pipe.rotation.z = 0.7; nz.add(pipe); grp.add(nz); parts.nozzle = nz; }
 
   // ---------------------------------------------------------------- particles: chips, dust, flood, mist, fluid drops
-  const N = 900; const pos = new Float32Array(N * 3); const col = new Float32Array(N * 3); const vel = new Float32Array(N * 3); const life = new Float32Array(N);
+  const NP = 900; const pos = new Float32Array(NP * 3); const col = new Float32Array(NP * 3); const vel = new Float32Array(NP * 3); const life = new Float32Array(NP);
   const pg = new T.BufferGeometry(); pg.setAttribute('position', new T.BufferAttribute(pos, 3)); pg.setAttribute('color', new T.BufferAttribute(col, 3));
   const pts = new T.Points(pg, new T.PointsMaterial({ size: 0.004, vertexColors: true, transparent: true, opacity: 0.9, depthWrite: false })); pts.frustumCulled = false; grp.add(pts);
-  for (let i = 0; i < N; i++) { life[i] = 0; pos[i * 3 + 1] = -99; }
+  for (let i = 0; i < NP; i++) { life[i] = 0; pos[i * 3 + 1] = -99; }
   let cur = 0; const tmp = new T.Color();
-  const emit = (p, v, color, t) => { const i = cur; cur = (cur + 1) % N; pos.set([p.x, p.y, p.z], i * 3); vel.set([v.x, v.y, v.z], i * 3); tmp.set(color); col.set([tmp.r, tmp.g, tmp.b], i * 3); life[i] = t; };
+  const emit = (p, v, color, t) => { const i = cur; cur = (cur + 1) % NP; pos.set([p.x, p.y, p.z], i * 3); vel.set([v.x, v.y, v.z], i * 3); tmp.set(color); col.set([tmp.r, tmp.g, tmp.b], i * 3); life[i] = t; };
   const rnd = (a) => (Math.random() * 2 - 1) * a;
 
   let wet = 0; let lastPower = null;
   function update(c, tip, dt, ctx = {}) {
     const s = c.state(); const mode = s.mode; const powered = c.power;
     // switch, buttons, lamps
-    parts.handle.rotation.z = powered ? -Math.PI / 2 : 0;
+    if (parts.handle) parts.handle.rotation.z = powered ? -Math.PI / 2 : 0;
     const lit = (g, on, color) => { const mtl = g.userData.cap.material; mtl.emissiveIntensity = on ? 1.2 : 0.05; if (color) mtl.emissive.set(color); };
-    lit(parts.start, mode === 'RUN'); lit(parts.hold, mode === 'HOLD'); lit(parts.reset, powered && (mode === 'ESTOP' || mode === 'ALARM') && Math.floor(performance.now() / 400) % 2 === 0); lit(parts.stop, false);
-    parts.estop.userData.cap.position.y = mode === 'ESTOP' ? 0.008 : 0.02;
-    const [g, a, r] = parts.lamps; const blink = Math.floor(performance.now() / 350) % 2 === 0;
-    g.material.emissiveIntensity = powered && mode === 'RUN' ? 1.6 : 0; a.material.emissiveIntensity = powered && (mode === 'HOLD' || mode === 'NOT_HOMED' || (ctx.next && mode === 'IDLE' && blink)) ? 1.4 : 0;
-    r.material.emissiveIntensity = powered && (mode === 'ESTOP' || mode === 'ALARM') ? (blink ? 1.8 : 0.4) : 0;
+    const blink = Math.floor(performance.now() / 350) % 2 === 0; const resetBlink = powered && (mode === 'ESTOP' || mode === 'ALARM') && blink;
+    if (parts.start) { lit(parts.start, mode === 'RUN'); lit(parts.hold, mode === 'HOLD'); lit(parts.reset, resetBlink); lit(parts.stop, false); }
+    if (parts.estop?.userData.cap) parts.estop.userData.cap.position.y = mode === 'ESTOP' ? 0.008 : 0.02;
+    if (parts.estopModel) glowNode(parts.estopModel, mode === 'ESTOP', 0xff2020, 0.8);
+    if (parts.resetModel) glowNode(parts.resetModel, powered && (resetBlink || mode === 'NOT_HOMED' || mode === 'IDLE'), 0x3b82f6, resetBlink ? 1.4 : 0.5);
+    const [g, a, r] = parts.lamps ?? [];
+    if (g) g.material.emissiveIntensity = powered && mode === 'RUN' ? 1.6 : 0; if (a) a.material.emissiveIntensity = powered && (mode === 'HOLD' || mode === 'NOT_HOMED' || (ctx.next && mode === 'IDLE' && blink)) ? 1.4 : 0;
+    if (r) r.material.emissiveIntensity = powered && (mode === 'ESTOP' || mode === 'ALARM') ? (blink ? 1.8 : 0.4) : 0;
+    if (parts.oilGlow && !parts.plunger) parts.oilGlow.intensity = powered && c.lube?.due ? (blink ? 1.4 : 0.3) : 0;
     if (parts.plunger) { const due = powered && !!c.lube?.due; parts.oilGlow.intensity = due ? (blink ? 1.2 : 0.3) : 0; parts.plunger.position.y = parts.plunger.userData.pull ? 0.2 : 0.13; if (parts.plunger.userData.pull) parts.plunger.userData.pull = Math.max(0, parts.plunger.userData.pull - dt); }
     if (parts.needle) parts.needle.rotation.z = ctx.airOn ? -1.6 : 1.2;
     if (parts.dustLamp) { parts.dustLamp.material.emissiveIntensity = c.dust.collector ? 1.5 : 0; parts.vacLamp.material.emissiveIntensity = c.dust.vacuum || ctx.vacuum ? 1.5 : 0; }
     // the screen: mode, position, next step
     parts.screen.t += dt; if (parts.screen.t > 0.25 || lastPower !== powered) {
-      parts.screen.t = 0; lastPower = powered; const g2 = parts.screen.canvas.getContext('2d'); g2.fillStyle = powered ? '#0c1117' : '#050607'; g2.fillRect(0, 0, 640, 384);
+      parts.screen.t = 0; lastPower = powered; const g2 = parts.screen.canvas.getContext('2d'); const SH = parts.screen.canvas.height; g2.fillStyle = powered ? '#0c1117' : '#050607'; g2.fillRect(0, 0, 640, SH);
       if (powered) {
         g2.fillStyle = '#f07a1a'; g2.font = 'bold 30px Segoe UI, sans-serif'; g2.fillText(`NERO  ${m.model}`, 24, 46);
         const mc = { RUN: '#22c55e', HOLD: '#f59e0b', ESTOP: '#ef4444', ALARM: '#ef4444' }[mode] ?? '#38bdf8'; g2.fillStyle = mc; g2.font = 'bold 34px Segoe UI'; g2.fillText(mode.replace('_', ' '), 430, 46);
@@ -148,7 +171,9 @@ export function buildStation(T, { m, rig, fn, cv, root, consoleBoxes = null }) {
         g2.font = '24px Segoe UI'; g2.fillStyle = '#9aa7b6'; g2.fillText(s.program ? `Line ${s.program.line}  ${Math.round(s.program.progress * 100)} %` : 'No program running', 330, 104);
         g2.fillText(fam === 'plasma' ? `Torch ${s.torch.on ? 'ON' : 'off'}` : `Spindle ${s.spindle.rpm} rpm`, 330, 144);
         if (ctx.fluidText) g2.fillText(ctx.fluidText.slice(0, 30), 330, 184);
-        g2.fillStyle = ctx.next ? '#f59e0b' : '#22c55e'; g2.font = 'bold 24px Segoe UI'; g2.fillText(ctx.next ? `Next: ${ctx.next}`.slice(0, 46) : 'Ready to run', 24, 350);
+        g2.fillStyle = ctx.next ? '#f59e0b' : '#22c55e'; g2.font = 'bold 24px Segoe UI'; g2.fillText(ctx.next ? `Next: ${ctx.next}`.slice(0, 46) : 'Ready to run', 24, parts.screen.buttons ? SH - 120 : 350);
+        if (parts.screen.buttons) { const lab = [['CYCLE START', '#1f7a3e', mode === 'RUN'], ['FEED HOLD', '#8a6a12', mode === 'HOLD'], ['STOP', '#3a3f46', false], ['RESET', '#1f4f8f', resetBlink]];
+          lab.forEach(([t, col, on], k) => { g2.fillStyle = on ? '#e8edf2' : col; g2.fillRect(8 + k * 158, SH - 92, 150, 84); g2.fillStyle = on ? '#111' : '#fff'; g2.font = 'bold 22px Segoe UI'; g2.textAlign = 'center'; g2.fillText(t, 83 + k * 158, SH - 42); g2.textAlign = 'left'; }); }
       }
       parts.screen.tex.needsUpdate = true;
     }
@@ -171,7 +196,7 @@ export function buildStation(T, { m, rig, fn, cv, root, consoleBoxes = null }) {
       if (coolant.hand) { if (Math.random() < 0.25) emit(tip.clone().add(new T.Vector3(rnd(0.01), 0.03, rnd(0.01))), new T.Vector3(0, -0.2, 0), 0xd99a1e, 0.6); wet = Math.min(0.8, wet + dt); }
       if (!coolant.flood && !coolant.mist && !coolant.hand) wet = Math.max(0, wet - dt * 0.05);
     }
-    for (let i = 0; i < N; i++) {
+    for (let i = 0; i < NP; i++) {
       if (life[i] <= 0) { if (pos[i * 3 + 1] > -50) pos[i * 3 + 1] = -99; continue; }
       life[i] -= dt; vel[i * 3 + 1] -= 9.8 * dt * 0.35;
       pos[i * 3] += vel[i * 3] * dt; pos[i * 3 + 1] += vel[i * 3 + 1] * dt; pos[i * 3 + 2] += vel[i * 3 + 2] * dt;
@@ -180,5 +205,7 @@ export function buildStation(T, { m, rig, fn, cv, root, consoleBoxes = null }) {
     return { wet };
   }
   function pulse(what) { if (what === 'oil' && parts.plunger) parts.plunger.userData.pull = 2; }
-  return { group: grp, clickables, update, pulse, station: pod };
+  // on-screen buttons: bottom fifth of the screen, four across
+  const screenButton = (uv) => (uv && (parts.screen?.tex.flipY === false ? uv.y > 0.81 : uv.y < 0.19) ? ['start', 'hold', 'stop', 'reset'][Math.min(3, Math.floor(uv.x * 4))] : null);
+  return { group: grp, clickables, update, pulse, screenButton, station: parts.pod ?? N.console_screen ?? grp };
 }
