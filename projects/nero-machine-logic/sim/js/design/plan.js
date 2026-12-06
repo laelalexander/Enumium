@@ -112,7 +112,7 @@ export function millJobs(design, machine, tools, { material = 'Aluminium 6061-T6
   const opensUp = (h) => f.upLevels.concat([0]).some((z) => Math.abs(z - h.z_top) < 1e-3) && !covered(f, h);
   const opensDown = (h) => [-H, ...f.downFloors].some((z) => Math.abs(z - h.z_bottom) < 1e-3);
   const A = millSetup(f, machine, tools, { stock: stockA, zLimit: reach, holeHere: (h) => opensUp(h) && (h.through || h.z_bottom >= reach - 1e-3) }, 'A');
-  const jobs = [{ setup: 'A', title: `${name} - setup A (top)`, material, wcs: 'G54', coolant: false, autoSetup: true, parallels: 10, stock: stockA, ops: A.ops, tools: A.tools, frame: 'A', floor: r3(reach),
+  const jobs = [{ setup: 'A', title: `${name} - setup A (top)`, material, wcs: 'G54', coolant: false, fluids: 'auto', autoSetup: true, parallels: 10, stock: stockA, ops: A.ops, tools: A.tools, frame: 'A', floor: r3(reach),
     note: `Hold the ${r3(2 * bx)} x ${r3(2 * by)} x ${r3(H + hold + top)} mm block in the vise on parallels, ${hold} mm below the part. Work zero: top centre of the finished part (stock top is Z+${top}).` }];
   notes.push(...A.notes);
   const bottomHoles = f.holes.filter((h) => !opensUp(h) && opensDown(h));
@@ -125,7 +125,7 @@ export function millJobs(design, machine, tools, { material = 'Aluminium 6061-T6
       const B = millSetup(fb, machine, { ...tools, ...A.tools }, { stock: stockB, zLimit: zLimitB, holeHere: (h) => opensUpB(h) && bottomHoles.some((a) => Math.hypot(a.x - h.x, a.y + h.y) < 1e-3 && Math.abs(a.d - h.d) < 1e-3) }, 'B');
       if (through) B.ops = B.ops.filter((op) => op.id !== 'part25d');
       if (B.ops.length) {
-        jobs.push({ setup: 'B', title: `${name} - setup B (flipped)`, material, wcs: 'G55', coolant: false, autoSetup: true, parallels: 10, stock: stockB, ops: B.ops, tools: { ...A.tools, ...B.tools }, frame: 'B', floor: through ? 0 : zLimitB,
+        jobs.push({ setup: 'B', title: `${name} - setup B (flipped)`, material, wcs: 'G55', coolant: false, fluids: 'auto', autoSetup: true, parallels: 10, stock: stockB, ops: B.ops, tools: { ...A.tools, ...B.tools }, frame: 'B', floor: through ? 0 : zLimitB,
           note: through ? `Turn the part over (rotate about X), clamp it on its finished sides and face the ${hold} mm hold off. Work zero: centre of the part's bottom face.` : `Turn the part over (rotate about X). Work zero: centre of the part's bottom face. The first setup cut down to ${r3(-reach)} mm; this setup cuts the rest from the bottom.` });
         notes.push(...B.notes);
       }
@@ -192,7 +192,7 @@ export function latheJobs(design, machine, tools, { material = 'Aluminium 6061-T
     } else notes.push(`bore Ø${r3(minId)} is smaller than the ${dr} mm drill: drill it with a smaller drill`);
   }
   ops.push({ id: 'part', label: `Part off at Z${zPart}`, params: { stock_dia: bar, z: zPart, max_rpm: Math.min(1500, maxRpm(machine)) } });
-  return { jobs: [{ setup: 'A', title: `${name} - turn`, material, wcs: 'G54', coolant: true, autoSetup: true, stock, frame: 'lathe', ops, tools: {}, zReach: r3(zPart - partW - 1),
+  return { jobs: [{ setup: 'A', title: `${name} - turn`, material, wcs: 'G54', coolant: true, fluids: 'auto', autoSetup: true, stock, frame: 'lathe', ops, tools: {}, zReach: r3(zPart - partW - 1),
     note: `Bar Ø${bar} mm, ${stock.length} mm out of the chuck plus at least ${grip} mm gripped (saw ${r3(stock.length + grip)} mm). Work zero: the faced end, on the spindle axis.` }], notes };
 }
 

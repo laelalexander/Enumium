@@ -12,6 +12,7 @@ const { interpret } = await import(B+'core/gcode.js');
 const { setupWcs } = await import(B+'cam/demo.js');
 const { defaultTools } = await import(B+'core/controller.js');
 const machines = JSON.parse(fs.readFileSync(new URL('../data/machines.json', import.meta.url))).machines;
+const FNS = JSON.parse(fs.readFileSync(new URL('../data/machine-functions.json', import.meta.url)));
 const files = fs.readFileSync(0,'utf8').trim().split('\n');
 for (const f of files) {
   const name = f;
@@ -25,7 +26,7 @@ for (const f of files) {
     const d2 = m.family==='lathe' ? d : analyseFor((o) => analyseDesign(model, o), m, mat); let fB; const r = designToJobs(d2.cls.kind==='turned'?d:d2, m, defaultTools(m), { name:'X', material: mat, analyseB: d2.analyseB ? () => (fB = d2.analyseB()) : null });
     const res = [];
     for (const j of r.jobs) {
-      const tools = { ...defaultTools(m), ...j.tools }; const p = buildProgram(j, m, tools);
+      const tools = { ...defaultTools(m), ...j.tools }; const p = buildProgram(j, m, tools, FNS.machines?.[m.id] ?? {});
       const wcs = {}; const w = setupWcs(m, wcs, j); const it = interpret(p.text, m, { tools, wcs });
       let s = `${j.setup}:${it.errors.length?'ERR '+it.errors[0].msg.slice(0,60):'ok'}`;
       if (p.warnings.length) s += ` W(${p.warnings.map(x=>x.slice(0,50)).join('/')})`;

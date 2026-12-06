@@ -7,9 +7,10 @@ import { MachineController, defaultTools } from './core/controller.js';
 import { offsetChain, chainArea } from './core/comp.js';
 import { textStrokes } from './core/font.js';
 import { OPS, buildProgram, defaults } from './cam/ops.js';
-import { millFeeds, latheFeeds, maxRpm, minRpm } from './cam/feeds.js';
+import { millFeeds, latheFeeds, maxRpm, minRpm, fluidFor } from './cam/feeds.js';
 import { parseDxf } from './cam/dxf.js';
 import { demoJob, setupWcs } from './cam/demo.js';
+import { readiness } from './core/readiness.js';
 import { openDesign } from './design/import.js';
 import { designToJobs, suggestMachines, analyseFor } from './design/plan.js';
 import { checkAgainstPart, leftover } from './design/verify.js';
@@ -235,7 +236,7 @@ M2`, lathe));
       const c = ctlFor(m);
       expect(c.homed, 'homing did not finish');
       const j = demoJob(m); setupWcs(m, c.wcsTable, j); c.activeWcs = j.wcs;
-      const b = buildProgram(j, m, c.tools);
+      const b = buildProgram(j, m, c.tools, FN(m.id));
       c.setStock(m.family === 'lathe' ? { ...j.stock } : { min: j.stock.min.slice(), max: j.stock.max.slice() });
       const loaded = c.load(b.text, { name: j.title });
       expect(loaded, 'program errors: ' + c.job.result.errors.slice(0, 3).map((e) => `line ${e.line}: ${e.msg}`).join('; '));
@@ -267,7 +268,47 @@ M2`, lathe));
 
 
   // ------------------------------------------------------------ machine functions, faults, safety, recovery
-  const job1100 = () => { const c = ctlFor(mill); const j = demoJob(mill); setupWcs(mill, c.wcsTable, j); c.activeWcs = j.wcs; c.setStock({ min: j.stock.min.slice(), max: j.stock.max.slice() }); c.load(buildProgram(j, mill, c.tools).text, { name: j.title }); return c; };
+  for (const m of machines) T(`Start-up on the ${m.model}: power, E-stop and reset, oil, home, then the job's needs before Cycle start`, () => {
+    const fn = FN(m.id); const c = new MachineController(m, { functions: fn, power: false });
+    expect(c.mode === 'OFF', `starts ${c.mode}`); c.homeAll(); expect(c.mode === 'OFF' && !c.homed, 'homed with the power off');
+    let r = readiness(c); expect(r.next?.key === 'power', `first step ${r.next?.key}`);
+    c.powerOn(); expect(c.mode === 'ESTOP', `after power on ${c.mode}`); r = readiness(c);
+    const order = []; const j = demoJob(m); const ticks = {};
+    for (let n = 0; n < 20; n++) {
+      r = readiness(c, { job: j, checks: ticks, tools: Object.keys(j.tools ?? {}).map(Number), fluids: [] }); if (!r.next || r.next.key === 'program') break; order.push(r.next.key);
+      const a = r.next;
+      if (a.check) ticks[a.key] = true; else if (a.action === 'reset') c.reset(); else if (a.action === 'oiled') c.oiled();
+      else if (a.action === 'home') { c.homeAll(); for (let k = 0; k < 2000 && c.mode === 'HOMING'; k++) c.step(0.05); } else throw new Fail(`stuck at ${a.key}: ${a.detail}`);
+    }
+    expect(c.homed && c.mode === 'IDLE', `ended ${c.mode}`); expect(order.indexOf('estop') < order.indexOf('home'), 'homed before reset');
+    if (fn.lubrication?.kind === 'manual oiler') expect(order.includes('oil'), 'way oil not asked at power on');
+    c.powerOff(); expect(c.mode === 'OFF' && !c.homed, 'power off did not drop the machine');
+    return order.join(' > ');
+  });
+  T('Cutting fluid is chosen per material, cut and machine', () => {
+    const got = (id, mat, kind) => { const m = by[id]; return m ? fluidFor(m, mat, kind, FN(id)).mode : 'n/a'; };
+    const want = [['tm-1100mx', 'Aluminium 6061-T6', 'tap', 'hand'], ['tm-1100mx', 'Aluminium 6061-T6', 'drill', 'hand'], ['tm-8l', 'Aluminium 6061-T6', 'turn', 'flood'],
+      ['tm-24r', 'MDF / plywood', 'mill', 'dry'], ['tm-1300pl', 'Mild steel 1018/A36', 'cut', 'dry'], ['tm-1100mx', 'Acetal (Delrin)', 'mill', 'dry']];
+    for (const [id, mat, k, mode] of want) { const g = got(id, mat, k); if (g !== 'n/a') expect(g === mode, `${id} ${mat} ${k}: ${g}, expected ${mode}`); }
+    return want.map((w) => `${w[0]} ${w[2]} ${w[3]}`).join(', ');
+  });
+  if (mill) T('Hand-applied fluid: spindle stops, the operator is told what to put on, then Cycle start resumes', () => {
+    const c = ctlFor(mill); const j = demoJob(mill); j.fluids = 'auto'; setupWcs(mill, c.wcsTable, j); c.activeWcs = j.wcs; c.setStock({ min: j.stock.min.slice(), max: j.stock.max.slice() });
+    const b = buildProgram(j, mill, c.tools, FN(mill.id)); const L = b.text.split('\n');
+    const k = L.findIndex((l) => /\(MSG, FLUID:/.test(l)); expect(k > 0, 'no fluid message in the program');
+    expect(L.slice(Math.max(0, k - 3), k).some((l) => /\bM5\b/.test(l)) && /\bM0\b/.test(L[k + 1]), 'the spindle must stop and M0 follow the fluid message');
+    c.load(b.text, { name: j.title }); let seen = null; expect(c.cycleStart(), 'program did not start');
+    for (let n = 0; n < 2e5 && c.mode !== 'IDLE'; n++) { if (c.mode === 'HOLD' && c.prompt) { if (c.prompt.fluid && !seen) { seen = c.prompt.message; expect(c.spindle.rpm === 0 || c.spindle.dir === 'OFF', 'spindle still turning at the fluid stop'); } c.cycleStart(); } if (c.mode === 'ALARM' || c.mode === 'ESTOP') break; c.step(0.25); }
+    expect(seen, `no fluid stop while running (ended ${c.mode}: ${c.alarms.slice(-2).map((a) => a.message).join('; ')})`); expect(c.mode === 'IDLE', `ended ${c.mode}`); return seen;
+  });
+  { const lm = machines.find((m) => FN(m.id).lubrication?.kind === 'manual oiler'); if (lm) T(`Way oil on the ${lm.model}: asked at power-on and again after ${FN(lm.id).lubrication.interval_h} h of running`, () => {
+    const c = ctlFor(lm); c.lubeDue('power-on'); c.load(lm.family === 'lathe' ? 'G18 G0 X10 Z5\nG1 Z0 F100\nM30' : 'G0 X1 Y1\nG1 X2 F300\nM30', { name: 'oil test' });
+    c.cycleStart(); expect(c.mode === 'HOLD' && c.prompt?.lube, 'no oil prompt before the first program'); expect(/Oil the machine/.test(c.prompt.message), c.prompt.message);
+    c.cycleStart(); runToEnd(c); expect(!c.lube.due && c.mode === 'IDLE', 'oiling did not clear');
+    c.lube.run_s = c.lube.interval_s - 0.5; c.load('G0 X1 Y1\nG4 P2\nG0 X2\nM30'.replace(/Y1/, lm.family === 'lathe' ? 'Z1' : 'Y1'), { name: 'oil test 2' }); c.cycleStart(); for (let n = 0; n < 200 && c.mode === 'RUN'; n++) c.step(0.25);
+    expect(c.lube.due, 'no reminder after the running interval'); return c.prompt?.message ?? 'reminder raised';
+  }); }
+  const job1100 = () => { const c = ctlFor(mill); const j = demoJob(mill); setupWcs(mill, c.wcsTable, j); c.activeWcs = j.wcs; c.setStock({ min: j.stock.min.slice(), max: j.stock.max.slice() }); c.load(buildProgram(j, mill, c.tools, FN(mill.id)).text, { name: j.title }); return c; };
   const runFor = (c, s, dt = 0.1) => { for (let k = 0; k < s / dt; k++) { if (c.mode === 'HOLD' && c.prompt) c.cycleStart(); c.step(dt); } };
   T('Belt range: a speed outside the current belt range stops for the operator to move the belt', () => {
     const c = ctlFor(mill); c.belt = 'high';
@@ -339,7 +380,7 @@ M2`, lathe));
       for (let guard = 0; guard < 10 && currentStep(part); guard++) {
         const step = currentStep(part); const m = by[step.machine_id]; const c = ctlFor(m);
         setupWcs(m, c.wcsTable, step.job); c.activeWcs = step.job.wcs;
-        const b = buildProgram(step.job, m, c.tools); const text = b.text;
+        const b = buildProgram(step.job, m, c.tools, FN(m.id)); const text = b.text;
         c.setStock(m.family === 'lathe' ? { ...step.job.stock } : { min: step.job.stock.min.slice(), max: step.job.stock.max.slice() });
         stepReady(part, step, { name: `${part.part_number}-${step.n}.ngc`, sha256: sha256(text), lines: text.split('\n').length, units: 'mm' });
         expect(c.load(text, { name: step.title }), `${part.part_number} step ${step.n}: program errors`);
@@ -364,7 +405,7 @@ M2`, lathe));
     const d = m.family === 'lathe' ? D.analyse() : analyseFor((o) => D.analyse(o), m, material);
     const r = designToJobs(d, m, defaultTools(m), { material, name: D.name }); const out = [];
     for (const j of r.jobs) {
-      const tools = { ...defaultTools(m), ...j.tools }; const b = buildProgram(j, m, tools); const wcs = {}; const w = setupWcs(m, wcs, j);
+      const tools = { ...defaultTools(m), ...j.tools }; const b = buildProgram(j, m, tools, FN(m.id)); const wcs = {}; const w = setupWcs(m, wcs, j);
       const res = interpret(b.text, m, { tools: clone(tools), wcs }); expect(!res.errors.length, `${j.title}: ${res.errors[0]?.msg}`);
       if (m.family === 'mill' || m.family === 'router') {
         const f = j.frame === 'B' ? d.analyseB() : d; const tw = (q, t) => [q.X - w.X, q.Y - w.Y, q.Z - w.Z - (tools[t]?.length ?? 0)]; const rad = (t) => (tools[t]?.diameter ?? 0) / 2;

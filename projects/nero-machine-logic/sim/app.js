@@ -10,6 +10,7 @@ import { OPS, opsFor, defaults, buildProgram, MATERIAL_NAMES } from './js/cam/op
 import { millFeeds, latheFeeds, plasmaCut } from './js/cam/feeds.js';
 import { runSuite } from './js/tests.js';
 import { demoJob, setupWcs } from './js/cam/demo.js';
+import { readiness } from './js/core/readiness.js';
 import { newPart, addStep, currentStep, partStatus, stepReady, startRun, endRun, demoParts, jobRecords, sha256 } from './js/shop/journey.js';
 import { linuxcncIni, halPlan } from './js/link/linuxcnc.js';
 import { SAFETY_LABEL } from './js/core/controller.js';
@@ -46,7 +47,7 @@ const store = { // per-machine persistence of the operator's tables and jobs
 };
 
 // ---------------------------------------------------------------- state
-const S = { units: 'mm', machines: [], byId: {}, ctl: {}, progs: {}, index: null, manifest: null, rigs: {}, scenes: {}, cur: null, simSpeed: 1, view: 'machine', jobs: {}, prog: {}, mdiHist: [], mdiIdx: -1, jogStep: 1 };
+const S = { pending: {}, checks: {}, readyOpen: true, units: 'mm', machines: [], byId: {}, ctl: {}, progs: {}, index: null, manifest: null, rigs: {}, scenes: {}, cur: null, simSpeed: 1, view: 'machine', jobs: {}, prog: {}, mdiHist: [], mdiIdx: -1, jogStep: 1 };
 
 // ---------------------------------------------------------------- three.js
 const canvas = $('c');
@@ -265,7 +266,7 @@ const setPath = (o, p, v) => { const ks = p.split('.'); let a = o; for (const k 
 
 function renderJob() {
   const id = S.cur; const m = S.byId[id]; const j = jobOf(id);
-  $('jobTitle').value = j.title; $('material').value = j.material; $('jobCool').checked = !!j.coolant;
+  $('jobTitle').value = j.title; $('material').value = j.material; $('jobFluid').value = j.fluids === 'auto' ? 'auto' : j.coolant ? 'on' : 'off';
   $('jobWcs').innerHTML = [...WCS_NAMES, ...Object.keys(S.ctl[id].wcsTable).filter((n) => n.startsWith('G54.1'))].map((n) => `<option ${n === j.wcs ? 'selected' : ''}>${n}</option>`).join('');
   $('stockForm').innerHTML = stockFields(m).map(([k, l]) => `<label>${l}<input type="number" step="0.1" data-sk="${k}" value="${getPath(j.stock, k)}"></label>`).join('') +
     (m.family === 'mill' ? `<label>Parallels height<input type="number" step="0.5" data-sk="parallels" value="${j.parallels ?? 0}"></label>` : '') +
@@ -343,15 +344,20 @@ function autoSetup(id) {
 function generateJob() {
   const id = S.cur; const m = S.byId[id]; const c = S.ctl[id]; const j = jobOf(id); const out = $('camOut');
   j.ops.forEach((o) => { o.err = false; });
-  if (!c.homed) { c.homeAll(); for (let k = 0; k < 400 && c.mode === 'HOMING'; k++) c.step(0.05); }
   if (j.autoSetup !== false) autoSetup(id); else c.activeWcs = j.wcs;
   for (const [n, t] of Object.entries(j.tools ?? {})) if (!c.tools[n] || c.tools[n].diameter !== t.diameter) { c.setTool(+n, t); persistTables(id); }
   let r;
-  try { r = buildProgram(j, m, c.tools); }
+  try { r = buildProgram(j, m, c.tools, S.functions.machines?.[id] ?? {}); }
   catch (e) { const k = /^(\d+)\./.exec(e.message); if (k) j.ops[+k[1] - 1].err = true; renderOps(); out.innerHTML = `<p class="bad">${esc(e.message)}</p>`; return; }
   const stock = m.family === 'lathe' ? { ...j.stock } : { min: j.stock.min.slice(), max: j.stock.max.slice() };
   c.setStock(stock);
   S.prog[id] = { name: `${j.title} (job)`, text: r.text, kind: 'job', results: r.results, stock };
+  if (!c.homed) { // the program is made; it loads by itself once the machine is started and homed
+    S.pending[id] = true; buildStock(id); drawGhost(id); fillProgSel(); $('progName').textContent = S.prog[id].name; S.readyOpen = true;
+    out.innerHTML = `<p class="warn"><b>Program ready (${r.text.split('\n').length} lines).</b> Start the machine first: ${esc(readiness(c).next?.label ?? 'home it')}. Follow the Start-up list on the machine view; the program loads and verifies by itself once the machine is homed.</p>` + designCheck(id);
+    return;
+  }
+  S.pending[id] = false;
   const ok = c.load(r.text, { name: j.title });
   buildStock(id); drawToolpath(id); drawGhost(id); fillProgSel(); renderListing(); renderVerify(); renderTimeline();
   const job = c.job; const sum = job.summary;
@@ -534,6 +540,35 @@ function renderAlarms() {
 }
 
 // ---------------------------------------------------------------- live panel
+// Start-up list on the machine view: what this machine needs before it can run this job, in order
+function readyCtx(id) {
+  const c = S.ctl[id]; const j = jobOf(id); const p = S.prog[id];
+  const tools = p?.text ? [...p.text.matchAll(/\bT(\d+)\s*M6\b|\bT(\d{2})(\d{2})\b/g)].map((x) => +(x[1] ?? x[2])) : Object.keys(j.tools ?? {}).map(Number);
+  const fluids = p?.results?.map((x) => x.fluid).filter(Boolean) ?? [];
+  return { job: j, checks: (S.checks[id] ??= {}), tools, fluids, c };
+}
+function renderReady() {
+  const id = S.cur; const c = S.ctl[id]; if (!c) return; const el = $('ready');
+  const r = readiness(c, readyCtx(id)); const todo = r.items.filter((i) => i.state === 'todo').length; const done = r.items.filter((i) => i.state === 'ok').length;
+  $('power').className = 'power ' + (c.power ? 'on' : 'off'); $('power').textContent = c.power ? 'POWER ON' : 'POWER OFF';
+  const ic = { ok: '✓', todo: '○', warn: '!', na: '–' }; const act = { power: 'Power on', reset: 'Reset', oiled: 'Oiled now', home: 'Home all', load: 'Load' };
+  const html = `<div class="rh" data-t="1"><b>${r.ready ? 'Ready to run' : 'Start-up'}</b><span>${done} done${todo ? ` · next: ${esc(r.next.label)}` : ''}</span><i>${S.readyOpen ? '▾' : '▸'}</i></div>` +
+    (S.readyOpen ? `<div class="rl">${r.items.map((i) => `<div class="ri ${i.state}${r.next === i ? ' next' : ''}"><span class="ic">${ic[i.state]}</span><div><b>${esc(i.label)}</b>${i.assumed ? ' <em>assumed</em>' : ''}<small>${esc(i.detail ?? '')}</small></div>` +
+      (i.action ? `<button data-a="${i.action}" class="${r.next === i ? 'go' : ''}">${act[i.action]}</button>` : i.check && i.state !== 'na' ? `<label class="tk"><input type="checkbox" data-k="${i.key}" ${i.state === 'ok' ? 'checked' : ''}> done</label>` : '') + '</div>').join('')}
+      <div class="rf"><button data-a="quick" title="Simulation only: do every step at once">Start-up all (sim)</button>${c.power ? '<button data-a="off">Power off</button>' : ''}</div></div>` : '');
+  if (r.ready && !S.wasReady && S.readyOpen) { S.readyOpen = false; S.wasReady = true; return renderReady(); } if (!r.ready) S.wasReady = false;
+  if (html !== S.readyHtml) { el.innerHTML = html; S.readyHtml = html; el.className = r.ready ? 'ok' : ''; }
+}
+function readyAction(a) {
+  const id = S.cur; const c = S.ctl[id];
+  if (a === 'power') c.powerOn(); else if (a === 'off') c.powerOff(); else if (a === 'reset') c.reset(); else if (a === 'oiled') c.oiled(); else if (a === 'home') c.homeAll();
+  else if (a === 'load') { if (S.prog[id]?.kind === 'job') generateJob(); else loadProgram(); }
+  else if (a === 'quick') { // simulation shortcut: power, reset, oil, operator checks, home
+    c.powerOn(); c.reset(); if (c.lube?.due) c.oiled(); const r = readiness(c, readyCtx(id)); for (const i of r.items) if (i.check && i.state === 'todo') S.checks[id][i.key] = true;
+    if (!c.homed) c.homeAll();
+  }
+  renderAlarms(); renderStatus(); renderReady();
+}
 function renderPanel() {
   const id = S.cur; if (!id) return; const c = S.ctl[id]; const st = c.state(); const m = S.byId[id];
   $('mode').textContent = st.mode.replace('_', ' '); $('mode').className = 'mode ' + st.mode;
@@ -546,7 +581,8 @@ function renderPanel() {
     : `<span>Spindle <b>${st.spindle.dir} ${st.spindle.rpm} rpm</b></span>`;
   $('spin').innerHTML = sp + `<span>Feed <b>${Math.round(st.feed.actual_mm_min / u * (S.units === 'in' ? 1 : 1))} ${S.units === 'in' ? 'in' : 'mm'}/min</b></span>` + (c.stock && !c.stock.plate ? `<span>Removed <b>${(c.stock.removed / 1000).toFixed(1)} cm³</b></span>` : '') +
     (st.program ? `<span>Line <b>${st.program.line}</b></span><span><b>${Math.round(st.program.progress * 100)} %</b> · ETA ${fmtT(st.program.eta_s / Math.max(c.feedOverride, 0.05))}</span>` : '');
-  const pr = $('prompt'); if (st.prompt && st.mode === 'HOLD') { pr.hidden = false; $('promptMsg').textContent = st.prompt.message; } else pr.hidden = true;
+  const pr = $('prompt'); if (st.prompt && st.mode === 'HOLD') { pr.hidden = false; pr.className = st.prompt.fluid ? 'fluid' : st.prompt.lube ? 'lube' : ''; $('promptMsg').textContent = (st.prompt.fluid ? 'Cutting fluid: ' : st.prompt.lube ? 'Way oil: ' : '') + st.prompt.message; } else pr.hidden = true;
+  renderReady();
   const line = st.program?.line ?? 0;
   if (line !== S.lastLine && !c.curUnit) {
     $(`ln-${S.lastLine}`)?.classList.remove('cur'); const el = $(`ln-${line}`);
@@ -819,8 +855,11 @@ function wire() {
   $('estop').onclick = () => S.ctl[S.cur].estop();
   $('reset').onclick = () => { S.ctl[S.cur].reset(); };
   $('home').onclick = () => S.ctl[S.cur].homeAll();
-  $('start').onclick = () => { const c = S.ctl[S.cur]; if (c.mode === 'IDLE' && c.job && !c.job.mdi && c.stockDef && c.t === 0) { c.resetStock(); buildStock(S.cur); } c.cycleStart(); };
+  $('start').onclick = () => { S.readyOpen = false; const c = S.ctl[S.cur]; if (c.mode === 'IDLE' && c.job && !c.job.mdi && c.stockDef && c.t === 0) { c.resetStock(); buildStock(S.cur); } c.cycleStart(); };
   $('promptGo').onclick = () => S.ctl[S.cur].cycleStart();
+  $('power').onclick = () => { const c = S.ctl[S.cur]; if (c.power) { if (['RUN', 'HOLD'].includes(c.mode) && !confirm('Switch the machine off while a program is running?')) return; c.powerOff(); } else c.powerOn(); renderReady(); };
+  $('ready').onclick = (e) => { const b = e.target.closest('[data-a]'); if (b) return readyAction(b.dataset.a); if (e.target.closest('[data-t]')) { S.readyOpen = !S.readyOpen; renderReady(); } };
+  $('ready').onchange = (e) => { const k = e.target.dataset?.k; if (k) { S.checks[S.cur][k] = e.target.checked; renderReady(); } };
   $('hold').onclick = () => S.ctl[S.cur].feedHold();
   $('stop').onclick = () => S.ctl[S.cur].stop();
   $('fwd').onclick = () => S.ctl[S.cur].spindleManual('CW', +$('rpm').value);
@@ -841,7 +880,7 @@ function wire() {
   $('jobTitle').onchange = (e) => { jobOf(S.cur).title = e.target.value; saveJob(S.cur); };
   $('material').onchange = (e) => { jobOf(S.cur).material = e.target.value; saveJob(S.cur); renderOps(); };
   $('jobWcs').onchange = (e) => { jobOf(S.cur).wcs = e.target.value; saveJob(S.cur); renderJob(); };
-  $('jobCool').onchange = (e) => { jobOf(S.cur).coolant = e.target.checked; saveJob(S.cur); };
+  $('jobFluid').onchange = (e) => { const j = jobOf(S.cur); const v = e.target.value; j.fluids = v === 'auto' ? 'auto' : undefined; j.coolant = v === 'on'; saveJob(S.cur); };
   $('addOpBtn').onclick = () => { const j = jobOf(S.cur); const id = $('addOp').value; j.ops.push({ id, params: {}, open: true }); saveJob(S.cur); renderOps(); };
   $('genBtn').onclick = generateJob;
   $('jobSave').onclick = () => { const j = jobOf(S.cur); download(`${j.title.replace(/\W+/g, '_')}.nmljob.json`, JSON.stringify({ format: 'nero-machine-logic-job/1', machine: S.cur, ...j }, null, 1), 'application/json'); };
@@ -904,6 +943,7 @@ function wire() {
     if (kind === 'event') renderAlarms();
     if (kind === 'offsets' || kind === 'tools') { persistTables(id); renderSetup(); renderStatus(); }
     if (kind === 'state') { renderStatus(); }
+    if (kind === 'event' && data?.code === 'HOMED' && S.pending[id]) setTimeout(() => { if (S.cur === id && S.pending[id] && S.ctl[id].mode === 'IDLE') generateJob(); }, 50);
     if (kind === 'event' && data?.code === 'PROGRAM_END') { const p = $('probeRes'); const c = S.ctl[id]; if (c.params.has('_probe_cx')) p.textContent = `Last probe: centre X ${(+c.params.get('_probe_cx')).toFixed(3)} Y ${(+c.params.get('_probe_cy')).toFixed(3)}, diameter ${(+c.params.get('_probe_dia')).toFixed(3)} mm (before re-zeroing)`; }
   });
 }
@@ -938,7 +978,7 @@ async function boot() {
     let n = 0; for (const p of S.index.programs) { S.progs[p.file] = await getText(`./programs/${p.file}`); TL.stage('data', 0.4 + 0.6 * (++n / S.index.programs.length), p.file); }
     for (const m of S.machines) {
       const fn = JSON.parse(JSON.stringify(S.functions.machines?.[m.id] ?? {})); fn.calibration = store.get(m.id, 'calib', fn.calibration ?? {});
-      const c = S.ctl[m.id] = new MachineController(m, { tools: store.get(m.id, 'tools', null) ?? defaultTools(m), wcs: store.get(m.id, 'wcs', {}), functions: fn });
+      const c = S.ctl[m.id] = new MachineController(m, { tools: store.get(m.id, 'tools', null) ?? defaultTools(m), wcs: store.get(m.id, 'wcs', {}), functions: fn, power: false });
       c.activeWcs = store.get(m.id, 'activeWcs', 'G54'); c.g30 = store.get(m.id, 'g30', c.g30); c.serial = store.get(m.id, 'serial', 1);
     }
     try { S.parts = JSON.parse(localStorage.getItem('nml.shop.parts') ?? 'null'); } catch { S.parts = null; }
@@ -948,7 +988,7 @@ async function boot() {
     const q = new URLSearchParams(location.search);
     const first = S.byId[q.get('m')] ? q.get('m') : (S.byId['tm-1100mx'] ? 'tm-1100mx' : S.machines[0].id);
     await selectMachine(first);
-    if (q.get('demo')) { setTimeout(() => { generateJob(); S.ctl[first].cycleStart(); }, 300); }
+    if (q.get('demo')) { setTimeout(() => { const c = S.ctl[first]; readyAction('quick'); for (let k = 0; k < 4000 && c.mode === 'HOMING'; k++) c.step(0.05); generateJob(); c.cycleStart(); }, 300); }
     if (q.get('speed')) { const k = [1, 2, 5, 10, 25, 50, 100].indexOf(+q.get('speed')); if (k >= 0) { $('ss').value = k; $('ss').oninput({ target: $('ss') }); } }
     if (q.get('view') === 'shop') showShop();
     if (q.get('view') === 'parts') showParts();

@@ -15,6 +15,7 @@
   <button id="openDesign" class="go" title="Open a design file from our design tools (STEP, DXF or SVG): it picks the machine, builds the setups and the programs, and checks them against the part">Open design</button>
   <nav id="tabs"></nav>
   <div class="link"><span id="linkmode" class="pill sim" title="Simulation: the controller drives the digital twin">SIM</span><button id="hwbtn" title="The real-machine link (LinuxCNC real-time core) is set up per machine; see docs/hardware-link.md">Machine link</button></div>
+  <button id="power" class="power" title="Main power switch">POWER</button>
   <button id="estop" class="estop" title="E-stop (Esc)">E-STOP</button>
 </header>
 <main>
@@ -25,6 +26,7 @@
       <div id="dro"></div>
       <div id="spin"></div>
     </div>
+    <div id="ready"></div>
     <div id="prompt" hidden><div id="promptMsg"></div><button id="promptGo" class="go">Cycle start</button></div>
     <div id="viewbtns"><button data-v="iso">Iso</button><button data-v="front">Front</button><button data-v="top">Top</button><button data-v="work">Part</button>
       <label><input type="checkbox" id="showpath" checked> Toolpath</label><label><input type="checkbox" id="showstock" checked> Stock</label><label><input type="checkbox" id="showshell" checked> Machine</label><label><input type="checkbox" id="showghost" checked> Part</label></div>
@@ -46,7 +48,7 @@
         <div class="card">
           <div class="row"><label>Job</label><input id="jobTitle" class="grow"></div>
           <div class="row"><label>Material</label><select id="material" class="grow"></select></div>
-          <div class="row"><label>Work offset</label><select id="jobWcs" class="grow"></select><label class="tight"><input type="checkbox" id="jobCool"> coolant</label></div>
+          <div class="row"><label>Work offset</label><select id="jobWcs" class="grow"></select><label class="tight">Fluid</label><select id="jobFluid" title="Cutting fluid"><option value="auto">Auto (per material and cut)</option><option value="on">Coolant on every tool</option><option value="off">Off</option></select></div>
           <div id="stockForm"></div>
         </div>
         <div class="row"><select id="addOp" class="grow"></select><button id="addOpBtn">Add operation</button></div>

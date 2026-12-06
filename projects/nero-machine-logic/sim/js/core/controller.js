@@ -20,6 +20,8 @@ export class MachineController {
     this.home = {}; for (const a of machine.axes) this.home[a.name] = a.home === 'min' ? a.min_mm : a.max_mm;
     this.pos = { ...this.home };
     this.mode = 'NOT_HOMED'; this.homed = false;
+    // main power: the console starts with the machine switched off (opts.power false); tests and tools start powered
+    this.power = opts.power ?? true; if (!this.power) this.mode = 'OFF';
     this.wcsTable = newWcsTable(machine, opts.wcs ?? {}); this.activeWcs = 'G54';
     this.tools = opts.tools ?? defaultTools(machine);
     this.params = new Map(); this.serial = 1; this.g30 = { ...this.home }; this.g28 = { ...this.home };
@@ -36,7 +38,7 @@ export class MachineController {
     // machine functions, safety chain and calibration (data/machine-functions.json)
     this.fn = opts.functions ?? {};
     // way lubrication (functions.lubrication): a manual oiler is pulled at power-on and every interval of running
-    const lu = this.fn?.lubrication ?? null; this.lube = lu ? { kind: lu.kind, interval_s: (lu.interval_h ?? 4) * 3600, run_s: 0, due: null, text: lu.how ?? '' } : null;
+    const lu = this.fn?.lubrication ?? null; this.lube = lu ? { kind: lu.kind, interval_s: (lu.interval_h ?? 4) * 3600, run_s: 0, due: null, text: (lu.how ?? '').replace(/\.\s*$/, ''), oil: lu.oil ?? '' } : null;
     this.safety = {}; for (const k of this.fn.safety?.chain ?? ['estop', 'drives', 'limits']) this.safety[k] = true;
     if (this.m.family === 'plasma') this.safety.air = true;
     const rg = machine.spindle?.ranges ?? []; this.belt = rg.length ? rg[rg.length - 1].name : null;
@@ -112,8 +114,26 @@ export class MachineController {
   }
 
   // ---------------------------------------------------------------- operator actions
-  estop() { this.alarm('ESTOP', 'E-stop pressed: motion, spindle and torch stopped', undefined, 'estop'); this.homed = false; }
+  // ---------------------------------------------------------------- main power
+  // On: the controller boots with the drives disabled (E-stop state) until the operator releases the E-stop and
+  // presses Reset; the axes must be homed again and a manual oiler is due. Off: everything stops.
+  powerOn() {
+    if (this.power) return true;
+    this.power = true; this.homed = false; this.mode = 'ESTOP'; this.lubeDue('power-on');
+    this.emit('event', { severity: 'info', code: 'POWER_ON', message: 'Machine powered on: release the E-stop and press Reset' }); this.emit('state'); return true;
+  }
+  powerOff() {
+    if (!this.power) return true;
+    const running = ['RUN', 'HOLD'].includes(this.mode) && this.job;
+    this.stopMotion(); this.manualSpindle = null; this.coolant = { flood: false, mist: false, hand: false }; this.dust.manual = false; this.applyDust();
+    if (running) this.finishJob(false);
+    this.power = false; this.homed = false; this.mode = 'OFF';
+    this.emit('event', { severity: 'info', code: 'POWER_OFF', message: 'Machine powered off' }); this.emit('state'); return true;
+  }
+  needPower(what) { if (this.power) return false; this.alarm('POWER_OFF', `Switch the machine on before ${what}`, undefined, 'warning'); this.mode = 'OFF'; return true; }
+  estop() { if (!this.power) return; this.alarm('ESTOP', 'E-stop pressed: motion, spindle and torch stopped', undefined, 'estop'); this.homed = false; }
   reset() {
+    if (this.needPower('reset')) return false;
     const open = this.chainOpen();
     if (open.length) { this.alarm('CHAIN_OPEN', `Cannot reset: ${open.map(SAFETY_LABEL).join(', ')} not OK`, undefined, 'warning'); if (this.mode !== 'ESTOP') this.mode = 'ALARM'; return false; }
     if (this.mode === 'ESTOP' || this.mode === 'ALARM') { this.mode = this.homed ? 'IDLE' : 'NOT_HOMED'; this.emit('state'); }
@@ -162,17 +182,20 @@ export class MachineController {
   oiled() { if (!this.lube) return; this.lube.due = null; this.lube.run_s = 0; this.emit('event', { severity: 'info', code: 'LUBE_DONE', message: 'Ways oiled' }); }
   lubeDue(why) { if (this.lube?.kind === 'manual oiler') { this.lube.due = why; this.emit('state'); } }
   homeAll() {
+    if (this.needPower('homing')) return;
     if (this.mode === 'ESTOP') return this.alarm('NOT_READY', 'Reset the E-stop before homing', undefined, 'warning');
     if (!['IDLE', 'NOT_HOMED'].includes(this.mode)) return;
     this.startMoves([{ type: 'rapid', from: { ...this.pos }, to: { ...this.home }, feed: Infinity, line: 0 }], 'HOMING');
   }
   jog(axis, dist, rate = 0.5) {
+    if (this.needPower('jogging')) return;
     if (this.mode !== 'IDLE' && this.mode !== 'NOT_HOMED') return;
     const a = this.m.axes.find((x) => x.name === axis);
     const to = { ...this.pos }; to[axis] = this.homed ? Math.min(a.max_mm, Math.max(a.min_mm, to[axis] + dist)) : to[axis] + dist;
     this.startMoves([{ type: 'feed', from: { ...this.pos }, to, feed: a.vmax_mm_min * rate, line: 0, jog: true }], 'MANUAL');
   }
   spindleManual(dir, rpm) {
+    if (dir !== 'OFF' && this.needPower('starting the spindle')) return;
     if (!['IDLE', 'NOT_HOMED', 'MANUAL'].includes(this.mode) || this.m.family === 'plasma') return;
     const max = Math.max(...this.m.spindle.ranges.map((r) => r.max_rpm)), min = Math.min(...this.m.spindle.ranges.map((r) => r.min_rpm));
     if (dir !== 'OFF' && (rpm > max || rpm < min)) return this.alarm('SPINDLE_RANGE', `${rpm} rpm is outside ${min}-${max} rpm`, undefined, 'warning');
@@ -221,6 +244,7 @@ export class MachineController {
     return !r.errors.length;
   }
   cycleStart() {
+    if (this.needPower('Cycle start')) return false;
     if (this.safety.door === false) { this.alarm('DOOR_OPEN', 'Close the enclosure door to start', undefined, 'warning'); return false; }
     if (this.safety.chuck_guard === false) { this.alarm('CHUCK_GUARD', 'Close the chuck guard to start', undefined, 'warning'); return false; }
     if (this.mode === 'HOLD') {
@@ -234,7 +258,7 @@ export class MachineController {
     if (!this.job || this.job.result.errors.length || this.mode !== 'IDLE') return false;
     if (this.lube?.due && !this.job.mdi) { // oil the ways before the program moves the machine
       this.mode = 'HOLD'; this.planned = this.job.plan; this.t = 0; this.cursor = 0; this.stopsDone = new Set(); this.blockLine = null; this.lastTip = null; this.atSpeedWait = 0;
-      this.prompt = { line: 0, message: `Oil the machine first (${this.lube.due}): ${this.lube.text}. Then press Cycle start.`, lube: true };
+      this.prompt = { line: 0, message: `Oil the machine first (${this.lube.due}): ${this.lube.text}${this.lube.oil ? ` (${this.lube.oil})` : ''}. Then press Cycle start.`, lube: true };
       this.emit('event', { severity: 'info', code: 'LUBE', message: this.prompt.message }); this.emit('state'); return true;
     }
     this.planned = this.job.plan; this.t = 0; this.cursor = 0; this.mode = 'RUN'; this.stopsDone = new Set(); this.blockLine = null; this.prompt = null;
@@ -320,8 +344,8 @@ export class MachineController {
         if (sg.m?.stop && !this.stopsDone.has(i) && (!sg.m.optional || this.m01Break)) {
           this.stopsDone.add(i); tNext = sg.t0; this.mode = 'HOLD'; this.holdRamp = 0;
           const msg = sg.m.message ?? `Program stop (${sg.m.optional ? 'M1' : 'M0'}) at line ${sg.m.line}: press Cycle start`;
-          this.prompt = { line: sg.m.line, message: msg, toolchange: sg.m.toolchange };
-          this.emit('event', { severity: 'info', code: sg.m.toolchange !== undefined ? 'TOOL_CHANGE' : sg.m.optional ? 'M01' : 'M00', message: msg }); break;
+          this.prompt = { line: sg.m.line, message: msg, toolchange: sg.m.toolchange, fluid: sg.m.fluid };
+          this.emit('event', { severity: 'info', code: sg.m.fluid ? 'FLUID' : sg.m.toolchange !== undefined ? 'TOOL_CHANGE' : sg.m.optional ? 'M01' : 'M00', message: msg }); break;
         }
         if (this.singleBlock && this.blockLine != null && sg.m?.line !== this.blockLine && sg.t0 > this.t + 1e-9) {
           tNext = sg.t0; this.mode = 'HOLD'; this.holdRamp = 0; break;
@@ -396,7 +420,7 @@ export class MachineController {
       dtg: round3(this.dtg()), overrides: { feed_pct: Math.round(this.feedOverride * 100), spindle_pct: Math.round(this.spindleOverride * 100), maxvel_pct: Math.round(this.maxVel * 100) },
       single_block: this.singleBlock, m01_break: this.m01Break,
       tool: { number: this.tool, length_mm: this.tools[this.tool]?.length ?? 0, diameter_mm: this.tools[this.tool]?.diameter ?? 0 },
-      coolant: { ...this.coolant }, lube: this.lube ? { kind: this.lube.kind, due: this.lube.due, run_h: +(this.lube.run_s / 3600).toFixed(2) } : undefined, io: { ...this.io }, safety: { ...this.safety }, belt: this.belt ?? undefined,
+      power: this.power, coolant: { ...this.coolant }, lube: this.lube ? { kind: this.lube.kind, due: this.lube.due, run_h: +(this.lube.run_s / 3600).toFixed(2) } : undefined, io: { ...this.io }, safety: { ...this.safety }, belt: this.belt ?? undefined,
       dust: this.fn.dust?.fitted ? { collector: this.dust.collector, vacuum: this.dust.vacuum } : undefined, atc: this.atc ? { fitted: true } : undefined,
       program: j && !j.mdi ? { job_id: j.id, name: j.name, line: this.curLine ?? 0, progress, eta_s: j.plan.total * (1 - progress) } : undefined,
       prompt: this.prompt ?? undefined,
