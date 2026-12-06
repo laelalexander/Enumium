@@ -371,7 +371,7 @@ export function interpret(src, machine, opts = {}) {
       }
       for (const m of M) {
         if (m === 3 || m === 4) {
-          if (plasma) { st.torch = true; ev(line, 'torch', { on: true }); out.moves.push({ type: 'dwell', from: { ...st.pos }, to: { ...st.pos }, seconds: machine.twin?.arc_start_s ?? 0.3, line, pierce: true }); continue; }
+          if (plasma) { if (!machine.torch?.fitted && !st.dryWarned) { st.dryWarned = true; warn(line, 'no plasma cutter is fitted: dry run, torch is commanded but no arc is struck'); } st.torch = true; ev(line, 'torch', { on: true, arc: !!machine.torch?.fitted }); out.moves.push({ type: 'dwell', from: { ...st.pos }, to: { ...st.pos }, seconds: machine.twin?.arc_start_s ?? 0.3, line, pierce: true }); continue; }
           if (m === 4 && machine.spindle && machine.spindle.reversible === false) throw new GcodeError('M4 reverse not available', line);
           st.spindle = m === 3 ? 'CW' : 'CCW'; ev(line, 'spindle', { dir: st.spindle, rpm: spindleRpm(st.pos.X) });
           out.moves.push({ type: 'dwell', from: { ...st.pos }, to: { ...st.pos }, seconds: machine.twin?.spindle_ramp_s ?? 1.5, line, spinup: true });

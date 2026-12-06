@@ -1,5 +1,5 @@
 {
- "when": "2026-12-06T00:13:58.520Z",
+ "when": "2026-12-06T00:41:42.784Z",
  "passed": 27,
  "failed": 0,
  "tests": [
@@ -35,7 +35,7 @@
    "name": "1300PL: demo program verifies and fits the travel",
    "requirement": "TW-01 programs verified against the real envelope",
    "result": "pass",
-   "detail": "180 moves, cycle 37.9 s, 0 warnings",
+   "detail": "180 moves, cycle 37.9 s, 1 warnings",
    "margin": "0.00 mm to the nearest travel limit"
   },
   {

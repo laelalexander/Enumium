@@ -12,12 +12,12 @@
  },
  "tm-1300pl": {
   "files": {
-   "frame.glb": 580692,
+   "frame.glb": 541340,
    "gantry.glb": 251868,
    "carriage.glb": 125808,
    "torch.glb": 120520
   },
-  "total_bytes": 1078888
+  "total_bytes": 1039536
  },
  "tm-24r": {
   "files": {

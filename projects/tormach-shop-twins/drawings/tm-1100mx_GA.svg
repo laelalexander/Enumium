@@ -4031,7 +4031,7 @@
 <text x="580.00" y="130.00" font-family="Arial,Helvetica,sans-serif" font-size="3.5" text-anchor="end" fill="#111">manual</text>
 <line x1="419.0" y1="138.00" x2="581.0" y2="138.00" stroke="#bbb" stroke-width="0.2"/>
 <text x="420.00" y="136.20" font-family="Arial,Helvetica,sans-serif" font-size="3.5" text-anchor="start" fill="#111">Power</text>
-<text x="580.00" y="136.20" font-family="Arial,Helvetica,sans-serif" font-size="3.5" text-anchor="end" fill="#111">1-ph 230 V, 20 A</text>
+<text x="580.00" y="136.20" font-family="Arial,Helvetica,sans-serif" font-size="3.5" text-anchor="end" fill="#111">1-ph 230 V, 20 A, 50/60 Hz</text>
 <line x1="419.0" y1="144.20" x2="581.0" y2="144.20" stroke="#bbb" stroke-width="0.2"/>
 <text x="420.00" y="142.40" font-family="Arial,Helvetica,sans-serif" font-size="3.5" text-anchor="start" fill="#111">Mass (system)</text>
 <text x="580.00" y="142.40" font-family="Arial,Helvetica,sans-serif" font-size="3.5" text-anchor="end" fill="#111">726 kg [1601 lb]</text>

@@ -16,7 +16,7 @@ export class MachineController {
     this.wcs = { G54: defaultWcs(machine), ...(opts.wcs ?? {}) };
     this.tools = opts.tools ?? defaultTools(machine);
     this.tool = 0; this.spindle = { dir: 'OFF', rpm: 0, rpm_cmd: 0 }; this.coolant = { flood: false, mist: false };
-    this.torch = { on: false, arc_ok: false, arc_v: 0, thc_active: false };
+    this.torch = { on: false, arc_ok: false, arc_v: 0, thc_active: false, dry_run: !machine.torch?.fitted };
     this.feedOverride = 1; this.speed = 0; this.spindleOverride = 1; this.maxVel = 1;
     this.singleBlock = false; this.m01Break = true; this.g30 = { ...this.home };
     this.alarms = []; this.listeners = new Set();
@@ -132,8 +132,9 @@ export class MachineController {
       if (mv.tool !== undefined && mv.tool !== this.tool && (this.mode === 'RUN')) this.tool = mv.tool;
       if (mv.toolchange !== undefined) this.tool = mv.toolchange;
       if (this.m.family === 'plasma') {
-        this.torch.on = !!mv.torch; this.torch.arc_ok = !!mv.torch && !mv.pierce;
-        this.torch.arc_v = this.torch.on ? (this.m.twin?.arc_v_nominal ?? 118) + (Math.random() - 0.5) * 1.5 : 0;
+        const src = !!this.m.torch?.fitted; this.torch.dry_run = !src;
+        this.torch.on = !!mv.torch; this.torch.arc_ok = src && !!mv.torch && !mv.pierce;
+        this.torch.arc_v = src && this.torch.on ? (this.m.twin?.arc_v_nominal ?? 118) + (Math.random() - 0.5) * 1.5 : 0;
         this.torch.thc_active = this.torch.arc_ok && this.speed > 0.8 * (mv.feed ?? 0);
       } else if (mv.spindle !== undefined) {
         this.spindle.dir = mv.spindle; this.spindle.rpm_cmd = (mv.rpm ?? 0) * this.spindleOverride; this.manualSpindle = null;
@@ -190,7 +191,7 @@ export function scaledMachine(m, k) {
 export function defaultTools(machine) {
   // Demo tool tables for the sample programs. Replace with the shop's real tool table.
   if (machine.family === 'lathe') return { 1: { x: 0, z: 0, description: 'CNMG turning' }, 2: { x: 0, z: 0, description: 'parting 2 mm' }, 3: { x: 0, z: 0, description: '60 deg threading' }, 0: {} };
-  if (machine.family === 'plasma') return { 0: {}, 1: { description: 'Powermax 45 A consumables', kerf: 1.5 } };
+  if (machine.family === 'plasma') return { 0: {}, 1: { description: machine.torch?.fitted ? `${machine.torch.fitted} consumables` : 'No plasma cutter fitted (dry run, 1.5 mm kerf for preview)', kerf: 1.5 } };
   const long = machine.family === 'router' ? [40, 45, 50] : machine.id === 'tm-440' ? [100, 105, 110, 115] : [95, 100, 110, 120];
   return {
     0: {}, 1: { length: long[0], diameter: 12, description: 'face mill / flat end' },

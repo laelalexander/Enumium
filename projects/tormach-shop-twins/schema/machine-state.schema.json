@@ -136,6 +136,10 @@
     },
     "thc_active": {
      "type": "boolean"
+    },
+    "dry_run": {
+     "type": "boolean",
+     "description": "No plasma cutter fitted: torch logic runs but no arc is struck"
     }
    }
   },

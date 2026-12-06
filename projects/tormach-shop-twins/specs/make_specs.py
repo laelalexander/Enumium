@@ -173,7 +173,7 @@ MACHINES = [
            axis("Z", 3.9, 120, 30, {"type": "lead screw (floating head)", "motor": "NEMA 23 stepper"}, "1300pl",
                 note="Kinematics table gives Z 90 IPM; spec sheet 120 IPM.")],
   "torch": {"sources": ["Hypertherm Powermax45 XP", "Powermax65 SYNC", "Powermax85 SYNC", "Powermax105 SYNC"],
-            "fitted": None, "assumed": True, "note": "No plasma source on the Tormach order; model to confirm (demo assumes a Powermax45 XP).", "thc": "digital, velocity locking", "floating_head": True,
+            "fitted": None, "assumed": False, "dry_run": True, "note": "Table only: confirmed by the owner 2026-12-05 that no plasma cutter is fitted (none on the order). The twin runs plasma programs as dry runs (motion and torch logic, no arc). Sources listed are the ones the table supports.", "thc": "digital, velocity locking", "floating_head": True,
             "breakaway": True, "air_psi": [90, 120], "air_cfm": 6.7, "source": "1300pl"},
   "order": {"package": "1300PL Standard Package", "ordered": "2026-12-05", "items": [
       ["50000", "1300PL Plasma Table"], ["50727", "1300PL Owner's Kit"], ["39708", "Leveling Caster Kit, 1000 kg"],
@@ -182,7 +182,7 @@ MACHINES = [
   "casters": {"fitted": True, "part": "39708"},
   "work": {"table_mm": [1300, 1300], "table_type": "water table", "water_l": 223, "max_material_kg": 340, "source": "1300pl"},
   "accuracy": {"resolution_mm": 0.0127, "repeatability_mm": 0.0254, "positional_mm_per_300mm": 0.13, "source": "1300pl"},
-  "power": {"phase": 1, "volts": 230, "breaker_a": 20, "hz": [50, 60], "source": "1300pl"},
+  "power": {"phase": 1, "volts": 240, "volts_tol_pct": 10, "breaker_a": 20, "hz": [50, 60], "source": "owner", "note": "Owner-supplied rating 2026-12-05: 240 VAC +10 %, 20 A, 50/60 Hz."},
   "physical": {"footprint_mm": [1981.2, 1778.0], "height_mm": 1397, "mass_kg": 559, "source": "1300pl"},
   "controller": {"original": "Tormach PathPilot (not used or copied)", "twin": "NERO ShopCtl twin controller"},
   "sources": src("kin", "1300pl"),

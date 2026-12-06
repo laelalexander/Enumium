@@ -22,7 +22,7 @@
   {
    "machine": "tm-1300pl",
    "file": "tm-1300pl_demo-gusset.ngc",
-   "name": "1300PL - 6 mm mild steel gusset, Powermax45 XP 45 A",
+   "name": "1300PL - 6 mm mild steel gusset (dry run, no cutter fitted)",
    "demo": true,
    "stock": {
     "min": [

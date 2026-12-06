@@ -34,7 +34,7 @@ Record in mm or inches (say which). Photos: square-on, with a tape or rule in th
 ## 1300PL plasma
 - Slat spacing, slat height and thickness; water level from the slat tops.
 - Gantry height above slats, torch holder and floating head geometry; Z travel.
-- Plasma source model, torch model and consumable set; air regulator setting.
+- No plasma cutter is fitted (owner, 2026-12-05). When one is bought: source model, torch model and consumable set, air regulator setting.
 - Rack/belt details: X gearbox ratio, Y belt pitch and pulley teeth (from nameplates/photos).
 
 Drop photos and notes in the project files (a folder per machine).

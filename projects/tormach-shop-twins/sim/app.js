@@ -264,7 +264,7 @@ function renderSpec() {
   const add = (k, v, assumed) => rows.push(`<tr><td>${k}</td><td class="${assumed ? 'assumed' : ''}">${v}${assumed ? ' (assumed)' : ''}</td></tr>`);
   for (const a of m.axes) add(`${a.name} travel / max speed / accel`, `${a.travel_mm} mm [${a.published.travel_in} in] / ${a.vmax_mm_min} mm/min [${a.published.max_ipm} IPM] / ${a.accel_mm_s2} mm/s²`);
   if (m.spindle) add('Spindle', `${m.spindle.taper ?? ''} ${m.spindle.power_kw ? m.spindle.power_kw + ' kW' : 'power: read nameplate'}, ${m.spindle.ranges.map((r) => `${r.name} ${r.min_rpm}-${r.max_rpm} rpm`).join(', ')}`, !m.spindle.power_kw);
-  if (m.torch) add('Torch / plasma source', `${m.torch.fitted ?? 'source not on the Tormach order (demo assumes Powermax45 XP)'}, THC ${m.torch.thc}`, m.torch.assumed);
+  if (m.torch) add('Torch / plasma source', `${m.torch.fitted ?? 'none fitted (table only): programs run as dry runs'}, THC ${m.torch.thc}`, m.torch.assumed);
   if (m.order) add('Ordered package', m.order.package ?? m.order.note);
   if (m.enclosure?.fitted) add('Enclosure', 'fitted');
   if (m.tooling?.tool_setter?.fitted) add('Tool setter', m.tooling.tool_setter.type);
@@ -275,7 +275,7 @@ function renderSpec() {
   if (m.work.spindle_nose_to_table_max_mm) add('Spindle nose to table (max)', `${m.work.spindle_nose_to_table_max_mm} mm`, (m.work.assumed_fields ?? []).includes('spindle_nose_to_table_max_mm'));
   if (m.work.swing_over_bed_mm) add('Swing over bed / carriage', `${m.work.swing_over_bed_mm} / ${m.work.swing_over_carriage_mm} mm`);
   add('Tool changer', m.tooling?.changer ? `${m.tooling.changer.type}, ${m.tooling.changer.pockets} pockets` : (m.tooling?.kind ?? `manual${m.tooling?.holders ? ', ' + m.tooling.holders : ''}`), m.tooling?.assumed || m.tooling?.changer?.assumed);
-  add('Power', `${m.power.phase}-phase ${m.power.volts} V, ${m.power.breaker_a} A breaker`);
+  add('Power', `${m.power.phase}-phase ${m.power.volts} V${m.power.volts_tol_pct ? ' +' + m.power.volts_tol_pct + ' %' : ''}, ${m.power.breaker_a} A, ${m.power.hz.join('/')} Hz`);
   add('Weight / footprint', `${m.physical.mass_kg} kg / ${m.physical.footprint_mm.join(' x ')} mm`);
   add('3D model grade', S.rigs[S.cur]?.grade ?? '');
   $('spec').innerHTML = `<table>${rows.join('')}</table><p class="hint">Sources: ${m.sources.map((s) => `<a href="${s.url}" target="_blank" rel="noopener" style="color:#9fd2ff">${s.title}</a>`).join('; ')}</p>`;
@@ -291,7 +291,7 @@ function renderPanel() {
   const rows = m.axes.map((a) => `<span class="a">${a.name}</span><span>${((st.pos_work[a.name] ?? 0) / u).toFixed(dp)}</span><span class="d">${((st.dtg[a.name] ?? 0) / u).toFixed(dp)}</span><span class="m">${(st.pos_machine[a.name] / u).toFixed(dp)}</span>`).join('');
   $('dro').innerHTML = `<span></span><span class="h">WORK G54${m.family === 'lathe' ? ' (X dia)' : ''} ${S.units}</span><span class="h">DIST TO GO</span><span class="h">MACHINE</span>` + rows;
   const sp = m.family === 'plasma'
-    ? `<span>Torch <b>${st.torch.on ? (st.torch.arc_ok ? 'ARC ON' : 'PIERCE') : 'off'}</b></span><span>Arc <b>${st.torch.arc_v} V</b> ${st.torch.thc_active ? '(THC)' : ''}</span>`
+    ? `<span>Torch <b>${st.torch.dry_run ? (st.torch.on ? 'DRY RUN (no cutter)' : 'off, no cutter fitted') : st.torch.on ? (st.torch.arc_ok ? 'ARC ON' : 'PIERCE') : 'off'}</b></span><span>Arc <b>${st.torch.arc_v} V</b> ${st.torch.thc_active ? '(THC)' : ''}</span>`
     : `<span>Spindle <b>${st.spindle.dir} ${st.spindle.rpm} rpm</b></span><span>Cmd <b>${st.spindle.rpm_cmd} rpm</b></span>`;
   $('spin').innerHTML = sp + `<span>Feed <b>${st.feed.actual_mm_min} mm/min</b></span><span>Tool <b>T${st.tool.number}</b>${st.tool.length_mm ? ` L ${st.tool.length_mm} mm` : ''}</span>` +
     (st.program ? `<span>Line <b>${st.program.line}</b></span><span>Progress <b>${Math.round(st.program.progress * 100)} %</b>, ETA ${fmtT(st.program.eta_s / c.feedOverride)}</span>` : '');
@@ -307,7 +307,7 @@ function renderPanel() {
 function renderShop() {
   $('cards').innerHTML = S.machines.map((m) => {
     const st = S.ctl[m.id].state(); const p = st.program?.progress ?? 0;
-    const act = st.torch ? `torch ${st.torch.on ? 'ON ' + st.torch.arc_v + ' V' : 'off'}` : `spindle ${st.spindle.dir} ${st.spindle.rpm} rpm`;
+    const act = st.torch ? `torch ${st.torch.on ? (st.torch.dry_run ? 'ON (dry run, no arc)' : 'ON ' + st.torch.arc_v + ' V') : 'off'}` : `spindle ${st.spindle.dir} ${st.spindle.rpm} rpm`;
     return `<div class="card"><h3><span><span class="st ${st.mode}" style="display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px"></span>${m.make} ${m.model}</span><span class="mode ${st.mode}">${st.mode}</span></h3>
       <div class="hint">${st.program ? st.program.name : 'no program loaded'} &middot; ${act} &middot; feed ${st.feed.actual_mm_min} mm/min &middot; T${st.tool.number}${st.program ? ' &middot; ETA ' + fmtT(st.program.eta_s) : ''}</div>
       <div class="bar" style="margin-top:6px"><i style="width:${(p * 100).toFixed(1)}%"></i></div>

@@ -458,7 +458,8 @@ def build_plasma(spec):
             f.append(cyl(45, 60, at=(cx_, cy_, 55), axis="x", col="rubber", label="caster wheel"))
             f.append(cyl(40, 12, at=(cx_ + 70 * sx, cy_, 6), col="rubber", label="leveling foot"))
     f += pendant(tx / 2 + 450, -ty / 2 - 150, 1150, yaw=-40)
-    f.append(blk(-tx / 2 - 520, -tx / 2 - 160, -200, 260, 0, 450, "accent", r=10, label="plasma source (Powermax)"))
+    if (spec.get("torch") or {}).get("fitted"):  # owner confirmed 2026-12-05: table only, no cutter fitted
+        f.append(blk(-tx / 2 - 520, -tx / 2 - 160, -200, 260, 0, 450, "accent", r=10, label=f"plasma source ({spec['torch']['fitted']})"))
     groups = [write_group(mid, "frame", f, {"axis": None}, rig)]
     g = []
     for sx in (-1, 1):

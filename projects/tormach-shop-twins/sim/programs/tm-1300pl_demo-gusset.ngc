@@ -1,4 +1,4 @@
-(NERO ShopCtl demo - 1300PL - 6 mm mild steel gusset, Powermax45 XP 45 A)
+(NERO ShopCtl demo - 1300PL - 6 mm mild steel gusset; no cutter fitted, runs as a dry run)
 (Work zero: G54 X0 Y0 sheet corner + 25 mm, Z0 sheet top)
 G21 G17 G90 G94
 F2900

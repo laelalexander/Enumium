@@ -79,8 +79,9 @@
    "Powermax105 SYNC"
   ],
   "fitted": null,
-  "assumed": true,
-  "note": "No plasma source on the Tormach order; model to confirm (demo assumes a Powermax45 XP).",
+  "assumed": false,
+  "dry_run": true,
+  "note": "Table only: confirmed by the owner 2026-12-05 that no plasma cutter is fitted (none on the order). The twin runs plasma programs as dry runs (motion and torch logic, no arc). Sources listed are the ones the table supports.",
   "thc": "digital, velocity locking",
   "floating_head": true,
   "breakaway": true,
@@ -159,13 +160,15 @@
  },
  "power": {
   "phase": 1,
-  "volts": 230,
+  "volts": 240,
+  "volts_tol_pct": 10,
   "breaker_a": 20,
   "hz": [
    50,
    60
   ],
-  "source": "1300pl"
+  "source": "owner",
+  "note": "Owner-supplied rating 2026-12-05: 240 VAC +10 %, 20 A, 50/60 Hz."
  },
  "physical": {
   "footprint_mm": [
