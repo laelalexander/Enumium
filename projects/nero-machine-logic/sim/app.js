@@ -7,13 +7,15 @@ import { MachineController, fmtT, defaultTools } from './js/core/controller.js';
 import { defaultWcs, WCS_NAMES, wcsNumber, SUPPORTED } from './js/core/gcode.js';
 import { ZMap, TurnedProfile } from './js/core/stock.js';
 import { OPS, opsFor, defaults, buildProgram, MATERIAL_NAMES, opKind } from './js/cam/ops.js';
-import { millFeeds, latheFeeds, plasmaCut, fluidFor } from './js/cam/feeds.js';
+import { millFeeds, latheFeeds, plasmaCut, fluidFor, toolAdvice } from './js/cam/feeds.js';
 import { runSuite } from './js/tests.js';
 import { demoJob, setupWcs } from './js/cam/demo.js';
 import { readiness } from './js/core/readiness.js';
+import { setupSheet } from './js/cam/setup.js';
 import { MATERIAL_GROUPS, SHAPES, groupOf, measureOf, stockFromMeasure, checkMeasure } from './js/cam/material.js';
 import { buildStation } from './js/view/station3d.js';
 import { openPartView } from './js/view/partview.js';
+import { toolSymbol, toolDemo, toolKind, KIND_NAME, KIND_DOES } from './js/view/toolview.js';
 import { newPart, addStep, currentStep, partStatus, stepReady, startRun, endRun, demoParts, jobRecords, sha256 } from './js/shop/journey.js';
 import { linuxcncIni, halPlan } from './js/link/linuxcnc.js';
 import { SAFETY_LABEL } from './js/core/controller.js';
@@ -104,7 +106,8 @@ async function loadMachineScene(id) {
   TL.stage('scene', 0.5, 'placing parts');
   const sc = { root, groups, rig, path: null, stockMesh: null, stockVer: -1 };
   S.scenes[id] = sc;
-  if (S.vendor?.[id]) fetch(`./models-vendor/${id}/parts.json`, { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).then((j) => { if (j) sc.parts = Object.fromEntries(Object.entries(j.parts ?? j).map(([k, v]) => [THREE.PropertyBinding.sanitizeNodeName(k), v])); }).catch(() => {});
+  // parts.json is optional: fetched only when the vendor manifest lists it, so a machine without one makes no request
+  if (S.vendor?.[id]?.parts || S.vendor?.[id]?.files?.['parts.json']) fetch(`./models-vendor/${id}/parts.json`, { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).then((j) => { if (j) sc.parts = Object.fromEntries(Object.entries(j.parts ?? j).map(([k, v]) => [THREE.PropertyBinding.sanitizeNodeName(k), v])); }).catch(() => {});
   try { sc.station = buildStation(THREE, { m, rig, fn: S.functions.machines?.[id] ?? {}, cv, root }); } catch (e) { console.warn('operator station', e); }
   if (m.family === 'plasma') {
     const glow = new THREE.PointLight(0x7fc8ff, 0, 0.6); const spark = new THREE.Mesh(new THREE.SphereGeometry(0.006, 12, 8), new THREE.MeshBasicMaterial({ color: 0xcfe9ff }));
@@ -185,11 +188,52 @@ function openPart() {
   $('pvSide').innerHTML = `<p><b>${esc(j.title ?? c.job.name)}</b></p><p>Material: <b>${esc(j.material ?? '')}</b></p>
     <p>Finished envelope: ${sz.x.toFixed(1)} x ${sz.y.toFixed(1)} x ${sz.z.toFixed(1)} mm</p>${chk ? `<p>Material removed: ${chk.removed_cm3.toFixed(1)} cm³</p>` : ''}
     <p>Program: ${c.job.result.lines ?? ''} lines, ${fmtT(c.job.summary.cycle_time_s)}</p>
-    ${tools.length ? `<p>Tools:</p><ul>${tools.map((t) => `<li>T${t} ${esc(c.tools[t]?.description ?? '')}</li>`).join('')}</ul>` : ''}
+    ${tools.length ? `<p>Tools (click to see one cut):</p><ul class="tlist">${tools.map((t) => `<li><a href="#" data-tool="${t}">T${t} ${esc(c.tools[t]?.description ?? '')}</a></li>`).join('')}</ul>` : ''}
     ${j.design ? `<p class="hint">Made from the design ${esc(partBy(j.design.pn)?.design?.file ?? j.design.pn ?? '')}. Tick "Show the design" to lay it over the result.</p>` : '<p class="hint">This is what the program leaves on the stock, worked out by running every move.</p>'}
     ${fin ? '' : '<p class="warn">No stock is set for this program, so the result cannot be shown. Set the stock in the Job tab.</p>'}`;
+  for (const a of $('pvSide').querySelectorAll('[data-tool]')) a.onclick = (e) => { e.preventDefault(); openTool(+a.dataset.tool); };
   $('pvDesign').checked = false; $('pvDesign').disabled = !design; $('pvOk').textContent = S.checks[id]?.part ? 'Confirmed: this is the part' : 'Yes, this is the part to make';
 }
+// ---------------------------------------------------------------- tool card: symbol, sizes, what to buy, and a demo of it cutting
+function openTool(n) {
+  const id = S.cur; const c = S.ctl[id]; const m = S.byId[id]; const j = jobOf(id); const t = c.tools[n] ?? {}; const k = toolKind(t, m.family);
+  S.td?.close(); $('toolDlg').hidden = false; $('tdTitle').textContent = `T${n} ${t.description ?? ''}`;
+  $('tdSym').innerHTML = toolSymbol(t, m.family);
+  const metal = /steel|Alumin|Brass|stainless/i.test(j.material ?? '');
+  S.td = toolDemo(THREE, $('tdDemo'), t, m.family, { color: stockColor(id), metal });
+  const uses = j.ops.map((o, i) => ({ o, i, p: { ...defaults(o.id), ...o.params } })).filter((x) => +x.p.tool === n);
+  let speeds = ''; try { if (m.family !== 'lathe' && t.diameter && k !== 'probe') { const f = millFeeds(m, j.material, t, { woc: t.diameter / 2, doc: 1 }); speeds = `${f.rpm} rpm, ${f.feed} mm/min in ${esc(j.material)}`; } } catch { /* no data */ }
+  const fl = (() => { try { return fluidFor(m, j.material, k === 'tap' ? 'tap' : k === 'drill' ? 'drill' : 'mill', S.functions.machines?.[id] ?? {}); } catch { return null; } })();
+  $('tdInfo').innerHTML = `<p><b>${esc(KIND_NAME[k] ?? k)}</b></p><p>${esc(KIND_DOES[k] ?? '')}</p>
+    ${t.diameter || t.dia ? `<p>Diameter ${t.diameter ?? t.dia} mm${t.length ? `, length out of the holder ${t.length} mm` : ''}</p>` : ''}
+    <p>Buy / use: ${esc(toolAdvice(t, j.material, m.family) ?? '')}</p>${speeds ? `<p>Speed and feed: ${speeds}</p>` : ''}
+    ${fl ? `<p>Cutting fluid: ${esc(fl.mode === 'dry' ? 'none, cut dry' : `${fl.mode}: ${fl.fluid}`)}. <span class="hint">${esc(fl.why ?? '')}</span></p>` : ''}
+    ${uses.length ? `<p>Used in this job by: ${uses.map((x) => `${x.i + 1}. ${esc(x.o.label ?? OPS[x.o.id]?.name ?? x.o.id)}`).join(', ')}</p>` : '<p class="hint">Not used by this job.</p>'}
+    <p class="hint">${m.family === 'lathe' ? 'Load it in the tool post holder, centre height checked.' : 'Load it in its holder, then measure its length on the tool setter or by touching off.'}</p>`;
+}
+// ---------------------------------------------------------------- setup sheet (screen and print)
+function sheetHtml(id) {
+  const c = S.ctl[id]; const m = S.byId[id]; const j = jobOf(id); const p = S.prog[id]; const fn = S.functions.machines?.[id] ?? {};
+  const depth = {}; if (c.job && !c.job.mdi && c.stockDef && m.family !== 'lathe' && m.family !== 'plasma') { const w = c.wcsTable[c.activeWcs] ?? { Z: 0 }; const top = c.stockDef.max[2] + (w.Z ?? 0);
+    for (const mv of c.job.result.moves) { if (mv.type === 'rapid' || mv.type === 'dwell' || !(mv.tool > 0)) continue; const z = c.tip(mv.to, mv.tool)[2]; depth[mv.tool] = Math.max(depth[mv.tool] ?? 0, top - z); } }
+  const sh = setupSheet(j, m, { tools: c.tools, fn, results: p?.kind === 'job' ? p.results : null, depthByTool: depth, timeByOp: p?.opT, measured: j.measured, need: j.stockNeed,
+    program: c.job && !c.job.mdi ? { name: c.job.name, lines: c.job.result.lines, cycle: fmtT(c.job.summary.cycle_time_s) } : null });
+  const r = readiness(c, readyCtx(id));
+  return `<div class="sheet"><div class="shh"><div><h2>${esc(sh.title)}</h2><div>${esc(sh.machine)} · ${esc(new Date().toLocaleDateString())}${sh.program ? ` · program ${esc(sh.program.name)}, ${sh.program.lines} lines, ${sh.program.cycle}` : ''}</div></div><div class="brandline">Noitavonne Manufacturing · NERO Design Studios · Nero Machine Logic</div></div>
+  <section><h3>1. Start the machine</h3><ol>${r.items.filter((i) => ['power', 'air', 'estop', 'door', 'chuck_guard', 'oil', 'home', 'warmup'].includes(i.key)).map((i) => `<li><b>${esc(i.label)}</b>: ${esc(({ power: `Switch on the ${fn.services?.power_switch ?? 'main power switch'}`, estop: 'Twist the E-stop out, then press Reset', door: 'Close the enclosure door', chuck_guard: 'Close the chuck guard', oil: fn.lubrication?.how ?? i.detail, home: 'Press Home all and let every axis reference' })[i.key] ?? i.detail ?? '')}</li>`).join('')}</ol></section>
+  <section><h3>2. Material</h3><p><b>${esc(sh.material)}</b> (${esc(sh.material_class)}), ${esc(sh.stock.size)}.${sh.stock.note ? ` ${esc(sh.stock.note)}` : ''}</p>${j.measured ? '<p>Sizes as measured by the operator.</p>' : '<p class="warn">Measure your stock and enter the sizes in the Job tab (Your stock).</p>'}</section>
+  <section><h3>3. Hold it and set the work offset</h3><p>${esc(sh.workholding)}</p><p>${esc(sh.wcs)}</p></section>
+  <section><h3>4. Tools</h3><table><tr><th></th><th>Tool</th><th>What to use</th><th>Reach needed</th><th>Used in</th></tr>${sh.tools.map((t) => `<tr><td class="sym">${toolSymbol(c.tools[t.n], m.family).replace(/width="150" height="190"/, 'width="44" height="56"')}</td><td><b>T${t.n}</b> ${esc(t.description)}</td><td>${esc(t.buy)}</td><td>${t.min_reach_mm != null ? `at least ${t.min_reach_mm} mm of flute/reach below the holder` : ''}</td><td>${t.ops.map((n) => 'op ' + n).join(', ')}</td></tr>`).join('')}</table></section>
+  <section><h3>5. Operations and cutting fluid</h3><table><tr><th>#</th><th>Operation</th><th>Tool</th><th>Fluid</th><th>Time</th></tr>${sh.ops.map((o) => `<tr><td>${o.n}</td><td>${esc(o.name)}</td><td>${o.tool > 0 ? 'T' + o.tool : ''}</td><td>${o.fluid ? esc(o.fluid.mode === 'dry' ? 'dry' : `${o.fluid.mode}: ${o.fluid.fluid}`) : ''}${o.fluid?.mode === 'hand' ? ' <i>(the program stops and asks)</i>' : ''}</td><td>${o.time_s != null ? fmtT(o.time_s) : ''}</td></tr>`).join('')}</table><p>Have ready: ${esc(sh.fluids.join('; '))}</p></section>
+  <section><h3>6. Lubrication</h3><p>${esc(sh.oil)}</p></section>
+  <section><h3>7. Safety</h3><ul>${sh.ppe.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></section></div>`;
+}
+function openSheet() { const id = S.cur; $('sheetDlg').hidden = false; $('shTitle').textContent = `${jobOf(id).title} on the ${S.byId[id].model}`; $('sheet').innerHTML = sheetHtml(id); }
+$('sheetBtn').onclick = openSheet; $('shClose').onclick = () => { $('sheetDlg').hidden = true; };
+$('shPrint').onclick = () => { const w = window.open('', '_blank'); if (!w) return; w.document.write(`<!DOCTYPE html><html><head><title>Setup sheet - ${esc(jobOf(S.cur).title)}</title><style>${SHEET_CSS}</style></head><body>${$('sheet').innerHTML}</body></html>`); w.document.close(); w.focus(); setTimeout(() => w.print(), 300); };
+const SHEET_CSS = `body{font:12pt/1.4 "Segoe UI",sans-serif;color:#111;margin:14mm} h2{margin:0;font-size:18pt} h3{font-size:13pt;margin:14px 0 6px;border-bottom:1px solid #999} table{border-collapse:collapse;width:100%} td,th{border:1px solid #bbb;padding:4px 6px;text-align:left;vertical-align:middle;font-size:11pt} .shh{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #111;padding-bottom:6px} .brandline{font-size:9pt;color:#444} .sym svg{background:#22262c;border-radius:4px} .warn{color:#8a5a00}`;
+function closeTool() { $('toolDlg').hidden = true; S.td?.close(); S.td = null; }
+$('tdClose').onclick = closeTool;
 function closePart() { $('partDlg').hidden = true; S.pv?.close(); S.pv = null; }
 {
   $('pvClose').onclick = closePart; $('pvDesign').onchange = (e) => S.pv?.showDesign(e.target.checked);
@@ -412,7 +456,7 @@ function renderOps() {
     const el = document.createElement('div'); el.className = 'op' + (op.err ? ' err' : '');
     const sum = op.summary ?? (p.tool !== undefined ? toolLabel(c, p.tool) : '');
     el.innerHTML = `<div class="oh"><span class="num" style="color:#${OPCOL[i % OPCOL.length].toString(16).padStart(6, '0')}">${i + 1}</span><span class="nm">${esc(op.label ?? def.name)}</span><span class="sum">${esc(sum)}</span>
-      <button data-a="up" title="Move up">&uarr;</button><button data-a="dn" title="Move down">&darr;</button><button data-a="dup" title="Duplicate">&#x2398;</button><button data-a="del" title="Remove">&times;</button></div><div class="ob" ${op.open ? '' : 'hidden'}></div>`;
+      ${p.tool !== undefined && S.byId[id].family !== 'plasma' ? `<button data-a="tool" title="See the tool and watch it cut" class="tico">${toolSymbol(c.tools[p.tool], S.byId[id].family).replace(/width="150" height="190"/, 'width="22" height="28"')}</button>` : ''}<button data-a="up" title="Move up">&uarr;</button><button data-a="dn" title="Move down">&darr;</button><button data-a="dup" title="Duplicate">&#x2398;</button><button data-a="del" title="Remove">&times;</button></div><div class="ob" ${op.open ? '' : 'hidden'}></div>`;
     const body = el.querySelector('.ob');
     const draw = () => {
       body.innerHTML = '';
@@ -439,7 +483,8 @@ function renderOps() {
     };
     draw();
     el.querySelector('.oh').onclick = (e) => {
-      const a = e.target.dataset?.a;
+      const a = e.target.closest('[data-a]')?.dataset?.a;
+      if (a === 'tool') return openTool(+p.tool);
       if (a === 'up' && i > 0) [j.ops[i - 1], j.ops[i]] = [j.ops[i], j.ops[i - 1]];
       else if (a === 'dn' && i < j.ops.length - 1) [j.ops[i + 1], j.ops[i]] = [j.ops[i], j.ops[i + 1]];
       else if (a === 'del') j.ops.splice(i, 1);
@@ -482,6 +527,7 @@ function generateJob() {
   // per-operation cycle time
   const opT = r.results.map(() => 0);
   for (const sg of job.plan.segs) { const k = r.results.findIndex((x) => sg.m?.line >= x.from && sg.m?.line <= x.to); if (k >= 0) opT[k] += sg.T; }
+  S.prog[id].opT = opT;
   r.results.forEach((x, i) => { j.ops[i].summary = `${fmtT(opT[i])}${x.rpm ? ' · ' + Math.round(x.rpm) + ' rpm' : ''}${x.feed ? ' · F' + Math.round(x.feed * 100) / 100 : ''}`; });
   renderOps(); saveJob(id);
   out.innerHTML = (ok ? `<p class="ok"><b>Ready to run.</b> ${r.text.split('\n').length} lines, cycle ${fmtT(sum.cycle_time_s)} (cutting ${fmtT(sum.cut_s)}).</p>` : `<p class="bad"><b>Will not run:</b> ${esc(job.result.errors.map((e) => e.msg).join('; '))}</p>`) +
@@ -553,9 +599,10 @@ function renderSetup() {
   const cols = lathe ? [['description', 'Description', 'text'], ['kind', 'Kind', 'text'], ['x', 'X off', 'num'], ['z', 'Z off', 'num'], ['nose_r', 'Nose R', 'num'], ['orientation', 'Tip', 'num']]
     : [['description', 'Description', 'text'], ['kind', 'Kind', 'text'], ['diameter', 'Dia', 'num'], ['length', 'Length', 'num'], ['flutes', 'Fl', 'num']];
   const nums = Object.keys(c.tools).map(Number).filter((n) => n > 0).sort((a, b) => a - b);
-  $('toolTable').innerHTML = `<table><tr><th>T</th>${cols.map(([, l]) => `<th>${l}</th>`).join('')}<th></th></tr>${nums.map((n) => `<tr class="${n === c.tool ? 'active' : ''}"><td>${n}</td>${cols.map(([k, , t]) => `<td class="${t === 'num' ? 'num' : ''}"><input data-t="${n}" data-k="${k}" data-ty="${t}" value="${esc(t === 'num' ? (c.tools[n][k] ?? '') : c.tools[n][k] ?? '')}"></td>`).join('')}<td><button data-load="${n}" title="${m.family === 'lathe' ? 'Select this tool' : 'Change to this tool (M6) and apply its length (G43)'}">Load</button></td></tr>`).join('')}</table>`;
+  $('toolTable').innerHTML = `<table><tr><th>T</th>${cols.map(([, l]) => `<th>${l}</th>`).join('')}<th></th></tr>${nums.map((n) => `<tr class="${n === c.tool ? 'active' : ''}"><td>${n}</td>${cols.map(([k, , t]) => `<td class="${t === 'num' ? 'num' : ''}"><input data-t="${n}" data-k="${k}" data-ty="${t}" value="${esc(t === 'num' ? (c.tools[n][k] ?? '') : c.tools[n][k] ?? '')}"></td>`).join('')}<td><button data-see="${n}" title="See this tool and watch it cut">See</button><button data-load="${n}" title="${m.family === 'lathe' ? 'Select this tool' : 'Change to this tool (M6) and apply its length (G43)'}">Load</button></td></tr>`).join('')}</table>`;
   for (const inp of $('toolTable').querySelectorAll('input')) inp.onchange = () => { c.setTool(+inp.dataset.t, { [inp.dataset.k]: inp.dataset.ty === 'num' ? (inp.value === '' ? undefined : +inp.value) : inp.value }); persistTables(id); };
-  for (const b of $('toolTable').querySelectorAll('button')) b.onclick = () => { const n = b.dataset.load; c.mdi(lathe ? `T${n}${String(n).padStart(2, '0')}` : `T${n} M6\nG43 H${n}`); };
+  for (const b of $('toolTable').querySelectorAll('[data-see]')) b.onclick = () => openTool(+b.dataset.see);
+  for (const b of $('toolTable').querySelectorAll('[data-load]')) b.onclick = () => { const n = b.dataset.load; c.mdi(lathe ? `T${n}${String(n).padStart(2, '0')}` : `T${n} M6\nG43 H${n}`); };
   $('ets').style.display = lathe || m.family === 'plasma' ? 'none' : ''; $('probeCard').style.display = lathe || m.family === 'plasma' ? 'none' : '';
   renderProbe();
 }
@@ -702,7 +749,7 @@ function renderPanel() {
     : `<span>Spindle <b>${st.spindle.dir} ${st.spindle.rpm} rpm</b></span>`;
   $('spin').innerHTML = sp + `<span>Feed <b>${Math.round(st.feed.actual_mm_min / u * (S.units === 'in' ? 1 : 1))} ${S.units === 'in' ? 'in' : 'mm'}/min</b></span>` + (c.stock && !c.stock.plate ? `<span>Removed <b>${(c.stock.removed / 1000).toFixed(1)} cm³</b></span>` : '') +
     (st.program ? `<span>Line <b>${st.program.line}</b></span><span><b>${Math.round(st.program.progress * 100)} %</b> · ETA ${fmtT(st.program.eta_s / Math.max(c.feedOverride, 0.05))}</span>` : '');
-  const pr = $('prompt'); if (st.prompt && st.mode === 'HOLD') { pr.hidden = false; pr.className = st.prompt.fluid ? 'fluid' : st.prompt.lube ? 'lube' : ''; $('promptMsg').textContent = (st.prompt.fluid ? 'Cutting fluid: ' : st.prompt.lube ? 'Way oil: ' : '') + st.prompt.message; } else pr.hidden = true;
+  const pr = $('prompt'); if (st.prompt && st.mode === 'HOLD') { pr.hidden = false; pr.className = st.prompt.fluid ? 'fluid' : st.prompt.lube ? 'lube' : ''; $('promptTool').hidden = !(st.prompt.toolchange > 0); $('promptMsg').textContent = (st.prompt.fluid ? 'Cutting fluid: ' : st.prompt.lube ? 'Way oil: ' : '') + st.prompt.message; } else pr.hidden = true;
   renderReady();
   const line = st.program?.line ?? 0;
   if (line !== S.lastLine && !c.curUnit) {
@@ -980,6 +1027,7 @@ function wire() {
   $('home').onclick = () => S.ctl[S.cur].homeAll();
   $('start').onclick = () => { S.readyOpen = false; const c = S.ctl[S.cur]; if (c.mode === 'IDLE' && c.job && !c.job.mdi && c.stockDef && c.t === 0) { c.resetStock(); buildStock(S.cur); } c.cycleStart(); };
   $('promptGo').onclick = () => S.ctl[S.cur].cycleStart();
+  $('promptTool').onclick = () => { const p = S.ctl[S.cur].prompt; if (p?.toolchange) openTool(+p.toolchange); };
   $('power').onclick = () => { const c = S.ctl[S.cur]; if (c.power) { if (['RUN', 'HOLD'].includes(c.mode) && !confirm('Switch the machine off while a program is running?')) return; c.powerOff(); } else c.powerOn(); renderReady(); };
   $('ready').onclick = (e) => { const b = e.target.closest('[data-a]'); if (b) return readyAction(b.dataset.a); if (e.target.closest('[data-t]')) { S.readyOpen = !S.readyOpen; renderReady(); } };
   $('ready').onchange = (e) => { const k = e.target.dataset?.k; if (k) { S.checks[S.cur][k] = e.target.checked; renderReady(); } };

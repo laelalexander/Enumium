@@ -12,6 +12,7 @@ import { parseDxf } from './cam/dxf.js';
 import { demoJob, setupWcs } from './cam/demo.js';
 import { readiness } from './core/readiness.js';
 import { measureOf, stockFromMeasure, checkMeasure, groupOf } from './cam/material.js';
+import { setupSheet } from './cam/setup.js';
 import { openDesign } from './design/import.js';
 import { designToJobs, suggestMachines, analyseFor } from './design/plan.js';
 import { checkAgainstPart, leftover } from './design/verify.js';
@@ -294,6 +295,15 @@ M2`, lathe));
     const short = checkMeasure(need, { ...need, width: need.width - 3 }, 'mill'); expect(!short.ok && /3\.0 mm short/.test(short.errors[0]), short.errors.join());
     expect(groupOf('Aluminium 6061-T6') === 'Aluminium' && groupOf('MDF / plywood') === 'Wood', 'material groups');
     return `${need.length} x ${need.width} x ${need.thickness} mm planned; short width refused`;
+  });
+  if (mill) T('Setup sheet lists material, every tool with what to buy and its reach, the fluid per cut and the oiling', () => {
+    const j = demoJob(mill); j.fluids = 'auto'; const c = ctlFor(mill); const b = buildProgram(j, mill, c.tools, FN(mill.id));
+    const sh = setupSheet(j, mill, { tools: c.tools, fn: FN(mill.id), results: b.results, depthByTool: { 2: 6, 3: 14 } });
+    expect(sh.material === j.material && /x/.test(sh.stock.size), 'material/stock missing');
+    const used = [...new Set(j.ops.map((o) => o.params.tool).filter(Boolean))]; expect(sh.tools.length === used.length, `${sh.tools.length} tools listed, job uses ${used.length}`);
+    expect(sh.tools.every((t) => t.buy), 'a tool has no buying advice'); expect(sh.tools.find((t) => t.n === 3).min_reach_mm === 17, 'drill reach not from the depth');
+    expect(sh.ops.every((o) => o.fluid), 'an operation has no fluid decision'); expect(/oil/i.test(sh.oil), sh.oil);
+    return `${sh.tools.length} tools, fluids: ${sh.fluids.join('; ')}`;
   });
   T('Cutting fluid is chosen per material, cut and machine', () => {
     const got = (id, mat, kind) => { const m = by[id]; return m ? fluidFor(m, mat, kind, FN(id)).mode : 'n/a'; };

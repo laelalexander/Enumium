@@ -135,3 +135,9 @@ footer { height:24px; line-height:24px; padding:0 14px; font-size:11px; color:#6
 .matgroups i { width:14px; height:14px; border-radius:3px; display:inline-block; border:1px solid #0006; }
 .measure { display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; margin:6px 0; } .measure label { display:flex; flex-direction:column; gap:3px; font-size:12px; } .measure input { width:100%; } .measure b { font-weight:400; color:var(--dim); font-size:11px; }
 #measureMsg p { margin:4px 0; }
+.tdwrap { display:grid; grid-template-columns:170px 1fr 300px; gap:12px; height:min(52vh, 480px); } #tdSym { background:#0f1318; border:1px solid var(--line); border-radius:10px; display:flex; align-items:center; justify-content:center; }
+#tdDemo { border:1px solid var(--line); border-radius:10px; overflow:hidden; min-width:0; } #tdInfo { overflow:auto; font-size:13px; } #tdInfo p { margin:6px 0; }
+.op .oh .tico { padding:1px 3px; line-height:0; background:#0f1318; } .tlist a { color:#7cc4ff; }
+#sheet { max-height:72vh; overflow:auto; } .sheet { background:#f6f7f8; color:#15181c; padding:18px 22px; border-radius:8px; font-size:13px; }
+.sheet h2 { margin:0; font-size:20px; } .sheet h3 { font-size:15px; margin:14px 0 6px; border-bottom:1px solid #b9c0c8; } .sheet table { border-collapse:collapse; width:100%; } .sheet td, .sheet th { border:1px solid #c7ced6; padding:4px 6px; text-align:left; vertical-align:middle; }
+.sheet .shh { display:flex; justify-content:space-between; align-items:flex-end; border-bottom:2px solid #15181c; padding-bottom:6px; } .sheet .brandline { font-size:11px; color:#555; } .sheet .sym svg { background:#22262c; border-radius:4px; display:block; } .sheet .warn { color:#8a5a00; }

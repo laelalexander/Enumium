@@ -28,7 +28,7 @@
     </div>
     <div id="ready"></div>
     <div id="partInfo" hidden></div>
-    <div id="prompt" hidden><div id="promptMsg"></div><button id="promptGo" class="go">Cycle start</button></div>
+    <div id="prompt" hidden><div id="promptMsg"></div><button id="promptTool" hidden>See the tool</button><button id="promptGo" class="go">Cycle start</button></div>
     <div id="viewbtns"><button data-v="iso">Iso</button><button data-v="front">Front</button><button data-v="top">Top</button><button data-v="work">Part</button><button data-v="station" title="The operator station: power switch, E-stop and buttons">Controls</button>
       <label><input type="checkbox" id="showpath" checked> Toolpath</label><label><input type="checkbox" id="showstock" checked> Stock</label><label><input type="checkbox" id="showshell" checked> Machine</label><label><input type="checkbox" id="showghost" checked> Part</label></div>
     <div id="timeline"><div id="tlbar"></div><div id="tlops"></div></div>
@@ -60,7 +60,7 @@
         </div>
         <div class="row"><select id="addOp" class="grow"></select><button id="addOpBtn">Add operation</button></div>
         <div id="opList"></div>
-        <div class="row sticky"><button id="genBtn" class="go grow">Generate, verify and load</button><button id="jobSave" title="Save the job file">Save</button><button id="jobOpen" title="Open a job file">Open</button><input type="file" id="jobFile" accept=".json" hidden></div>
+        <div class="row sticky"><button id="genBtn" class="go grow">Generate, verify and load</button><button id="sheetBtn" title="Everything to set this job up at the machine">Setup sheet</button><button id="jobSave" title="Save the job file">Save</button><button id="jobOpen" title="Open a job file">Open</button><input type="file" id="jobFile" accept=".json" hidden></div>
         <div id="camOut"></div>
       </div>
       <!-- PROGRAM -->
@@ -134,6 +134,14 @@
   <h2>Shop floor <small>every machine's live state (the master software's data model)</small></h2>
   <div id="cards"></div>
 </section>
+<div id="sheetDlg" class="dlg" hidden><div class="dlgbox wide">
+  <h3>Setup sheet <span id="shTitle" class="hint"></span><button id="shPrint">Print</button><button id="shClose">Close</button></h3>
+  <div id="sheet"></div>
+</div></div>
+<div id="toolDlg" class="dlg" hidden><div class="dlgbox wide">
+  <h3>Tool <span id="tdTitle"></span><button id="tdClose">Close</button></h3>
+  <div class="tdwrap"><div id="tdSym"></div><div id="tdDemo"></div><div id="tdInfo"></div></div>
+</div></div>
 <div id="partDlg" class="dlg" hidden><div class="dlgbox wide">
   <h3>Is this the part? <span id="pvTitle" class="hint"></span><button id="pvClose">Close</button></h3>
   <div class="pvwrap"><div id="pvHost"></div><div id="pvSide"></div></div>
