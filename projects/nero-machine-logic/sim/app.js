@@ -161,7 +161,7 @@ function applyPose(id, dt) {
     const t = G.tool; if (t) { t.holder.position.copy(cv(dx + rig.spindle_axis[0], dy + rig.spindle_axis[1], rig.tool_z_at_home + dz)); t.holder.scale.set(1, Math.max(L, 1) / 30, 1); t.holder.visible = c.tool > 0; t.holder.rotation.y -= rpm / 60 * 2 * Math.PI * dt * 0.05; }
   } else if (m.family === 'plasma') {
     const dx = p.X - mid(A.X), dy = p.Y - mid(A.Y), dz = p.Z - A.Z.max_mm;
-    set('gantry', 0, dy, 0); set('carriage', dx, dy, 0); set('torch', dx, dy, dz);
+    set('gantry', 0, dy, 0); set('carriage', dx, dy, 0); set('torch', dx, dy, dz); set('torch_detail', dx, dy, dz);
     const tip = tipWorld(m, rig, p, 0); const on = c.torch.on;
     sc.arc.glow.intensity = on ? 2.5 + Math.random() : 0; sc.arc.spark.visible = on;
     const v = cv(tip[0], tip[1], tip[2] - 1.5); sc.arc.glow.position.copy(v); sc.arc.spark.position.copy(v);
@@ -400,8 +400,10 @@ function frame(view) {
     else if (m.family === 'lathe') { const sp = r.groups.find((g) => g.name === 'spindle'); target = cv(-120, 0, sp.centre[2]); pos = target.clone().add(new THREE.Vector3(0.1, 0.25, 0.42)); }
     else { target = cv(0, -150, (r.table_top_z ?? r.slat_top_z) + 10); pos = target.clone().add(new THREE.Vector3(-0.9, 1.25, 1.35)); }
   } else if (view === 'station' && sc.station) { const st = sc.station.station; target = new THREE.Box3().setFromObject(st).getCenter(new THREE.Vector3());
-    let nrm = null; st.traverse((x) => { if (!nrm && x.isMesh && x.geometry.attributes.normal && /screen/i.test(x.name + (x.parent?.name ?? ''))) { nrm = new THREE.Vector3().fromBufferAttribute(x.geometry.attributes.normal, 0).transformDirection(x.matrixWorld); } });
-    if (nrm) { if (nrm.dot(new THREE.Vector3(0, 0, 1).add(new THREE.Vector3(-0.3, 0, 0))) < 0) nrm.negate(); target.y -= 0.15; pos = target.clone().addScaledVector(nrm, 1.1).add(new THREE.Vector3(0, 0.2, 0)); }
+    // the screen faces along its thinnest side; the operator stands on the side away from the machine's middle
+    let nrm = null; st.traverse((x) => { if (nrm || !x.isMesh || !/screen/i.test(x.name + (x.parent?.name ?? ''))) return; x.geometry.computeBoundingBox(); const e = x.geometry.boundingBox.getSize(new THREE.Vector3()).multiply(x.getWorldScale(new THREE.Vector3())).toArray().map(Math.abs);
+      const k = e.indexOf(Math.min(...e)); nrm = new THREE.Vector3(k === 0 ? 1 : 0, k === 1 ? 1 : 0, k === 2 ? 1 : 0).transformDirection(x.matrixWorld); });
+    if (nrm) { const mc = new THREE.Box3().setFromObject(sc.root).getCenter(new THREE.Vector3()); const out = target.clone().sub(mc); out.y = 0; nrm.y = 0; nrm.normalize(); if (nrm.dot(out) < 0) nrm.negate(); target.y -= 0.15; pos = target.clone().addScaledVector(nrm, 1.1).add(new THREE.Vector3(0, 0.2, 0)); }
     else { target.y += 0.15; pos = target.clone().add(new THREE.Vector3(-0.5, 0.45, 1.3)); } }
   else pos = c.clone().add(new THREE.Vector3(-size * 0.85, size * 0.62, size * 1.1));
   camera.position.copy(pos); controls.target.copy(target); controls.update();
