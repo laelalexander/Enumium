@@ -8,6 +8,7 @@ Record in mm or inches (say which). Photos: square-on, with a tape or rule in th
 2. Serial number, build year, options fitted (ATC and pocket count, 4th axis, enclosure, coolant, power drawbar, probe, tool setter, vacuum).
 3. Controller version shown on screen (Settings / About).
 4. Electrical cabinet: photo with the door open, plus close-ups of every board, drive and terminal strip with part numbers legible.
+4a. For our own control software: model and firmware of the motion card (FPGA board), how it links to the controller PC (Ethernet/USB), each axis drive's model and settings screen, spindle VFD parameters, limit/home switch and probe wiring, and a copy of the controller's machine configuration files (Settings > export or a USB copy of the config folder).
 5. Overall length, width and height of the machine and stand; height of the table or bed top from the floor.
 6. Axis travel check: jog each axis end to end and read the DRO (confirms the published travel).
 
