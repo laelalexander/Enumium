@@ -126,3 +126,12 @@ footer { height:24px; line-height:24px; padding:0 14px; font-size:11px; color:#6
 #ready .ri.next { background:#2f281055; } #ready .ri button { padding:4px 9px; font-size:12px; } #ready .tk { white-space:nowrap; color:var(--dim); }
 #ready .rf { display:flex; gap:6px; padding:8px 12px; border-top:1px solid #1d232b; }
 #prompt.fluid { background:#0f2a3a; border-color:#2c7fb0; color:#bfe6ff; } #prompt.lube { background:#2a2410; }
+#partInfo { position:absolute; left:12px; bottom:96px; width:360px; background:#0b0e12ee; border:1px solid #f07a1a88; border-radius:10px; padding:10px 12px; font-size:12.5px; z-index:3; }
+#partInfo[hidden] { display:none; } #partInfo p { margin:6px 0; } #partInfo .care { color:#ffd68a; } #partInfo a { color:#7cc4ff; } #partInfo .x { position:absolute; right:6px; top:4px; padding:0 7px; }
+.dlgbox.wide { width:min(1240px, 100%); } .pvwrap { display:flex; gap:12px; height:min(64vh, 640px); } #pvHost { flex:1; min-width:0; border:1px solid var(--line); border-radius:10px; overflow:hidden; }
+#pvSide { width:280px; overflow:auto; font-size:13px; } #pvSide p { margin:6px 0; } #pvSide ul { margin:4px 0 8px 18px; padding:0; }
+#stockCard .ch { display:flex; flex-direction:column; gap:2px; margin-bottom:6px; }
+.matgroups { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px; } .matgroups button { display:flex; gap:6px; align-items:center; } .matgroups button.on { border-color:var(--acc); background:#3a2a17; }
+.matgroups i { width:14px; height:14px; border-radius:3px; display:inline-block; border:1px solid #0006; }
+.measure { display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; margin:6px 0; } .measure label { display:flex; flex-direction:column; gap:3px; font-size:12px; } .measure input { width:100%; } .measure b { font-weight:400; color:var(--dim); font-size:11px; }
+#measureMsg p { margin:4px 0; }

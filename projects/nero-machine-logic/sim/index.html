@@ -27,8 +27,9 @@
       <div id="spin"></div>
     </div>
     <div id="ready"></div>
+    <div id="partInfo" hidden></div>
     <div id="prompt" hidden><div id="promptMsg"></div><button id="promptGo" class="go">Cycle start</button></div>
-    <div id="viewbtns"><button data-v="iso">Iso</button><button data-v="front">Front</button><button data-v="top">Top</button><button data-v="work">Part</button>
+    <div id="viewbtns"><button data-v="iso">Iso</button><button data-v="front">Front</button><button data-v="top">Top</button><button data-v="work">Part</button><button data-v="station" title="The operator station: power switch, E-stop and buttons">Controls</button>
       <label><input type="checkbox" id="showpath" checked> Toolpath</label><label><input type="checkbox" id="showstock" checked> Stock</label><label><input type="checkbox" id="showshell" checked> Machine</label><label><input type="checkbox" id="showghost" checked> Part</label></div>
     <div id="timeline"><div id="tlbar"></div><div id="tlops"></div></div>
   </section>
@@ -47,9 +48,15 @@
       <div class="pane" id="p-job">
         <div class="card">
           <div class="row"><label>Job</label><input id="jobTitle" class="grow"></div>
-          <div class="row"><label>Material</label><select id="material" class="grow"></select></div>
           <div class="row"><label>Work offset</label><select id="jobWcs" class="grow"></select><label class="tight">Fluid</label><select id="jobFluid" title="Cutting fluid"><option value="auto">Auto (per material and cut)</option><option value="on">Coolant on every tool</option><option value="off">Off</option></select></div>
-          <div id="stockForm"></div>
+          <details id="stockAdv"><summary>Stock position (work coordinates)</summary><div id="stockForm"></div></details>
+        </div>
+        <div class="card" id="stockCard">
+          <div class="ch"><b>Your stock</b><span class="hint">Tell the system what is going on the machine. Measure it and type the sizes.</span></div>
+          <div class="matgroups" id="matGroups"></div>
+          <div class="row"><label>Grade</label><select id="material" class="grow"></select><label class="tight">Shape</label><select id="stockShape"></select></div>
+          <div class="measure" id="measure"></div>
+          <div id="measureMsg"></div>
         </div>
         <div class="row"><select id="addOp" class="grow"></select><button id="addOpBtn">Add operation</button></div>
         <div id="opList"></div>
@@ -127,6 +134,11 @@
   <h2>Shop floor <small>every machine's live state (the master software's data model)</small></h2>
   <div id="cards"></div>
 </section>
+<div id="partDlg" class="dlg" hidden><div class="dlgbox wide">
+  <h3>Is this the part? <span id="pvTitle" class="hint"></span><button id="pvClose">Close</button></h3>
+  <div class="pvwrap"><div id="pvHost"></div><div id="pvSide"></div></div>
+  <div class="row"><button data-pv="iso">Iso</button><button data-pv="top">Top</button><button data-pv="front">Front</button><button data-pv="side">Side</button><label class="tight"><input type="checkbox" id="pvDesign"> Show the design over it</label><span class="grow"></span><button id="pvOk" class="go">Yes, this is the part to make</button></div>
+</div></div>
 <div id="designDlg" class="dlg" hidden><div class="dlgbox">
   <h3>Open a design <span class="hint">from our design tools: 3D parts (STEP) or flat cut files (DXF, SVG)</span><button id="dClose" title="Close">&times;</button></h3>
   <div class="row"><label class="btn go">Choose a design file<input id="dFile" type="file" accept=".step,.stp,.dxf,.svg" hidden></label><select id="dExample"><option value="">Example designs</option></select><span id="dMsg" class="hint"></span></div>

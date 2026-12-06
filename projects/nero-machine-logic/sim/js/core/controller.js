@@ -109,7 +109,7 @@ export class MachineController {
         else if (!mv.probe) sim.sweep(a, b, r, this.tools[mv.tool]?.kind === 'ball');
       }
     }
-    out.removed_cm3 = sim.removed / 1000; this.emit('stock');
+    out.removed_cm3 = sim.removed / 1000; Object.defineProperty(out, 'finished', { value: sim, enumerable: false }); this.emit('stock');
     return out;
   }
 

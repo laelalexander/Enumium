@@ -6,11 +6,14 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { MachineController, fmtT, defaultTools } from './js/core/controller.js';
 import { defaultWcs, WCS_NAMES, wcsNumber, SUPPORTED } from './js/core/gcode.js';
 import { ZMap, TurnedProfile } from './js/core/stock.js';
-import { OPS, opsFor, defaults, buildProgram, MATERIAL_NAMES } from './js/cam/ops.js';
-import { millFeeds, latheFeeds, plasmaCut } from './js/cam/feeds.js';
+import { OPS, opsFor, defaults, buildProgram, MATERIAL_NAMES, opKind } from './js/cam/ops.js';
+import { millFeeds, latheFeeds, plasmaCut, fluidFor } from './js/cam/feeds.js';
 import { runSuite } from './js/tests.js';
 import { demoJob, setupWcs } from './js/cam/demo.js';
 import { readiness } from './js/core/readiness.js';
+import { MATERIAL_GROUPS, SHAPES, groupOf, measureOf, stockFromMeasure, checkMeasure } from './js/cam/material.js';
+import { buildStation } from './js/view/station3d.js';
+import { openPartView } from './js/view/partview.js';
 import { newPart, addStep, currentStep, partStatus, stepReady, startRun, endRun, demoParts, jobRecords, sha256 } from './js/shop/journey.js';
 import { linuxcncIni, halPlan } from './js/link/linuxcnc.js';
 import { SAFETY_LABEL } from './js/core/controller.js';
@@ -101,6 +104,8 @@ async function loadMachineScene(id) {
   TL.stage('scene', 0.5, 'placing parts');
   const sc = { root, groups, rig, path: null, stockMesh: null, stockVer: -1 };
   S.scenes[id] = sc;
+  if (S.vendor?.[id]) fetch(`./models-vendor/${id}/parts.json`, { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).then((j) => { if (j) sc.parts = Object.fromEntries(Object.entries(j.parts ?? j).map(([k, v]) => [THREE.PropertyBinding.sanitizeNodeName(k), v])); }).catch(() => {});
+  try { sc.station = buildStation(THREE, { m, rig, fn: S.functions.machines?.[id] ?? {}, cv, root }); } catch (e) { console.warn('operator station', e); }
   if (m.family === 'plasma') {
     const glow = new THREE.PointLight(0x7fc8ff, 0, 0.6); const spark = new THREE.Mesh(new THREE.SphereGeometry(0.006, 12, 8), new THREE.MeshBasicMaterial({ color: 0xcfe9ff }));
     spark.visible = false; root.add(glow); root.add(spark); sc.arc = { glow, spark };
@@ -153,6 +158,94 @@ function applyPose(id, dt) {
     set('carriage', ox + p.Z, 0, 0); set('cross_slide', ox + p.Z, p.X - cg.tip_y, 0);
     const sp = G.spindle; if (sp) sp.holder.rotation.x += (c.spindle.dir === 'CCW' ? 1 : -1) * rpm / 60 * 2 * Math.PI * dt * 0.08;
   }
+}
+
+// ---------------------------------------------------------------- operator station, oiler, dust, fluids in the scene
+function updateStation(id, dt) {
+  const sc = S.scenes[id]; const c = S.ctl[id]; const m = S.byId[id]; if (!sc?.station) return;
+  const L = c.tools[c.tool]?.length ?? 0; const tip = m.family === 'plasma' ? null : cv(...tipWorld(m, sc.rig, c.pos, m.family === 'lathe' ? 0 : L));
+  const fl = S.prog[id]?.results?.map((x) => x.fluid).filter(Boolean) ?? []; const cur = fl.find((f) => f.mode !== 'dry');
+  const r = sc.station.update(c, tip, dt, { next: S.readyNext, material: jobOf(id).material, airOn: !!S.checks[id]?.air, vacuum: !!S.vacuum?.[id], fluidText: cur ? `Fluid: ${cur.mode} ${cur.fluid}` : fl.length ? 'Fluid: dry' : '' });
+  const mesh = sc.stockMesh; const mat = mesh?.material ?? mesh?.children?.[0]?.material;
+  if (mat) { mat.userData.r0 ??= mat.roughness; mat.roughness = mat.userData.r0 * (1 - 0.6 * r.wet); mat.envMapIntensity = 1 + r.wet; }
+}
+// ---------------------------------------------------------------- "Is this the part?" 3D view of the loaded program's result
+function openPart() {
+  const id = S.cur; const c = S.ctl[id]; const m = S.byId[id]; const j = jobOf(id);
+  if (!c.job || c.job.mdi) { c.alarm('NO_PROGRAM', 'Load a program first: Job tab > Generate, or Program tab > Load', undefined, 'info'); renderAlarms(); return; }
+  const chk = c.job.stockCheck ?? (c.job.stockCheck = c.checkStock(c.job)); let fin = null;
+  if (chk?.finished?.nx) fin = { kind: 'zmap', z: chk.finished }; else if (chk?.finished?.r) fin = { kind: 'turned', t: chk.finished };
+  else if (c.stock?.plate) fin = { kind: 'plate', s: c.stock, cuts: c.job.result.moves.filter((mv) => mv.type !== 'rapid' && mv.type !== 'dwell' && mv.torch !== false).map((mv) => [mv.to.X, mv.to.Y]) };
+  let design = null; try { const f = j.design ? jobFeatures(j) : null; const w = c.wcsTable[j.wcs] ?? c.wcsTable.G54; if (f?.tris && fin?.kind === 'zmap') design = f.tris.flatMap((t) => t.tris.flatMap((tr) => tr.map((q) => [w.X + q[0], w.Y + q[1], w.Z + q[2]]))); } catch { design = null; }
+  const metal = /steel|Alumin|Brass|stainless/i.test(j.material ?? '');
+  $('partDlg').hidden = false; S.pv?.close();
+  S.pv = openPartView(THREE, OrbitControls, $('pvHost'), { finished: fin, design, material: j.material, color: stockColor(id), metal });
+  const sz = S.pv.size; const tools = [...new Set(c.job.result.moves.map((mv) => mv.tool).filter((t) => t > 0))];
+  $('pvTitle').textContent = `${c.job.name} on the ${m.model}`;
+  $('pvSide').innerHTML = `<p><b>${esc(j.title ?? c.job.name)}</b></p><p>Material: <b>${esc(j.material ?? '')}</b></p>
+    <p>Finished envelope: ${sz.x.toFixed(1)} x ${sz.y.toFixed(1)} x ${sz.z.toFixed(1)} mm</p>${chk ? `<p>Material removed: ${chk.removed_cm3.toFixed(1)} cm³</p>` : ''}
+    <p>Program: ${c.job.result.lines ?? ''} lines, ${fmtT(c.job.summary.cycle_time_s)}</p>
+    ${tools.length ? `<p>Tools:</p><ul>${tools.map((t) => `<li>T${t} ${esc(c.tools[t]?.description ?? '')}</li>`).join('')}</ul>` : ''}
+    ${j.design ? `<p class="hint">Made from the design ${esc(partBy(j.design.pn)?.design?.file ?? j.design.pn ?? '')}. Tick "Show the design" to lay it over the result.</p>` : '<p class="hint">This is what the program leaves on the stock, worked out by running every move.</p>'}
+    ${fin ? '' : '<p class="warn">No stock is set for this program, so the result cannot be shown. Set the stock in the Job tab.</p>'}`;
+  $('pvDesign').checked = false; $('pvDesign').disabled = !design; $('pvOk').textContent = S.checks[id]?.part ? 'Confirmed: this is the part' : 'Yes, this is the part to make';
+}
+function closePart() { $('partDlg').hidden = true; S.pv?.close(); S.pv = null; }
+{
+  $('pvClose').onclick = closePart; $('pvDesign').onchange = (e) => S.pv?.showDesign(e.target.checked);
+  for (const b of document.querySelectorAll('[data-pv]')) b.onclick = () => S.pv?.view(b.dataset.pv);
+  $('pvOk').onclick = () => { (S.checks[S.cur] ??= {}).part = true; closePart(); renderReady(); };
+}
+
+// ---------------------------------------------------------------- click a part: what it is, what it does, care, manual page
+function pickMachine(e) {
+  const sc = S.scenes[S.cur]; if (!sc) return null; const b = canvas.getBoundingClientRect();
+  const ray = new THREE.Raycaster(); ray.setFromCamera(new THREE.Vector2(((e.clientX - b.left) / b.width) * 2 - 1, -((e.clientY - b.top) / b.height) * 2 + 1), camera);
+  const targets = Object.values(sc.groups).map((g) => g.holder).filter((h) => h.visible);
+  if (sc.stockMesh) targets.push(sc.stockMesh);
+  return ray.intersectObjects(targets, true).find((h) => h.object.isMesh && h.object.visible)?.object ?? null;
+}
+function partFor(id, obj) {
+  const sc = S.scenes[id]; const m = S.byId[id]; const chain = []; let group = null;
+  for (let o = obj; o && o !== sc.root; o = o.parent) { if (o.name) chain.push(o.name); const g = Object.values(sc.groups).find((x) => x.holder === o); if (g) { group = g.def.name; break; } }
+  if (obj === sc.stockMesh || obj.parent === sc.stockMesh) { const j = jobOf(id); return { name: `Stock: ${j.material}`, what: 'The material for this job, as clamped on the machine. It is cut away as the program runs.', care: j.note ?? null, src: 'job' }; }
+  const db = sc.parts ?? {};
+  for (const n of chain) if (db[n]) return { ...db[n], node: n, group, src: 'parts' };
+  const pn = chain.map((n) => /(?:^|[^0-9])(\d{5})(?:[^0-9]|$)/.exec(n)?.[1]).find(Boolean);
+  if (pn) { const hit = Object.entries(db).find(([, v]) => String(v.pn) === pn); if (hit) return { ...hit[1], node: hit[0], group, src: 'parts' }; }
+  const fam = S.partText.families?.[m.family] ?? {}; const g = fam[group] ?? {};
+  return { name: g.name ?? group ?? 'Machine part', what: g.what ?? '', care: g.care ?? null, pn: pn ?? null, node: chain[0], group, src: 'section', manual: S.partText.manuals?.[id] };
+}
+function showPart(obj) {
+  const id = S.cur; const sc = S.scenes[id]; const p = partFor(id, obj); const el = $('partInfo');
+  if (sc.pickBox) { scene.remove(sc.pickBox); sc.pickBox.geometry.dispose(); }
+  sc.pickBox = new THREE.BoxHelper(obj, 0xf07a1a); scene.add(sc.pickBox); sc.pickObj = obj;
+  const refs = (p.manual_refs ?? p.manual ?? p.refs ?? []); const list = Array.isArray(refs) ? refs : [refs];
+  const man = list.filter(Boolean).map((r) => typeof r === 'string' ? `<div class="hint">Manual: ${esc(r)}</div>` : `<div>${r.file ? `<a href="./${esc(r.file)}#page=${r.page ?? 1}" target="_blank" rel="noopener">${esc(r.doc ?? 'Manual')}${r.page ? `, page ${r.page}` : ''}${r.section ? ` (${esc(r.section)})` : ''}</a>` : `<span class="hint">Manual: ${esc(r.doc ?? '')}${r.page ? `, page ${r.page}` : ''}${r.section ? ` (${esc(r.section)})` : ''}</span>`}</div>`).join('');
+  el.innerHTML = `<button class="x" title="Close">×</button><b>${esc(p.name ?? '')}</b>${p.pn ? ` <span class="chip">PN ${esc(p.pn)}</span>` : ''}${p.class ? ` <span class="chip">${esc(p.class)}</span>` : ''}
+    ${p.assembly ? `<div class="hint">${esc(p.assembly)}</div>` : ''}${p.what ? `<p>${esc(p.what)}</p>` : ''}${p.care ? `<p class="care">Care: ${esc(p.care)}</p>` : ''}${p.tool ? `<p>Tool: ${esc(typeof p.tool === 'string' ? p.tool : Object.values(p.tool).join(', '))}</p>` : ''}
+    ${man}${p.src === 'section' ? `<div class="hint">Detailed part numbers and manual pages for this machine are being added.</div>` : ''}`;
+  el.hidden = false; el.querySelector('.x').onclick = hidePart;
+}
+function hidePart() { const sc = S.scenes[S.cur]; $('partInfo').hidden = true; if (sc?.pickBox) { scene.remove(sc.pickBox); sc.pickBox = null; } }
+function stationAction(a) {
+  const id = S.cur; const c = S.ctl[id]; const sc = S.scenes[id];
+  if (a === 'power') { if (c.power && ['RUN', 'HOLD'].includes(c.mode) && !confirm('Switch the machine off while a program is running?')) return; c.power ? c.powerOff() : c.powerOn(); }
+  else if (a === 'estop') { if (c.mode === 'ESTOP') c.reset(); else c.estop(); }
+  else if (a === 'reset') c.reset(); else if (a === 'start') $('start').click(); else if (a === 'hold') c.feedHold(); else if (a === 'stop') c.stop();
+  else if (a === 'oil') { if (!c.power) c.alarm('POWER_OFF', 'Switch the machine on, then pull the oiler', undefined, 'info'); else { c.oiled(); sc.station.pulse('oil'); } }
+  else if (a === 'air') { (S.checks[id] ??= {}).air = !S.checks[id].air; }
+  else if (a === 'dust') c.setDust(!c.dust.manual);
+  else if (a === 'vacuum') { (S.vacuum ??= {})[id] = !S.vacuum[id]; }
+  else if (a === 'grease') c.alarm('GREASE', S.functions.machines?.[id]?.lubrication?.how ?? 'Grease schedule', undefined, 'info');
+  renderAlarms(); renderStatus(); renderReady();
+}
+{ // click a part of the machine to use it; hover shows what it is
+  const ray = new THREE.Raycaster(); const ndc = new THREE.Vector2(); let down = null;
+  const pick = (e) => { const sc = S.scenes[S.cur]; if (!sc?.station || S.view !== 'machine') return null; const b = canvas.getBoundingClientRect(); ndc.set(((e.clientX - b.left) / b.width) * 2 - 1, -((e.clientY - b.top) / b.height) * 2 + 1); ray.setFromCamera(ndc, camera); return ray.intersectObjects(sc.station.clickables, true)[0]?.object ?? null; };
+  canvas.addEventListener('pointerdown', (e) => { down = [e.clientX, e.clientY]; });
+  canvas.addEventListener('pointerup', (e) => { if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 5) return; const o = pick(e); if (o?.userData.action) return stationAction(o.userData.action); const hit = pickMachine(e); if (hit) showPart(hit); else hidePart(); });
+  let hv = 0; canvas.addEventListener('pointermove', (e) => { if (e.buttons || performance.now() - hv < 80) return; hv = performance.now(); const o = pick(e); canvas.style.cursor = o ? 'pointer' : ''; canvas.title = o?.userData.tip ?? ''; });
 }
 
 // ---------------------------------------------------------------- stock model in the scene
@@ -249,7 +342,8 @@ function frame(view) {
     if (m.family === 'mill') { const t = new THREE.Vector3(); sc.groups.table.holder.getWorldPosition(t); target = cv(0, 0, r.table_top_z + 30).add(t.sub(sc.groups.table.base)); pos = target.clone().add(new THREE.Vector3(-0.32, 0.26, 0.48)); }
     else if (m.family === 'lathe') { const sp = r.groups.find((g) => g.name === 'spindle'); target = cv(-120, 0, sp.centre[2]); pos = target.clone().add(new THREE.Vector3(0.1, 0.25, 0.42)); }
     else { target = cv(0, -150, (r.table_top_z ?? r.slat_top_z) + 10); pos = target.clone().add(new THREE.Vector3(-0.9, 1.25, 1.35)); }
-  } else pos = c.clone().add(new THREE.Vector3(-size * 0.85, size * 0.62, size * 1.1));
+  } else if (view === 'station' && sc.station) { target = new THREE.Vector3(); sc.station.station.getWorldPosition(target); target.y += 1.15; pos = target.clone().add(new THREE.Vector3(-0.6, 0.45, 1.9)); }
+  else pos = c.clone().add(new THREE.Vector3(-size * 0.85, size * 0.62, size * 1.1));
   camera.position.copy(pos); controls.target.copy(target); controls.update();
 }
 
@@ -274,7 +368,30 @@ function renderJob() {
   for (const inp of $('stockForm').querySelectorAll('input[data-sk]')) inp.onchange = () => { const k = inp.dataset.sk; if (k === 'parallels') j.parallels = +inp.value; else setPath(j.stock, k, +inp.value); saveJob(id); };
   $('autoSetup').onchange = (e) => { j.autoSetup = e.target.checked; saveJob(id); };
   $('addOp').innerHTML = opsFor(m).map((o) => `<option value="${o.id}">${o.name}</option>`).join('');
-  renderOps();
+  renderStockCard(); renderOps();
+}
+// "Your stock": material by group and grade, shape, and the sizes the operator measured
+const MATCOL = { Wood: '#a48a68', Plastic: '#e8e6df', Aluminium: '#c7ccd3', Steel: '#7b8088', 'Stainless steel': '#a9b0b8', Brass: '#c9a548' };
+function renderStockCard() {
+  const id = S.cur; const m = S.byId[id]; const j = jobOf(id); const fam = m.family; const u = U(); const un = S.units === 'in' ? 'in' : 'mm';
+  j.stockNeed ??= measureOf(j, fam); const have = j.measured ?? measureOf(j, fam); const grp = groupOf(j.material);
+  const allowed = fam === 'plasma' ? ['Steel', 'Stainless steel', 'Aluminium'] : fam === 'router' ? ['Wood', 'Plastic', 'Aluminium', 'Brass'] : MATERIAL_GROUPS.map((g) => g.group);
+  $('matGroups').innerHTML = MATERIAL_GROUPS.filter((g) => allowed.includes(g.group)).map((g) => `<button data-g="${esc(g.group)}" class="${g.group === grp ? 'on' : ''}"><i style="background:${MATCOL[g.group]}"></i>${esc(g.group)}</button>`).join('');
+  const grades = MATERIAL_GROUPS.find((g) => g.group === grp)?.grades ?? MATERIAL_NAMES; $('material').innerHTML = grades.map((n) => `<option ${n === j.material ? 'selected' : ''}>${esc(n)}</option>`).join('');
+  $('stockShape').innerHTML = (SHAPES[fam] ?? ['block']).map((s) => `<option ${s === (have?.shape) ? 'selected' : ''}>${s}</option>`).join('');
+  const dims = fam === 'lathe' ? [['diameter', 'Diameter'], ['length', 'Length out of the chuck']] : [['length', 'Length (X)'], ['width', 'Width (Y)'], ['thickness', 'Thickness']];
+  $('measure').innerHTML = dims.map(([k, l]) => `<label>${l} <span class="hint">planned ${(j.stockNeed?.[k] / u).toFixed(S.units === 'in' ? 3 : 1)} ${un}</span><input type="number" step="${S.units === 'in' ? 0.001 : 0.1}" data-mk="${k}" value="${have?.[k] != null ? +(have[k] / u).toFixed(S.units === 'in' ? 4 : 2) : ''}"><b>${un}</b></label>`).join('');
+  const chk = checkMeasure(j.stockNeed, have, fam);
+  $('measureMsg').innerHTML = chk.errors.map((e) => `<p class="bad">${esc(e)}</p>`).join('') + chk.warnings.map((e) => `<p class="warn">${esc(e)}</p>`).join('') +
+    (chk.ok && !chk.warnings.length ? `<p class="ok">${j.measured ? 'Your stock is big enough for this job.' : 'Showing the planned size. Measure your stock and type the sizes.'}</p>` : '');
+  for (const b of $('matGroups').querySelectorAll('[data-g]')) b.onclick = () => { const g = MATERIAL_GROUPS.find((x) => x.group === b.dataset.g); if (!g.grades.includes(j.material)) j.material = g.grades[0]; saveJob(id); renderStockCard(); renderOps(); if (S.scenes[id]) buildStock(id); };
+  $('stockShape').onchange = (e) => { j.measured = { ...(j.measured ?? have), shape: e.target.value }; saveJob(id); };
+  for (const inp of $('measure').querySelectorAll('[data-mk]')) inp.onchange = () => {
+    j.measured = { ...(j.measured ?? have), [inp.dataset.mk]: +inp.value * u };
+    const ck = checkMeasure(j.stockNeed, j.measured, fam);
+    if (ck.ok) { j.stock = stockFromMeasure(j, fam, j.measured); if (S.ctl[id].stockDef && !S.ctl[id].job) { if (j.autoSetup !== false) autoSetup(id); S.ctl[id].setStock(fam === 'lathe' ? { ...j.stock } : { min: j.stock.min.slice(), max: j.stock.max.slice() }); buildStock(id); } }
+    (S.checks[id] ??= {}).stock = false; saveJob(id); renderJob();
+  };
 }
 function toolLabel(c, n) { const t = c.tools[n]; return t ? `T${n} ${t.description ?? ''}${t.diameter ? ' (' + t.diameter + ' mm)' : ''}` : `T${n} (not in table)`; }
 function feedHint(id, op, p) {
@@ -358,6 +475,7 @@ function generateJob() {
     return;
   }
   S.pending[id] = false;
+  if (S.checks[id]) S.checks[id].part = false;
   const ok = c.load(r.text, { name: j.title });
   buildStock(id); drawToolpath(id); drawGhost(id); fillProgSel(); renderListing(); renderVerify(); renderTimeline();
   const job = c.job; const sum = job.summary;
@@ -544,24 +662,27 @@ function renderAlarms() {
 function readyCtx(id) {
   const c = S.ctl[id]; const j = jobOf(id); const p = S.prog[id];
   const tools = p?.text ? [...p.text.matchAll(/\bT(\d+)\s*M6\b|\bT(\d{2})(\d{2})\b/g)].map((x) => +(x[1] ?? x[2])) : Object.keys(j.tools ?? {}).map(Number);
-  const fluids = p?.results?.map((x) => x.fluid).filter(Boolean) ?? [];
+  const fn = S.functions.machines?.[id] ?? {}; const m = S.byId[id];
+  const fluids = p?.kind === 'job' && p.results?.some((x) => x.fluid) ? p.results.map((x) => x.fluid).filter(Boolean) : j.fluids === 'auto' && m.family !== 'plasma' ? j.ops.filter((o) => OPS[o.id]).map((o) => fluidFor(m, j.material, opKind(o, { ...defaults(o.id), ...o.params }), fn)) : [];
   return { job: j, checks: (S.checks[id] ??= {}), tools, fluids, c };
 }
 function renderReady() {
   const id = S.cur; const c = S.ctl[id]; if (!c) return; const el = $('ready');
   const r = readiness(c, readyCtx(id)); const todo = r.items.filter((i) => i.state === 'todo').length; const done = r.items.filter((i) => i.state === 'ok').length;
   $('power').className = 'power ' + (c.power ? 'on' : 'off'); $('power').textContent = c.power ? 'POWER ON' : 'POWER OFF';
-  const ic = { ok: '✓', todo: '○', warn: '!', na: '–' }; const act = { power: 'Power on', reset: 'Reset', oiled: 'Oiled now', home: 'Home all', load: 'Load' };
+  const ic = { ok: '✓', todo: '○', warn: '!', na: '–' }; const act = { power: 'Power on', reset: 'Reset', oiled: 'Oiled now', home: 'Home all', load: 'Load', part: 'See it in 3D' };
   const html = `<div class="rh" data-t="1"><b>${r.ready ? 'Ready to run' : 'Start-up'}</b><span>${done} done${todo ? ` · next: ${esc(r.next.label)}` : ''}</span><i>${S.readyOpen ? '▾' : '▸'}</i></div>` +
     (S.readyOpen ? `<div class="rl">${r.items.map((i) => `<div class="ri ${i.state}${r.next === i ? ' next' : ''}"><span class="ic">${ic[i.state]}</span><div><b>${esc(i.label)}</b>${i.assumed ? ' <em>assumed</em>' : ''}<small>${esc(i.detail ?? '')}</small></div>` +
       (i.action ? `<button data-a="${i.action}" class="${r.next === i ? 'go' : ''}">${act[i.action]}</button>` : i.check && i.state !== 'na' ? `<label class="tk"><input type="checkbox" data-k="${i.key}" ${i.state === 'ok' ? 'checked' : ''}> done</label>` : '') + '</div>').join('')}
       <div class="rf"><button data-a="quick" title="Simulation only: do every step at once">Start-up all (sim)</button>${c.power ? '<button data-a="off">Power off</button>' : ''}</div></div>` : '');
   if (r.ready && !S.wasReady && S.readyOpen) { S.readyOpen = false; S.wasReady = true; return renderReady(); } if (!r.ready) S.wasReady = false;
+  S.readyNext = r.next ? `${r.next.label}` : null;
   if (html !== S.readyHtml) { el.innerHTML = html; S.readyHtml = html; el.className = r.ready ? 'ok' : ''; }
 }
 function readyAction(a) {
   const id = S.cur; const c = S.ctl[id];
   if (a === 'power') c.powerOn(); else if (a === 'off') c.powerOff(); else if (a === 'reset') c.reset(); else if (a === 'oiled') c.oiled(); else if (a === 'home') c.homeAll();
+  else if (a === 'part') openPart();
   else if (a === 'load') { if (S.prog[id]?.kind === 'job') generateJob(); else loadProgram(); }
   else if (a === 'quick') { // simulation shortcut: power, reset, oil, operator checks, home
     c.powerOn(); c.reset(); if (c.lube?.due) c.oiled(); const r = readiness(c, readyCtx(id)); for (const i of r.items) if (i.check && i.state === 'todo') S.checks[id][i.key] = true;
@@ -611,6 +732,7 @@ function buildTabs() {
 }
 function markTabs() { for (const b of $('tabs').children) b.classList.toggle('on', S.view === 'machine' ? b.dataset.id === S.cur : b.dataset.id === S.view); }
 async function selectMachine(id) {
+  if (S.cur) hidePart();
   S.view = 'machine'; $('shop').hidden = true; $('parts').hidden = true;
   try { await loadMachineScene(id); } catch (e) { TL.onRetry = () => { delete S.scenes[id]; selectMachine(id); }; TL.fail(e.message, e.file, e.status); return; }
   for (const k in S.scenes) S.scenes[k].root.visible = k === id;
@@ -849,6 +971,7 @@ function loadProgram() {
   if ($('editMode').checked) { S.prog[id] = { ...(S.prog[id] ?? {}), text: src, kind: S.prog[id]?.kind ?? 'file', name: S.prog[id]?.name ?? 'edited program' }; }
   const entry = S.index.programs.find((p) => p.file === S.prog[id]?.key);
   if (S.prog[id]?.stock) c.setStock(S.prog[id].stock); else if (entry?.stock) c.setStock({ min: entry.stock.min, max: entry.stock.max }); else c.setStock(null);
+  if (S.checks[id]) S.checks[id].part = false;
   c.load(src, { name: S.prog[id]?.name ?? 'program' }); buildStock(id); renderListing(); renderVerify(); drawToolpath(id); renderAlarms(); renderTimeline(); renderStatus();
 }
 function wire() {
@@ -878,7 +1001,7 @@ function wire() {
   // job
   $('material').innerHTML = MATERIAL_NAMES.map((n) => `<option>${n}</option>`).join('');
   $('jobTitle').onchange = (e) => { jobOf(S.cur).title = e.target.value; saveJob(S.cur); };
-  $('material').onchange = (e) => { jobOf(S.cur).material = e.target.value; saveJob(S.cur); renderOps(); };
+  $('material').onchange = (e) => { jobOf(S.cur).material = e.target.value; saveJob(S.cur); renderStockCard(); renderOps(); if (S.scenes[S.cur]) buildStock(S.cur); };
   $('jobWcs').onchange = (e) => { jobOf(S.cur).wcs = e.target.value; saveJob(S.cur); renderJob(); };
   $('jobFluid').onchange = (e) => { const j = jobOf(S.cur); const v = e.target.value; j.fluids = v === 'auto' ? 'auto' : undefined; j.coolant = v === 'on'; saveJob(S.cur); };
   $('addOpBtn').onclick = () => { const j = jobOf(S.cur); const id = $('addOp').value; j.ops.push({ id, params: {}, open: true }); saveJob(S.cur); renderOps(); };
@@ -954,7 +1077,7 @@ function loop(now) {
   const dt = Math.min(0.1, (now - lastT) / 1000); lastT = now;
   const sub = Math.min(400, Math.ceil(S.simSpeed * dt / 0.01));
   for (const id in S.ctl) for (let k = 0; k < sub; k++) S.ctl[id].step(S.simSpeed * dt / sub);
-  if (S.cur) applyPose(S.cur, dt * S.simSpeed);
+  if (S.cur) { applyPose(S.cur, dt * S.simSpeed); updateStation(S.cur, dt); const sc = S.scenes[S.cur]; if (sc?.pickBox) sc.pickBox.update(); }
   for (const id in S.ctl) { const el = $(`st-${id}`); if (el) el.className = 'st ' + S.ctl[id].mode; }
   uiT += dt; if (uiT > 0.1) { uiT = 0; renderPanel(); }
   stockT += dt; if (stockT > 0.2 && S.cur) { stockT = 0; updateStock(S.cur); }
@@ -970,6 +1093,7 @@ async function boot() {
     const md = await getJSON('./data/machines.json'); S.machines = md.machines; for (const m of S.machines) S.byId[m.id] = m;
     S.manifest = await getJSON('./models/manifest.json');
     S.functions = await getJSON('./data/machine-functions.json');
+    try { S.partText = await getJSON('./data/machine-parts.json'); } catch { S.partText = { families: {}, manuals: {} }; }
     try { const r = await fetch('./models-vendor/manifest.json', { cache: 'no-store' }); S.vendor = r.ok ? await r.json() : null; } catch { S.vendor = null; }
     if (S.vendor && $('gradeNote')) $('gradeNote').textContent = `1:1 grade: manufacturer exterior geometry for ${Object.keys(S.vendor).filter((k) => S.byId[k]).length} machine(s); internals CONCEPT until surveyed.`;
     TL.stage('data', 0.4, 'example programs');

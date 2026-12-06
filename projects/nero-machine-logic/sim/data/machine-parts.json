@@ -1,0 +1,145 @@
+{
+ "about": "Plain descriptions of each machine section, used when a part is clicked and no detailed part entry exists. Detailed entries (part numbers, manual pages) come from models-vendor/<id>/parts.json.",
+ "families": {
+  "mill": {
+   "frame": {
+    "name": "Base, column and stand",
+    "what": "The cast-iron base and column that hold everything square. The column carries the head up and down (Z)."
+   },
+   "saddle": {
+    "name": "Saddle (Y axis)",
+    "what": "Rides on the base ways and moves the table toward and away from you (Y).",
+    "care": "Way oil reaches these ways from the oiler."
+   },
+   "table": {
+    "name": "Table (X axis)",
+    "what": "Moves left and right (X). Clamp the vise or fixture to its T-slots; keep chips out of the slots.",
+    "care": "Wipe and lightly oil after use."
+   },
+   "head": {
+    "name": "Spindle head (Z axis)",
+    "what": "Holds the spindle and moves up and down (Z). The tool is held in the spindle nose by the drawbar."
+   },
+   "tool": {
+    "name": "Tool in the spindle",
+    "what": "The cutter now loaded, in its holder. Its length is in the tool table (offset H)."
+   },
+   "enclosure": {
+    "name": "Enclosure",
+    "what": "Keeps chips and coolant in. On the 1100MX the door is interlocked: opening it holds the program and stops the spindle."
+   },
+   "console": {
+    "name": "Operator console",
+    "what": "Screen, keyboard and the E-stop. The controller runs here."
+   },
+   "y_motor": {
+    "name": "Y axis motor",
+    "what": "Drives the Y ball screw."
+   }
+  },
+  "router": {
+   "frame": {
+    "name": "Stand, base and table",
+    "what": "The welded stand and machine base. The table on top holds the spoilboard and workholding."
+   },
+   "gantry": {
+    "name": "Gantry (Y axis)",
+    "what": "The bridge across the table; moves front to back (Y).",
+    "care": "Rails and ball screws are greased, not oiled."
+   },
+   "carriage": {
+    "name": "Carriage (X axis)",
+    "what": "Rides along the gantry left to right (X) and carries the Z axis."
+   },
+   "head": {
+    "name": "Spindle head (Z axis)",
+    "what": "The router spindle on the Z axis. The tool is held in an ER collet."
+   },
+   "tool": {
+    "name": "Tool in the collet",
+    "what": "The bit now loaded. Its length is set with the tool setter."
+   },
+   "shop_options": {
+    "name": "Dust collector and vacuum",
+    "what": "Dust collector (runs with the spindle) and the vacuum pump for vacuum hold-down.",
+    "care": "Empty the collector bag; check the vacuum filter."
+   },
+   "spindle_chiller": {
+    "name": "Spindle chiller",
+    "what": "Cools the spindle. The spindle must not run if the chiller is off or faulted.",
+    "care": "Check the coolant level in the chiller."
+   },
+   "tool_setter": {
+    "name": "Tool setter",
+    "what": "Touch-off switch the spindle probes to measure each tool length.",
+    "care": "Keep the contact face clean."
+   }
+  },
+  "lathe": {
+   "frame": {
+    "name": "Bed and headstock",
+    "what": "The bed carries the carriage; the headstock holds the spindle and gearing.",
+    "care": "Way oil from the oiler at power-on and every 4 hours."
+   },
+   "spindle": {
+    "name": "Spindle and chuck",
+    "what": "Holds and turns the work. Close the chuck guard before starting."
+   },
+   "carriage": {
+    "name": "Carriage (Z axis)",
+    "what": "Moves along the bed toward and away from the chuck (Z)."
+   },
+   "cross_slide": {
+    "name": "Cross slide (X axis)",
+    "what": "Moves the tool in and out (X, read as diameter). Carries the tool post."
+   },
+   "stand": {
+    "name": "Stand",
+    "what": "Holds the lathe at working height; the coolant tank sits in it."
+   },
+   "coolant": {
+    "name": "Coolant tank and pump",
+    "what": "Flood coolant for turning. M8 turns the pump on.",
+    "care": "Check the level daily."
+   },
+   "coolant_nozzle": {
+    "name": "Coolant nozzle",
+    "what": "Aim it at the cutting edge of the tool."
+   },
+   "console": {
+    "name": "Operator console",
+    "what": "Screen, keyboard and the E-stop. The controller runs here."
+   }
+  },
+  "plasma": {
+   "frame": {
+    "name": "Table frame and slats",
+    "what": "Holds the sheet on replaceable slats over the water tray.",
+    "care": "Clean slag; check the water level."
+   },
+   "gantry": {
+    "name": "Gantry (Y axis)",
+    "what": "Bridge across the table; moves front to back (Y)."
+   },
+   "carriage": {
+    "name": "Carriage (X axis)",
+    "what": "Moves along the gantry (X) and carries the torch lifter (Z)."
+   },
+   "torch": {
+    "name": "Torch holder",
+    "what": "Holds the plasma torch. No plasma cutter is fitted on ours yet: programs run as dry runs."
+   },
+   "console": {
+    "name": "Operator console",
+    "what": "Screen, keyboard and the E-stop. The controller runs here."
+   }
+  }
+ },
+ "manuals": {
+  "tm-1100mx": "Tormach 1100MX operator manual (UM10586)",
+  "tm-24r": "Tormach 24R operator manual (UM10564)",
+  "tm-1300pl": "Tormach 1300PL operator manual (UM10720)",
+  "tm-440": "Tormach 440 operator manual",
+  "tm-8l": "Tormach 8L operator manual"
+ }
+}

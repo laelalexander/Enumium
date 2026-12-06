@@ -47,6 +47,7 @@ export function readiness(c, ctx = {}) {
   }
   const loaded = c.job && !c.job.mdi;
   add({ key: 'program', label: 'Program loaded and verified', detail: loaded ? `${c.job.name}${c.job.result.errors.length ? ': has errors' : ''}` : 'Generate or load a program', state: loaded && !c.job.result.errors.length ? 'ok' : 'todo', action: !loaded && c.homed ? 'load' : null });
+  if (loaded) add({ key: 'part', label: 'Part checked in 3D', detail: ticks.part ? 'You confirmed this is the part to make' : 'See what this program leaves on the machine and confirm it is the right part', state: ticks.part ? 'ok' : 'todo', action: 'part' });
   const next = out.find((i) => i.state === 'todo') ?? null;
   return { items: out, ready: !next, next };
 }

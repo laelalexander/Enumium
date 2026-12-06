@@ -11,6 +11,7 @@ import { millFeeds, latheFeeds, maxRpm, minRpm, fluidFor } from './cam/feeds.js'
 import { parseDxf } from './cam/dxf.js';
 import { demoJob, setupWcs } from './cam/demo.js';
 import { readiness } from './core/readiness.js';
+import { measureOf, stockFromMeasure, checkMeasure, groupOf } from './cam/material.js';
 import { openDesign } from './design/import.js';
 import { designToJobs, suggestMachines, analyseFor } from './design/plan.js';
 import { checkAgainstPart, leftover } from './design/verify.js';
@@ -284,6 +285,15 @@ M2`, lathe));
     if (fn.lubrication?.kind === 'manual oiler') expect(order.includes('oil'), 'way oil not asked at power on');
     c.powerOff(); expect(c.mode === 'OFF' && !c.homed, 'power off did not drop the machine');
     return order.join(' > ');
+  });
+  if (mill) T('Measured stock: the operator enters sizes, the job stock follows, short stock is refused', () => {
+    const j = demoJob(mill); const need = measureOf(j, 'mill'); expect(need.length === 100 && need.width === 60, JSON.stringify(need));
+    const have = { ...need, length: need.length + 4, thickness: need.thickness + 2 }; const st = stockFromMeasure(j, 'mill', have);
+    expect(Math.abs(st.max[0] - st.min[0] - have.length) < 1e-9 && st.max[2] === j.stock.max[2], 'stock not resized about its centre and top');
+    expect(checkMeasure(need, have, 'mill').ok && checkMeasure(need, have, 'mill').warnings.length === 1, 'thicker stock should warn once');
+    const short = checkMeasure(need, { ...need, width: need.width - 3 }, 'mill'); expect(!short.ok && /3\.0 mm short/.test(short.errors[0]), short.errors.join());
+    expect(groupOf('Aluminium 6061-T6') === 'Aluminium' && groupOf('MDF / plywood') === 'Wood', 'material groups');
+    return `${need.length} x ${need.width} x ${need.thickness} mm planned; short width refused`;
   });
   T('Cutting fluid is chosen per material, cut and machine', () => {
     const got = (id, mat, kind) => { const m = by[id]; return m ? fluidFor(m, mat, kind, FN(id)).mode : 'n/a'; };
