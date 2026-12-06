@@ -97,6 +97,42 @@ def run_offset(family, name, P, A, rig):
     return (0, 0, 0)
 
 
+def make_part(sel, spec):
+    """A part the vendor model lacks, built from published dimensions (marked CONCEPT in the rig).
+    {"make": "tslot_table", "centre": [x, y], "top_z": z, "h": mm}  table L x W, slot count and width from the spec
+    {"make": "box", "bounds": [[x0, y0, z0], [x1, y1, z1]]}"""
+    if sel["make"] == "box":
+        (x0, y0, z0), (x1, y1, z1) = sel["bounds"]
+        return Pos((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2) * Box(x1 - x0, y1 - y0, z1 - z0)
+    if sel["make"] == "tslot_table":
+        L, W = spec["work"]["table_mm"]; n = spec["work"]["t_slots"]["count"]; sw = spec["work"]["t_slots"]["width_mm"]
+        (cx, cy), top, H = sel["centre"], sel["top_z"], sel["h"]
+        t = Pos(cx, cy, top - H / 2) * Box(L, W, H)
+        for i in range(n):
+            y = cy - W / 2 + W / (n + 1) * (i + 1)
+            t = t - Pos(cx, y, top - sw * 0.85 / 2) * Box(L + 2, sw, sw * 0.85)
+            t = t - Pos(cx, y, top - sw * 0.85 - sw * 0.6 / 2) * Box(L + 2, sw * 1.7, sw * 0.6)
+        return t
+    raise ValueError(f"unknown make {sel['make']}")
+
+
+_CONCEPT = {}
+
+
+def concept_parts(mid, c):
+    """Parts taken from the CONCEPT twin (cad/out/<id>/<id>-ASM.step, already in the twin frame), for shop options the
+    vendor model does not show: {"labels": [regex], "exclude": [regex], "offset_mm": [dx, dy, dz]}. Placed with offset_mm."""
+    if mid not in _CONCEPT:
+        _CONCEPT[mid] = solids_in_twin_frame({"step": os.path.join(HERE, "out", mid, f"{mid}-ASM.step"), "up": "Z"})
+    rx = [re.compile(r, re.I) for r in c["labels"]]; ex = [re.compile(r, re.I) for r in c.get("exclude", [])]
+    off = c.get("offset_mm", [0, 0, 0]); out = []
+    for s in _CONCEPT[mid]:
+        name = s.label.split("/")[-1]
+        if any(r.search(name) for r in rx) and not any(r.search(name) for r in ex):
+            t = s.moved(Location(tuple(off))); t.label = name; t.color = s.color; out.append(t)
+    return out
+
+
 def cmd_list(cfg):
     for i, s in enumerate(solids_in_twin_frame(cfg)):
         b = s.bounding_box()
@@ -116,18 +152,22 @@ def cmd_build(cfg):
         sel = g.get("select", []); got = []
         if sel == "rest": got = [pieces[i] for i in free]; free = []
         elif isinstance(sel, list): got = [pieces[i] for i in sel if i in free]; free = [i for i in free if i not in sel]
+        elif "concept" in sel:
+            got = concept_parts(mid, sel["concept"])
         elif "labels" in sel:
             rx = [re.compile(r, re.I) for r in sel["labels"]]; hit = [i for i in free if any(r.search(pieces[i].label) for r in rx)]
             got = [pieces[i] for i in hit]; free = [i for i in free if i not in hit]
-        elif "box" in sel:
+        elif "box" in sel and "make" not in sel:
             hit = [i for i in free if inside(centre(pieces[i]), sel["box"])]; got = [pieces[i] for i in hit]; free = [i for i in free if i not in hit]
         elif "cut_box" in sel:
             (x0, y0, z0), (x1, y1, z1) = sel["cut_box"]
             tool = Pos((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2) * Box(x1 - x0, y1 - y0, z1 - z0)
             for i in list(free):
                 s = pieces[i]; a = s & tool
-                if a.volume > 1e-3:
+                if a is not None and a.volume > 1e-3:
                     got.append(a); r = s - tool; pieces[i] = r; r.label = s.label
+        elif "make" in sel:
+            got = [make_part(sel, spec)]
         if not got: print(f"warning: group {g['name']} selected nothing"); continue
         off = run_offset(fam, g["name"], P, A, lathe_rig)
         moved = [x.moved(Location((-off[0], -off[1], -off[2]))) for x in got]
