@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nero Machine Logic - machine control and CAM</title>
+<link rel="stylesheet" href="./style.css">
+<script type="importmap">{"imports": {"three": "./vendor/three/three.module.js", "three/addons/": "./vendor/three/addons/"}}</script>
+</head>
+<body>
+<div id="loader"></div>
+<script src="./boot.js"></script>
+<header>
+  <div class="brand">NERO <b>Machine Logic</b><span>control + CAM</span></div>
+  <nav id="tabs"></nav>
+  <div class="link"><span id="linkmode" class="pill sim" title="Simulation: the controller drives the digital twin">SIM</span><button id="hwbtn" title="The real-machine link (LinuxCNC real-time core) is set up per machine; see docs/hardware-link.md">Machine link</button></div>
+  <button id="estop" class="estop" title="E-stop (Esc)">E-STOP</button>
+</header>
+<main>
+  <section id="view">
+    <canvas id="c"></canvas>
+    <div id="hud">
+      <div class="hud-top"><span id="mname"></span><span id="mode" class="mode"></span><span id="wcsChip" class="chip"></span><span id="toolChip" class="chip"></span><span id="modal" class="modal"></span></div>
+      <div id="dro"></div>
+      <div id="spin"></div>
+    </div>
+    <div id="prompt" hidden><div id="promptMsg"></div><button id="promptGo" class="go">Cycle start</button></div>
+    <div id="viewbtns"><button data-v="iso">Iso</button><button data-v="front">Front</button><button data-v="top">Top</button><button data-v="work">Part</button>
+      <label><input type="checkbox" id="showpath" checked> Toolpath</label><label><input type="checkbox" id="showstock" checked> Stock</label><label><input type="checkbox" id="showshell" checked> Machine</label></div>
+    <div id="timeline"><div id="tlbar"></div><div id="tlops"></div></div>
+  </section>
+  <aside id="panel">
+    <div class="tabs2" id="ptabs">
+      <button data-p="job" class="on" title="Part, stock and operations">Job</button>
+      <button data-p="run" title="Program, verify and run">Program</button>
+      <button data-p="setup" title="Jog, work offsets, tools and probing">Setup</button>
+      <button data-p="mdi">MDI</button>
+      <button data-p="status">Status</button>
+      <button data-p="machine">Machine</button>
+      <button data-p="tests">Tests</button>
+    </div>
+    <div class="panes">
+      <!-- JOB / CAM -->
+      <div class="pane" id="p-job">
+        <div class="card">
+          <div class="row"><label>Job</label><input id="jobTitle" class="grow"></div>
+          <div class="row"><label>Material</label><select id="material" class="grow"></select></div>
+          <div class="row"><label>Work offset</label><select id="jobWcs" class="grow"></select><label class="tight"><input type="checkbox" id="jobCool"> coolant</label></div>
+          <div id="stockForm"></div>
+        </div>
+        <div class="row"><select id="addOp" class="grow"></select><button id="addOpBtn">Add operation</button></div>
+        <div id="opList"></div>
+        <div class="row sticky"><button id="genBtn" class="go grow">Generate, verify and load</button><button id="jobSave" title="Save the job file">Save</button><button id="jobOpen" title="Open a job file">Open</button><input type="file" id="jobFile" accept=".json" hidden></div>
+        <div id="camOut"></div>
+      </div>
+      <!-- PROGRAM -->
+      <div class="pane" id="p-run" hidden>
+        <div class="row"><select id="progsel" class="grow"></select><button id="openNgc">Open file</button><input type="file" id="ngcFile" accept=".ngc,.nc,.tap,.txt,.gcode" hidden><button id="saveNgc">Save</button></div>
+        <div class="row"><button id="load" class="go">Load + verify</button><label class="tight"><input type="checkbox" id="editMode"> edit</label><span id="progName" class="hint"></span></div>
+        <div id="verify"></div>
+        <textarea id="src" spellcheck="false" hidden></textarea>
+        <pre id="listing"></pre>
+      </div>
+      <!-- SETUP -->
+      <div class="pane" id="p-setup" hidden>
+        <div class="card"><h4>Jog</h4>
+          <div class="row" id="jogsteps"></div>
+          <div id="jog" class="jog"></div>
+          <div class="row"><button id="home">Home all</button><button id="g30">Go to G30</button><button id="g30set" title="Store the current position as the tool-change position (G30.1)">Set G30 here</button></div>
+          <div class="row" id="spinrow"><label>Spindle</label><input id="rpm" type="number" value="3000" step="100" style="width:90px"><button id="fwd">FWD</button><button id="rev">REV</button><button id="sstop">STOP</button></div>
+        </div>
+        <div class="card"><h4>Touch off <span class="hint">sets the active work offset so the current position reads the value</span></h4><div id="touch" class="touch"></div></div>
+        <div class="card"><h4>Work offsets <select id="wcsShow"><option value="std">G54-G59.3</option><option value="ext">G54.1 P10-P500 (in use)</option></select></h4><div id="wcsTable"></div>
+          <div class="row"><input id="extP" type="number" min="10" max="500" value="10" style="width:70px"><button id="extAdd">Use G54.1 P</button></div></div>
+        <div class="card"><h4>Tool table</h4><div id="toolTable"></div>
+          <div class="row"><button id="addTool">Add tool</button><button id="ets" title="Measure the loaded tool on the tool setter (G37)">Measure tool (G37)</button><button id="toolsExport">Export</button><button id="toolsImport">Import</button><input type="file" id="toolsFile" accept=".json,.tbl" hidden></div></div>
+        <div class="card" id="probeCard"><h4>Probe <span class="hint">touch probe T99; the routine runs as G-code (G38) and sets the active offset</span></h4><div id="probeBtns" class="probes"></div>
+          <div class="row"><label>Probe tip dia</label><input id="probeDia" type="number" value="2" step="0.1" style="width:70px"><label>Search dist</label><input id="probeDist" type="number" value="15" style="width:70px"><label>Bore/boss dia (approx)</label><input id="probeFeat" type="number" value="30" style="width:70px"></div>
+          <div id="probeRes" class="hint"></div></div>
+      </div>
+      <!-- MDI -->
+      <div class="pane" id="p-mdi" hidden>
+        <div class="row"><input id="mdi" class="grow mono" placeholder="e.g. G21 G90 G0 X0 Y0   (Enter runs, Up/Down recall)"><button id="mdigo" class="go">Run</button></div>
+        <p class="hint">Runs with the same interpreter, limits and planner as a program. Several blocks: separate with ; or paste lines.</p>
+        <div id="mdiHist" class="mono"></div>
+      </div>
+      <!-- STATUS -->
+      <div class="pane" id="p-status" hidden>
+        <div class="card"><h4>Safety chain <span class="hint">healthy inputs are green; click one to simulate a fault or an open guard</span></h4><div id="safety" class="io"></div></div>
+        <div class="card"><h4>Machine functions</h4><div id="funcs" class="io"></div></div>
+        <div class="card"><h4>Recovery <span class="hint">restart the loaded program from a line after an alarm or a broken tool</span></h4>
+          <div class="row"><label>Run from line <input id="rfLine" type="number" min="1" value="1" style="width:90px"></label><button id="rfGo">Run from line</button><button id="rfCur" title="Use the line the program stopped at">Use last line</button></div></div>
+        <div class="card"><h4>Active codes</h4><div id="modalFull" class="mono"></div></div>
+        <div class="card"><h4>I/O <span class="hint">M64/M65 outputs, M66 inputs (click an input to toggle it in the simulation)</span></h4><div id="io" class="io"></div></div>
+        <div class="card"><h4>Parameters</h4><div id="params" class="mono small"></div></div>
+        <div class="card"><h4>Alarms and messages</h4><div id="alarms"></div></div>
+      </div>
+      <!-- MACHINE -->
+      <div class="pane" id="p-machine" hidden><div id="spec"></div>
+        <div class="card"><h4>Calibration <span class="hint">backlash per axis and squareness, measured on the machine; saved per machine</span></h4><div id="calib"></div></div>
+        <div class="card"><h4>Real-machine link <span class="hint">draft LinuxCNC configuration and the I/O this console expects</span></h4>
+          <div class="row"><button id="iniExport">Export LinuxCNC INI (draft)</button><button id="halExport">Export I/O plan</button></div><div id="halPlan" class="small"></div></div>
+      </div>
+      <!-- TESTS -->
+      <div class="pane" id="p-tests" hidden><button id="runtests" class="go">Run the conformance suite</button><div id="testres"></div></div>
+    </div>
+    <!-- always-visible run controls -->
+    <div id="runbar">
+      <div class="row btns"><button id="start" class="go big">Cycle start</button><button id="hold" class="big">Feed hold</button><button id="stop" class="big">Stop</button><button id="reset">Reset</button></div>
+      <div class="row toggles"><label><input type="checkbox" id="sblock"> Single block</label><label><input type="checkbox" id="m01" checked> M01 break</label><label><input type="checkbox" id="bdel"> Block delete</label><label>Units <select id="units"><option value="mm">mm</option><option value="in">inch</option></select></label></div>
+      <div class="ovr"><label>Feed <b id="fov">100 %</b></label><input id="fo" type="range" min="0" max="200" value="100" step="5">
+        <label id="sovl">Spindle <b id="sov">100 %</b></label><input id="so" type="range" min="50" max="150" value="100" step="5">
+        <label>Rapid <b id="mvv">100 %</b></label><input id="mv" type="range" min="10" max="100" value="100" step="5">
+        <label>Sim speed <b id="simspd">1x</b></label><input id="ss" type="range" min="0" max="6" value="0" step="1"></div>
+    </div>
+  </aside>
+</main>
+<section id="parts" hidden>
+  <h2>Parts <small>each part's design, its route across the machines and every run, from drawing to finished part</small></h2>
+  <div class="partsbar"><button id="partNew">New part</button><label class="btn">Import design (DXF)<input id="partDxf" type="file" accept=".dxf" hidden></label><button id="partsExport">Export travelers (JSON)</button><button id="partsReset" title="Replace the list with the example parts">Example parts</button></div>
+  <div class="partsgrid"><div id="partList"></div><div id="partDetail"></div></div>
+</section>
+<section id="shop" hidden>
+  <h2>Shop floor <small>every machine's live state (the master software's data model)</small></h2>
+  <div id="cards"></div>
+</section>
+<footer>Noitavonne Manufacturing &middot; NERO Design Studios &middot; Nero Machine Logic in-house machine control and CAM &middot; <span id="gradeNote">Twin models are CONCEPT grade from published specifications until shop measurements are taken.</span></footer>
+<script type="module" src="./app.js"></script>
+</body>
+</html>

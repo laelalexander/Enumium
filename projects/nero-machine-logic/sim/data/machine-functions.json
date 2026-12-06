@@ -1,0 +1,56 @@
+{
+ "about": "Nero Machine Logic - per-machine functions, safety chain and calibration. Values marked assumed are placeholders until they are read off the shop's controllers (config copies) or measured in the shop survey.",
+ "machines": {
+  "tm-440": {
+   "spindle": { "at_speed_pct": 90, "at_speed_timeout_s": 8, "belt_change": true, "fault_inputs": ["vfd_fault"], "assumed": true },
+   "coolant": { "flood": "M8", "mist": "M7", "assumed": true },
+   "dust": null,
+   "atc": { "fitted": false, "offered": "8-pocket ATC with power drawbar" },
+   "tool_setter": { "fitted": false },
+   "probe": { "fitted": true, "input": "probe", "tip_dia_mm": 2.0, "assumed": true },
+   "safety": { "chain": ["estop", "drives", "limits", "vfd"], "enclosure_interlock": false, "assumed": true },
+   "calibration": { "backlash_mm": { "X": 0.0, "Y": 0.0, "Z": 0.0 }, "screw_comp": null, "squareness_um_per_100mm": { "XY": 0 }, "assumed": true }
+  },
+  "tm-1100mx": {
+   "spindle": { "at_speed_pct": 90, "at_speed_timeout_s": 8, "belt_change": true, "fault_inputs": ["vfd_fault"], "assumed": true },
+   "coolant": { "flood": null, "mist": null, "note": "No coolant system on the order: M7/M8 are accepted and logged only." },
+   "dust": null,
+   "atc": { "fitted": false, "offered": "10-tool ATC (not ordered)" },
+   "tool_setter": { "fitted": false },
+   "probe": { "fitted": true, "input": "probe", "tip_dia_mm": 2.0, "assumed": true },
+   "safety": { "chain": ["estop", "drives", "limits", "vfd", "door"], "enclosure_interlock": true, "door_open_action": "feed hold and spindle stop; close the door and press Cycle start to resume", "assumed": true },
+   "calibration": { "backlash_mm": { "X": 0.0, "Y": 0.0, "Z": 0.0 }, "screw_comp": null, "squareness_um_per_100mm": { "XY": 0 }, "assumed": true }
+  },
+  "tm-24r": {
+   "spindle": { "at_speed_pct": 95, "at_speed_timeout_s": 10, "belt_change": false, "fault_inputs": ["vfd_fault", "spindle_coolant"], "assumed": true },
+   "coolant": null,
+   "dust": { "fitted": true, "units": ["1 HP dust collector", "Storm vacuum (hold-down)"], "auto_with_spindle": true, "off_delay_s": 5, "outputs": { "collector": "dust", "vacuum": "vacuum" }, "assumed": true },
+   "atc": { "fitted": false, "offered": "ATC rack (not ordered)" },
+   "tool_setter": { "fitted": true, "part": "50388" },
+   "probe": { "fitted": false },
+   "safety": { "chain": ["estop", "drives", "limits", "vfd"], "enclosure_interlock": false, "assumed": true },
+   "calibration": { "backlash_mm": { "X": 0.0, "Y": 0.0, "Z": 0.0 }, "screw_comp": null, "squareness_um_per_100mm": { "XY": 0 }, "ets_height_mm": null, "assumed": true }
+  },
+  "tm-8l": {
+   "spindle": { "at_speed_pct": 90, "at_speed_timeout_s": 8, "belt_change": true, "fault_inputs": ["vfd_fault"], "assumed": true },
+   "coolant": { "flood": "M8", "mist": null },
+   "dust": null,
+   "atc": { "fitted": false, "note": "0XA quick-change tool post: tool changes are manual prompts" },
+   "tool_setter": { "fitted": false },
+   "probe": { "fitted": false },
+   "safety": { "chain": ["estop", "drives", "limits", "vfd", "chuck_guard"], "enclosure_interlock": false, "assumed": true },
+   "calibration": { "backlash_mm": { "X": 0.0, "Z": 0.0 }, "screw_comp": null, "assumed": true }
+  },
+  "tm-1300pl": {
+   "spindle": null,
+   "coolant": null,
+   "dust": null,
+   "atc": null,
+   "tool_setter": null,
+   "probe": { "fitted": true, "kind": "floating head touch-off", "input": "float" },
+   "torch": { "air_ok_input": "air", "arc_ok_timeout_s": 3, "dry_run": true },
+   "safety": { "chain": ["estop", "drives", "limits", "breakaway"], "enclosure_interlock": false, "assumed": true },
+   "calibration": { "backlash_mm": { "X": 0.0, "Y": 0.0, "Z": 0.0 }, "squareness_um_per_100mm": { "XY": 0 }, "assumed": true }
+  }
+ }
+}

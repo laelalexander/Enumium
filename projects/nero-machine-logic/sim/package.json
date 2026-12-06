@@ -1,0 +1,1 @@
+{ "name": "nero-machine-logic-sim", "private": true, "type": "module", "scripts": { "test": "node run-tests.js" } }
