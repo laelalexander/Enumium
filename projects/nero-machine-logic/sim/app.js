@@ -14,6 +14,9 @@ import { newPart, addStep, currentStep, partStatus, stepReady, startRun, endRun,
 import { linuxcncIni, halPlan } from './js/link/linuxcnc.js';
 import { SAFETY_LABEL } from './js/core/controller.js';
 import { parseDxf } from './js/cam/dxf.js';
+import { openDesign } from './js/design/import.js';
+import { designToJobs, suggestMachines, analyseFor } from './js/design/plan.js';
+import { checkAgainstPart, leftover } from './js/design/verify.js';
 
 const TL = window.TwinLoad;
 TL.stage('engine', 1, 'ready');
@@ -333,6 +336,7 @@ function generateJob() {
   j.ops.forEach((o) => { o.err = false; });
   if (!c.homed) { c.homeAll(); for (let k = 0; k < 400 && c.mode === 'HOMING'; k++) c.step(0.05); }
   if (j.autoSetup !== false) autoSetup(id); else c.activeWcs = j.wcs;
+  for (const [n, t] of Object.entries(j.tools ?? {})) if (!c.tools[n] || c.tools[n].diameter !== t.diameter) { c.setTool(+n, t); persistTables(id); }
   let r;
   try { r = buildProgram(j, m, c.tools); }
   catch (e) { const k = /^(\d+)\./.exec(e.message); if (k) j.ops[+k[1] - 1].err = true; renderOps(); out.innerHTML = `<p class="bad">${esc(e.message)}</p>`; return; }
@@ -340,7 +344,7 @@ function generateJob() {
   c.setStock(stock);
   S.prog[id] = { name: `${j.title} (job)`, text: r.text, kind: 'job', results: r.results, stock };
   const ok = c.load(r.text, { name: j.title });
-  buildStock(id); drawToolpath(id); fillProgSel(); renderListing(); renderVerify(); renderTimeline();
+  buildStock(id); drawToolpath(id); drawGhost(id); fillProgSel(); renderListing(); renderVerify(); renderTimeline();
   const job = c.job; const sum = job.summary;
   // per-operation cycle time
   const opT = r.results.map(() => 0);
@@ -349,7 +353,7 @@ function generateJob() {
   renderOps(); saveJob(id);
   out.innerHTML = (ok ? `<p class="ok"><b>Ready to run.</b> ${r.text.split('\n').length} lines, cycle ${fmtT(sum.cycle_time_s)} (cutting ${fmtT(sum.cut_s)}).</p>` : `<p class="bad"><b>Will not run:</b> ${esc(job.result.errors.map((e) => e.msg).join('; '))}</p>`) +
     (job.stockCheck ? `<p class="${job.stockCheck.rapidHits.length ? 'warn' : 'hint'}">Stock check: ${job.stockCheck.rapidHits.length ? job.stockCheck.rapidHits.length + ' rapid move(s) cut into the stock (lines ' + job.stockCheck.rapidHits.map((h) => h.line).slice(0, 6).join(', ') + ')' : 'no rapid moves into the stock'}; ${job.stockCheck.removed_cm3.toFixed(1)} cm³ removed.</p>` : '') +
-    (r.warnings.length ? `<p class="warn">${r.warnings.map(esc).join('<br>')}</p>` : '');
+    (r.warnings.length ? `<p class="warn">${r.warnings.map(esc).join('<br>')}</p>` : '') + (j.note ? `<p class="hint"><b>Setup:</b> ${esc(j.note)}</p>` : '') + designCheck(id);
   $('progName').textContent = S.prog[id].name;
   { const a = activeOn(id); if (a) { const txt = S.prog[id].text; stepReady(a.part, a.step, { name: `${a.part.part_number}-${a.step.n}_${m.model}.ngc`, sha256: sha256(txt), lines: txt.split('\n').length, units: 'mm' }); saveParts(); } }
 }
@@ -657,13 +661,137 @@ function wireParts() {
   $('partNew').onclick = () => { const p = newPart({ name: 'New part' }); S.parts.unshift(p); S.selPart = p.part_number; saveParts(); renderParts(); };
   $('partsReset').onclick = () => { S.parts = demoParts(S.byId); S.active = {}; saveParts(); renderParts(); };
   $('partsExport').onclick = () => download('nero-parts.json', JSON.stringify({ parts: S.parts, runs: jobRecords(S.parts) }, null, 1), 'application/json');
-  $('partDxf').onchange = async (e) => {
-    const f = e.target.files[0]; if (!f) return; const text = await f.text(); e.target.value = '';
-    let d; try { d = parseDxf(text); } catch (err) { alertIn(S.cur, 'DXF', 'Design not readable: ' + err.message); return; }
-    const b = d.bounds ?? { min: [0, 0], max: [0, 0] }; const w = b.max[0] - b.min[0], h = b.max[1] - b.min[1];
-    const p = newPart({ name: f.name.replace(/\.dxf$/i, ''), design: { source: 'DXF import (NERO Design Studios cut file)', file: f.name, dxf: text, dxf_chains: d.chains.length, dxf_w: w, dxf_h: h, dxf_size: `${w.toFixed(1)} x ${h.toFixed(1)} mm` } });
-    S.parts.unshift(p); S.selPart = p.part_number; saveParts(); renderParts();
-  };
+}
+
+
+// ---------------------------------------------------------------- designs: open a design file -> machine, setups, programs
+// A design is kept with its part (text in local storage) so every step's job can be rebuilt and checked against it.
+S.designs = {}; // pn -> opened design
+const designKey = (pn) => `nml.design.${pn}`;
+function storeDesign(pn, name, text) { try { localStorage.setItem(designKey(pn), JSON.stringify({ name, text })); return true; } catch { return false; } }
+function designOf(pn, thickness) {
+  const p = partBy(pn); const t = thickness ?? p?.design?.thickness ?? 6;
+  const k = `${pn}|${t}`; if (S.designs[k]) return S.designs[k];
+  let raw = S.designText?.[pn]; if (!raw) { try { raw = JSON.parse(localStorage.getItem(designKey(pn)) ?? 'null'); } catch { raw = null; } }
+  if (!raw) return null;
+  return (S.designs[k] = openDesign(raw.name, raw.text, { thickness: t }));
+}
+// features of the part in a job's own frame (setup A, B, sheet or lathe)
+function jobFeatures(j) {
+  const ref = j.design; if (!ref) return null; const D = designOf(ref.pn, ref.thickness); if (!D) return null;
+  const d = D.analyse(ref.frame === 'lathe' ? {} : { prefer: 'mill', spin: ref.spin ?? 0, thickness: ref.thickness });
+  return ref.frame === 'B' ? d.analyseB() : d;
+}
+const DD = { D: null, mat: null, mid: null, qty: 1, thick: 6, name: '' };
+function showDesignDlg(show = true) { $('designDlg').hidden = !show; if (show && !DD.D) $('dBody').innerHTML = '<p class="hint">Choose a design file, or an example. The part is read as a solid: its size, holes, pockets, floors and turned diameters become machining features; the machine that fits is suggested and the setups and programs are made for you.</p>'; }
+async function loadDesignText(name, text) {
+  $('dMsg').textContent = `Reading ${name}...`; await new Promise((r) => setTimeout(r, 20));
+  try { DD.D = openDesign(name, text, { thickness: DD.thick }); DD.text = text; DD.file = name; DD.name = DD.D.name; DD.mid = null; $('dMsg').textContent = ''; renderDesignDlg(); }
+  catch (e) { DD.D = null; $('dMsg').textContent = ''; $('dBody').innerHTML = `<p class="bad">This design could not be read: ${esc(e.message)}</p>`; }
+}
+function thumbSvg(d) {
+  if (d.frame === 'lathe') {
+    const L = d.L, R = d.maxD / 2; const pts = []; for (const sg of d.od) pts.push([sg.z0, sg.r0], [sg.z1, sg.r1]);
+    pts.sort((a, b) => b[0] - a[0]); const path = (sgn) => pts.map((q, i) => `${i ? 'L' : 'M'}${q[0].toFixed(2)},${(-sgn * q[1]).toFixed(2)}`).join(' ');
+    const pad = Math.max(L, 2 * R) * 0.06;
+    return `<svg viewBox="${-L - pad} ${-R - pad} ${L + 2 * pad} ${2 * R + 2 * pad}"><path d="${path(1)} ${pts.slice().reverse().map((q) => `L${q[0].toFixed(2)},${q[1].toFixed(2)}`).join(' ')} Z" fill="#2b3a4a" stroke="#8ab4d8" stroke-width="${(L / 300).toFixed(3)}"/><line x1="${-L - pad}" y1="0" x2="${pad}" y2="0" stroke="#f07a1a" stroke-dasharray="${L / 60} ${L / 90}" stroke-width="${(L / 500).toFixed(3)}"/></svg>`;
+  }
+  const w = d.size[0], h = d.size[1]; const pad = Math.max(w, h) * 0.05; const sw = Math.max(w, h) / 320;
+  const seg = (els) => els.map((e, i) => (i ? '' : `M${e.a[0].toFixed(2)},${(-e.a[1]).toFixed(2)} `) + (e.type === 'line' ? `L${e.b[0].toFixed(2)},${(-e.b[1]).toFixed(2)}` : `A${e.r.toFixed(2)},${e.r.toFixed(2)} 0 ${Math.abs(sweepOf(e)) > Math.PI ? 1 : 0} ${e.cw ? 1 : 0} ${e.b[0].toFixed(2)},${(-e.b[1]).toFixed(2)}`)).join(' ') + ' Z';
+  const shade = ['#2b3a4a', '#33485c', '#3b566e', '#446480', '#4c7292'];
+  const bands = d.bands.slice().reverse();
+  const layers = bands.map((b, i) => `<path d="${b.loops.map((l) => seg(l.els)).join(' ')}" fill="${shade[Math.min(i, shade.length - 1)]}" fill-rule="evenodd" stroke="#8ab4d8" stroke-width="${sw.toFixed(3)}"/>`).join('');
+  const holes = d.holes.map((q) => `<circle cx="${q.x}" cy="${-q.y}" r="${q.d / 2}" fill="none" stroke="#f07a1a" stroke-width="${sw.toFixed(3)}"/>`).join('');
+  return `<svg viewBox="${-w / 2 - pad} ${-h / 2 - pad} ${w + 2 * pad} ${h + 2 * pad}">${layers}${holes}</svg>`;
+}
+function sweepOf(e) { let a0 = Math.atan2(e.a[1] - e.c[1], e.a[0] - e.c[0]), a1 = Math.atan2(e.b[1] - e.c[1], e.b[0] - e.c[0]); let sw = a1 - a0; if (e.cw) { while (sw >= 0) sw -= 2 * Math.PI; } else { while (sw <= 0) sw += 2 * Math.PI; } return sw; }
+function dlgDesign() { return DD.D.analyse(DD.D.solid ? {} : { thickness: DD.thick }); }
+function renderDesignDlg() {
+  const D = DD.D; if (!D) return; const d = dlgDesign();
+  const mats = MATERIAL_NAMES; if (!DD.mat) DD.mat = d.cls.kind === 'sheet' && !D.solid ? 'Mild steel 1018/A36' : 'Aluminium 6061-T6';
+  const sug = suggestMachines(d, S.machines, DD.mat); if (!DD.mid || !sug.find((x) => x.id === DD.mid && x.ok)) DD.mid = sug.find((x) => x.ok)?.id ?? null;
+  const kindTxt = { prismatic: 'machined part (2.5D)', sheet: 'flat part (through cut)', turned: 'turned part' }[d.cls.kind] ?? d.cls.kind;
+  const facts = d.frame === 'lathe'
+    ? [['Kind', kindTxt], ['Size', `Ø${d.maxD.toFixed(2)} x ${d.L.toFixed(2)} mm`], ['Diameters', [...new Set(d.od.filter((x) => x.kind === 'cylinder').map((x) => 'Ø' + (2 * x.r0).toFixed(2)))].join(', ') || '-'], ['Bores', d.id.length ? d.id.map((x) => 'Ø' + (2 * Math.min(x.r0, x.r1)).toFixed(2)).join(', ') : 'none']]
+    : [['Kind', kindTxt], ['Size', `${d.size.map((v) => v.toFixed(2)).join(' x ')} mm`], ['Holes', d.holes.length ? `${d.holes.length} (${[...new Set(d.holes.map((h) => 'Ø' + h.d.toFixed(2)))].join(', ')})` : 'none'], ['Depth levels', d.levels.map((z) => z.toFixed(2)).join(', ')]];
+  let plan = ''; let planErr = '';
+  if (DD.mid) {
+    const m = S.byId[DD.mid];
+    try { const dd = analyseFor((o) => D.analyse({ ...o, thickness: DD.thick }), m, DD.mat); const r = designToJobs(dd.cls.kind === 'turned' ? d : dd, m, S.ctl[m.id].tools, { material: DD.mat, name: DD.name });
+      DD.plan = { r, d: dd.cls.kind === 'turned' ? d : dd, m };
+      plan = r.jobs.map((j, i) => `<div class="stp"><b>Step ${i + 1}: ${esc(j.title)}</b><br><span class="hint">${esc(j.note ?? '')}</span><ol>${j.ops.map((o) => `<li>${esc(o.label)}</li>`).join('')}</ol></div>`).join('') + (r.notes.length ? `<ul class="dnotes">${r.notes.map((n) => `<li>${esc(n)}</li>`).join('')}</ul>` : '');
+    } catch (e) { DD.plan = null; planErr = e.message; }
+  } else DD.plan = null;
+  $('dBody').innerHTML = `<div class="dgrid"><div><div class="dthumb">${thumbSvg(d)}</div><p class="hint">${esc(D.source)} · ${esc(D.file)}${d.frame === 'lathe' ? ' · half section, free end at the right' : ' · seen from the top, darker = lower'}</p>
+      <div class="dfacts">${facts.map(([k, v]) => `<b>${k}</b><span>${esc(v)}</span>`).join('')}</div>${d.notes.length ? `<ul class="dnotes">${d.notes.map((n) => `<li>${esc(n)}</li>`).join('')}</ul>` : ''}</div>
+    <div class="dplan">
+      <div class="row"><label>Part name <input id="dName" value="${esc(DD.name)}"></label><label>Qty <input id="dQty" type="number" min="1" value="${DD.qty}" style="width:60px"></label>
+        <label>Material <select id="dMat">${mats.map((x) => `<option ${x === DD.mat ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select></label>${D.solid ? '' : `<label>Thickness <input id="dThick" type="number" min="0.5" step="0.5" value="${DD.thick}" style="width:70px"> mm</label>`}</div>
+      <b>Make it on</b><div class="mlist">${sug.map((x) => `<label class="${x.ok ? '' : 'no'} ${x.id === DD.mid ? 'on' : ''}"><input type="radio" name="dm" value="${x.id}" ${x.ok ? '' : 'disabled'} ${x.id === DD.mid ? 'checked' : ''}><span>${esc(S.byId[x.id].make + ' ' + x.model)}<small>${esc(x.why)}</small></span></label>`).join('')}</div>
+      ${DD.mid ? `<b>Plan</b>${plan}` : '<p class="bad">None of the shop machines can make this part as it is.</p>'}${planErr ? `<p class="bad">${esc(planErr)}</p>` : ''}
+      <div class="row"><button id="dMake" class="go" ${DD.plan ? '' : 'disabled'}>Make the part: add it with its route and load step 1</button></div>
+    </div></div>`;
+  $('dName').onchange = (e) => { DD.name = e.target.value; renderDesignDlg(); };
+  $('dQty').onchange = (e) => { DD.qty = Math.max(1, Math.round(+e.target.value)); };
+  $('dMat').onchange = (e) => { DD.mat = e.target.value; renderDesignDlg(); };
+  if ($('dThick')) $('dThick').onchange = (e) => { DD.thick = Math.max(0.5, +e.target.value); DD.D = openDesign(DD.file, DD.text, { thickness: DD.thick }); renderDesignDlg(); };
+  for (const r of $('dBody').querySelectorAll('input[name=dm]')) r.onchange = () => { DD.mid = r.value; renderDesignDlg(); };
+  $('dMake').onclick = makePartFromDesign;
+}
+async function makePartFromDesign() {
+  const { r, d, m } = DD.plan; const D = DD.D;
+  const p = newPart({ name: DD.name, material: DD.mat, qty: DD.qty, design: { source: `${D.source}, NERO Design Studios`, file: D.file, kind: d.cls.kind, thickness: D.solid ? null : DD.thick, size: d.frame === 'lathe' ? `Ø${d.maxD.toFixed(2)} x ${d.L.toFixed(2)} mm` : `${d.size.map((v) => v.toFixed(2)).join(' x ')} mm`, note: r.notes.join('; ') } });
+  (S.designText ??= {})[p.part_number] = { name: D.file, text: DD.text };
+  if (!storeDesign(p.part_number, D.file, DD.text)) p.log.push({ ts: new Date().toISOString(), text: 'Design kept for this session only (browser storage is full)' });
+  for (const j of r.jobs) { j.design = { pn: p.part_number, frame: j.frame, spin: d.spin ?? 0, thickness: D.solid ? null : DD.thick }; j.title = `${p.part_number} ${j.title}`; addStep(p, m, j, j.title.replace(`${p.part_number} `, '')); }
+  p.log.push({ ts: new Date().toISOString(), text: `Design ${D.file} opened: ${d.cls.kind}, ${r.jobs.length} step(s) on the ${m.model}` });
+  S.parts.unshift(p); S.selPart = p.part_number; saveParts(); showDesignDlg(false); DD.D = null;
+  await openStep(p.part_number, 1);
+}
+// the finished part drawn inside the stock (translucent), at the job's work zero
+function drawGhost(id) {
+  const sc = S.scenes[id]; const c = S.ctl[id]; const m = S.byId[id]; if (!sc) return;
+  disposeObj(sc.ghost); sc.ghost = null;
+  const j = jobOf(id); let f; try { f = jobFeatures(j); } catch { f = null; } if (!f) return;
+  const w = c.wcsTable[j.wcs] ?? c.wcsTable.G54; const mat = new THREE.MeshStandardMaterial({ color: 0x4fb3ff, transparent: true, opacity: 0.35, depthWrite: false, side: THREE.DoubleSide, metalness: 0.1, roughness: 0.6 });
+  let mesh;
+  if (f.frame === 'lathe') {
+    const rig = sc.rig; const ox = rig.groups.find((g) => g.name === 'carriage').origin_x; const cz = rig.groups.find((g) => g.name === 'spindle').centre[2];
+    const prof = []; const od = f.od.slice().sort((a, b) => b.z0 - a.z0);
+    prof.push(new THREE.Vector2(0.00001, (ox + w.Z) / 1000)); for (const sg of od) { prof.push(new THREE.Vector2(sg.r0 / 1000, (ox + w.Z + sg.z0) / 1000), new THREE.Vector2(sg.r1 / 1000, (ox + w.Z + sg.z1) / 1000)); }
+    prof.push(new THREE.Vector2(0.00001, (ox + w.Z - f.L) / 1000)); prof.sort((a, b) => b.y - a.y);
+    const g = new THREE.LatheGeometry(prof, 64); g.rotateZ(-Math.PI / 2); g.translate(0, cz / 1000, 0); mesh = new THREE.Mesh(g, mat); sc.root.add(mesh);
+  } else {
+    const pos = []; for (const t of f.tris) for (const tr of t.tris) for (const q of tr) { const v = cv(...tipWorld(m, sc.rig, { X: w.X + q[0], Y: w.Y + q[1], Z: w.Z + q[2] }, 0)); pos.push(v.x, v.y, v.z); }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.computeVertexNormals(); mesh = new THREE.Mesh(g, mat); partParent(id).add(mesh);
+  }
+  mesh.renderOrder = 2; mesh.visible = $('showghost').checked; mesh.name = 'design'; sc.ghost = mesh;
+}
+// check the loaded program against the design: never cuts into the part, and leaves no stock behind
+function designCheck(id) {
+  const j = jobOf(id); const c = S.ctl[id]; const m = S.byId[id]; if (!j.design || !c.job?.result) return '';
+  let f; try { f = jobFeatures(j); } catch (e) { return `<p class="warn">Design check skipped: ${esc(e.message)}</p>`; }
+  if (!f) return '<p class="warn">Design check skipped: the design file is not stored in this browser.</p>';
+  if (m.family !== 'mill' && m.family !== 'router') return `<p class="hint">Made from the design ${esc(partBy(j.design.pn)?.design?.file ?? '')} (${esc(f.frame === 'lathe' ? 'turned profile' : 'flat contours')}).</p>`;
+  const w = c.wcsTable[j.wcs] ?? c.wcsTable.G54; const tw = (q, t) => [q.X - w.X, q.Y - w.Y, q.Z - w.Z - (c.tools[t]?.length ?? 0)]; const rad = (t) => (c.tools[t]?.diameter ?? 0) / 2;
+  const chk = checkAgainstPart(c.job.result.moves, f.bands, tw, rad);
+  const lo = j.floor !== undefined ? leftover(c.job.result.moves, f.bands, j.stock, tw, rad, { floor: j.floor }) : null;
+  return `<p class="chk ${chk.ok ? 'ok' : 'bad'}"><b>Checked against the design:</b> ${chk.ok ? `no move enters the finished part (${chk.samples.toLocaleString()} tool positions)` : `${chk.hits.length}${chk.hits.length > 20 ? '+' : ''} tool position(s) cut into the part, first at line ${chk.hits[0].line} (T${chk.hits[0].tool}, ${chk.hits[0].by} mm deep)`}.</p>` +
+    (lo ? `<p class="chk ${lo.ok ? 'ok' : 'warn'}">${lo.ok ? 'No stock left on the part in this setup (walls finished to size, inside corners keep the tool radius).' : `Stock left on ${(100 * lo.bad / lo.cells).toFixed(1)} % of the area (up to ${lo.worst} mm, near X${lo.at?.[0]} Y${lo.at?.[1]}): a feature the tool cannot reach from this side.`}</p>` : '');
+}
+async function openDesignFromUrl(url) {
+  try { const r = await fetch(url); if (!r.ok) throw new Error(`HTTP ${r.status}`); const text = await r.text(); showDesignDlg(true); await loadDesignText(decodeURIComponent(url.split('/').pop().split('?')[0]), text); }
+  catch (e) { showDesignDlg(true); $('dBody').innerHTML = `<p class="bad">The design ${esc(url)} could not be loaded (${esc(e.message)}).</p>`; }
+}
+function wireDesigns() {
+  const open = () => { showDesignDlg(true); if (DD.D) renderDesignDlg(); };
+  $('openDesign').onclick = open; $('partDesign').onclick = open;
+  $('dClose').onclick = () => showDesignDlg(false);
+  $('designDlg').onclick = (e) => { if (e.target === $('designDlg')) showDesignDlg(false); };
+  $('dFile').onchange = async (e) => { const f = e.target.files[0]; if (!f) return; e.target.value = ''; await loadDesignText(f.name, await f.text()); };
+  $('dExample').innerHTML = '<option value="">Example designs</option>' + (S.designIndex?.designs ?? []).map((x) => `<option value="${esc(x.file)}">${esc(x.name)} - ${esc(x.note)}</option>`).join('');
+  $('dExample').onchange = async (e) => { const f = e.target.value; e.target.value = ''; if (!f) return; const x = S.designIndex.designs.find((q) => q.file === f); try { const t = await getText(`./designs/${f}`); await loadDesignText(f, t); if (x) { DD.name = x.name; renderDesignDlg(); } } catch (err) { $('dBody').innerHTML = `<p class="bad">${esc(err.message)}</p>`; } };
+  $('showghost').onchange = () => { const g = S.scenes[S.cur]?.ghost; if (g) g.visible = $('showghost').checked; };
 }
 
 // ---------------------------------------------------------------- wiring
@@ -739,8 +867,10 @@ function wire() {
   $('halExport').onclick = () => download(`nero-${S.cur}-io-plan.csv`, 'signal,direction,purpose,hardware\n' + halPlan(S.byId[S.cur], S.functions.machines?.[S.cur] ?? {}).map((r) => [r.sig, r.dir, r.purpose, r.hw].map((v) => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n'), 'text/csv');
   wireParts();
   // tests
-  $('runtests').onclick = () => {
-    const r = runSuite(S.machines, S.progs, S.index, S.functions);
+  $('runtests').onclick = async () => {
+    $('testres').innerHTML = '<p class="hint">Running (the design checks take a little while)...</p>'; await new Promise((res) => setTimeout(res, 30));
+    const designs = {}; for (const d of S.designIndex?.designs ?? []) { try { designs[d.file] = await getText(`./designs/${d.file}`); } catch { /* missing example: skipped */ } }
+    const r = runSuite(S.machines, S.progs, { ...S.index, designs: S.designIndex?.designs ?? [] }, S.functions, designs);
     $('testres').innerHTML = `<p><b class="${r.failed ? 'bad' : 'ok'}">${r.passed} of ${r.tests.length} passed</b></p><table>${r.tests.map((t) => `<tr><td class="${t.result === 'pass' ? 'ok' : 'bad'}">${t.result.toUpperCase()}</td><td><b>${esc(t.name)}</b><br><span class="hint">${esc(t.detail ?? '')}</span></td></tr>`).join('')}</table>`;
   };
   for (const b of document.querySelectorAll('#ptabs button')) b.onclick = () => {
@@ -793,6 +923,7 @@ async function boot() {
     if (S.vendor && $('gradeNote')) $('gradeNote').textContent = `1:1 grade: manufacturer exterior geometry for ${Object.keys(S.vendor).filter((k) => S.byId[k]).length} machine(s); internals CONCEPT until surveyed.`;
     TL.stage('data', 0.4, 'example programs');
     S.index = await getJSON('./programs/index.json');
+    try { S.designIndex = await getJSON('./designs/index.json'); } catch { S.designIndex = { designs: [] }; }
     let n = 0; for (const p of S.index.programs) { S.progs[p.file] = await getText(`./programs/${p.file}`); TL.stage('data', 0.4 + 0.6 * (++n / S.index.programs.length), p.file); }
     for (const m of S.machines) {
       const fn = JSON.parse(JSON.stringify(S.functions.machines?.[m.id] ?? {})); fn.calibration = store.get(m.id, 'calib', fn.calibration ?? {});
@@ -802,7 +933,7 @@ async function boot() {
     try { S.parts = JSON.parse(localStorage.getItem('nml.shop.parts') ?? 'null'); } catch { S.parts = null; }
     if (!Array.isArray(S.parts)) { S.parts = demoParts(S.byId); saveParts(); }
     S.active = {}; for (const m of S.machines) trackRuns(m.id);
-    buildTabs(); wire(); resize();
+    buildTabs(); wire(); wireDesigns(); resize();
     const q = new URLSearchParams(location.search);
     const first = S.byId[q.get('m')] ? q.get('m') : (S.byId['tm-1100mx'] ? 'tm-1100mx' : S.machines[0].id);
     await selectMachine(first);
@@ -810,6 +941,7 @@ async function boot() {
     if (q.get('speed')) { const k = [1, 2, 5, 10, 25, 50, 100].indexOf(+q.get('speed')); if (k >= 0) { $('ss').value = k; $('ss').oninput({ target: $('ss') }); } }
     if (q.get('view') === 'shop') showShop();
     if (q.get('view') === 'parts') showParts();
+    if (q.get('design')) openDesignFromUrl(q.get('design'));
     requestAnimationFrame(loop);
   } catch (e) { TL.onRetry = () => location.reload(); TL.fail(e.message, e.file, e.status); console.error(e); }
 }

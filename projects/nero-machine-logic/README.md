@@ -35,7 +35,8 @@ URL options:
 | Motion planner (look-ahead, G64 P blending) | `sim/js/core/planner.js` |
 | Controller: modes, homing, jog, MDI, overrides, safety chain, spindle faults, belt ranges, dust collection, ATC, run from line, calibration | `sim/js/core/controller.js` |
 | Stock model for verification and live material removal | `sim/js/core/stock.js` |
-| CAM operations: 18 operations across mill, router, lathe and plasma, plus the post processor, feeds and speeds, and DXF import | `sim/js/cam/` |
+| CAM operations: 20 operations across mill, router, lathe and plasma (two are made from designs), plus the post processor, feeds and speeds, and DXF import | `sim/js/cam/` |
+| Design to machines: STEP reader, features, plan (machine, setups, tools, operations), checks against the part; DXF and SVG flat files | `sim/js/design/` |
 | Part journey: design, route across the machines, run records | `sim/js/shop/journey.js` |
 | LinuxCNC config draft and I/O plan per machine | `sim/js/link/linuxcnc.js` |
 | Machine data: specs, plus functions, safety chain and calibration | `sim/data/machines.json`, `sim/data/machine-functions.json` |

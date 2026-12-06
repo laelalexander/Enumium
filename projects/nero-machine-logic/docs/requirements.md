@@ -107,11 +107,13 @@ them. Tests are listed by their name in `sim/js/tests.js`, and every one of them
 ## Design to its journey across the machines
 
 **Part journey**
-- Built: the Parts view holds each part with its design (a drawing, or an imported DXF) and its route.
+- Built: **open the design file, not only G-code.** Open design reads a 3D part (STEP from our design tools) or a flat file (DXF, SVG), finds its features (holes, counterbores, depth levels, walls, turned diameters, chamfers), suggests the machines that can make it, and builds the route: one step per setup with its stock, work zero, tools and operations.
+- Built: every program made from a design is checked against the design: no tool position enters the finished part, and no stock is left in that setup. Swept over all 190 part files of the spice line and robot arm designs: every part that fits a shop machine is made without cutting into it.
+- Built: the Parts view holds each part with its design and its route.
 - The route lists the steps, one CAM job per machine. Each step opens on its machine, generates its program and loads it.
 - Each run is recorded with the program's SHA-256, the cycle time, any alarms and the result.
 - Travelers export as JSON in the shop data model (`nero-shop/job`).
-- Test: Part journey.
+- Tests: Part journey; Design (each example design); Flat drawing (SVG); Flat drawing (DXF); Clearing geometry.
 
 ## LinuxCNC base
 

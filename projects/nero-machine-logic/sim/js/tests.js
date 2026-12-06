@@ -10,6 +10,10 @@ import { OPS, buildProgram, defaults } from './cam/ops.js';
 import { millFeeds, latheFeeds, maxRpm, minRpm } from './cam/feeds.js';
 import { parseDxf } from './cam/dxf.js';
 import { demoJob, setupWcs } from './cam/demo.js';
+import { openDesign } from './design/import.js';
+import { designToJobs, suggestMachines, analyseFor } from './design/plan.js';
+import { checkAgainstPart, leftover } from './design/verify.js';
+import { makeRegion, safeIntervals } from './cam/area.js';
 import { demoParts, currentStep, stepReady, startRun, endRun, partStatus, jobRecords, sha256 } from './shop/journey.js';
 
 const clone = (o) => JSON.parse(JSON.stringify(o));
@@ -32,7 +36,7 @@ export const TEST_DXF = [
   '0', 'ENDSEC', '0', 'EOF', '',
 ].join('\n');
 
-export function runSuite(machines, progs = {}, index = null, functions = {}) {
+export function runSuite(machines, progs = {}, index = null, functions = {}, designs = {}) {
   const FN = (id) => clone(functions.machines?.[id] ?? {});
   const ctlFor = (m, fn = FN(m.id)) => { const c = new MachineController(m, { functions: fn }); c.homeAll(); for (let k = 0; k < 2000 && c.mode === 'HOMING'; k++) c.step(0.05); return c; };
   const runToEnd = (c, dt = 0.25, max = 1e5) => { let stops = 0; for (let k = 0; k < max && c.mode !== 'IDLE'; k++) { if (c.mode === 'HOLD' && c.prompt) { stops++; c.cycleStart(); } if (c.mode === 'ALARM' || c.mode === 'ESTOP') break; c.step(dt); } return stops; };
@@ -208,7 +212,7 @@ M2`, lathe));
     expect(closed >= 4, `${closed} closed chains (expected outline, 2 holes, slot)`); return `${dx.chains.length} chains`;
   });
   for (const m of machines) {
-    const tools = defaultTools(m); const ids = Object.entries(OPS).filter(([, o]) => o.fam.includes(m.family)).map(([id]) => id);
+    const tools = defaultTools(m); const ids = Object.entries(OPS).filter(([, o]) => o.fam.includes(m.family) && !o.design).map(([id]) => id); // design operations are tested from design files below
     T(`CAM: every operation on the ${m.model} generates a program that runs clean`, () => {
       const bad = [];
       for (const id of ids) {
@@ -346,6 +350,56 @@ M2`, lathe));
     }
     const recs = jobRecords(parts); expect(recs.every((r) => /^[0-9a-f]{64}$/.test(r.program.sha256) && r.status === 'DONE' && r.machine_id), 'bad run records');
     return `${parts.length} parts, ${recs.length} runs across ${new Set(recs.map((r) => r.machine_id)).size} machines`;
+  });
+
+
+  // ------------------------------------------------------------ from a design file to programs
+  T('Clearing geometry: safe intervals keep the tool radius away from the part', () => {
+    const sq = makeRegion([{ els: [{ type: 'line', a: [-10, -10], b: [10, -10] }, { type: 'line', a: [10, -10], b: [10, 10] }, { type: 'line', a: [10, 10], b: [-10, 10] }, { type: 'line', a: [-10, 10], b: [-10, -10] }] }]);
+    const iv = safeIntervals(sq, 0, 3, -50, 50); expect(iv.length === 2 && near(iv[0][1], -13) && near(iv[1][0], 13), JSON.stringify(iv));
+    const iv2 = safeIntervals(sq, 12, 3, -50, 50); expect(iv2.length === 2 && near(iv2[0][1], -10 - Math.sqrt(9 - 4)), JSON.stringify(iv2));
+    return 'square 20 mm, tool radius 3';
+  });
+  const designRun = (D, m, material, expectFn) => {
+    const d = m.family === 'lathe' ? D.analyse() : analyseFor((o) => D.analyse(o), m, material);
+    const r = designToJobs(d, m, defaultTools(m), { material, name: D.name }); const out = [];
+    for (const j of r.jobs) {
+      const tools = { ...defaultTools(m), ...j.tools }; const b = buildProgram(j, m, tools); const wcs = {}; const w = setupWcs(m, wcs, j);
+      const res = interpret(b.text, m, { tools: clone(tools), wcs }); expect(!res.errors.length, `${j.title}: ${res.errors[0]?.msg}`);
+      if (m.family === 'mill' || m.family === 'router') {
+        const f = j.frame === 'B' ? d.analyseB() : d; const tw = (q, t) => [q.X - w.X, q.Y - w.Y, q.Z - w.Z - (tools[t]?.length ?? 0)]; const rad = (t) => (tools[t]?.diameter ?? 0) / 2;
+        const chk = checkAgainstPart(res.moves, f.bands, tw, rad); expect(chk.ok, `${j.title}: cuts into the part at line ${chk.hits[0]?.line} by ${chk.hits[0]?.by} mm`);
+        if (j.floor !== undefined) { const lo = leftover(res.moves, f.bands, j.stock, tw, rad, { floor: j.floor }); expect(lo.ok, `${j.title}: stock left on ${lo.bad} cells, up to ${lo.worst} mm`); }
+      }
+      out.push(`${j.setup}: ${j.ops.length} ops, ${b.text.split('\n').length} lines`);
+    }
+    expectFn?.(d, r); return out.join('; ');
+  };
+  for (const ex of index?.designs ?? []) {
+    if (!designs[ex.file]) continue;
+    T(`Design ${ex.file}: read, machine picked, setups made and checked against the part`, () => {
+      const D = openDesign(ex.file, designs[ex.file], { thickness: 10 }); const mat = 'Aluminium 6061-T6';
+      const d0 = D.analyse(); const sug = suggestMachines(d0, machines, mat); const pick = sug.find((x) => x.ok); expect(pick, `no machine fits: ${sug[0]?.why}`);
+      const exp = ex.expect ?? {};
+      return `${d0.cls.kind} on the ${by[pick.id].model}: ` + designRun(D, by[pick.id], mat, (d, r) => {
+        if (exp.kind) expect(d0.cls.kind === exp.kind, `kind ${d0.cls.kind}, expected ${exp.kind}`);
+        if (exp.setups) expect(r.jobs.length === exp.setups, `${r.jobs.length} setups, expected ${exp.setups}`);
+        if (exp.holes !== undefined) expect(d.holes.length === exp.holes, `${d.holes.length} holes, expected ${exp.holes}`);
+        if (exp.dia) expect(near(d.maxD, exp.dia, 0.01) && near(d.L, exp.length, 0.01), `Ø${d.maxD} x ${d.L}`);
+      });
+    });
+  }
+  const SVG = '<svg xmlns="http://www.w3.org/2000/svg" width="120mm" height="80mm" viewBox="0 0 120 80"><path d="M10 10 H110 V70 H10 Z"/><circle cx="25" cy="25" r="4"/><circle cx="95" cy="55" r="4"/><path d="M50 30 h20 a5 5 0 0 1 5 5 v10 a5 5 0 0 1 -5 5 h-20 a5 5 0 0 1 -5 -5 v-10 a5 5 0 0 1 5 -5 z"/></svg>';
+  T('Flat drawing (SVG): plasma, router and mill programs from one drawing', () => {
+    const D = openDesign('bracket.svg', SVG, { thickness: 6 }); const d = D.analyse();
+    expect(near(d.size[0], 100) && near(d.size[1], 60) && d.holes.length === 2 && d.bands[0].loops.length === 4, `size ${d.size}, ${d.holes.length} holes, ${d.bands[0].loops.length} loops`);
+    const out = [];
+    for (const id of ['tm-1300pl', 'tm-24r', 'tm-1100mx']) { if (by[id]) out.push(`${by[id].model} ${designRun(D, by[id], id === 'tm-1300pl' ? 'Mild steel 1018/A36' : 'Aluminium 6061-T6')}`); }
+    return out.join(' | ');
+  });
+  T('Flat drawing (DXF) opens as a sheet part and cuts on the router', () => {
+    const D = openDesign('plate.dxf', TEST_DXF, { thickness: 8 }); const d = D.analyse(); expect(d.cls.kind === 'sheet' && d.H === 8 && d.holes.length === 2, `${d.cls.kind} ${d.H} ${d.holes.length}`);
+    return by['tm-24r'] ? designRun(D, by['tm-24r'], 'Aluminium 6061-T6') : 'no router';
   });
 
   // ------------------------------------------------------------ demonstration programs

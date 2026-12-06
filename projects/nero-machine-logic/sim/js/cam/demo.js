@@ -29,6 +29,6 @@ export function setupWcs(m, wcsTable, j) {
   const w = wcsTable[j.wcs] ?? (wcsTable[j.wcs] = { X: 0, Y: 0, Z: 0, A: 0 });
   if (m.family === 'mill' || m.family === 'router') { w.X = base.X; w.Y = base.Y; w.Z = base.Z + (j.parallels ?? 0) - j.stock.min[2]; }
   else if (m.family === 'plasma') { w.X = 25 - j.stock.min[0]; w.Y = 25 - j.stock.min[1]; w.Z = -j.stock.min[2]; }
-  else if (m.family === 'lathe') { w.X = 0; w.Z = base.Z; }
+  else if (m.family === 'lathe') { w.X = 0; w.Z = base.Z; const z = m.axes.find((a) => a.name === 'Z'); if (j.zReach !== undefined && z) w.Z = Math.max(base.Z, z.min_mm - j.zReach + 2); }
   return w;
 }

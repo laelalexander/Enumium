@@ -12,6 +12,7 @@ import { offsetChain, tanStart, tanEnd, V2, sweep, dist, reverseChain, chainArea
 import { textStrokes } from '../core/font.js';
 import { parseDxf, circleChain, pointInChain, orient } from './dxf.js';
 import { millFeeds, latheFeeds, plasmaCut, MATERIALS } from './feeds.js';
+import { makeRegion, safeIntervals, pathClear, chainPoints } from './area.js';
 
 export class CamError extends Error {}
 const need = (cond, msg) => { if (!cond) throw new CamError(msg); };
@@ -101,7 +102,7 @@ function cutProfile(els, p, ctx, E, t, ff, { side = p.side, tabsOK = true } = {}
   const passes = depths(p.z_top, p.z_bottom, p.doc);
   const off = (extra) => (side === 'on' ? chain : offsetChain(chain, sgn * (R + extra), true));
   const roughPath = off(finish); const finPath = off(0);
-  const lr = Math.max(R * 0.75, 1); const leadSide = side === 'on' ? 1 : sgn;
+  const lr = p.lead_r > 0 ? p.lead_r : Math.max(R * 0.75, 1); const leadSide = side === 'on' ? 1 : sgn;
   const machineComp = p.comp === 'machine' && side !== 'on';
   const tabH = p.tab_h ?? 0, nTabs = tabsOK ? Math.round(p.tabs ?? 0) : 0, tabW = (p.tab_w ?? 6) + t.diameter;
   const tabTop = p.z_bottom + tabH;
@@ -381,8 +382,8 @@ function opPlasmaShape(p, ctx, E) {
   return r;
 }
 function opPlasmaDxf(p, ctx, E) {
-  need(p.dxf, 'load a DXF file first'); E.toolChange(1); E.rapid({ Z: p.z_clear });
-  const d = parseDxf(p.dxf); const shift = (els) => els.map((e) => ({ ...e, a: [e.a[0] + p.dx0, e.a[1] + p.dy0], b: [e.b[0] + p.dx0, e.b[1] + p.dy0], ...(e.c ? { c: [e.c[0] + p.dx0, e.c[1] + p.dy0] } : {}) }));
+  need(p.dxf || p.chains, 'load a DXF file first'); E.toolChange(1); E.rapid({ Z: p.z_clear });
+  const d = p.chains ? { chains: p.chains.map((c) => ({ ...c, closed: true, area: chainArea(c.els) })) } : parseDxf(p.dxf); const shift = (els) => els.map((e) => ({ ...e, a: [e.a[0] + p.dx0, e.a[1] + p.dy0], b: [e.b[0] + p.dx0, e.b[1] + p.dy0], ...(e.c ? { c: [e.c[0] + p.dx0, e.c[1] + p.dy0] } : {}) }));
   const closed = d.chains.filter((c) => c.closed).map((c) => ({ ...c, els: shift(c.els) }));
   const isHole = (c) => closed.some((o) => o !== c && Math.abs(o.area) > Math.abs(c.area) && pointInChain(c.els[0].a, o.els));
   const holes = closed.filter(isHole), outers = closed.filter((c) => !isHole(c)); let r = {};
@@ -390,6 +391,93 @@ function opPlasmaDxf(p, ctx, E) {
   for (const c of outers) r = plasmaContours(c.els, p, ctx, E, 'outside');
   if (d.chains.some((c) => !c.closed)) ctx.warn('open DXF paths are not cut on the plasma (close them in the drawing)');
   return { ...r, contours: closed.length };
+}
+
+
+// ---------------------------------------------------------------- from a design (js/design/plan.js fills the data)
+// Part 2.5D: for each depth band, raster-clear everything the tool can reach without coming closer than
+// tool radius + finish stock to the part's section, then rough and finish the walls of every loop the tool fits.
+// p.stock = [x0, y0, x1, y1]; p.bands = [{z_top, z_bottom, loops:[{els, hole}]}]; p.skip = holes left to drilling.
+function rampAlong(E, y, xa, xb, zFrom, zTo, feed, angleDeg = 3) {
+  const L = Math.min(Math.abs(xb - xa), 40); if (L < 3) { E.feed({ Z: zTo }, feed * 0.5); return; } // too short to ramp: plunge (centre-cutting end mill)
+  const dz = L * Math.tan(angleDeg * Math.PI / 180);
+  let z = zFrom, at = xa, dir = Math.sign(xb - xa) || 1;
+  while (z > zTo + 1e-9) { z = Math.max(zTo, z - dz); const to = at === xa ? xa + dir * L : xa; E.feed({ X: to, Y: y, Z: z }, feed); at = to; }
+  if (at !== xa) E.feed({ X: xa, Y: y }, feed);
+}
+// a wall pass around one loop that keeps clear of the material (rough at D, finish at R), with a lead-in/out arc
+// that fits: returns the lead radius, or 0 when the tool cannot go round this loop
+function safeWall(Rg, els, side, R, D) {
+  try {
+    const ch = orient(els, side === 'outside' ? 'cw' : 'ccw'); const rough = offsetChain(ch, D, true), fpath = offsetChain(ch, R, true);
+    const sound = (path) => path.every((e) => e.type !== 'arc' || (Math.abs(dist(e.a, e.c) - e.r) < 1e-3 && Math.abs(dist(e.b, e.c) - e.r) < 1e-3)); // offset of tiny elements can give a broken arc
+    if (!sound(rough) || !sound(fpath)) return 0;
+    if (!pathClear(Rg, chainPoints(rough, 0.005), D - 0.04) || !pathClear(Rg, chainPoints(fpath, 0.005), R - 0.04)) return 0;
+    for (const lr of [Math.max(R * 0.75, 1), R * 0.4, R * 0.15]) { const a = leadArc(rough, 1, lr), b = leadArc(fpath, 1, lr); if (pathClear(Rg, chainPoints([a.inArc, a.outArc], 0.005), D - 0.04) && pathClear(Rg, chainPoints([b.inArc, b.outArc], 0.005), R - 0.04)) return lr; }
+  } catch { /* offset collapses: tool too large */ }
+  return 0;
+}
+function opPart25d(p, ctx, E) {
+  const t = toolOf(ctx, p.tool); const R = t.diameter / 2; const fin = Math.max(0, p.finish ?? 0.2);
+  const s = Math.max(0.1, Math.min(0.8, (p.stepover ?? 45) / 100)) * t.diameter; const ff = autoFeeds(p, ctx, t, s, p.doc);
+  need(Array.isArray(p.bands) && p.bands.length, 'no depth bands (open a design first)'); need(Array.isArray(p.stock) && p.stock.length === 4, 'no stock outline');
+  E.toolChange(p.tool, t.description, ff.rpm); E.rapid({ Z: p.z_clear });
+  const [sx0, sy0, sx1, sy1] = p.stock; const zr = p.z_retract ?? 2;
+  const nY = Math.max(1, Math.ceil((sy1 - sy0) / s - 1e-9)); const ys = []; for (let k = 0; k <= nY; k++) ys.push(sy0 + (sy1 - sy0) * k / nY);
+  const xa = sx0 - 0.25 * R, xb = sx1 + 0.25 * R; const D = R + fin;
+  let skipped = 0, segsCut = 0, walls = 0;
+  const skipLoop = (l) => { // a drilled hole: one full circle matching a hole in p.skip
+    if (!l.hole || !(p.skip ?? []).length) return false; const arcs = l.els.filter((e) => e.type === 'arc'); if (arcs.length !== l.els.length) return false;
+    const c = arcs[0].c, r = arcs[0].r; return (p.skip ?? []).some((h) => Math.hypot(h.x - c[0], h.y - c[1]) < 0.01 && Math.abs(h.d / 2 - r) < 0.01);
+  };
+  const above = []; // the tool comes from above: material in any band above also has to be kept clear
+  for (const band of p.bands) {
+    const loops = band.loops ?? []; above.push(makeRegion(loops)); const Rg = above.slice();
+    // raster segments (the same Y lines at every depth, so each pass only sits on ground the pass above cleared)
+    const segs = []; ys.forEach((y, i) => { for (const q of safeIntervals(Rg, y, D, xa, xb)) segs.push({ y, i, a: q[0], b: q[1] }); });
+    const passes = depths(band.z_top, band.z_bottom, p.doc); let zPrev = band.z_top;
+    for (const z of passes) {
+      const left = segs.slice(); let cur = null;
+      while (left.length) {
+        // nearest end of any segment; feed straight to it when the link stays clear of the part, else lift
+        let bi = 0, bRev = false, bd = Infinity;
+        left.forEach((g, k) => { for (const rev of [false, true]) { const st = [rev ? g.b : g.a, g.y]; const d = cur ? Math.hypot(st[0] - cur[0], st[1] - cur[1]) : Math.abs(st[0] - xa) + Math.abs(st[1] - sy0); if (d < bd) { bd = d; bi = k; bRev = rev; } } });
+        const g = left.splice(bi, 1)[0]; const x0 = bRev ? g.b : g.a, x1 = bRev ? g.a : g.b;
+        const linkOK = cur && bd <= 2 * s + 1e-6 && pathClear(Rg, [cur, [x0, g.y]], D);
+        if (linkOK) E.feed({ X: x0, Y: g.y }, ff.feed);
+        else { E.rapid({ Z: Math.max(zr, zPrev + 1) }); E.rapid({ X: x0, Y: g.y }); E.rapid({ Z: zPrev + 0.5 }); rampAlong(E, g.y, x0, x1, zPrev + 0.5, z, ff.plunge); }
+        E.feed({ X: x1 }, ff.feed); cur = [x1, g.y]; segsCut++;
+      }
+      E.rapid({ Z: Math.max(zr, z + 1) }); zPrev = z;
+    }
+    // walls: rough at R + finish per depth, then the finish pass, on loops whose tool path keeps clear
+    for (const l of loops) {
+      if (skipLoop(l)) continue;
+      const side = l.hole ? 'inside' : 'outside'; const dir = side === 'outside' ? 'cw' : 'ccw';
+      const lead = safeWall(Rg, l.els, side, R, D); const ok = lead > 0;
+      if (!ok) { skipped++; continue; }
+      cutProfile(l.els, { ...p, side, lead_r: lead, z_top: band.z_top, z_bottom: band.z_bottom, finish: fin, z_clear: Math.max(zr, band.z_top + 1), tabs: 0 }, ctx, E, t, ff, { tabsOK: false });
+      walls++;
+    }
+    E.rapid({ Z: zr });
+  }
+  E.rapid({ Z: p.z_clear });
+  if (skipped) ctx.warn(`${skipped} wall(s) could not be finished with the ${t.diameter} mm tool (too narrow, or under an overhang): finish them with a smaller end mill or from the other side`);
+  return { ...ff, segments: segsCut, walls };
+}
+// Design profile (router/mill sheet parts): holes first, then the outside with holding tabs.
+function opDesignProfile(p, ctx, E) {
+  need(Array.isArray(p.chains) && p.chains.length, 'no contours (open a design first)');
+  const t = toolOf(ctx, p.tool); const ff = autoFeeds(p, ctx, t, t.diameter * 0.5, p.doc);
+  E.toolChange(p.tool, t.description, ff.rpm); E.rapid({ Z: p.z_clear }); let n = 0; const Rg = makeRegion(p.chains);
+  const order = [...p.chains.filter((c) => c.hole), ...p.chains.filter((c) => !c.hole)];
+  for (const c of order) {
+    if ((p.skip ?? []).some((h) => c.hole && c.els.every((e) => e.type === 'arc' && Math.hypot(e.c[0] - h.x, e.c[1] - h.y) < 0.01 && Math.abs(e.r - h.d / 2) < 0.01))) continue;
+    const side = c.hole ? 'inside' : 'outside'; const lead = safeWall(Rg, c.els, side, t.diameter / 2, t.diameter / 2 + Math.max(0, p.finish ?? 0));
+    if (!lead) { ctx.warn(`a ${side === 'inside' ? 'hole' : 'contour'} is too small for the ${t.diameter} mm tool and was left (drill it or use a smaller tool)`); continue; }
+    try { cutProfile(c.els, { ...p, side, lead_r: lead }, ctx, E, t, ff, { tabsOK: !c.hole }); n++; } catch (e) { ctx.warn(`contour skipped: ${e.message}`); }
+  }
+  return { ...ff, contours: n };
 }
 
 // ---------------------------------------------------------------- registry (fields drive the console forms)
@@ -407,6 +495,8 @@ export const OPS = {
   engrave: { name: 'Engrave', fam: ['mill', 'router'], gen: opEngrave, fields: [{ k: 'tool', label: 'Tool', type: 'tool', def: 5 }, { k: 'rpm', label: 'Spindle rpm (0 = auto)', def: 0 }, { k: 'feed', label: 'Feed mm/min (0 = auto)', def: 0 }, { k: 'z_clear', label: 'Clearance Z', def: 10 }, { k: 'mode', label: 'Text', type: 'sel', opts: ['text', 'serial'], def: 'text' }, { k: 'text', label: 'Text (# = serial number)', type: 'text', def: 'NOITAVONNE' }, { k: 'x', label: 'Start X (left)', def: -40 }, { k: 'y', label: 'Start Y (baseline)', def: -3 }, { k: 'height', label: 'Letter height', def: 6 }, { k: 'spacing', label: 'Spacing factor', def: 1 }, { k: 'angle', label: 'Angle deg', def: 0 }, { k: 'depth', label: 'Depth', def: 0.2 }, { k: 'retract', label: 'Retract Z', def: 1 }, { k: 'digits', label: 'Serial digits', def: 4 }] },
   slot: { name: 'Slot', fam: ['mill', 'router'], gen: opSlot, fields: [...common, { k: 'x0', label: 'Start X', def: -20 }, { k: 'y0', label: 'Start Y', def: 0 }, { k: 'x1', label: 'End X', def: 20 }, { k: 'y1', label: 'End Y', def: 0 }, { k: 'z_top', label: 'Z top', def: 0 }, { k: 'z_bottom', label: 'Z bottom', def: -4 }, { k: 'doc', label: 'Depth per pass', def: 1 }] },
   dxfprofile: { name: 'DXF profile', fam: ['mill', 'router'], gen: opDxfProfile, fields: [...common, { k: 'dxf', label: 'DXF file', type: 'file' }, { k: 'dx0', label: 'Shift X', def: 0 }, { k: 'dy0', label: 'Shift Y', def: 0 }, { k: 'side', label: 'Cut', type: 'sel', opts: ['auto', 'outside', 'inside', 'on'], def: 'auto' }, { k: 'z_top', label: 'Z top', def: 0 }, { k: 'z_bottom', label: 'Z bottom', def: -6 }, { k: 'doc', label: 'Depth per pass', def: 2 }, { k: 'finish', label: 'Finish stock', def: 0.2 }, { k: 'direction', label: 'Direction', type: 'sel', opts: ['climb', 'conventional'], def: 'climb' }, { k: 'comp', label: 'Tool offset', type: 'sel', opts: ['cam', 'machine'], def: 'cam' }, { k: 'tabs', label: 'Tabs on outer contours', def: 0 }, { k: 'tab_w', label: 'Tab width', def: 6 }, { k: 'tab_h', label: 'Tab height', def: 1.5 }] },
+  part25d: { name: 'Part from design (clear + walls)', fam: ['mill', 'router'], gen: opPart25d, design: true, fields: [...common, { k: 'doc', label: 'Depth per pass', def: 2 }, { k: 'stepover', label: 'Stepover % of tool', def: 45 }, { k: 'finish', label: 'Finish stock (wall)', def: 0.2 }, { k: 'z_retract', label: 'Retract Z between cuts', def: 2 }] },
+  designprofile: { name: 'Cut out from design', fam: ['mill', 'router'], gen: opDesignProfile, design: true, fields: [...common, { k: 'z_top', label: 'Z top', def: 0 }, { k: 'z_bottom', label: 'Z bottom', def: -6 }, { k: 'doc', label: 'Depth per pass', def: 2 }, { k: 'finish', label: 'Finish stock', def: 0.2 }, { k: 'direction', label: 'Direction', type: 'sel', opts: ['climb', 'conventional'], def: 'climb' }, { k: 'comp', label: 'Tool offset', type: 'sel', opts: ['cam', 'machine'], def: 'cam' }, { k: 'tabs', label: 'Tabs on the outside', def: 4 }, { k: 'tab_w', label: 'Tab width', def: 6 }, { k: 'tab_h', label: 'Tab height', def: 1.5 }] },
   lface: { name: 'Face', fam: ['lathe'], gen: opLFace, fields: [...latheCommon, { k: 'stock_dia', label: 'Stock diameter', def: 40 }, { k: 'z_start', label: 'Z start (stock face)', def: 1 }, { k: 'z_end', label: 'Z end', def: 0 }, { k: 'doc', label: 'Depth per pass', def: 0.5 }, { k: 'over_center', label: 'Past centre (dia)', def: 0.4 }] },
   turn: { name: 'Turn OD', fam: ['lathe'], gen: opTurn, fields: [...latheCommon, { k: 'stock_dia', label: 'Stock diameter', def: 40 }, { k: 'final_dia', label: 'Final diameter', def: 30 }, { k: 'z_start', label: 'Z start', def: 0 }, { k: 'z_end', label: 'Z end (toward chuck)', def: -40 }, { k: 'doc', label: 'Depth per pass (radial)', def: 1 }, { k: 'finish', label: 'Finish stock (radial)', def: 0.2 }, { k: 'feed_finish', label: 'Finish feed mm/rev (0 = auto)', def: 0 }] },
   bore: { name: 'Bore ID', fam: ['lathe'], gen: opBore, fields: [...latheCommon.map((f) => (f.k === 'tool' ? { ...f, def: 4 } : f)), { k: 'stock_dia', label: 'Start bore diameter', def: 12 }, { k: 'final_dia', label: 'Final bore diameter', def: 20 }, { k: 'z_start', label: 'Z start', def: 0 }, { k: 'z_end', label: 'Z end', def: -20 }, { k: 'doc', label: 'Depth per pass (radial)', def: 0.75 }, { k: 'finish', label: 'Finish stock (radial)', def: 0.15 }, { k: 'feed_finish', label: 'Finish feed mm/rev (0 = auto)', def: 0 }] },
@@ -419,7 +509,7 @@ export const OPS = {
   pdxf: { name: 'Cut DXF', fam: ['plasma'], gen: opPlasmaDxf, fields: [{ k: 'z_clear', label: 'Travel height Z', def: 15 }, { k: 'dxf', label: 'DXF file', type: 'file' }, { k: 'dx0', label: 'Shift X', def: 20 }, { k: 'dy0', label: 'Shift Y', def: 20 }, { k: 'thickness', label: 'Plate thickness', def: 6 }, { k: 'feed', label: 'Cut feed mm/min (0 = chart)', def: 0 }, { k: 'kerf', label: 'Kerf (0 = chart)', def: 0 }, { k: 'pierce_h', label: 'Pierce height (0 = chart)', def: 0 }, { k: 'cut_h', label: 'Cut height (0 = chart)', def: 0 }, { k: 'lead', label: 'Lead-in radius', def: 4 }] },
 };
 export const MATERIAL_NAMES = Object.keys(MATERIALS);
-export function opsFor(machine) { return Object.entries(OPS).filter(([, o]) => o.fam.includes(machine.family)).map(([id, o]) => ({ id, ...o })); }
+export function opsFor(machine) { return Object.entries(OPS).filter(([, o]) => o.fam.includes(machine.family) && !o.design).map(([id, o]) => ({ id, ...o })); }
 export function defaults(id) { const o = {}; for (const f of OPS[id].fields) if (f.def !== undefined) o[f.k] = f.def; return o; }
 
 // Build one program from a job: {title, material, wcs, ops:[{id, params, label}]}

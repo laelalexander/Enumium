@@ -3,6 +3,8 @@
 ```
   design (NERO Design Studios drawing / DXF)
         |
+  Open design: STEP / DXF / SVG -> features -> plan            js/design/step.js, features.js, import.js, plan.js
+  checked against the part (never cuts in, nothing left)       js/design/verify.js, js/cam/area.js
   Parts view: part + route (one step per machine)            js/shop/journey.js
         |
   CAM job per step: operations -> post                       js/cam/ops.js, post.js, feeds.js, dxf.js

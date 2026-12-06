@@ -12,6 +12,7 @@
 <script src="./boot.js"></script>
 <header>
   <div class="brand">NERO <b>Machine Logic</b><span>control + CAM</span></div>
+  <button id="openDesign" class="go" title="Open a design file from our design tools (STEP, DXF or SVG): it picks the machine, builds the setups and the programs, and checks them against the part">Open design</button>
   <nav id="tabs"></nav>
   <div class="link"><span id="linkmode" class="pill sim" title="Simulation: the controller drives the digital twin">SIM</span><button id="hwbtn" title="The real-machine link (LinuxCNC real-time core) is set up per machine; see docs/hardware-link.md">Machine link</button></div>
   <button id="estop" class="estop" title="E-stop (Esc)">E-STOP</button>
@@ -26,7 +27,7 @@
     </div>
     <div id="prompt" hidden><div id="promptMsg"></div><button id="promptGo" class="go">Cycle start</button></div>
     <div id="viewbtns"><button data-v="iso">Iso</button><button data-v="front">Front</button><button data-v="top">Top</button><button data-v="work">Part</button>
-      <label><input type="checkbox" id="showpath" checked> Toolpath</label><label><input type="checkbox" id="showstock" checked> Stock</label><label><input type="checkbox" id="showshell" checked> Machine</label></div>
+      <label><input type="checkbox" id="showpath" checked> Toolpath</label><label><input type="checkbox" id="showstock" checked> Stock</label><label><input type="checkbox" id="showshell" checked> Machine</label><label><input type="checkbox" id="showghost" checked> Part</label></div>
     <div id="timeline"><div id="tlbar"></div><div id="tlops"></div></div>
   </section>
   <aside id="panel">
@@ -117,13 +118,18 @@
 </main>
 <section id="parts" hidden>
   <h2>Parts <small>each part's design, its route across the machines and every run, from drawing to finished part</small></h2>
-  <div class="partsbar"><button id="partNew">New part</button><label class="btn">Import design (DXF)<input id="partDxf" type="file" accept=".dxf" hidden></label><button id="partsExport">Export travelers (JSON)</button><button id="partsReset" title="Replace the list with the example parts">Example parts</button></div>
+  <div class="partsbar"><button id="partNew">New part</button><button id="partDesign" class="go">Open design (STEP, DXF, SVG)</button><button id="partsExport">Export travelers (JSON)</button><button id="partsReset" title="Replace the list with the example parts">Example parts</button></div>
   <div class="partsgrid"><div id="partList"></div><div id="partDetail"></div></div>
 </section>
 <section id="shop" hidden>
   <h2>Shop floor <small>every machine's live state (the master software's data model)</small></h2>
   <div id="cards"></div>
 </section>
+<div id="designDlg" class="dlg" hidden><div class="dlgbox">
+  <h3>Open a design <span class="hint">from our design tools: 3D parts (STEP) or flat cut files (DXF, SVG)</span><button id="dClose" title="Close">&times;</button></h3>
+  <div class="row"><label class="btn go">Choose a design file<input id="dFile" type="file" accept=".step,.stp,.dxf,.svg" hidden></label><select id="dExample"><option value="">Example designs</option></select><span id="dMsg" class="hint"></span></div>
+  <div id="dBody"></div>
+</div></div>
 <footer>Noitavonne Manufacturing &middot; NERO Design Studios &middot; Nero Machine Logic in-house machine control and CAM &middot; <span id="gradeNote">Twin models are CONCEPT grade from published specifications until shop measurements are taken.</span></footer>
 <script type="module" src="./app.js"></script>
 </body>

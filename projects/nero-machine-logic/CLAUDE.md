@@ -6,3 +6,4 @@
 - The simulator must load from static files with relative URLs (it is served from the Anatomy hub). The loading screen is in `sim/boot.js`.
 - `sim/models-vendor/` (manufacturer CAD) never goes to GitHub. Uploading it to the hub is fine.
 - Machine values marked *assumed* or TO CONFIRM come from the copied controller configs or the shop survey. Do not invent them.
+- Open design (`sim/js/design/`): a design file becomes jobs that are checked against the part. After a change to `js/design/`, `js/cam/area.js` or the design operations, run the sweep over the repo's design parts from the repo root: `git ls-files '*.step' | grep -v -i asm | node projects/nero-machine-logic/sim/tools/design-sweep.mjs`. No line may say GOUGE (a cut into the part).
