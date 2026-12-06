@@ -113,25 +113,16 @@ export function buildStation(T, { m, rig, fn, cv, root, consoleBoxes = null, nam
     const l = label(T, 'AIR', 70); at(l, 0, -40, -40); ag.add(l);
     click(ag, 'air', `Compressed air: ${air.what}. Click when the air is on.`);
   }
-  if (fn.dust?.fitted) { // dust collector and vacuum pump on the floor behind-left, hose to the dust shoe
-    const dx = B[0][0] - 520, dy = B[1][1] - 380;
-    const dc = new T.Group(); at(dc, dx, dy, floor); grp.add(dc);
-    dc.add(at(cyl(260, 30, dark), 0, 0, 15)); dc.add(at(cyl(200, 420, MAT(T, 0x4f6b8a)), 0, 0, 360)); dc.add(at(cyl(210, 520, MAT(T, 0xdfe3e6, { t: 0.85, r: 0.9 })), 0, 0, 870));
-    dc.add(at(cyl(60, 160, grey), 0, -230, 380)); parts.dustLamp = at(cyl(14, 10, MAT(T, 0x22c55e, { e: 0x22c55e, ei: 0 })), 0, -200, 590); dc.add(parts.dustLamp);
-    const l = label(T, 'DUST COLLECTOR', 200); at(l, 0, -205, 700); dc.add(l);
-    click(dc, 'dust', 'Dust collector: starts with the spindle; click to run it by hand');
-    const vp = new T.Group(); at(vp, dx + 600, dy, floor); grp.add(vp);
-    vp.add(at(box(380, 300, 340, MAT(T, 0x6b7280)), 0, 0, 170)); parts.vacLamp = at(cyl(12, 10, MAT(T, 0x22c55e, { e: 0x22c55e, ei: 0 })), 120, -152, 300); parts.vacLamp.rotation.x = Math.PI / 2; vp.add(parts.vacLamp);
-    const l2 = label(T, 'VACUUM PUMP', 180); at(l2, 0, -151, 250); vp.add(l2);
-    click(vp, 'vacuum', 'Vacuum hold-down pump: on/off');
-    // dust shoe ring + brush follows the tool
-    const shoe = new T.Group(); const ring = new T.Mesh(new T.TorusGeometry(0.055, 0.008, 10, 40), grey); ring.rotation.x = Math.PI / 2; shoe.add(ring);
-    const brush = new T.Mesh(new T.CylinderGeometry(0.058, 0.058, 0.03, 40, 1, true), MAT(T, 0x222222, { t: 0.7 })); brush.position.y = -0.02; shoe.add(brush);
-    const hose = new T.Mesh(new T.CylinderGeometry(0.025, 0.025, 0.35, 16), MAT(T, 0x8a96a3, { t: 0.8 })); hose.position.set(0.06, 0.17, 0); hose.rotation.z = -0.25; shoe.add(hose);
-    grp.add(shoe); parts.shoe = shoe;
-  }
+  // dust collection, vacuum, chiller, tool setter: only the parts the model has (no invented shapes)
+  if (N.vacuum_pump) { own(N.vacuum_pump); click(N.vacuum_pump, 'vacuum', 'Vacuum hold-down pump: on/off'); parts.vacModel = N.vacuum_pump; }
+  if (N.dust_collector) { own(N.dust_collector); click(N.dust_collector, 'dust', 'Dust collector: starts with the spindle; click to run it by hand'); parts.dustModel = N.dust_collector; }
+  if (N.spindle_chiller) { own(N.spindle_chiller); click(N.spindle_chiller, 'chiller', 'Spindle chiller: must run while the spindle runs'); parts.chillerModel = N.spindle_chiller; }
+  if (N.tool_setter) click(N.tool_setter, 'info', 'Tool setter: measures each tool length');
+  if (N.coolant_tank) click(N.coolant_tank, 'info', 'Coolant tank and pump');
+  for (const [k, a, tip] of [['cycle_start', 'start', 'Cycle start'], ['feed_hold', 'hold', 'Feed hold'], ['stop', 'stop', 'Stop']]) if (N[k]) { own(N[k]); click(N[k], a, tip); parts[k + 'Model'] = N[k]; }
   const hasFlood = !!(fn.coolant?.flood ?? m.coolant?.flood); const hasMist = !!(fn.coolant?.mist);
-  if ((hasFlood || hasMist) && fam !== 'plasma') { const nz = new T.Group(); const pipe = cyl(6, 120, MAT(T, 0x2b6cb0)); pipe.rotation.z = 0.7; nz.add(pipe); grp.add(nz); parts.nozzle = nz; }
+  if (N.coolant_nozzle) { parts.nozzleModel = N.coolant_nozzle; click(N.coolant_nozzle, 'info', 'Coolant nozzle: aim it at the cutting edge'); }
+  else if ((hasFlood || hasMist) && fam !== 'plasma') { const nz = new T.Group(); const pipe = cyl(6, 120, MAT(T, 0x2b6cb0)); pipe.rotation.z = 0.7; nz.add(pipe); grp.add(nz); parts.nozzle = nz; }
 
   // ---------------------------------------------------------------- particles: chips, dust, flood, mist, fluid drops
   const NP = 900; const pos = new Float32Array(NP * 3); const col = new Float32Array(NP * 3); const vel = new Float32Array(NP * 3); const life = new Float32Array(NP);
@@ -159,7 +150,11 @@ export function buildStation(T, { m, rig, fn, cv, root, consoleBoxes = null, nam
     if (parts.oilGlow && !parts.plunger) parts.oilGlow.intensity = powered && c.lube?.due ? (blink ? 1.4 : 0.3) : 0;
     if (parts.plunger) { const due = powered && !!c.lube?.due; parts.oilGlow.intensity = due ? (blink ? 1.2 : 0.3) : 0; parts.plunger.position.y = parts.plunger.userData.pull ? 0.2 : 0.13; if (parts.plunger.userData.pull) parts.plunger.userData.pull = Math.max(0, parts.plunger.userData.pull - dt); }
     if (parts.needle) parts.needle.rotation.z = ctx.airOn ? -1.6 : 1.2;
-    if (parts.dustLamp) { parts.dustLamp.material.emissiveIntensity = c.dust.collector ? 1.5 : 0; parts.vacLamp.material.emissiveIntensity = c.dust.vacuum || ctx.vacuum ? 1.5 : 0; }
+    if (parts.dustModel) glowNode(parts.dustModel, c.dust.collector, 0x22c55e, 0.25);
+    if (parts.vacModel) glowNode(parts.vacModel, c.dust.vacuum || ctx.vacuum, 0x22c55e, 0.25);
+    if (parts.chillerModel) glowNode(parts.chillerModel, powered && s.spindle.rpm > 0, 0x38bdf8, 0.25);
+    if (parts.cycle_startModel) glowNode(parts.cycle_startModel, mode === 'RUN', 0x22c55e, 1.2);
+    if (parts.feed_holdModel) glowNode(parts.feed_holdModel, mode === 'HOLD', 0xf59e0b, 1.2);
     // the screen: mode, position, next step
     parts.screen.t += dt; if (parts.screen.t > 0.25 || lastPower !== powered) {
       parts.screen.t = 0; lastPower = powered; const g2 = parts.screen.canvas.getContext('2d'); const SH = parts.screen.canvas.height; g2.fillStyle = powered ? '#0c1117' : '#050607'; g2.fillRect(0, 0, 640, SH);
@@ -179,6 +174,7 @@ export function buildStation(T, { m, rig, fn, cv, root, consoleBoxes = null, nam
     }
     // dust shoe and nozzle follow the tool
     if (tip && parts.shoe) { parts.shoe.position.copy(tip); parts.shoe.position.y += 0.02; parts.shoe.visible = c.tool > 0; }
+    if (!parts.nozzle && parts.nozzleModel) { parts.nozzleSrc ??= new T.Vector3(); new T.Box3().setFromObject(parts.nozzleModel).getCenter(parts.nozzleSrc); }
     if (tip && parts.nozzle) { parts.nozzle.position.set(tip.x + 0.07, tip.y + 0.09, tip.z + 0.05); }
     // particles
     if (tip) {
@@ -191,8 +187,8 @@ export function buildStation(T, { m, rig, fn, cv, root, consoleBoxes = null, nam
         emit(tip, v, chipCol, parts.shoe && c.dust.collector ? 0.12 : 0.6);
       }
       const coolant = s.coolant ?? {}; const on = mode === 'RUN' || (s.spindle.rpm > 0);
-      if (coolant.flood && on) { const src = parts.nozzle ? parts.nozzle.position : tip.clone().add(new T.Vector3(0.07, 0.09, 0.05)); for (let k = 0; k < 8; k++) { const d = tip.clone().sub(src).multiplyScalar(4).add(new T.Vector3(rnd(0.05), rnd(0.05), rnd(0.05))); emit(src, d, 0x3b82f6, 0.3); } wet = Math.min(1, wet + dt); }
-      if (coolant.mist && on) { const src = parts.nozzle ? parts.nozzle.position : tip.clone().add(new T.Vector3(0.07, 0.09, 0.05)); for (let k = 0; k < 10; k++) { const d = tip.clone().sub(src).multiplyScalar(3.5).add(new T.Vector3(rnd(0.3), rnd(0.3), rnd(0.3))); emit(src, d, 0xdbeafe, 0.25); } wet = Math.min(0.5, wet + dt * 0.5); }
+      if (coolant.flood && on) { const src = parts.nozzle ? parts.nozzle.position : parts.nozzleSrc ? parts.nozzleSrc : tip.clone().add(new T.Vector3(0.07, 0.09, 0.05)); for (let k = 0; k < 8; k++) { const d = tip.clone().sub(src).multiplyScalar(4).add(new T.Vector3(rnd(0.05), rnd(0.05), rnd(0.05))); emit(src, d, 0x3b82f6, 0.3); } wet = Math.min(1, wet + dt); }
+      if (coolant.mist && on) { const src = parts.nozzle ? parts.nozzle.position : parts.nozzleSrc ? parts.nozzleSrc : tip.clone().add(new T.Vector3(0.07, 0.09, 0.05)); for (let k = 0; k < 10; k++) { const d = tip.clone().sub(src).multiplyScalar(3.5).add(new T.Vector3(rnd(0.3), rnd(0.3), rnd(0.3))); emit(src, d, 0xdbeafe, 0.25); } wet = Math.min(0.5, wet + dt * 0.5); }
       if (coolant.hand) { if (Math.random() < 0.25) emit(tip.clone().add(new T.Vector3(rnd(0.01), 0.03, rnd(0.01))), new T.Vector3(0, -0.2, 0), 0xd99a1e, 0.6); wet = Math.min(0.8, wet + dt); }
       if (!coolant.flood && !coolant.mist && !coolant.hand) wet = Math.max(0, wet - dt * 0.05);
     }

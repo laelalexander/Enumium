@@ -115,7 +115,7 @@ async function loadMachineScene(id) {
       if (/monitor|console_screen/i.test(n)) grow('monitor', o); else if (/e-?stop/i.test(n)) { grow('estop', o); o.visible = false; } });
     root.traverse((o) => { if (o.isMesh || !/operator.?console/i.test(o.name)) return; const b = new THREE.Box3().setFromObject(o); if (b.isEmpty()) return; const sz = b.getSize(new THREE.Vector3()); if (sz.y < Math.max(sz.x, sz.z) * 0.3) grow('shelf', o); });
     if (Object.keys(bx).length) consoleBoxes = bx; }
-  const CTL = ['main_power_switch', 'main_power_switch_handle', 'estop', 'estop_collar', 'reset', 'console_screen', 'jog_shuttle', 'jog_shuttle_ring', 'oiler', 'oiler_body', 'oiler_plunger', 'air_regulator', 'cycle_start', 'feed_hold', 'stop'];
+  const CTL = ['main_power_switch', 'main_power_switch_handle', 'estop', 'estop_collar', 'reset', 'console_screen', 'jog_shuttle', 'jog_shuttle_ring', 'oiler', 'oiler_body', 'oiler_plunger', 'air_regulator', 'cycle_start', 'feed_hold', 'stop', 'vacuum_pump', 'dust_collector', 'spindle_chiller', 'tool_setter', 'coolant_tank', 'coolant_nozzle'];
   const named = {}; root.traverse((o) => { if (CTL.includes(o.name) && !named[o.name]) named[o.name] = o; });
   if (named.estop) for (const k of ['estop', 'estop_collar']) named[k]?.traverse((x) => { x.visible = true; });
   try { sc.station = buildStation(THREE, { m, rig, fn: S.functions.machines?.[id] ?? {}, cv, root, consoleBoxes, named }); } catch (e) { console.warn('operator station', e); }
@@ -291,6 +291,8 @@ function stationAction(a) {
   else if (a === 'air') { (S.checks[id] ??= {}).air = !S.checks[id].air; }
   else if (a === 'dust') c.setDust(!c.dust.manual);
   else if (a === 'vacuum') { (S.vacuum ??= {})[id] = !S.vacuum[id]; }
+  else if (a === 'chiller') c.alarm('CHILLER', 'Spindle chiller: switch it on before the spindle; the spindle stops if it faults', undefined, 'info');
+  else if (a === 'info') { /* the part card says what it is */ }
   else if (a === 'jog') { document.querySelector('#ptabs [data-p=setup]')?.click(); }
   else if (a === 'grease') c.alarm('GREASE', S.functions.machines?.[id]?.lubrication?.how ?? 'Grease schedule', undefined, 'info');
   renderAlarms(); renderStatus(); renderReady();
