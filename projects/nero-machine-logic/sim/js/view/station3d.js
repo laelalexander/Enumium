@@ -47,6 +47,9 @@ export function buildStation(T, { m, rig, fn, cv, root, consoleBoxes = null, nam
     parts.screen = { canvas: scv, tex: stex, t: 1, buttons: true }; click(N.console_screen, 'screen', 'Touch screen: Cycle start, Feed hold, Stop and Reset are at the bottom');
     if (N.estop) { own(N.estop); click(N.estop, 'estop', 'E-stop: press to stop everything; click again to release it and reset'); parts.estopModel = N.estop; }
     if (N.reset) { own(N.reset); click(N.reset, 'reset', 'Reset (after the E-stop is released)'); parts.resetModel = N.reset; }
+    // a second E-stop and Reset on the base (8L): the same safety chain as the console's
+    if (N.base_estop) { own(N.base_estop); click(N.base_estop, 'estop', 'Base E-stop: press to stop everything; click again to release it and reset'); parts.estopModel2 = N.base_estop; }
+    if (N.base_reset) { own(N.base_reset); click(N.base_reset, 'reset', 'Base Reset (after the E-stop is released)'); parts.resetModel2 = N.base_reset; }
     for (const o of [N.jog_shuttle, N.jog_shuttle_ring].filter(Boolean)) click(o, 'jog', 'Jog shuttle: jog the axes (opens the jog panel)');
   } else {
   const cb = consoleBoxes ?? {}; const pod = new T.Group(); grp.add(pod); parts.pod = pod;
@@ -143,7 +146,9 @@ export function buildStation(T, { m, rig, fn, cv, root, consoleBoxes = null, nam
     if (parts.start) { lit(parts.start, mode === 'RUN'); lit(parts.hold, mode === 'HOLD'); lit(parts.reset, resetBlink); lit(parts.stop, false); }
     if (parts.estop?.userData.cap) parts.estop.userData.cap.position.y = mode === 'ESTOP' ? 0.008 : 0.02;
     if (parts.estopModel) glowNode(parts.estopModel, mode === 'ESTOP', 0xff2020, 0.8);
+    if (parts.estopModel2) glowNode(parts.estopModel2, mode === 'ESTOP', 0xff2020, 0.8);
     if (parts.resetModel) glowNode(parts.resetModel, powered && (resetBlink || mode === 'NOT_HOMED' || mode === 'IDLE'), 0x3b82f6, resetBlink ? 1.4 : 0.5);
+    if (parts.resetModel2) glowNode(parts.resetModel2, powered && (resetBlink || mode === 'NOT_HOMED' || mode === 'IDLE'), 0x3b82f6, resetBlink ? 1.4 : 0.5);
     const [g, a, r] = parts.lamps ?? [];
     if (g) g.material.emissiveIntensity = powered && mode === 'RUN' ? 1.6 : 0; if (a) a.material.emissiveIntensity = powered && (mode === 'HOLD' || mode === 'NOT_HOMED' || (ctx.next && mode === 'IDLE' && blink)) ? 1.4 : 0;
     if (r) r.material.emissiveIntensity = powered && (mode === 'ESTOP' || mode === 'ALARM') ? (blink ? 1.8 : 0.4) : 0;

@@ -115,9 +115,9 @@ async function loadMachineScene(id) {
       if (/monitor|console_screen/i.test(n)) grow('monitor', o); else if (/e-?stop/i.test(n)) { grow('estop', o); o.visible = false; } });
     root.traverse((o) => { if (o.isMesh || !/operator.?console/i.test(o.name)) return; const b = new THREE.Box3().setFromObject(o); if (b.isEmpty()) return; const sz = b.getSize(new THREE.Vector3()); if (sz.y < Math.max(sz.x, sz.z) * 0.3) grow('shelf', o); });
     if (Object.keys(bx).length) consoleBoxes = bx; }
-  const CTL = ['main_power_switch', 'main_power_switch_handle', 'estop', 'estop_collar', 'reset', 'console_screen', 'jog_shuttle', 'jog_shuttle_ring', 'oiler', 'oiler_body', 'oiler_plunger', 'air_regulator', 'cycle_start', 'feed_hold', 'stop', 'vacuum_pump', 'dust_collector', 'spindle_chiller', 'tool_setter', 'coolant_tank', 'coolant_nozzle'];
+  const CTL = ['main_power_switch', 'main_power_switch_handle', 'estop', 'estop_collar', 'reset', 'console_screen', 'jog_shuttle', 'jog_shuttle_ring', 'oiler', 'oiler_body', 'oiler_plunger', 'air_regulator', 'cycle_start', 'feed_hold', 'stop', 'vacuum_pump', 'dust_collector', 'spindle_chiller', 'tool_setter', 'coolant_tank', 'coolant_nozzle', 'base_estop', 'base_estop_collar', 'base_reset'];
   const named = {}; root.traverse((o) => { if (CTL.includes(o.name) && !named[o.name]) named[o.name] = o; });
-  if (named.estop) for (const k of ['estop', 'estop_collar']) named[k]?.traverse((x) => { x.visible = true; });
+  if (named.estop) for (const k of ['estop', 'estop_collar', 'base_estop', 'base_estop_collar']) named[k]?.traverse((x) => { x.visible = true; });
   try { sc.station = buildStation(THREE, { m, rig, fn: S.functions.machines?.[id] ?? {}, cv, root, consoleBoxes, named }); } catch (e) { console.warn('operator station', e); }
   if (m.family === 'plasma') {
     const glow = new THREE.PointLight(0x7fc8ff, 0, 0.6); const spark = new THREE.Mesh(new THREE.SphereGeometry(0.006, 12, 8), new THREE.MeshBasicMaterial({ color: 0xcfe9ff }));
@@ -401,9 +401,9 @@ function frame(view) {
     else { target = cv(0, -150, (r.table_top_z ?? r.slat_top_z) + 10); pos = target.clone().add(new THREE.Vector3(-0.9, 1.25, 1.35)); }
   } else if (view === 'station' && sc.station) { const st = sc.station.station; target = new THREE.Box3().setFromObject(st).getCenter(new THREE.Vector3());
     // the screen faces along its thinnest side; the operator stands on the side away from the machine's middle
-    let nrm = null; st.traverse((x) => { if (nrm || !x.isMesh || !/screen/i.test(x.name + (x.parent?.name ?? ''))) return; x.geometry.computeBoundingBox(); const e = x.geometry.boundingBox.getSize(new THREE.Vector3()).multiply(x.getWorldScale(new THREE.Vector3())).toArray().map(Math.abs);
-      const k = e.indexOf(Math.min(...e)); nrm = new THREE.Vector3(k === 0 ? 1 : 0, k === 1 ? 1 : 0, k === 2 ? 1 : 0).transformDirection(x.matrixWorld); });
-    if (nrm) { const mc = new THREE.Box3().setFromObject(sc.root).getCenter(new THREE.Vector3()); const out = target.clone().sub(mc); out.y = 0; nrm.y = 0; nrm.normalize(); if (nrm.dot(out) < 0) nrm.negate(); target.y -= 0.15; pos = target.clone().addScaledVector(nrm, 1.1).add(new THREE.Vector3(0, 0.2, 0)); }
+    let nrm = null, quad = false; st.traverse((x) => { if (nrm || !x.isMesh || !/screen/i.test(x.name + (x.parent?.name ?? ''))) return; x.geometry.computeBoundingBox(); const e = x.geometry.boundingBox.getSize(new THREE.Vector3()).multiply(x.getWorldScale(new THREE.Vector3())).toArray().map(Math.abs);
+      const k = e.indexOf(Math.min(...e)); const g = x.geometry, P = g.attributes.position; quad = P.count <= 6; const I = (j) => (g.index ? g.index.getX(j) : j); const tri = quad ? [0, 1, 2].map((j) => new THREE.Vector3().fromBufferAttribute(P, I(j))) : null; nrm = (quad ? tri[1].sub(tri[0]).cross(tri[2].sub(tri[0])).normalize() : new THREE.Vector3(k === 0 ? 1 : 0, k === 1 ? 1 : 0, k === 2 ? 1 : 0)).transformDirection(x.matrixWorld); target = new THREE.Box3().setFromObject(x).getCenter(new THREE.Vector3()); });
+    if (nrm) { const mc = new THREE.Box3().setFromObject(sc.root).getCenter(new THREE.Vector3()); const out = target.clone().sub(mc); out.y = 0; nrm.y = 0; nrm.normalize(); if (!quad && nrm.dot(out) < 0) nrm.negate(); /* a screen quad's own normal is its lit face */ target.y -= 0.2; pos = target.clone().addScaledVector(nrm, 1.1).add(new THREE.Vector3(0, 0.2, 0)); }
     else { target.y += 0.15; pos = target.clone().add(new THREE.Vector3(-0.5, 0.45, 1.3)); } }
   else pos = c.clone().add(new THREE.Vector3(-size * 0.85, size * 0.62, size * 1.1));
   camera.position.copy(pos); controls.target.copy(target); controls.update();
