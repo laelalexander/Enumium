@@ -11,7 +11,7 @@ import { Emitter, fmt } from './post.js';
 import { offsetChain, tanStart, tanEnd, V2, sweep, dist, reverseChain, chainArea } from '../core/comp.js';
 import { textStrokes } from '../core/font.js';
 import { parseDxf, circleChain, pointInChain, orient } from './dxf.js';
-import { millFeeds, latheFeeds, plasmaCut, MATERIALS } from './feeds.js';
+import { millFeeds, latheFeeds, plasmaCut, MATERIALS, fluidFor } from './feeds.js';
 import { makeRegion, safeIntervals, pathClear, chainPoints } from './area.js';
 
 export class CamError extends Error {}
@@ -513,18 +513,30 @@ export function opsFor(machine) { return Object.entries(OPS).filter(([, o]) => o
 export function defaults(id) { const o = {}; for (const f of OPS[id].fields) if (f.def !== undefined) o[f.k] = f.def; return o; }
 
 // Build one program from a job: {title, material, wcs, ops:[{id, params, label}]}
-export function buildProgram(job, machine, tools) {
+// what an operation does to the material, for the cutting-fluid choice
+export function opKind(op, p) {
+  if (op.id === 'drill') return p.cycle === 'tap' || p.cycle === 'rigid' ? 'tap' : 'drill';
+  if (op.id === 'ldrill') return 'drill'; if (op.id === 'lthread') return 'tap';
+  return 'mill';
+}
+// job.fluids: 'auto' = cutting fluid chosen per operation from the material and the machine (fluidFor);
+// otherwise the older job.coolant switch (M8 on every tool) is used.
+export function buildProgram(job, machine, tools, fn = {}) {
   const warnings = []; const ctx = { machine, tools, material: job.material, warn: (m) => warnings.push(m) };
-  const E = new Emitter(machine, { title: job.title, coolant: !!job.coolant && machine.coolant?.flood !== false });
-  E.header([`Material: ${job.material}`, ...(job.stockNote ? [job.stockNote] : [])]);
+  const auto = job.fluids === 'auto' && machine.family !== 'plasma';
+  const E = new Emitter(machine, { title: job.title, coolant: !auto && !!job.coolant && machine.coolant?.flood !== false });
+  const fluids = job.ops.map((op) => (auto && OPS[op.id] ? fluidFor(machine, job.material, opKind(op, { ...defaults(op.id), ...op.params }), fn) : null));
+  const fl = [...new Set(fluids.filter(Boolean).map((f) => (f.mode === 'dry' ? 'dry' : `${f.mode}: ${f.fluid}`)))];
+  E.header([`Material: ${job.material}`, ...(job.stockNote ? [job.stockNote] : []), ...(auto ? [`Cutting fluid: ${fl.join('; ') || 'dry'}`] : [])]);
   if (job.wcs && job.wcs !== 'G54') E.raw(job.wcs);
   const results = [];
   for (const [i, op] of job.ops.entries()) {
     const def = OPS[op.id]; need(def, `unknown operation ${op.id}`); need(def.fam.includes(machine.family), `${def.name} is not an operation for the ${machine.model}`);
     const p = { ...defaults(op.id), ...op.params };
     E.c(`--- ${i + 1}. ${op.label ?? def.name} ---`); E.modal = {};
-    const startLine = E.lines.length + 1;
-    try { const r = def.gen(p, ctx, E); results.push({ op: op.label ?? def.name, from: startLine, to: E.lines.length, ...r }); }
+    const startLine = E.lines.length + 1; E.fluid = fluids[i]; E.opIndex = i;
+    if (E.fluid && machine.family === 'lathe') p.coolant = E.fluid.mode === 'flood';
+    try { const r = def.gen(p, ctx, E); results.push({ op: op.label ?? def.name, from: startLine, to: E.lines.length, ...r, ...(fluids[i] ? { fluid: fluids[i] } : {}) }); }
     catch (e) { if (e instanceof CamError) throw new CamError(`${i + 1}. ${def.name}: ${e.message}`); throw e; }
   }
   E.footer();

@@ -55,3 +55,35 @@ export function latheFeeds(machine, material, { finish = false, minDia = 5 } = {
   const mx = maxRpm(machine); const rpmAtMin = vc * 1000 / (Math.PI * Math.max(minDia, 1));
   return { vc, f, maxRpm: Math.round(Math.min(mx, rpmAtMin)), doc: finish ? 0.25 : Math.max(0.5, Math.min(2, 3 * M.doc_k)) };
 }
+
+// ---------------------------------------------------------------- cutting fluid and tool choice by material
+// What to put on the cut, per operation: the machine's coolant system when it has one, else what the operator
+// applies by hand (the program stops and says so), or dry. Modes: flood (M8), mist (M7), hand, dry.
+export const materialClass = (mat) => /alumin/i.test(mat) ? 'aluminium' : /stainless/i.test(mat) ? 'stainless' : /steel|4140|A36/i.test(mat) ? 'steel'
+  : /brass|bronze|copper/i.test(mat) ? 'brass' : /delrin|acetal|hdpe|uhmw|acrylic|nylon|plastic/i.test(mat) ? 'plastic' : /wood|mdf|ply/i.test(mat) ? 'wood' : 'other';
+export function fluidFor(machine, material, opKind, fn = {}) {
+  const cls = materialClass(material); const fam = machine.family;
+  const hasFlood = !!(fn.coolant?.flood ?? machine.coolant?.flood); const hasMist = !!(fn.coolant?.mist ?? machine.coolant?.mist);
+  if (fam === 'plasma') return { mode: 'dry', fluid: 'none', why: 'plasma cuts dry; keep the slats clear of slag' };
+  if (cls === 'wood') return { mode: 'dry', fluid: 'none', why: fam === 'router' ? 'wood is cut dry: the dust collector runs with the spindle' : 'wood is cut dry: vacuum the chips' };
+  if (cls === 'plastic') return { mode: 'dry', fluid: 'none (air blast if you have one)', why: 'plastics are cut dry; clear the chips so they do not re-weld' };
+  const tap = opKind === 'tap'; const drill = opKind === 'drill';
+  const oil = cls === 'aluminium' ? 'aluminium cutting fluid' : cls === 'stainless' ? 'sulphur-free tapping fluid for stainless' : cls === 'brass' ? 'light cutting oil' : 'sulphurised cutting oil';
+  if (cls === 'brass' && !tap) return { mode: 'dry', fluid: 'none', why: 'brass cuts clean dry' };
+  if (hasFlood) return { mode: 'flood', fluid: 'water-soluble coolant from the machine tank', why: `${cls} ${tap ? 'tapping' : drill ? 'drilling' : fam === 'lathe' ? 'turning' : 'milling'}: flood coolant carries the heat and chips away` };
+  if (hasMist) return { mode: 'mist', fluid: 'mist coolant', why: `no flood system: mist cools the ${cls} cut` };
+  if (tap) return { mode: 'hand', fluid: cls === 'aluminium' ? 'tapping fluid (aluminium)' : 'tapping fluid', why: 'taps need lubrication or they gall and break', how: 'brush tapping fluid on the tap and into each hole' };
+  if (drill) return { mode: 'hand', fluid: oil, why: 'drills need lubrication in metal', how: `brush ${oil} on the drill and the hole positions` };
+  if (cls === 'aluminium') return { mode: 'hand', fluid: oil, why: 'aluminium sticks to the cutter without lubrication (no coolant system on this machine)', how: `brush or spray a light coat of ${oil} on the stock and the cutter` };
+  return { mode: 'dry', fluid: 'none: carbide cuts steel dry better than with a little coolant now and then', why: 'no coolant system: run carbide dry and clear the chips with air or a brush between cuts (never by hand while it runs)' };
+}
+export function toolAdvice(tool, material, fam) {
+  const cls = materialClass(material); const k = tool?.kind ?? '';
+  if (fam === 'lathe') return { aluminium: 'CCGT polished insert for aluminium (sharp, uncoated)', steel: 'CNMG/CCMT coated carbide insert, steel grade', stainless: 'CNMG coated carbide insert, stainless grade', brass: 'sharp uncoated carbide or HSS', plastic: 'sharp polished insert or HSS, high rake', wood: 'not for the lathe', other: 'carbide insert for the material' }[cls];
+  if (k === 'drill') return { aluminium: 'HSS-Co or carbide jobber drill, 135 degree split point, polished flutes', steel: 'HSS-Co jobber drill, 135 degree split point', stainless: 'cobalt (M42) drill, 135 degree split point', brass: 'HSS drill with zero-rake (dubbed) lips', plastic: 'HSS drill, 90-118 degree point, polished', wood: 'brad-point drill', other: 'jobber drill' }[cls];
+  if (k === 'tap') return 'spiral-point tap for through holes, spiral-flute tap for blind holes';
+  if (k === 'face') return cls === 'wood' ? 'surfacing bit' : `indexable face mill with inserts for ${cls}`;
+  if (k === 'vbit') return '90 degree carbide V-bit / chamfer mill';
+  if (k === 'probe') return 'touch probe';
+  return { aluminium: '3-flute carbide end mill, uncoated or ZrN, polished flutes', steel: '4-flute carbide end mill, AlTiN coated', stainless: '4- or 5-flute carbide end mill, AlTiN coated, variable helix', brass: '2- or 3-flute uncoated carbide end mill', plastic: 'single-flute O-flute carbide, sharp', wood: '2-flute up-cut or compression spiral carbide bit', other: 'carbide end mill for the material' }[cls];
+}

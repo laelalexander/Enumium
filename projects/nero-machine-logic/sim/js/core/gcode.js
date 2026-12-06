@@ -280,7 +280,7 @@ export function interpret(src, machine, opts = {}) {
     if (!st.F) throw new GcodeError('feed move with F = 0', line);
     return st.F * st.units;
   };
-  const meta = () => ({ tool: st.tool, rpm: spindleRpm(st.pos.X), spindle: st.spindle, coolant: st.coolant.flood || st.coolant.mist,
+  const meta = () => ({ tool: st.tool, rpm: spindleRpm(st.pos.X), spindle: st.spindle, coolant: st.coolant.flood ? 'flood' : st.coolant.mist ? 'mist' : st.handFluid ? 'hand' : false,
     torch: st.torch, blend: st.blend, fovOff: !st.ovr.feed || undefined });
 
   const pushMove = (type, to, line, extra = {}) => {
@@ -579,7 +579,10 @@ export function interpret(src, machine, opts = {}) {
       else { if (w[k] !== undefined) throw new GcodeError(`word ${k} repeated in one block`, line); w[k] = v; }
     }
     for (const [n, v] of b.assigns) params.set(n, v);
-    for (const c of b.comments) if (/^MSG,/i.test(c)) ev(line, 'message', { text: c.slice(4).trim() });
+    for (const c of b.comments) if (/^MSG,/i.test(c)) {
+      const text = c.slice(4).trim(); ev(line, 'message', { text });
+      const fl = /^FLUID:\s*/i.exec(text); st.lastMsg = fl ? text.slice(fl[0].length) : text; if (fl) { st.handFluid = true; st.lastMsgFluid = true; } else st.lastMsgFluid = false; // operator applies cutting fluid by hand at the next stop
+    }
     if (!G.length && !M.length && !Object.keys(w).length) return null;
     const endAfter = M.includes(2) || M.includes(30);
     const pauseAfter = M.includes(0) ? 'M0' : M.includes(1) ? 'M1' : null;
@@ -626,7 +629,7 @@ export function interpret(src, machine, opts = {}) {
       if (m === 5) { if (plasma) { flushComp(line); st.torch = false; ev(line, 'torch', { on: false }); } else { flushComp(line); st.spindle = 'OFF'; ev(line, 'spindle', { dir: 'OFF' }); } }
       if (m === 7) st.coolant.mist = true;
       if (m === 8) st.coolant.flood = true;
-      if (m === 9) { st.coolant.mist = false; st.coolant.flood = false; }
+      if (m === 9) { st.coolant.mist = false; st.coolant.flood = false; st.handFluid = false; }
       if ((m === 7 && machine.coolant?.mist === false) || (m === 8 && machine.coolant?.flood === false) || ((m === 7 || m === 8) && machine.coolant && !machine.coolant.flood && !machine.coolant.mist && machine.coolant.fitted === false)) warn(line, `M${m}: no ${m === 7 ? 'mist' : 'flood'} coolant is fitted on this machine (output only)`);
       if (m === 7 || m === 8 || m === 9) ev(line, 'coolant', { ...st.coolant });
       if (m === 0 || m === 1) ev(line, 'pause', { optional: m === 1 });
@@ -896,10 +899,10 @@ export function interpret(src, machine, opts = {}) {
       if (e instanceof GcodeError) { out.errors.push({ line: e.line ?? line, msg: e.message, unit: unitName !== 'main' ? unitName : undefined }); if (opts.stopOnError !== false) break; pc++; }
       else throw e;
     } finally {
-      if (pauseAfter && !failed) { flushComp(line); out.moves.push({ type: 'dwell', from: { ...st.pos }, to: { ...st.pos }, seconds: 0, line, stop: true, optional: pauseAfter === 'M1', ...meta() }); }
+      if (pauseAfter && !failed) { flushComp(line); out.moves.push({ type: 'dwell', from: { ...st.pos }, to: { ...st.pos }, seconds: 0, line, stop: true, optional: pauseAfter === 'M1', ...meta(), ...(st.lastMsg ? { message: st.lastMsg + (st.lastMsgFluid ? '' : ' (press Cycle start)'), fluid: st.lastMsgFluid || undefined } : {}) }); st.lastMsg = null; st.lastMsgFluid = false; }
       if (endAfter && !failed) {
         if (st.comp) { flushComp(line); warn(line, 'program ended with cutter compensation on'); st.comp = null; }
-        st.ended = true; st.spindle = 'OFF'; st.torch = false; st.coolant = { flood: false, mist: false }; ev(line, 'end', { m: 30 });
+        st.ended = true; st.spindle = 'OFF'; st.torch = false; st.coolant = { flood: false, mist: false }; st.handFluid = false; ev(line, 'end', { m: 30 });
       }
     }
   }

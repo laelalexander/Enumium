@@ -85,6 +85,7 @@ async function loadMachineScene(id) {
   TL.show(`Loading the ${m.make} ${m.model}`); TL.stage('engine', 1); TL.stage('data', 1);
   const dir = S.vendor?.[id] ? 'models-vendor' : 'models';
   const rig = S.rigs[id] ?? (S.rigs[id] = await getJSON(`./${dir}/${id}/rig.json`));
+  alignRig(m, rig);
   const total = (S.vendor?.[id] ?? S.manifest[id])?.total_bytes ?? 1; let got = 0;
   const root = new THREE.Group(); root.name = id; root.visible = false; scene.add(root);
   const groups = {};
@@ -109,6 +110,14 @@ async function loadMachineScene(id) {
 }
 
 // ---------------------------------------------------------------- machine coordinates -> scene
+// The controller knows where the table is from the machine data (nose-to-table at Z max). A 3D model can be
+// posed with the head at any height (a manufacturer STEP is), so the head is moved to match the data: then
+// the table, the stock on it and the tool all meet where the controller says they do.
+function alignRig(m, rig) {
+  if (rig._aligned || !(m.family === 'mill' || m.family === 'router') || rig.table_top_z === undefined) return;
+  const zmax = m.axes.find((a) => a.name === 'Z').max_mm; const want = rig.table_top_z - (defaultWcs(m).Z - zmax);
+  rig.head_z_fix = want - rig.tool_z_at_home; rig.tool_z_at_home = want; rig._aligned = true;
+}
 const mid = (a) => (a.min_mm + a.max_mm) / 2;
 function tipWorld(m, rig, p, toolLen) {
   const A = Object.fromEntries(m.axes.map((a) => [a.name, a]));
@@ -125,11 +134,11 @@ function applyPose(id, dt) {
   const set = (name, x, y, z) => { const g = G[name]; if (g) g.holder.position.copy(g.base).add(cv(x, y, z)); };
   const L = c.tools[c.tool]?.length ?? 0; const rpm = c.spindle?.rpm ?? 0;
   if (m.family === 'mill') {
-    set('table', -(p.X - mid(A.X)), -(p.Y - mid(A.Y)), 0); set('saddle', 0, -(p.Y - mid(A.Y)), 0); set('head', 0, 0, p.Z - A.Z.max_mm);
+    set('table', -(p.X - mid(A.X)), -(p.Y - mid(A.Y)), 0); set('saddle', 0, -(p.Y - mid(A.Y)), 0); set('head', 0, 0, p.Z - A.Z.max_mm + (rig.head_z_fix ?? 0));
     const t = G.tool; if (t) { t.holder.position.copy(cv(rig.spindle_axis[0], rig.spindle_axis[1], rig.tool_z_at_home + p.Z - A.Z.max_mm)); t.holder.scale.set(1, Math.max(L, 1) / 60, 1); t.holder.visible = c.tool > 0; t.holder.rotation.y -= rpm / 60 * 2 * Math.PI * dt * 0.15; }
   } else if (m.family === 'router') {
     const dx = p.X - mid(A.X), dy = p.Y - mid(A.Y), dz = p.Z - A.Z.max_mm;
-    set('gantry', 0, dy, 0); set('carriage', dx, dy, 0); set('head', dx, dy, dz);
+    set('gantry', 0, dy, 0); set('carriage', dx, dy, 0); set('head', dx, dy, dz + (rig.head_z_fix ?? 0));
     const t = G.tool; if (t) { t.holder.position.copy(cv(dx + rig.spindle_axis[0], dy + rig.spindle_axis[1], rig.tool_z_at_home + dz)); t.holder.scale.set(1, Math.max(L, 1) / 30, 1); t.holder.visible = c.tool > 0; t.holder.rotation.y -= rpm / 60 * 2 * Math.PI * dt * 0.05; }
   } else if (m.family === 'plasma') {
     const dx = p.X - mid(A.X), dy = p.Y - mid(A.Y), dz = p.Z - A.Z.max_mm;
@@ -583,6 +592,8 @@ async function selectMachine(id) {
   $('progName').textContent = S.prog[id]?.name ?? '';
   if (first) frame('iso');
   { const files = (S.vendor?.[id] ?? S.manifest[id])?.files ?? {}; const gs = Object.values(S.scenes[id].groups); const big = gs.sort((a, b) => (files[b.def.file] ?? 0) - (files[a.def.file] ?? 0))[0]; TL.model(big ? big.holder : S.scenes[id].root, THREE); }
+  // show the job's material on the machine straight away, before any program is loaded
+  if (!c.stock && !c.job) { const j = jobOf(id); if (j.stock) { if (j.autoSetup !== false) autoSetup(id); c.setStock(m.family === 'lathe' ? { ...j.stock } : { min: j.stock.min.slice(), max: j.stock.max.slice() }); } }
   if (S.scenes[id] && !S.scenes[id].stockMesh && c.stock) buildStock(id);
   TL.done();
 }
