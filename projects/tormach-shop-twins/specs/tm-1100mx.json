@@ -104,19 +104,105 @@
   "note": "One Tormach page gives 17.25 in (438 mm) nose-to-table; the KB page gives 18 in. Measure."
  },
  "tooling": {
-  "changer": {
-   "type": "carousel ATC",
-   "pockets": 10,
-   "assumed": true,
-   "note": "ATC listed as an option; pocket count assumed until the user confirms."
-  },
-  "tool_table_size": 1000
+  "changer": null,
+  "tool_table_size": 1000,
+  "holders": "BT30 (BT30 Operator's Kit, inch)",
+  "note": "No ATC on the order: tools are changed by hand at the spindle."
  },
  "coolant": {
-  "flood": true,
-  "mist": true,
-  "note": "Smart Cool option",
-  "assumed": true
+  "flood": false,
+  "mist": false,
+  "note": "No coolant system on the order (Smart Cool not ordered)."
+ },
+ "enclosure": {
+  "fitted": true,
+  "part": "39044"
+ },
+ "reference_envelope": {
+  "source": "Tormach footprint drawing 37998 rev A (1100M machine footprint, same frame as 1100MX), supplied by the user; envelope numbers only",
+  "overall_width_mm": 1753,
+  "overall_depth_mm": 1422,
+  "overall_height_mm": 2438,
+  "head_cover_top_mm": 2057,
+  "with_service_width_mm": 2261,
+  "with_service_depth_mm": 1702,
+  "service_clearance_rear_mm": 508,
+  "service_clearance_side_mm": 508,
+  "control_arm_swing_r_mm": 864,
+  "scaled_from_drawing": {
+   "enclosure_top_mm": 1905,
+   "enclosure_floor_mm": 792,
+   "stand_top_mm": 653,
+   "stand_width_mm": 960,
+   "enclosure_depth_mm": 1200,
+   "note": "approximate, scaled off the 1:16 sheet; confirm in the survey"
+  }
+ },
+ "order": {
+  "package": "1100MX Standard Package",
+  "ordered": "2026-12-05",
+  "items": [
+   [
+    "39314",
+    "1100MX Mill"
+   ],
+   [
+    "39287",
+    "1100MX Machine Owner's Kit"
+   ],
+   [
+    "39129",
+    "1100M / 1100MX Stand"
+   ],
+   [
+    "39377",
+    "1100MX Chip Tray"
+   ],
+   [
+    "39044",
+    "1100MX Enclosure Kit"
+   ],
+   [
+    "38953",
+    "Manual Oil Pump"
+   ],
+   [
+    "31446",
+    "Lifting Bar Kit"
+   ],
+   [
+    "39293",
+    "BT30 Operator's Kit (Inch)"
+   ],
+   [
+    "51718",
+    "PathPilot Controller"
+   ],
+   [
+    "50382",
+    "PathPilot Controller VESA Mount"
+   ],
+   [
+    "35575",
+    "Touch Screen Kit"
+   ],
+   [
+    "38722",
+    "Waterproof Mouse"
+   ],
+   [
+    "38437",
+    "Waterproof Mini-Keyboard"
+   ],
+   [
+    "30616",
+    "Jog Shuttle Controller"
+   ],
+   [
+    "38791",
+    "Controller Arm"
+   ]
+  ]
  },
  "accuracy": {
   "resolution_mm": 0.00254,
@@ -147,8 +233,7 @@
  },
  "fourth_axis": {
   "fitted": false,
-  "assumed": true,
-  "note": "4th axis is an option; set fitted=true if present."
+  "note": "Not on the order."
  },
  "controller": {
   "original": "Tormach PathPilot (not used or copied)",

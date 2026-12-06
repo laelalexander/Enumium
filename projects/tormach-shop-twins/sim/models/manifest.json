@@ -1,51 +1,51 @@
 {
  "tm-1100mx": {
   "files": {
-   "frame.glb": 516668,
-   "saddle.glb": 93776,
-   "table.glb": 100068,
-   "head.glb": 200144,
+   "frame.glb": 641880,
+   "saddle.glb": 93856,
+   "table.glb": 100444,
+   "head.glb": 200940,
    "tool.glb": 13916,
-   "atc.glb": 145008
+   "enclosure.glb": 214020
   },
-  "total_bytes": 1069580
+  "total_bytes": 1265056
  },
  "tm-1300pl": {
   "files": {
-   "frame.glb": 372296,
+   "frame.glb": 580692,
    "gantry.glb": 251868,
    "carriage.glb": 125808,
    "torch.glb": 120520
   },
-  "total_bytes": 870492
+  "total_bytes": 1078888
  },
  "tm-24r": {
   "files": {
-   "frame.glb": 586648,
-   "gantry.glb": 207488,
-   "carriage.glb": 81248,
-   "head.glb": 125188,
+   "frame.glb": 870404,
+   "gantry.glb": 207896,
+   "carriage.glb": 120852,
+   "head.glb": 170176,
    "tool.glb": 7172
   },
-  "total_bytes": 1007744
+  "total_bytes": 1376500
  },
  "tm-440": {
   "files": {
-   "frame.glb": 513736,
+   "frame.glb": 515580,
    "saddle.glb": 90228,
-   "table.glb": 96572,
-   "head.glb": 200928,
+   "table.glb": 96524,
+   "head.glb": 201732,
    "tool.glb": 13748
   },
-  "total_bytes": 915212
+  "total_bytes": 917812
  },
  "tm-8l": {
   "files": {
-   "frame.glb": 475400,
+   "frame.glb": 594744,
    "spindle.glb": 58652,
    "carriage.glb": 128036,
    "cross_slide.glb": 91992
   },
-  "total_bytes": 754080
+  "total_bytes": 873424
  }
 }

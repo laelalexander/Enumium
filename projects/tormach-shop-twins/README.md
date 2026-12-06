@@ -1,4 +1,4 @@
-# Shop machine digital twins (Tormach 24R, PCNC 440, 1100MX, 8L, 1300PL)
+# Shop machine digital twins (Tormach 24R, 440M, 1100MX, 8L, 1300PL)
 
 Digital twins of the five Tormach machines in the shop, mechanical and control, built as if we were rebuilding them.
 The twins run on our own controller software (NERO ShopCtl). No Tormach PathPilot code is used or copied: the
@@ -16,6 +16,12 @@ twins are built from Tormach's published specifications, manuals and, next, meas
 | `drawings/` | `make_ga.py`: A2 general-arrangement sheets per machine, dual units, projected from the STEP models. `shop-twins-GA-set.pdf` is the set. |
 | `docs/measurement-checklist.md` | What to measure and photograph on each machine to take the twins from CONCEPT to ENGINEERED and produce the rebuild drawing sets. |
 
+## Shop inputs used (rev A.1)
+- Tormach order of 2026-12-05: 8L Premium, 1100MX Standard, 24R Pro and 1300PL Standard packages. Every ordered part number is in each machine's `order` block; options follow it (1100MX: enclosure, no ATC, no coolant; 24R: tool setter, Storm vacuum pump, dust collector, no ATC; 8L: 0XA quick-change tool post, stand coolant; 1300PL: levelling casters, plasma source not on the order).
+- 440M spec sheet (11/26) and TD10886 certificate of inspection: the shop's mill is a 440M (240 IPM, 1.1 kW, TTS/R8, 101-355 mm nose to table, 2083 mm tall, 410 kg); factory tolerances are its accuracy model.
+- Footprint drawings 37998 (1100M/MX) and 39300 (24R): overall envelope, enclosure, stand, table height and controller-arm swing. These are Tormach documents marked proprietary; only their envelope numbers are used and they are not stored in this repository.
+- Console reference: the operator functions of the existing controller (single block, M01 break, distance to go, spindle FWD/REV/STOP and override, max-velocity override, Go to G30, inch/mm) are in the twin console. Conversational programming is not in the twin yet.
+
 ## The controller (NERO ShopCtl)
 - RS-274/NGC dialect for mill, router, lathe and plasma: G0/1/2/3 (IJK incremental or absolute, R-format, helical, multi-turn P), G4, G7/G8, G10 L2/L20, G17/18/19, G20/21, G28/G30, G33, G38.2, G43/G49, G53, G54-G59, G73/G81/G82/G83/G84/G85/G89 with G98/G99 and L repeats, G76 lathe threading, G80, G90/91, G90.1/91.1, G92, G94/G95, G96/G97 with D clamp; M0/1/2/3/4/5/6/7/8/9/30/62-65; #parameters, named parameters and [expressions].
 - Not yet: cutter compensation G41/G42 (post with comp in CAM), O-word subroutines, G93 inverse time, G71/G72 lathe roughing. Each gives a clear error rather than a wrong move.
@@ -27,7 +33,7 @@ twins are built from Tormach's published specifications, manuals and, next, meas
 - Anatomy app: Simulate tab (`anatomy.json`), or open `sim/index.html` through any static server (`python -m http.server` in `sim/`).
 - Hub / pyrails.com: the page uses only relative URLs and bundled three.js, so it runs from the hub copy with no server.
 - URL options: `?m=tm-8l` picks the machine, `&demo=1` homes and runs its demo program, `?view=shop&demo=1` runs every machine.
-- Tests: `node sim/run-tests.js` (24 scenarios, results in `sim/results/latest.json`). Rebuild models: `python cad/build_twins.py`; drawings: `python drawings/make_ga.py`.
+- Tests: `node sim/run-tests.js` (27 scenarios, results in `sim/results/latest.json`). Rebuild models: `python cad/build_twins.py`; drawings: `python drawings/make_ga.py`.
 
 ## Grade and honesty
 All five 3D models are **CONCEPT** grade: travels, table sizes, clearances, throat, kinematics, power and mass are the published numbers;

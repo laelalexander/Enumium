@@ -1,7 +1,7 @@
 {
  "id": "tm-440",
  "make": "Tormach",
- "model": "PCNC 440",
+ "model": "440M",
  "family": "mill",
  "asset_tag": null,
  "serial": null,
@@ -13,7 +13,7 @@
    "min_mm": 0.0,
    "max_mm": 254.0,
    "home": "max",
-   "vmax_mm_min": 3429.0,
+   "vmax_mm_min": 6096.0,
    "accel_mm_s2": 381.0,
    "drive": {
     "type": "ball screw",
@@ -21,10 +21,11 @@
    },
    "published": {
     "travel_in": 10,
-    "max_ipm": 135,
+    "max_ipm": 240,
     "accel_in_s2": 15
    },
-   "source": "kin"
+   "source": "440m",
+   "accel_assumed": true
   },
   {
    "name": "Y",
@@ -33,7 +34,7 @@
    "min_mm": 0.0,
    "max_mm": 158.75,
    "home": "max",
-   "vmax_mm_min": 3429.0,
+   "vmax_mm_min": 6096.0,
    "accel_mm_s2": 381.0,
    "drive": {
     "type": "ball screw",
@@ -41,10 +42,11 @@
    },
    "published": {
     "travel_in": 6.25,
-    "max_ipm": 135,
+    "max_ipm": 240,
     "accel_in_s2": 15
    },
-   "source": "kin"
+   "source": "440m",
+   "accel_assumed": true
   },
   {
    "name": "Z",
@@ -53,7 +55,7 @@
    "min_mm": 0.0,
    "max_mm": 254.0,
    "home": "max",
-   "vmax_mm_min": 2794.0,
+   "vmax_mm_min": 6096.0,
    "accel_mm_s2": 381.0,
    "drive": {
     "type": "ball screw",
@@ -61,17 +63,19 @@
    },
    "published": {
     "travel_in": 10,
-    "max_ipm": 110,
+    "max_ipm": 240,
     "accel_in_s2": 15
    },
-   "source": "kin"
+   "source": "440m",
+   "accel_assumed": true,
+   "note": "Acceleration not published for the 440M; PCNC 440 value (15 in/s^2) used until measured."
   }
  ],
  "spindle": {
   "kind": "milling",
-  "taper": "R8",
-  "power_kw": 0.56,
-  "drive": "Poly-V belt, two pulley ranges",
+  "taper": "TTS / R8",
+  "power_kw": 1.1,
+  "drive": "Poly-V belt, belt-change ranges",
   "ranges": [
    {
     "name": "low",
@@ -84,9 +88,11 @@
     "max_rpm": 10000
    }
   ],
+  "ranges_assumed": true,
+  "ranges_note": "440M spec sheet gives 10,000 rpm max only; belt ranges taken from the PCNC 440 until read off the machine.",
   "reversible": true,
   "rigid_tap": false,
-  "source": "440"
+  "source": "440m"
  },
  "work": {
   "table_mm": [
@@ -95,18 +101,24 @@
   ],
   "t_slots": {
    "count": 3,
-   "width_mm": 9.53
+   "width_mm": 9.5,
+   "centres_mm": 50
   },
   "max_table_load_kg": 68,
-  "spindle_nose_to_table_max_mm": 304.8,
+  "spindle_nose_to_table_max_mm": 355,
+  "spindle_nose_to_table_min_mm": 101,
   "spindle_to_column_mm": 165.1,
-  "source": "440"
+  "assumed_fields": [
+   "spindle_to_column_mm"
+  ],
+  "source": "440m",
+  "note": "Spindle centre to column from the PCNC 440 (not on the 440M sheet)."
  },
  "tooling": {
   "changer": null,
   "tool_table_size": 1000,
   "assumed": true,
-  "note": "Manual tool change with Tormach Tooling System assumed until the user confirms options."
+  "note": "Options on the shop's 440M not known yet (ATC 8-pocket, power drawbar, coolant, enclosure, tool setter, 4th axis are offered)."
  },
  "coolant": {
   "flood": true,
@@ -114,9 +126,20 @@
   "assumed": true
  },
  "accuracy": {
-  "resolution_mm": 0.00254,
-  "positional_mm_per_254mm": 0.0406,
-  "source": "440"
+  "source": "440M certificate of inspection TD10886 (1026A), factory tolerances",
+  "repeatability_mm": 0.02,
+  "lost_motion_mm": {
+   "X": 0.03,
+   "Y": 0.03,
+   "Z": 0.04
+  },
+  "spindle_runout_mm": {
+   "at_face": 0.02,
+   "at_100mm": 0.03
+  },
+  "xy_squareness_mm_per_200": 0.04,
+  "spindle_to_table_perp_mm_per_200": 0.04,
+  "table_load_displacement_mm": 0.04
  },
  "power": {
   "phase": 1,
@@ -126,16 +149,22 @@
    50,
    60
   ],
-  "source": "440"
+  "plug": "NEMA 5-15P",
+  "source": "440m"
  },
  "physical": {
   "footprint_mm": [
    1066.8,
    914.4
   ],
-  "height_mm": 1828.8,
-  "mass_kg": 272,
-  "source": "440"
+  "height_mm": 2083,
+  "mass_kg": 410,
+  "source": "440m",
+  "construction": "cast iron frame and table, hand-scraped hydrodynamic ways, PTFE-filled acetal way surfaces, solid Y way cover, Z bellows"
+ },
+ "order": {
+  "package": null,
+  "note": "Bought separately from the 2026-12-05 order (24R, 1100MX, 8L, 1300PL). Options to confirm."
  },
  "controller": {
   "original": "Tormach PathPilot (not used or copied)",
@@ -143,14 +172,14 @@
  },
  "sources": [
   {
-   "id": "kin",
-   "title": "Tormach knowledge base, Machine Kinematics (Max Feed, Travel Limits, Accelerations)",
-   "url": "https://tormach.atlassian.net/wiki/spaces/IMK/pages/3352756231/Machine+Kinematics+Max+Feed+Travel+Limits+Accelerations"
+   "id": "440m",
+   "title": "Tormach 440M CNC milling machine spec sheet (11/26), supplied by the user",
+   "url": "https://tormach.com/440m"
   },
   {
-   "id": "440",
-   "title": "Tormach knowledge base, PCNC 440 machine specifications",
-   "url": "https://knowledgebase.tormach.com/pcnc-440/machine-specifications"
+   "id": "440m_cert",
+   "title": "Tormach TD10886 440M certificate of inspection (1026A), supplied by the user",
+   "url": "https://tormach.com/440m"
   }
  ]
 }

@@ -78,8 +78,9 @@
    "Powermax85 SYNC",
    "Powermax105 SYNC"
   ],
-  "fitted": "Powermax45 XP",
+  "fitted": null,
   "assumed": true,
+  "note": "No plasma source on the Tormach order; model to confirm (demo assumes a Powermax45 XP).",
   "thc": "digital, velocity locking",
   "floating_head": true,
   "breakaway": true,
@@ -89,6 +90,56 @@
   ],
   "air_cfm": 6.7,
   "source": "1300pl"
+ },
+ "order": {
+  "package": "1300PL Standard Package",
+  "ordered": "2026-12-05",
+  "items": [
+   [
+    "50000",
+    "1300PL Plasma Table"
+   ],
+   [
+    "50727",
+    "1300PL Owner's Kit"
+   ],
+   [
+    "39708",
+    "Leveling Caster Kit, 1000 kg"
+   ],
+   [
+    "51718",
+    "PathPilot Controller"
+   ],
+   [
+    "35575",
+    "Touch Screen Kit"
+   ],
+   [
+    "38437",
+    "Waterproof Mini-Keyboard"
+   ],
+   [
+    "38722",
+    "Waterproof Mouse"
+   ],
+   [
+    "30616",
+    "Jog Shuttle Controller"
+   ],
+   [
+    "38791",
+    "Controller Arm"
+   ],
+   [
+    "50382",
+    "PathPilot Controller VESA Mount"
+   ]
+  ]
+ },
+ "casters": {
+  "fitted": true,
+  "part": "39708"
  },
  "work": {
   "table_mm": [

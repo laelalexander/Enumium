@@ -191,6 +191,45 @@
    "items": {
     "$ref": "nero-shop/event"
    }
+  },
+  "dtg": {
+   "type": "object",
+   "properties": {
+    "X": {
+     "type": "number"
+    },
+    "Y": {
+     "type": "number"
+    },
+    "Z": {
+     "type": "number"
+    },
+    "A": {
+     "type": "number"
+    }
+   },
+   "additionalProperties": false,
+   "description": "Distance to go on the current move, machine units (mm)"
+  },
+  "overrides": {
+   "type": "object",
+   "properties": {
+    "feed_pct": {
+     "type": "number"
+    },
+    "spindle_pct": {
+     "type": "number"
+    },
+    "maxvel_pct": {
+     "type": "number"
+    }
+   }
+  },
+  "single_block": {
+   "type": "boolean"
+  },
+  "m01_break": {
+   "type": "boolean"
   }
  }
 }

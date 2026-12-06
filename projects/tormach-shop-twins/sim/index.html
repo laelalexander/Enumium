@@ -32,7 +32,11 @@
     <div class="row btns">
       <button id="start" class="go">Cycle start</button><button id="hold">Feed hold</button><button id="stop">Stop</button>
     </div>
+    <div class="row" id="spinrow"><label>Spindle</label><input id="rpm" type="number" value="3000" step="100" style="width:90px"><span class="hint">rpm</span><button id="fwd">FWD</button><button id="rev">REV</button><button id="sstop">STOP</button></div>
+    <div class="row toggles"><label><input type="checkbox" id="sblock"> Single block</label><label><input type="checkbox" id="m01" checked> M01 break</label><label>Units <select id="units"><option value="mm">mm</option><option value="in">inch</option></select></label><button id="g30">Go to G30</button></div>
     <div class="row"><label>Feed override <b id="fov">100 %</b></label><input id="fo" type="range" min="10" max="200" value="100" step="5"></div>
+    <div class="row" id="rpmovrow"><label>Spindle override <b id="sov">100 %</b></label><input id="so" type="range" min="50" max="150" value="100" step="5"></div>
+    <div class="row"><label>Max velocity <b id="mvv">100 %</b></label><input id="mv" type="range" min="10" max="100" value="100" step="5"></div>
     <div class="row"><label>Sim speed <b id="simspd">1x</b></label><input id="ss" type="range" min="0" max="5" value="0" step="1"></div>
     <div id="jog" class="row jog"></div>
     <div class="tabs2"><button data-p="prog" class="on">Program</button><button data-p="mdi">MDI</button><button data-p="tests">Tests</button><button data-p="spec">Spec</button><button data-p="alarms">Alarms</button></div>

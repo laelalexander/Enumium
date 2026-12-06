@@ -1,7 +1,7 @@
 {
  "machine_id": "tm-1100mx",
  "units": "mm",
- "table_top_z": 1235.0,
+ "table_top_z": 1068.0,
  "groups": [
   {
    "name": "frame",
@@ -36,30 +36,31 @@
    "axis": "Z",
    "sign": 1,
    "zero": "max",
-   "at_nose": 1692.2,
+   "at_nose": 1525.2,
    "spins": true
   },
   {
-   "name": "atc",
-   "file": "atc.glb",
-   "axis": null
+   "name": "enclosure",
+   "file": "enclosure.glb",
+   "axis": null,
+   "see_through": true
   }
  ],
- "tool_z_at_home": 1692.2,
+ "tool_z_at_home": 1525.2,
  "spindle_axis": [
   0,
   0
  ],
  "bbox_mm": [
   [
-   -630.0,
-   -953.7,
+   -876.5,
+   -1291.5,
    -60.0
   ],
   [
-   1188.2,
-   870.0,
-   2562.2
+   1626.6,
+   609.4,
+   2438.0
   ]
  ],
  "grade": "CONCEPT (published envelope; castings and covers styled until measured)"

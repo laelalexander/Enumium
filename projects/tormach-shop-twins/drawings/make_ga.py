@@ -108,7 +108,13 @@ def spec_rows(m):
     sp = m.get("spindle")
     if sp: r.append(("Spindle", f"{sp.get('taper') or ''} {str(sp['power_kw']) + ' kW' if sp.get('power_kw') else '(nameplate) *'}"))
     if sp: r.append(("Speed ranges", ", ".join(f"{x['min_rpm']}-{x['max_rpm']}" for x in sp["ranges"]) + " rpm"))
-    if m.get("torch"): r.append(("Torch / THC", f"{m['torch']['fitted']} * / {m['torch']['thc']}"))
+    if m.get("torch"): r.append(("Plasma source / THC", f"{m['torch']['fitted'] or 'to confirm'} * / {m['torch']['thc']}"))
+    if m.get("order", {}).get("package"): r.append(("Ordered package", m["order"]["package"]))
+    opts = [k for k, v in (("enclosure", m.get("enclosure", {}).get("fitted")), ("tool setter", m.get("tooling", {}).get("tool_setter")),
+                           ("vacuum table pump", m.get("vacuum", {}).get("fitted")), ("dust collector", m.get("dust_collection")),
+                           ("coolant", m.get("coolant", {}).get("flood")), ("leveling casters", m.get("casters"))) if v]
+    if opts: r.append(("Options fitted", ", ".join(opts)))
+    if m.get("tooling", {}).get("changer") is None and m["family"] in ("mill", "router"): r.append(("Tool change", "manual"))
     p = m["power"]; r.append(("Power", f"{p['phase']}-ph {p['volts']} V, {p['breaker_a']} A"))
     r.append(("Mass (system)", f"{m['physical']['mass_kg']} kg [{m['physical']['mass_kg'] * 2.2046:.0f} lb]"))
     r.append(("Footprint (published)", f"{m['physical']['footprint_mm'][0]:.0f} x {m['physical']['footprint_mm'][1]:.0f} [{m['physical']['footprint_mm'][0] / IN:.0f} x {m['physical']['footprint_mm'][1] / IN:.0f}]"))

@@ -1,4 +1,4 @@
-(NERO ShopCtl demo - PCNC 440 - 6061 block 100 x 60 x 25 mm)
+(NERO ShopCtl demo - 440M - 6061 block 100 x 60 x 25 mm)
 (Work zero: G54 X0 Y0 at block centre, Z0 on the table; block top at Z25)
 G21 G17 G90 G94 G40 G49 G80
 T1 M6 (12 mm flat end mill)

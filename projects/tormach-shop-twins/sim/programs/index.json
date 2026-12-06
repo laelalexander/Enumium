@@ -60,7 +60,7 @@
   {
    "machine": "tm-440",
    "file": "tm-440_demo-pocket.ngc",
-   "name": "PCNC 440 - 6061 block 100 x 60 x 25 mm",
+   "name": "440M - 6061 block 100 x 60 x 25 mm",
    "demo": true,
    "stock": {
     "min": [

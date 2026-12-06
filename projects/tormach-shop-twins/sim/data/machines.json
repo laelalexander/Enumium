@@ -3,7 +3,7 @@
   {
    "id": "tm-440",
    "make": "Tormach",
-   "model": "PCNC 440",
+   "model": "440M",
    "family": "mill",
    "asset_tag": null,
    "serial": null,
@@ -15,7 +15,7 @@
      "min_mm": 0.0,
      "max_mm": 254.0,
      "home": "max",
-     "vmax_mm_min": 3429.0,
+     "vmax_mm_min": 6096.0,
      "accel_mm_s2": 381.0,
      "drive": {
       "type": "ball screw",
@@ -23,10 +23,11 @@
      },
      "published": {
       "travel_in": 10,
-      "max_ipm": 135,
+      "max_ipm": 240,
       "accel_in_s2": 15
      },
-     "source": "kin"
+     "source": "440m",
+     "accel_assumed": true
     },
     {
      "name": "Y",
@@ -35,7 +36,7 @@
      "min_mm": 0.0,
      "max_mm": 158.75,
      "home": "max",
-     "vmax_mm_min": 3429.0,
+     "vmax_mm_min": 6096.0,
      "accel_mm_s2": 381.0,
      "drive": {
       "type": "ball screw",
@@ -43,10 +44,11 @@
      },
      "published": {
       "travel_in": 6.25,
-      "max_ipm": 135,
+      "max_ipm": 240,
       "accel_in_s2": 15
      },
-     "source": "kin"
+     "source": "440m",
+     "accel_assumed": true
     },
     {
      "name": "Z",
@@ -55,7 +57,7 @@
      "min_mm": 0.0,
      "max_mm": 254.0,
      "home": "max",
-     "vmax_mm_min": 2794.0,
+     "vmax_mm_min": 6096.0,
      "accel_mm_s2": 381.0,
      "drive": {
       "type": "ball screw",
@@ -63,17 +65,19 @@
      },
      "published": {
       "travel_in": 10,
-      "max_ipm": 110,
+      "max_ipm": 240,
       "accel_in_s2": 15
      },
-     "source": "kin"
+     "source": "440m",
+     "accel_assumed": true,
+     "note": "Acceleration not published for the 440M; PCNC 440 value (15 in/s^2) used until measured."
     }
    ],
    "spindle": {
     "kind": "milling",
-    "taper": "R8",
-    "power_kw": 0.56,
-    "drive": "Poly-V belt, two pulley ranges",
+    "taper": "TTS / R8",
+    "power_kw": 1.1,
+    "drive": "Poly-V belt, belt-change ranges",
     "ranges": [
      {
       "name": "low",
@@ -86,9 +90,11 @@
       "max_rpm": 10000
      }
     ],
+    "ranges_assumed": true,
+    "ranges_note": "440M spec sheet gives 10,000 rpm max only; belt ranges taken from the PCNC 440 until read off the machine.",
     "reversible": true,
     "rigid_tap": false,
-    "source": "440"
+    "source": "440m"
    },
    "work": {
     "table_mm": [
@@ -97,18 +103,24 @@
     ],
     "t_slots": {
      "count": 3,
-     "width_mm": 9.53
+     "width_mm": 9.5,
+     "centres_mm": 50
     },
     "max_table_load_kg": 68,
-    "spindle_nose_to_table_max_mm": 304.8,
+    "spindle_nose_to_table_max_mm": 355,
+    "spindle_nose_to_table_min_mm": 101,
     "spindle_to_column_mm": 165.1,
-    "source": "440"
+    "assumed_fields": [
+     "spindle_to_column_mm"
+    ],
+    "source": "440m",
+    "note": "Spindle centre to column from the PCNC 440 (not on the 440M sheet)."
    },
    "tooling": {
     "changer": null,
     "tool_table_size": 1000,
     "assumed": true,
-    "note": "Manual tool change with Tormach Tooling System assumed until the user confirms options."
+    "note": "Options on the shop's 440M not known yet (ATC 8-pocket, power drawbar, coolant, enclosure, tool setter, 4th axis are offered)."
    },
    "coolant": {
     "flood": true,
@@ -116,9 +128,20 @@
     "assumed": true
    },
    "accuracy": {
-    "resolution_mm": 0.00254,
-    "positional_mm_per_254mm": 0.0406,
-    "source": "440"
+    "source": "440M certificate of inspection TD10886 (1026A), factory tolerances",
+    "repeatability_mm": 0.02,
+    "lost_motion_mm": {
+     "X": 0.03,
+     "Y": 0.03,
+     "Z": 0.04
+    },
+    "spindle_runout_mm": {
+     "at_face": 0.02,
+     "at_100mm": 0.03
+    },
+    "xy_squareness_mm_per_200": 0.04,
+    "spindle_to_table_perp_mm_per_200": 0.04,
+    "table_load_displacement_mm": 0.04
    },
    "power": {
     "phase": 1,
@@ -128,16 +151,22 @@
      50,
      60
     ],
-    "source": "440"
+    "plug": "NEMA 5-15P",
+    "source": "440m"
    },
    "physical": {
     "footprint_mm": [
      1066.8,
      914.4
     ],
-    "height_mm": 1828.8,
-    "mass_kg": 272,
-    "source": "440"
+    "height_mm": 2083,
+    "mass_kg": 410,
+    "source": "440m",
+    "construction": "cast iron frame and table, hand-scraped hydrodynamic ways, PTFE-filled acetal way surfaces, solid Y way cover, Z bellows"
+   },
+   "order": {
+    "package": null,
+    "note": "Bought separately from the 2026-12-05 order (24R, 1100MX, 8L, 1300PL). Options to confirm."
    },
    "controller": {
     "original": "Tormach PathPilot (not used or copied)",
@@ -145,14 +174,14 @@
    },
    "sources": [
     {
-     "id": "kin",
-     "title": "Tormach knowledge base, Machine Kinematics (Max Feed, Travel Limits, Accelerations)",
-     "url": "https://tormach.atlassian.net/wiki/spaces/IMK/pages/3352756231/Machine+Kinematics+Max+Feed+Travel+Limits+Accelerations"
+     "id": "440m",
+     "title": "Tormach 440M CNC milling machine spec sheet (11/26), supplied by the user",
+     "url": "https://tormach.com/440m"
     },
     {
-     "id": "440",
-     "title": "Tormach knowledge base, PCNC 440 machine specifications",
-     "url": "https://knowledgebase.tormach.com/pcnc-440/machine-specifications"
+     "id": "440m_cert",
+     "title": "Tormach TD10886 440M certificate of inspection (1026A), supplied by the user",
+     "url": "https://tormach.com/440m"
     }
    ]
   },
@@ -262,19 +291,105 @@
     "note": "One Tormach page gives 17.25 in (438 mm) nose-to-table; the KB page gives 18 in. Measure."
    },
    "tooling": {
-    "changer": {
-     "type": "carousel ATC",
-     "pockets": 10,
-     "assumed": true,
-     "note": "ATC listed as an option; pocket count assumed until the user confirms."
-    },
-    "tool_table_size": 1000
+    "changer": null,
+    "tool_table_size": 1000,
+    "holders": "BT30 (BT30 Operator's Kit, inch)",
+    "note": "No ATC on the order: tools are changed by hand at the spindle."
    },
    "coolant": {
-    "flood": true,
-    "mist": true,
-    "note": "Smart Cool option",
-    "assumed": true
+    "flood": false,
+    "mist": false,
+    "note": "No coolant system on the order (Smart Cool not ordered)."
+   },
+   "enclosure": {
+    "fitted": true,
+    "part": "39044"
+   },
+   "reference_envelope": {
+    "source": "Tormach footprint drawing 37998 rev A (1100M machine footprint, same frame as 1100MX), supplied by the user; envelope numbers only",
+    "overall_width_mm": 1753,
+    "overall_depth_mm": 1422,
+    "overall_height_mm": 2438,
+    "head_cover_top_mm": 2057,
+    "with_service_width_mm": 2261,
+    "with_service_depth_mm": 1702,
+    "service_clearance_rear_mm": 508,
+    "service_clearance_side_mm": 508,
+    "control_arm_swing_r_mm": 864,
+    "scaled_from_drawing": {
+     "enclosure_top_mm": 1905,
+     "enclosure_floor_mm": 792,
+     "stand_top_mm": 653,
+     "stand_width_mm": 960,
+     "enclosure_depth_mm": 1200,
+     "note": "approximate, scaled off the 1:16 sheet; confirm in the survey"
+    }
+   },
+   "order": {
+    "package": "1100MX Standard Package",
+    "ordered": "2026-12-05",
+    "items": [
+     [
+      "39314",
+      "1100MX Mill"
+     ],
+     [
+      "39287",
+      "1100MX Machine Owner's Kit"
+     ],
+     [
+      "39129",
+      "1100M / 1100MX Stand"
+     ],
+     [
+      "39377",
+      "1100MX Chip Tray"
+     ],
+     [
+      "39044",
+      "1100MX Enclosure Kit"
+     ],
+     [
+      "38953",
+      "Manual Oil Pump"
+     ],
+     [
+      "31446",
+      "Lifting Bar Kit"
+     ],
+     [
+      "39293",
+      "BT30 Operator's Kit (Inch)"
+     ],
+     [
+      "51718",
+      "PathPilot Controller"
+     ],
+     [
+      "50382",
+      "PathPilot Controller VESA Mount"
+     ],
+     [
+      "35575",
+      "Touch Screen Kit"
+     ],
+     [
+      "38722",
+      "Waterproof Mouse"
+     ],
+     [
+      "38437",
+      "Waterproof Mini-Keyboard"
+     ],
+     [
+      "30616",
+      "Jog Shuttle Controller"
+     ],
+     [
+      "38791",
+      "Controller Arm"
+     ]
+    ]
    },
    "accuracy": {
     "resolution_mm": 0.00254,
@@ -305,8 +420,7 @@
    },
    "fourth_axis": {
     "fitted": false,
-    "assumed": true,
-    "note": "4th axis is an option; set fitted=true if present."
+    "note": "Not on the order."
    },
    "controller": {
     "original": "Tormach PathPilot (not used or copied)",
@@ -432,8 +546,103 @@
    "tooling": {
     "changer": null,
     "tool_table_size": 1000,
-    "assumed": true,
-    "note": "Tormach sells an ATC for the 24R; assumed not fitted until the user confirms."
+    "tool_setter": {
+     "fitted": true,
+     "part": "50388",
+     "type": "electronic tool setter"
+    },
+    "note": "No ATC (Pro package; the dust hose ordered is the non-ATC version)."
+   },
+   "dust_collection": {
+    "fitted": true,
+    "part": "50395",
+    "type": "1 HP dust collector, 30 micron bag",
+    "hose": "3 in ID x 5 m (50396)"
+   },
+   "software": [
+    "Aspire (31962)"
+   ],
+   "order": {
+    "package": "24R CNC Router Pro Package",
+    "ordered": "2026-12-05",
+    "items": [
+     [
+      "39300",
+      "24R CNC Router"
+     ],
+     [
+      "39534",
+      "24R Machine Owner's Kit"
+     ],
+     [
+      "No-Upgrade",
+      "Standard height adjustable machine foot"
+     ],
+     [
+      "50395",
+      "1HP Dust Collector with 30 micron bag filter"
+     ],
+     [
+      "50396",
+      "Dust Collection Hose 3 in ID x 5 m (not for ATC)"
+     ],
+     [
+      "51718",
+      "PathPilot Controller"
+     ],
+     [
+      "35575",
+      "Touch Screen Kit"
+     ],
+     [
+      "38722",
+      "Waterproof Mouse"
+     ],
+     [
+      "38437",
+      "Waterproof Mini-Keyboard"
+     ],
+     [
+      "38791",
+      "Controller Arm"
+     ],
+     [
+      "50382",
+      "PathPilot Controller VESA Mount"
+     ],
+     [
+      "30616",
+      "Jog Shuttle Controller"
+     ],
+     [
+      "50388",
+      "Electronic Tool Setter for 24R"
+     ],
+     [
+      "50462",
+      "Storm Vacuum Pump for 24R"
+     ],
+     [
+      "50463",
+      "Storm Vacuum System Canister Filter"
+     ],
+     [
+      "50464",
+      "Storm Vacuum Adapter Kit for 24R"
+     ],
+     [
+      "51069",
+      "Gasket, 5/16 in vacuum neoprene foam, 20 ft"
+     ],
+     [
+      "50470",
+      "24R Starter Cutting Tool Kit by Amana Tools"
+     ],
+     [
+      "31962",
+      "Aspire"
+     ]
+    ]
    },
    "accuracy": {
     "resolution_mm": 0.00635,
@@ -461,9 +670,35 @@
     "source": "24r",
     "construction": "cast iron base, welded steel stand, aluminum gantry bridge and supports"
    },
+   "reference_envelope": {
+    "source": "Tormach footprint drawing 39300 rev A (24R machine footprint) and 24R spec sheet (02/25), supplied by the user; envelope numbers only",
+    "overall_length_mm": 1810,
+    "body_width_mm": 870,
+    "width_with_frame_mm": 890,
+    "width_with_x_motor_mm": 990,
+    "overall_height_mm": 1900,
+    "service_clearance_mm": {
+     "left": 710,
+     "right": 300,
+     "front": 1220
+    },
+    "scaled_from_drawing": {
+     "table_top_mm": 978,
+     "stand_width_mm": 686,
+     "note": "approximate, scaled off the 1:17 sheet; confirm in the survey"
+    }
+   },
+   "spindle_cooling": {
+    "type": "water-cooled electrospindle, chiller included",
+    "source": "24R spec sheet 02/25"
+   },
+   "dust_shoe": {
+    "fitted": true,
+    "note": "included with the machine (spec sheet 02/25)"
+   },
    "vacuum": {
     "fitted": true,
-    "assumed": true
+    "pump": "Storm Vacuum Pump for 24R (50462) with canister filter (50463) and adapter kit (50464)"
    },
    "controller": {
     "original": "Tormach PathPilot (not used or copied)",
@@ -573,14 +808,57 @@
    },
    "tooling": {
     "changer": null,
-    "kind": "gang plate / quick-change tool post",
-    "assumed": true,
-    "tool_table_size": 99
+    "kind": "0XA quick-change tool post (0XA Tool Holder Kit for 8L, 50929)",
+    "tool_table_size": 99,
+    "kit": "Deluxe Professional Lathe Tool Kit (37177)"
    },
    "coolant": {
     "flood": true,
     "tank_l": 23,
+    "kit": "8L Machine Stand Coolant kit (50931)",
     "source": "8l"
+   },
+   "order": {
+    "package": "8L Premium Package",
+    "ordered": "2026-12-05",
+    "items": [
+     [
+      "37900",
+      "8L Lathe (package base)"
+     ],
+     [
+      "50520",
+      "8L Lathe Stand"
+     ],
+     [
+      "50816",
+      "8L Lathe Machine Owners Kit"
+     ],
+     [
+      "50926",
+      "8L Lathe PathPilot Operator Console"
+     ],
+     [
+      "38437",
+      "Waterproof Mini-Keyboard"
+     ],
+     [
+      "38722",
+      "Waterproof Mouse"
+     ],
+     [
+      "37177",
+      "Deluxe Professional Lathe Tool Kit"
+     ],
+     [
+      "50929",
+      "0XA Tool Holder Kit for 8L"
+     ],
+     [
+      "50931",
+      "8L Machine Stand Coolant kit"
+     ]
+    ]
    },
    "power": {
     "phase": 1,
@@ -702,8 +980,9 @@
      "Powermax85 SYNC",
      "Powermax105 SYNC"
     ],
-    "fitted": "Powermax45 XP",
+    "fitted": null,
     "assumed": true,
+    "note": "No plasma source on the Tormach order; model to confirm (demo assumes a Powermax45 XP).",
     "thc": "digital, velocity locking",
     "floating_head": true,
     "breakaway": true,
@@ -713,6 +992,56 @@
     ],
     "air_cfm": 6.7,
     "source": "1300pl"
+   },
+   "order": {
+    "package": "1300PL Standard Package",
+    "ordered": "2026-12-05",
+    "items": [
+     [
+      "50000",
+      "1300PL Plasma Table"
+     ],
+     [
+      "50727",
+      "1300PL Owner's Kit"
+     ],
+     [
+      "39708",
+      "Leveling Caster Kit, 1000 kg"
+     ],
+     [
+      "51718",
+      "PathPilot Controller"
+     ],
+     [
+      "35575",
+      "Touch Screen Kit"
+     ],
+     [
+      "38437",
+      "Waterproof Mini-Keyboard"
+     ],
+     [
+      "38722",
+      "Waterproof Mouse"
+     ],
+     [
+      "30616",
+      "Jog Shuttle Controller"
+     ],
+     [
+      "38791",
+      "Controller Arm"
+     ],
+     [
+      "50382",
+      "PathPilot Controller VESA Mount"
+     ]
+    ]
+   },
+   "casters": {
+    "fitted": true,
+    "part": "39708"
    },
    "work": {
     "table_mm": [

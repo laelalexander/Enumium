@@ -28,12 +28,12 @@ export function runScenarios(machines, programs, schema) {
     const r = run('tm-1100mx', 'G21 G90 G53 G0 X470\nM30');
     return { ok: r.errors.length === 1 && /soft limit: X/.test(r.errors[0].msg), detail: r.errors[0]?.msg };
   });
-  T('PCNC 440: a 20 mm tool cannot reach the table (Z envelope)', 'TW-02 soft limits + spindle-to-table clearance', () => {
+  T('440M: a 20 mm tool cannot reach the table (Z envelope)', 'TW-02 soft limits + spindle-to-table clearance', () => {
     const r = interpret('G21 G90 T9 M6\nG43 H9\nG0 Z0\nM30', byId['tm-440'], { tools: { 9: { length: 20 } } });
     return { ok: r.errors.some((e) => /soft limit: Z/.test(e.msg)), detail: r.errors[0]?.msg };
   });
   // 3. spindle range
-  T('PCNC 440: S12000 refused (10,000 rpm max)', 'TW-03 spindle limits from spec', () => {
+  T('440M: S12000 refused (10,000 rpm max)', 'TW-03 spindle limits from spec', () => {
     const r = run('tm-440', 'G21 S12000 M3\nM30'); return { ok: /above the spindle maximum 10000/.test(r.errors[0]?.msg ?? ''), detail: r.errors[0]?.msg };
   });
   T('24R: S8000 warns below the 10,000 rpm electrospindle minimum', 'TW-03 spindle limits from spec', () => {
@@ -123,6 +123,24 @@ export function runScenarios(machines, programs, schema) {
     return { ok: still && c.mode === 'RUN', detail: `stopped ${still}, resumed ${c.mode}` };
   });
 
+  T('Controller: M1 optional stop holds only when M01 break is on', 'TW-11 operator console functions', () => {
+    const src = 'G21 G90 G0 X10 Y10 Z100\nM1\nG0 X40\nM30';
+    const runIt = (brk) => { const c = new MachineController(byId['tm-1100mx']); c.homeAll(); c.step(0.01); c.m01Break = brk; c.load(src); c.cycleStart(); let held = false; for (let i = 0; i < 400 && c.mode !== 'IDLE'; i++) { c.step(0.05); if (c.mode === 'HOLD') { held = true; c.cycleStart(); } } return held; };
+    const a = runIt(true), b = runIt(false);
+    return { ok: a && !b, detail: `M01 break on: held ${a}; off: held ${b}` };
+  });
+  T('Controller: single block stops after every block', 'TW-11 operator console functions', () => {
+    const c = new MachineController(byId['tm-1100mx']); c.homeAll(); c.step(0.01); c.singleBlock = true;
+    c.load('G21 G90 G0 X10 Y10 Z100\nG1 X20 F3000\nG1 Y20\nG1 X10\nM30'); c.cycleStart();
+    let holds = 0; for (let i = 0; i < 2000 && c.mode !== 'IDLE'; i++) { c.step(0.02); if (c.mode === 'HOLD') { holds++; c.cycleStart(); } }
+    return { ok: holds >= 3 && c.mode === 'IDLE', detail: `${holds} block stops for 4 motion blocks` };
+  });
+  T('Controller: MAXVEL 50 % lengthens a rapid-limited program', 'TW-11 operator console functions', () => {
+    const src = 'G21 G90 G0 X10 Y10 Z300\nG0 X400 Y250\nM30';
+    const t = (k) => { const c = new MachineController(byId['tm-1100mx']); c.homeAll(); c.step(0.01); c.maxVel = k; c.load(src); return c.job.plan.total; };
+    const a = t(1), b = t(0.5);
+    return { ok: b > a * 1.6, detail: `100 %: ${a.toFixed(2)} s, 50 %: ${b.toFixed(2)} s` };
+  });
   const passed = tests.filter((t) => t.result !== 'fail').length;
   return { when: new Date().toISOString(), passed, failed: tests.length - passed, tests };
 }

@@ -160,7 +160,9 @@ def build_mill(spec, big):
     tl, tw = spec["work"]["table_mm"]; clear = spec["work"]["spindle_nose_to_table_max_mm"]
     throat = spec["work"]["spindle_to_column_mm"]; slots = spec["work"]["t_slots"]
     k = 1.0 if big else 0.62  # casting proportion
-    stand_top = 820 if big else 760
+    env = spec.get("reference_envelope")
+    sc_ = (env or {}).get("scaled_from_drawing", {})
+    stand_top = sc_.get("stand_top_mm", 820 if big else 760)  # base casting seat
     base_h = 260 * k; saddle_h = 85 * k; table_h = 70 * k
     table_top = stand_top + base_h + saddle_h + table_h
     rig = {"machine_id": mid, "units": "mm", "table_top_z": table_top, "groups": [],
@@ -169,9 +171,19 @@ def build_mill(spec, big):
     # frame: stand + base casting + column
     f = []
     sw, sd = (1150, 900) if big else (760, 620)
-    f.append(blk(-sw / 2, sw / 2, -sd / 2 + 60, sd / 2 + 120, 0, stand_top - 20, "paint", r=10, label="stand"))
-    f.append(blk(-sw / 2 + 20, sw / 2 - 20, -sd / 2 + 55, -sd / 2 + 62, 120, stand_top - 120, "paint2", r=4, label="stand door"))
-    f.append(blk(-sw / 2 - 10, sw / 2 + 10, -sd / 2 + 40, sd / 2 + 140, stand_top - 20, stand_top, "dark", r=4, label="chip tray"))
+    if env:  # stand + tapered chip pan under the enclosure, per the reference footprint
+        sw = env["overall_width_mm"]; edep = sc_["enclosure_depth_mm"]
+        ey1_ = throat + 330 * k - 20; ey0_ = ey1_ - edep; sd = edep
+        st_w, st_top = sc_["stand_width_mm"], sc_["stand_top_mm"]
+        f.append(blk(-st_w / 2, st_w / 2, ey0_ + 120, ey1_ - 120, 0, st_top, "paint", r=10, label="stand"))
+        f.append(blk(-st_w / 2 + 120, st_w / 2 - 120, ey0_ + 115, ey0_ + 122, 90, st_top - 120, "paint2", r=6, label="stand door"))
+        efl = sc_["enclosure_floor_mm"]
+        for i, (w_, z0_, z1_) in enumerate([(st_w + 120, st_top - 40, st_top), (sw - 260, st_top, st_top + 60), (sw, st_top + 60, efl)]):
+            f.append(blk(-w_ / 2, w_ / 2, ey0_ + 40 - (i * 20 if i else 0) + (60 if i == 0 else 0), ey1_ - (60 if i == 0 else 0), z0_, z1_, "paint2" if i < 2 else "dark", r=4, label="chip pan"))
+    else:
+        f.append(blk(-sw / 2, sw / 2, -sd / 2 + 60, sd / 2 + 120, 0, stand_top - 20, "paint", r=10, label="stand"))
+        f.append(blk(-sw / 2 + 20, sw / 2 - 20, -sd / 2 + 55, -sd / 2 + 62, 120, stand_top - 120, "paint2", r=4, label="stand door"))
+        f.append(blk(-sw / 2 - 10, sw / 2 + 10, -sd / 2 + 40, sd / 2 + 140, stand_top - 20, stand_top, "dark", r=4, label="chip tray"))
     bw, bd = (tw + 160 * k), (Y["travel_mm"] + tw + 120 * k)
     by0 = -Y["travel_mm"] / 2 - tw / 2 - 60 * k
     f.append(blk(-bw / 2, bw / 2, by0, col_front + 40, stand_top, stand_top + base_h, "cast", r=18 * k, label="base casting"))
@@ -179,18 +191,25 @@ def build_mill(spec, big):
         x = sx * (bw / 2 - 45 * k)
         f.append(blk(x - 28 * k, x + 28 * k, by0 + 20, col_front, stand_top + base_h, stand_top + base_h + 8, "ground", label="Y way"))
     f += bellows(-bw / 2 + 30, bw / 2 - 30, by0 + 5, by0 + 70, stand_top + base_h - 5, stand_top + base_h + 20, along="y", n=5, label="Y way cover")
-    col_top = table_top + clear + 420 * k
+    zmot_len = 150 if big else 95
+    col_top = env["overall_height_mm"] - zmot_len if env else table_top + clear + 420 * k
     f.append(blk(-col_w / 2, col_w / 2, col_front, col_front + col_depth, stand_top + base_h - 10, col_top, "cast", r=22 * k, label="column"))
     for sx in (-1, 1):
         f.append(blk(sx * col_w / 2 - (12 if sx > 0 else -12) * 0, sx * col_w / 2 + sx * 10, col_front + 60, col_front + col_depth - 40, stand_top + base_h + 60, col_top - 80, "cast", r=4, label="column rib"))
     for sx in (-1, 1):  # Z ways on the column face
         x = sx * (col_w / 2 - 40 * k)
         f.append(blk(x - 26 * k, x + 26 * k, col_front - 8, col_front, stand_top + base_h + 120, col_top - 30, "ground", label="Z way"))
-    f += motor((0, col_front + col_depth / 2, col_top), axis="-z", size=90 if big else 60, length=150 if big else 95,
+    f += motor((0, col_front + col_depth / 2, col_top), axis="-z", size=90 if big else 60, length=zmot_len,
                servo=big, col="dark", label="Z axis motor")
-    f += pendant(sw / 2 + 380, -sd / 2 - 200, 1250, yaw=-25)
-    # coolant tank / electrical cabinet at the back of the stand
-    f.append(blk(-sw / 2 + 60, -sw / 2 + 420, sd / 2 + 130, sd / 2 + 420, 0, 900 if big else 700, "paint2", r=8, label="electrical cabinet"))
+    if env:  # controller arm at the front-right corner (swing radius from the reference footprint), cabinet at the rear right
+        r_ = env["control_arm_swing_r_mm"]; px, py = sw / 2, ey0_
+        f.append(cyl(30, 700, at=(px + 40, py + 60, 1050), col="dark", label="controller arm post"))
+        f.append(blk(px + 20, px + 20 + r_ * 0.55, py + 40, py + 80, 1380, 1410, "dark", r=6, label="controller arm"))
+        f += pendant(px + r_ * 0.62, py - r_ * 0.42, 1250, yaw=-35)
+        f.append(blk(sw / 2 - 470, sw / 2 - 60, ey1_ - 330, ey1_ - 30, efl, efl + 820, "paint2", r=8, label="electrical cabinet"))
+    else:
+        f += pendant(sw / 2 + 380, -sd / 2 - 200, 1250, yaw=-25)
+        f.append(blk(-sw / 2 + 60, -sw / 2 + 420, sd / 2 + 130, sd / 2 + 420, 0, 900 if big else 700, "paint2", r=8, label="electrical cabinet"))
     groups = [write_group(mid, "frame", f, {"axis": None}, rig)]
     # saddle (Y)
     s = []
@@ -210,17 +229,45 @@ def build_mill(spec, big):
     h = []
     nose = table_top + clear
     hw = 260 * k; hd = col_front + 10
-    h.append(blk(-hw / 2, hw / 2, -170 * k, col_front - 8, nose + 110 * k, nose + 520 * k, "cast", r=24 * k, label="spindle head"))
-    h.append(blk(-hw / 2 - 20, hw / 2 + 20, col_front - 70 * k, col_front - 8, nose + 60 * k, nose + 560 * k, "cast", r=10, label="head carriage"))
-    h.append(cyl(62 * k, 110 * k, at=(0, 0, nose + 55 * k), col="steel", label="spindle cartridge", fil=4))
+    kz = k if not env else min(k, (env["head_cover_top_mm"] - nose) / 870.0)  # head height fits the published cover height at Z home
+    h.append(blk(-hw / 2, hw / 2, -170 * k, col_front - 8, nose + 110 * kz, nose + 520 * kz, "cast", r=24 * k, label="spindle head"))
+    h.append(blk(-hw / 2 - 20, hw / 2 + 20, col_front - 70 * k, col_front - 8, nose + 60 * kz, nose + 560 * kz, "cast", r=10, label="head carriage"))
+    h.append(cyl(62 * k, 110 * kz, at=(0, 0, nose + 55 * kz), col="steel", label="spindle cartridge", fil=4))
     h.append(cyl(42 * k, 14, at=(0, 0, nose + 7), col="ground", label="spindle nose"))
-    h.append(blk(-hw / 2 + 10, hw / 2 - 10, -100 * k, col_front - 60 * k, nose + 520 * k, nose + 640 * k, "paint", r=16 * k, label="belt cover"))
-    h += motor((0, col_front - 150 * k, nose + 640 * k), axis="-z", size=150 if big else 110, length=230 if big else 150, col="dark", label="spindle motor")
+    h.append(blk(-hw / 2 + 10, hw / 2 - 10, -100 * k, col_front - 60 * k, nose + 520 * kz, nose + 640 * kz, "paint", r=16 * k, label="belt cover"))
+    h += motor((0, col_front - 150 * k, nose + 640 * kz), axis="-z", size=150 if big else 110, length=(230 if big else 150) * kz / k, col="dark", label="spindle motor")
     groups.append(write_group(mid, "head", h, {"axis": "Z", "sign": 1, "zero": "max"}, rig))
     # tool (spindle-mounted, scaled to the tool length at runtime)
     tool = [cyl(6, 60, at=(0, 0, -30), col="ground", label="tool"), cyl(20 * k + 6, 40, at=(0, 0, 20), col="dark", label="tool holder")]
     groups.append(write_group(mid, "tool", tool, {"axis": "Z", "sign": 1, "zero": "max", "at_nose": nose, "spins": True}, rig))
-    if big:
+    if spec.get("enclosure", {}).get("fitted"):  # 1100MX Enclosure Kit (39044): sheet-metal walls, windowed front doors
+        e = []
+        if env:
+            ex0, ex1 = -sw / 2, sw / 2; ey0, ey1 = ey0_, ey1_; ez0 = sc_["enclosure_floor_mm"]; ez1 = sc_["enclosure_top_mm"]
+        else:
+            ex0, ex1 = -sw / 2 - 15, sw / 2 + 15; ey0 = -sd / 2 + 35; ey1 = col_front + 40; ez0 = stand_top; ez1 = table_top + 760
+        lw = blk(ex0, ex0 + 3, ey0, ey1, ez0, ez1, "paint", label="enclosure side wall")
+        lw = lw - Pos(ex0 + 1.5, (ey0 + ey1) / 2, (ez0 + 380 + ez1 - 120) / 2) * Box(10, ey1 - ey0 - 120, ez1 - 120 - ez0 - 380)
+        lw.color = C["paint"]; lw.label = "enclosure side wall"; e.append(lw)
+        e.append(blk(ex1 - 3, ex1, ey0, ey1, ez0, ez1, "paint", label="enclosure side wall"))
+        e.append(blk(ex0 + 3, ex1 - 3, ey1 - 3, ey1, ez0, ez1, "paint", label="enclosure rear wall"))
+        e.append(blk(ex0, ex0 + 3, ey0 + 60, ey1 - 60, ez0 + 380, ez1 - 120, "glass", label="side window"))
+        for side in (-1, 1):  # two sliding front doors with windows
+            dx0, dx1 = (ex0, 8) if side < 0 else (-8, ex1)
+            fr = blk(dx0, dx1, ey0, ey0 + 4, ez0 + 30, ez1, "paint", label="enclosure door frame")
+            fr = fr - Pos((dx0 + dx1) / 2, ey0 + 2, (ez0 + 210 + ez1 - 90) / 2) * Box(dx1 - dx0 - 140, 10, ez1 - 90 - ez0 - 210)
+            fr.color = C["paint"]; fr.label = "enclosure door frame"; e.append(fr)
+            e.append(blk(dx0 + 70, dx1 - 70, ey0 - 1, ey0 + 5, ez0 + 210, ez1 - 90, "glass", label="door window"))
+            e.append(blk(dx1 - 40 if side < 0 else dx0 + 25, dx1 - 25 if side < 0 else dx0 + 40, ey0 - 30, ey0, ez0 + 300, ez0 + 520, "dark", r=5, label="door handle"))
+        e.append(blk(ex0, ex1, ey0 - 30, ey0 + 4, ez1, ez1 + 25, "dark", label="door track"))
+        hx = col_w / 2 + 30  # roof with an opening for the column and head
+        e.append(blk(ex0, -hx, ey0, ey1, ez1 - 3, ez1, "paint", label="enclosure roof"))
+        e.append(blk(hx, ex1, ey0, ey1, ez1 - 3, ez1, "paint", label="enclosure roof"))
+        e.append(blk(-hx, hx, ey0, -260 * k, ez1 - 3, ez1, "paint", label="enclosure roof"))
+        for sx in (-1, 1):  # roof vent grilles seen on the reference footprint
+            e.append(blk(sx * (sw / 4 + 60) - 120, sx * (sw / 4 + 60) + 120, ey0 + 200, ey0 + 420, ez1, ez1 + 20, "dark", r=4, label="roof vent"))
+        groups.append(write_group(mid, "enclosure", e, {"axis": None, "see_through": True}, rig))
+    if spec.get("tooling", {}).get("changer"):
         a = []
         cx, cz = -col_w / 2 - 230, nose + 100
         a.append(cyl(210, 28, at=(cx, col_front - 140, cz), col="paint2", label="ATC carousel", fil=6))
@@ -238,14 +285,25 @@ def build_router(spec):
     mid = spec["id"]; X, Y, Z = ax(spec, "X"), ax(spec, "Y"), ax(spec, "Z")
     tw, tl = spec["work"]["table_mm"]  # 678 x 1651 (X x Y)
     clear = spec["work"]["spindle_nose_to_table_max_mm"]
-    stand_top = 760; base_h = 120; table_top = stand_top + base_h + 40
+    env = spec["reference_envelope"]; sc_ = env["scaled_from_drawing"]
+    base_h = 120; table_top = sc_["table_top_mm"]; stand_top = table_top - 40 - base_h
     rig = {"machine_id": mid, "units": "mm", "table_top_z": table_top, "groups": [], "tool_z_at_home": table_top + clear, "spindle_axis": [0, 0]}
     f = []
-    f.append(blk(-tw / 2 - 120, tw / 2 + 120, -tl / 2 - 60, tl / 2 + 60, 0, stand_top, "paint", r=8, label="welded stand"))
+    L2 = env["overall_length_mm"] / 2; B2 = env["body_width_mm"] / 2; S2 = sc_["stand_width_mm"] / 2
+    # welded steel stand: four legs, top and bottom rails, shelf, levelling feet (open frame, as on the reference footprint)
     for sx in (-1, 1):
         for sy in (-1, 1):
-            f.append(blk(sx * (tw / 2 + 120) - (60 if sx > 0 else 0), sx * (tw / 2 + 120) + (0 if sx > 0 else 60), sy * (tl / 2 + 60) - (60 if sy > 0 else 0), sy * (tl / 2 + 60) + (0 if sy > 0 else 60), 0, stand_top, "dark", r=4, label="stand leg"))
-    f.append(blk(-tw / 2 - 150, tw / 2 + 150, -tl / 2 - 120, tl / 2 + 120, stand_top, stand_top + base_h, "cast", r=14, label="cast iron base"))
+            x, y = sx * (S2 - 25), sy * (L2 - 160)
+            f.append(blk(x - 25, x + 25, y - 25, y + 25, 30, stand_top, "dark", r=3, label="stand leg"))
+            f.append(cyl(30, 12, at=(x, y, 6), col="rubber", label="height adjustable foot"))
+            f.append(cyl(8, 24, at=(x, y, 20), col="steel", label="foot stud"))
+    for z0_ in (120, stand_top - 60):
+        for sx in (-1, 1):
+            f.append(blk(sx * (S2 - 25) - 20, sx * (S2 - 25) + 20, -L2 + 160, L2 - 160, z0_, z0_ + 40, "dark", label="stand rail"))
+        for sy in (-1, 1):
+            f.append(blk(-S2, S2, sy * (L2 - 160) - 20, sy * (L2 - 160) + 20, z0_, z0_ + 40, "dark", label="stand rail"))
+    f.append(blk(-S2 + 5, S2 - 5, -L2 + 170, L2 - 170, 160, 168, "paint2", label="stand shelf"))
+    f.append(blk(-B2, B2, -L2, L2, stand_top, stand_top + base_h, "cast", r=14, label="cast iron base"))
     t = blk(-tw / 2, tw / 2, -tl / 2, tl / 2, stand_top + base_h, table_top, "alu", r=3, label="vacuum table")
     for i in range(1, 6):  # vacuum zone grooves
         t = t - Pos(0, -tl / 2 + tl * i / 6, table_top - 2) * Box(tw - 40, 6, 6)
@@ -256,9 +314,23 @@ def build_router(spec):
         f.append(blk(sx * rail_x - 12, sx * rail_x + 12, -tl / 2 - 100, tl / 2 + 100, stand_top + base_h, stand_top + base_h + 22, "ground", label="Y linear guide"))
         f += bellows(sx * rail_x - 30, sx * rail_x + 30, -tl / 2 - 100, -tl / 2 + 140, stand_top + base_h + 20, stand_top + base_h + 45, along="y", n=4, label="Y screw cover")
     f += motor((rail_x, -tl / 2 - 130, stand_top + base_h + 60), axis="y", size=57, length=90, label="Y axis motor")
-    f.append(blk(-tw / 2 - 150, -tw / 2 + 50, tl / 2 + 140, tl / 2 + 420, 0, 900, "paint2", r=8, label="control cabinet"))
+    f.append(blk(-S2 + 30, S2 - 30, L2 - 520, L2 - 200, 175, 640, "paint2", r=8, label="control electronics"))
+    # spindle chiller (included), on the stand shelf
+    f.append(blk(-S2 + 40, -S2 + 340, -L2 + 200, -L2 + 600, 168, 600, "paint", r=10, label="spindle chiller"))
     f += pendant(tw / 2 + 520, -tl / 2 + 200, 1180, yaw=-60)
-    f.append(blk(tw / 2 + 160, tw / 2 + 420, tl / 2 - 300, tl / 2 + 20, 0, 560, "dark", r=10, label="vacuum pump"))
+    # Storm vacuum pump (50462) with canister filter (50463)
+    f.append(blk(tw / 2 + 170, tw / 2 + 470, tl / 2 - 330, tl / 2 + 20, 0, 420, "dark", r=14, label="Storm vacuum pump"))
+    f.append(cyl(95, 340, at=(tw / 2 + 320, tl / 2 - 160, 420 + 170), col="paint2", label="vacuum canister filter", fil=10))
+    # 1 HP dust collector (50395): motor, impeller housing, 30 micron bag
+    dcx, dcy = -tw / 2 - 520, -tl / 2 + 400
+    f.append(blk(dcx - 260, dcx + 260, dcy - 160, dcy + 160, 0, 60, "dark", r=6, label="dust collector base"))
+    f.append(cyl(170, 140, at=(dcx, dcy, 1050), col="paint", label="dust collector impeller housing", fil=8))
+    f += motor((dcx, dcy, 1120), axis="z", size=120, length=170, label="dust collector motor 1 HP")
+    f.append(cyl(5, 920, at=(dcx, dcy, 520), col="steel", label="dust collector post"))
+    f.append(cyl(230, 700, at=(dcx, dcy + 0, 560), col="paint2", label="30 micron filter bag", fil=60))
+    # electronic tool setter (50388) at the front-left table corner
+    f.append(cyl(22, 40, at=(-tw / 2 + 60, -tl / 2 + 60, table_top + 20), col="dark", label="electronic tool setter"))
+    f.append(cyl(12, 6, at=(-tw / 2 + 60, -tl / 2 + 60, table_top + 43), col="ground", label="tool setter contact"))
     groups = [write_group(mid, "frame", f, {"axis": None}, rig)]
     # gantry (Y): aluminum uprights + beam, beam bottom gives the 154 mm gantry clearance
     g = []
@@ -275,6 +347,8 @@ def build_router(spec):
     # X carriage
     c = [blk(-110, 110, -25, 30, beam_z0 - 20, beam_z1 + 20, "alu", r=8, label="X carriage")]
     c += motor((0, -10, beam_z1 + 120), axis="-z", size=57, length=80, label="Z axis motor")
+    top = env["overall_height_mm"]  # Z cable-chain tower sets the published 1.9 m [77 in] overall height
+    c.append(blk(-35, 35, 20, 70, beam_z1 + 60, top, "dark", r=4, label="Z cable chain"))
     groups.append(write_group(mid, "carriage", c, {"axis": "X", "sign": 1, "zero": "mid", "rides_on": "gantry"}, rig))
     # Z slide + electrospindle
     nose = table_top + clear
@@ -283,6 +357,9 @@ def build_router(spec):
     z.append(blk(-62, 62, -135, -25, nose + 200, nose + 260, "alu", r=4, label="spindle clamp"))
     z.append(cyl(18, 20, at=(0, -125, nose + 10), col="ground", label="ER20 nut"))
     z.append(cyl(6, 18, at=(55, -125, nose + 230), axis="y", col="copper", label="coolant fitting"))
+    dust = cyl(70, 60, at=(0, -125, nose + 40), col="paint2", label="dust shoe", fil=4)
+    dust = dust - Pos(0, -125, nose + 40) * Cylinder(46, 70); dust.color = C["paint2"]; dust.label = "dust shoe"; z.append(dust)
+    z.append(cyl(38, 120, at=(0, -125 - 70, nose + 110), col="paint2", label="dust hose port"))
     groups.append(write_group(mid, "head", z, {"axis": "Z", "sign": 1, "zero": "max", "rides_on": "carriage"}, rig))
     rig["spindle_axis"] = [0, -125]
     tool = [cyl(3, 30, at=(0, 0, -15), col="ground", label="tool")]
@@ -318,6 +395,11 @@ def build_lathe(spec):
     f.append(cyl(55, 26, at=(475, 0, ctr_z), axis="x", col="dark", label="tailstock handwheel"))
     # guard + enclosure frame (open front for visibility)
     f.append(blk(-560, 560, 240, 260, bed_top, bed_top + 520, "paint2", r=4, label="rear splash guard"))
+    # stand coolant kit (50931): 23 L tank and pump in the stand, flexible nozzle on the headstock
+    f.append(blk(-420, 120, -290, -60, 40, 300, "paint2", r=8, label="coolant tank 23 L"))
+    f += motor((-300, -175, 300), axis="-z", size=70, length=90, label="coolant pump")
+    for i in range(6):
+        f.append(cyl(7, 30, at=(chuck_face - 70 + i * 24, -60 - i * 6, ctr_z + 140 - i * 22), col="dark", label="coolant nozzle segment"))
     f += pendant(720, -420, 1150, yaw=-30)
     groups = [write_group(mid, "frame", f, {"axis": None}, rig)]
     # spindle + chuck (rotates)
@@ -356,7 +438,7 @@ def build_plasma(spec):
     rail_top = 920; slat_top = 800
     rig = {"machine_id": mid, "units": "mm", "slat_top_z": slat_top, "groups": [], "torch_axis": [0, 0]}
     f = []
-    f.append(blk(-tx / 2 - 120, tx / 2 + 120, -ty / 2 - 60, ty / 2 + 60, 0, slat_top - 180, "paint", r=6, label="welded base"))
+    f.append(blk(-tx / 2 - 120, tx / 2 + 120, -ty / 2 - 60, ty / 2 + 60, 110, slat_top - 180, "paint", r=6, label="welded base"))
     pan = blk(-tx / 2 - 40, tx / 2 + 40, -ty / 2 - 40, ty / 2 + 40, slat_top - 260, slat_top + 30, "paint2", r=6, label="water pan")
     pan = pan - Pos(0, 0, slat_top - 60) * Box(tx + 40, ty + 40, 200)
     pan.color = C["paint2"]; pan.label = "water pan"; f.append(pan)
@@ -369,6 +451,12 @@ def build_plasma(spec):
         f.append(blk(x - 45, x + 45, -ty / 2 - 160, ty / 2 + 160, slat_top - 180, rail_top - 30, "paint", r=6, label="side rail beam"))
         f.append(blk(x - 12, x + 12, -ty / 2 - 160, ty / 2 + 160, rail_top - 30, rail_top, "ground", label="Y linear guide"))
         f.append(blk(x + (20 if sx > 0 else -32), x + (32 if sx > 0 else -20), -ty / 2 - 160, ty / 2 + 160, rail_top - 60, rail_top - 25, "dark", label="Y belt"))
+    for sx in (-1, 1):  # leveling caster kit, 1000 kg (39708)
+        for sy in (-1, 1):
+            cx_, cy_ = sx * (tx / 2 + 60), sy * (ty / 2 + 20)
+            f.append(blk(cx_ - 55, cx_ + 55, cy_ - 55, cy_ + 55, 95, 110, "dark", r=4, label="caster plate"))
+            f.append(cyl(45, 60, at=(cx_, cy_, 55), axis="x", col="rubber", label="caster wheel"))
+            f.append(cyl(40, 12, at=(cx_ + 70 * sx, cy_, 6), col="rubber", label="leveling foot"))
     f += pendant(tx / 2 + 450, -ty / 2 - 150, 1150, yaw=-40)
     f.append(blk(-tx / 2 - 520, -tx / 2 - 160, -200, 260, 0, 450, "accent", r=10, label="plasma source (Powermax)"))
     groups = [write_group(mid, "frame", f, {"axis": None}, rig)]

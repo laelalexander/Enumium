@@ -89,14 +89,57 @@
  },
  "tooling": {
   "changer": null,
-  "kind": "gang plate / quick-change tool post",
-  "assumed": true,
-  "tool_table_size": 99
+  "kind": "0XA quick-change tool post (0XA Tool Holder Kit for 8L, 50929)",
+  "tool_table_size": 99,
+  "kit": "Deluxe Professional Lathe Tool Kit (37177)"
  },
  "coolant": {
   "flood": true,
   "tank_l": 23,
+  "kit": "8L Machine Stand Coolant kit (50931)",
   "source": "8l"
+ },
+ "order": {
+  "package": "8L Premium Package",
+  "ordered": "2026-12-05",
+  "items": [
+   [
+    "37900",
+    "8L Lathe (package base)"
+   ],
+   [
+    "50520",
+    "8L Lathe Stand"
+   ],
+   [
+    "50816",
+    "8L Lathe Machine Owners Kit"
+   ],
+   [
+    "50926",
+    "8L Lathe PathPilot Operator Console"
+   ],
+   [
+    "38437",
+    "Waterproof Mini-Keyboard"
+   ],
+   [
+    "38722",
+    "Waterproof Mouse"
+   ],
+   [
+    "37177",
+    "Deluxe Professional Lathe Tool Kit"
+   ],
+   [
+    "50929",
+    "0XA Tool Holder Kit for 8L"
+   ],
+   [
+    "50931",
+    "8L Machine Stand Coolant kit"
+   ]
+  ]
  },
  "power": {
   "phase": 1,

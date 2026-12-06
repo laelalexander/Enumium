@@ -326,7 +326,7 @@ export function interpret(src, machine, opts = {}) {
   const lines = src.split(/\r?\n/);
   for (let li = 0; li < lines.length && !st.ended; li++) {
     const line = li + 1; const raw = lines[li]; out.lines++;
-    let endAfter = false, failed = false;
+    let endAfter = false, failed = false, pauseAfter = null;
     try {
       const b = parseBlock(raw, params, line);
       for (const c of b.comments) if (/^MSG,/i.test(c)) ev(line, 'message', { text: c.slice(4).trim() });
@@ -342,6 +342,7 @@ export function interpret(src, machine, opts = {}) {
       for (const [n, v] of b.assigns) params.set(n, v);
       if (!G.length && !M.length && !Object.keys(w).length) continue;
       endAfter = M.includes(2) || M.includes(30);
+      pauseAfter = M.includes(0) ? 'M0' : M.includes(1) ? 'M1' : null;
 
       // 1-3: feed rate mode, feed, spindle speed, tool select
       for (const g of G) if (g === 93 || g === 94 || g === 95) { if (g === 93) throw new GcodeError('G93 inverse-time feed is not supported yet', line); st.feedMode = g; }
@@ -379,6 +380,7 @@ export function interpret(src, machine, opts = {}) {
         if (m === 7) st.coolant.mist = true;
         if (m === 8) st.coolant.flood = true;
         if (m === 9) { st.coolant.mist = false; st.coolant.flood = false; }
+        if ((m === 7 && machine.coolant?.mist === false) || (m === 8 && machine.coolant?.flood === false)) warn(line, `M${m}: no ${m === 7 ? 'mist' : 'flood'} coolant system is fitted on this machine`);
         if (m === 7 || m === 8 || m === 9) ev(line, 'coolant', { ...st.coolant });
         if (m === 0 || m === 1) ev(line, 'pause', { optional: m === 1 });
         if (m >= 62 && m <= 65) ev(line, 'output', { m, p: w.P });
@@ -458,6 +460,7 @@ export function interpret(src, machine, opts = {}) {
       else throw e;
     } finally {
       // 11: program stop (runs after the block's motion, also for blocks that ended early with continue)
+      if (pauseAfter && !failed) out.moves.push({ type: 'dwell', from: { ...st.pos }, to: { ...st.pos }, seconds: 0, line, stop: true, optional: pauseAfter === 'M1' });
       if (endAfter && !failed) { st.ended = true; st.spindle = 'OFF'; st.torch = false; ev(line, 'end', { m: 30 }); }
     }
   }

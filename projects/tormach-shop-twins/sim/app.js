@@ -32,7 +32,7 @@ async function fetchBytes(url, onBytes) {
 }
 
 // ---------------------------------------------------------------- state
-const S = { machines: [], byId: {}, ctl: {}, progs: {}, index: null, schema: null, manifest: null, rigs: {}, scenes: {}, cur: null, simSpeed: 1, view: 'machine' };
+const S = { units: 'mm', machines: [], byId: {}, ctl: {}, progs: {}, index: null, schema: null, manifest: null, rigs: {}, scenes: {}, cur: null, simSpeed: 1, view: 'machine' };
 
 // ---------------------------------------------------------------- three.js
 const canvas = $('c');
@@ -71,6 +71,7 @@ function tuneMaterials(root) {
     m.metalness = /ground|way|guide|steel|nose|jaw|slat|quill|centre|tool|insert|screw/.test(name) ? 0.85 : /alu|table|gantry|carriage|plate|chuck/.test(name) ? 0.6 : 0.15;
     m.roughness = /ground|way|guide|insert/.test(name) ? 0.28 : /glass|monitor/.test(name) ? 0.08 : lum < 0.05 ? 0.55 : 0.5;
     if (/water/.test(name)) { m.transparent = true; m.opacity = 0.55; m.roughness = 0.05; }
+    if (/window/.test(name)) { m.transparent = true; m.opacity = 0.18; m.roughness = 0.05; m.metalness = 0.1; m.depthWrite = false; o.castShadow = false; }
     if (/monitor/.test(name)) { m.emissive = new THREE.Color(0x0f2b45); }
   });
 }
@@ -215,6 +216,12 @@ async function selectMachine(id) {
   for (const p of S.index.programs.filter((p) => p.machine === id)) { const o = document.createElement('option'); o.value = p.file; o.textContent = p.name; sel.appendChild(o); }
   if (!S.ctl[id].job) $('src').value = S.progs[sel.value] ?? ''; else $('src').value = S.ctl[id].job.src;
   renderListing(); renderVerify(); renderSpec(); buildJog(); renderAlarms();
+  const c = S.ctl[id]; $('sblock').checked = c.singleBlock; $('m01').checked = c.m01Break;
+  $('fo').value = c.feedOverride * 100; $('fov').textContent = Math.round(c.feedOverride * 100) + ' %';
+  $('so').value = c.spindleOverride * 100; $('sov').textContent = Math.round(c.spindleOverride * 100) + ' %';
+  $('mv').value = c.maxVel * 100; $('mvv').textContent = Math.round(c.maxVel * 100) + ' %';
+  $('spinrow').style.display = $('rpmovrow').style.display = m.family === 'plasma' ? 'none' : '';
+  if (m.spindle) $('rpm').value = Math.max(m.spindle.ranges[0].min_rpm, Math.min(3000, m.spindle.ranges.at(-1).max_rpm));
   if (first) frame('iso');
   TL.done();
 }
@@ -257,11 +264,17 @@ function renderSpec() {
   const add = (k, v, assumed) => rows.push(`<tr><td>${k}</td><td class="${assumed ? 'assumed' : ''}">${v}${assumed ? ' (assumed)' : ''}</td></tr>`);
   for (const a of m.axes) add(`${a.name} travel / max speed / accel`, `${a.travel_mm} mm [${a.published.travel_in} in] / ${a.vmax_mm_min} mm/min [${a.published.max_ipm} IPM] / ${a.accel_mm_s2} mm/s²`);
   if (m.spindle) add('Spindle', `${m.spindle.taper ?? ''} ${m.spindle.power_kw ? m.spindle.power_kw + ' kW' : 'power: read nameplate'}, ${m.spindle.ranges.map((r) => `${r.name} ${r.min_rpm}-${r.max_rpm} rpm`).join(', ')}`, !m.spindle.power_kw);
-  if (m.torch) add('Torch', `${m.torch.fitted}, THC ${m.torch.thc}`, m.torch.assumed);
+  if (m.torch) add('Torch / plasma source', `${m.torch.fitted ?? 'source not on the Tormach order (demo assumes Powermax45 XP)'}, THC ${m.torch.thc}`, m.torch.assumed);
+  if (m.order) add('Ordered package', m.order.package ?? m.order.note);
+  if (m.enclosure?.fitted) add('Enclosure', 'fitted');
+  if (m.tooling?.tool_setter?.fitted) add('Tool setter', m.tooling.tool_setter.type);
+  if (m.vacuum?.fitted) add('Vacuum', m.vacuum.pump ?? 'fitted');
+  if (m.dust_collection?.fitted) add('Dust collection', m.dust_collection.type);
+  if (m.coolant) add('Coolant', m.coolant.flood ? (m.coolant.kit ?? 'flood') : (m.coolant.note ?? 'none'));
   if (m.work.table_mm) add('Table', `${m.work.table_mm.join(' x ')} mm${m.work.t_slots ? `, ${m.work.t_slots.count} T-slots ${m.work.t_slots.width_mm} mm` : ''}`);
   if (m.work.spindle_nose_to_table_max_mm) add('Spindle nose to table (max)', `${m.work.spindle_nose_to_table_max_mm} mm`, (m.work.assumed_fields ?? []).includes('spindle_nose_to_table_max_mm'));
   if (m.work.swing_over_bed_mm) add('Swing over bed / carriage', `${m.work.swing_over_bed_mm} / ${m.work.swing_over_carriage_mm} mm`);
-  add('Tool changer', m.tooling?.changer ? `${m.tooling.changer.type}, ${m.tooling.changer.pockets} pockets` : (m.tooling?.kind ?? 'manual'), m.tooling?.assumed || m.tooling?.changer?.assumed);
+  add('Tool changer', m.tooling?.changer ? `${m.tooling.changer.type}, ${m.tooling.changer.pockets} pockets` : (m.tooling?.kind ?? `manual${m.tooling?.holders ? ', ' + m.tooling.holders : ''}`), m.tooling?.assumed || m.tooling?.changer?.assumed);
   add('Power', `${m.power.phase}-phase ${m.power.volts} V, ${m.power.breaker_a} A breaker`);
   add('Weight / footprint', `${m.physical.mass_kg} kg / ${m.physical.footprint_mm.join(' x ')} mm`);
   add('3D model grade', S.rigs[S.cur]?.grade ?? '');
@@ -274,8 +287,9 @@ function renderAlarms() {
 function renderPanel() {
   const id = S.cur; if (!id) return; const c = S.ctl[id]; const st = c.state(); const m = S.byId[id];
   $('mode').textContent = st.mode.replace('_', ' '); $('mode').className = 'mode ' + st.mode;
-  const rows = m.axes.map((a) => `<span class="a">${a.name}</span><span>${(st.pos_work[a.name] ?? 0).toFixed(3)}</span><span class="m">${st.pos_machine[a.name].toFixed(3)}</span>`).join('');
-  $('dro').innerHTML = `<span></span><span class="h">WORK (G54${m.family === 'lathe' ? ', X dia' : ''}) mm</span><span class="h">MACHINE mm</span>` + rows;
+  const u = S.units === 'in' ? 25.4 : 1, dp = S.units === 'in' ? 4 : 3;
+  const rows = m.axes.map((a) => `<span class="a">${a.name}</span><span>${((st.pos_work[a.name] ?? 0) / u).toFixed(dp)}</span><span class="d">${((st.dtg[a.name] ?? 0) / u).toFixed(dp)}</span><span class="m">${(st.pos_machine[a.name] / u).toFixed(dp)}</span>`).join('');
+  $('dro').innerHTML = `<span></span><span class="h">WORK G54${m.family === 'lathe' ? ' (X dia)' : ''} ${S.units}</span><span class="h">DIST TO GO</span><span class="h">MACHINE</span>` + rows;
   const sp = m.family === 'plasma'
     ? `<span>Torch <b>${st.torch.on ? (st.torch.arc_ok ? 'ARC ON' : 'PIERCE') : 'off'}</b></span><span>Arc <b>${st.torch.arc_v} V</b> ${st.torch.thc_active ? '(THC)' : ''}</span>`
     : `<span>Spindle <b>${st.spindle.dir} ${st.spindle.rpm} rpm</b></span><span>Cmd <b>${st.spindle.rpm_cmd} rpm</b></span>`;
@@ -309,6 +323,15 @@ function wire() {
   $('start').onclick = () => S.ctl[S.cur].cycleStart();
   $('hold').onclick = () => S.ctl[S.cur].feedHold();
   $('stop').onclick = () => S.ctl[S.cur].stop();
+  $('fwd').onclick = () => S.ctl[S.cur].spindleManual('CW', +$('rpm').value);
+  $('rev').onclick = () => S.ctl[S.cur].spindleManual('CCW', +$('rpm').value);
+  $('sstop').onclick = () => S.ctl[S.cur].spindleManual('OFF', 0);
+  $('sblock').onchange = (e) => { S.ctl[S.cur].singleBlock = e.target.checked; };
+  $('m01').onchange = (e) => { S.ctl[S.cur].m01Break = e.target.checked; };
+  $('units').onchange = (e) => { S.units = e.target.value; };
+  $('g30').onclick = () => S.ctl[S.cur].goG30();
+  $('so').oninput = (e) => { S.ctl[S.cur].spindleOverride = e.target.value / 100; $('sov').textContent = e.target.value + ' %'; };
+  $('mv').oninput = (e) => { S.ctl[S.cur].maxVel = e.target.value / 100; $('mvv').textContent = e.target.value + ' %'; };
   $('fo').oninput = (e) => { S.ctl[S.cur].feedOverride = e.target.value / 100; $('fov').textContent = e.target.value + ' %'; };
   $('ss').oninput = (e) => { S.simSpeed = [1, 2, 5, 10, 25, 50][e.target.value]; $('simspd').textContent = S.simSpeed + 'x'; };
   $('progsel').onchange = () => { $('src').value = S.progs[$('progsel').value] ?? ''; S.ctl[S.cur].job = null; renderListing(); renderVerify(); drawToolpath(S.cur); };
