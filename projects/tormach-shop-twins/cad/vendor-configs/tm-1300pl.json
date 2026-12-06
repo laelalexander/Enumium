@@ -1,0 +1,99 @@
+{
+ "machine_id": "tm-1300pl",
+ "step": "../../_vendor-cad/1300pl/50000-a_1.step",
+ "up": "Y",
+ "yaw_deg": 0,
+ "offset_mm": [
+  -800.0,
+  598.0,
+  -577.8
+ ],
+ "model_pose": {
+  "X": 611.95,
+  "Y": 630.5,
+  "Z": 92.2
+ },
+ "notes": "Origin: torch axis (vendor X 800, twin Y -598 before offset). Mid travel taken as the slat-bed centre (vendor 804, -593.5); the vendor drew the torch 4 mm left of and 4.5 mm in front of it, 92.2 mm above the slats. Floor = bottom of the levelling feet (vendor Y 577.8). Slat tops 858.5 mm above the floor.",
+ "groups": [
+  {
+   "name": "torch",
+   "axis": "Z",
+   "sign": 1,
+   "zero": "max",
+   "rides_on": "carriage",
+   "select": {
+    "cut_box": [
+     [
+      -100,
+      -40,
+      900
+     ],
+     [
+      100,
+      35,
+      1400
+     ]
+    ]
+   },
+   "colour": "dark"
+  },
+  {
+   "name": "gantry",
+   "axis": "Y",
+   "sign": 1,
+   "zero": "mid",
+   "select": {
+    "labels": [
+     "50004"
+    ]
+   },
+   "colour": "paint2"
+  },
+  {
+   "name": "carriage",
+   "axis": "X",
+   "sign": 1,
+   "zero": "mid",
+   "rides_on": "gantry",
+   "select": {
+    "labels": [
+     "50005"
+    ]
+   },
+   "colour": "dark"
+  },
+  {
+   "name": "console",
+   "axis": null,
+   "source": "CONCEPT: PathPilot controller on arm 38791 (not in the vendor model), moved 150 mm right so the gantry end clears it at Y min",
+   "select": {
+    "concept": {
+     "labels": [
+      "operator_console",
+      "monitor",
+      "E-stop"
+     ],
+     "offset_mm": [
+      150,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "name": "frame",
+   "axis": null,
+   "select": "rest",
+   "colour": "paint"
+  }
+ ],
+ "keep_twin": [],
+ "rig": {
+  "slat_top_z": 858.5,
+  "torch_axis": [
+   0,
+   0
+  ]
+ }
+}

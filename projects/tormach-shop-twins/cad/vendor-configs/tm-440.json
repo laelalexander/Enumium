@@ -1,0 +1,127 @@
+{
+ "machine_id": "tm-440",
+ "step": "../../_vendor-cad/440/sm10431_pcnc_440_w_stand_and_enclosure_0516a/PCNC_440_w_Stand_and_Enclosure.STEP",
+ "up": "Y",
+ "yaw_deg": 180,
+ "offset_mm": [
+  4.25,
+  -174.05,
+  139.71
+ ],
+ "model_pose": {
+  "X": 127.0,
+  "Y": 105.8,
+  "Z": 235.0
+ },
+ "notes": "PCNC 440 with 3-in-1 stand and enclosure (SM10431, 2016); Tormach publishes no 440M model. The vendor drew the machine facing its -Z, hence yaw 180. Origin: spindle axis. Floor: bottom of the levelling feet. Pose as drawn: table centred in X (X mid), table centre 26.45 mm toward the operator from the spindle (Y = mid + 26.45), and the nose 260.0 mm above the table, which is Z = 235 on the PCNC 440 (drawing 35466: 279 mm nose-to-table at Z max, table top 229 mm above the base). Expected overlaps at the limits (checked by boolean sweep): the rear Y way cover rides with the saddle and at Y min slides up to 106 mm into the column base and Y-motor housing (the simplified model has no cavity for it); the Z-axis cover is a bellows kept static with the frame, so the head carriage passes over it as it compresses (up to 254 mm at Z min). Nothing else touches anywhere in travel.",
+ "groups": [
+  {
+   "name": "y_motor",
+   "axis": null,
+   "note": "static: Y-axis motor (same part name as the X motor, picked by index)",
+   "select": [
+    110
+   ],
+   "colour": "dark"
+  },
+  {
+   "name": "table",
+   "axis": "X",
+   "sign": -1,
+   "zero": "mid",
+   "rides_on": "saddle",
+   "select": {
+    "labels": [
+     "XK440-01-005",
+     "KX440-01-005",
+     "01-007X",
+     "01-010",
+     "01-014X",
+     "01-018X",
+     "FRONT_SWITCH_COVER",
+     "X-AXIS_MOTOR_COVER",
+     "35466-X-Y"
+    ]
+   },
+   "colour": "cast"
+  },
+  {
+   "name": "saddle",
+   "axis": "Y",
+   "sign": -1,
+   "zero": "mid",
+   "select": {
+    "labels": [
+     "XK440-01-002",
+     "XK440-01-013",
+     "Y-AXIS_WAYCOVER",
+     "Y-AXIS_COVER_STANDOFF"
+    ]
+   },
+   "colour": "cast"
+  },
+  {
+   "name": "head",
+   "axis": "Z",
+   "sign": 1,
+   "zero": "max",
+   "select": {
+    "labels": [
+     "XK440-04-003",
+     "XK440-02-",
+     "XK440-03-",
+     "HEAD_COVER",
+     "COOLANT_BRKT"
+    ]
+   },
+   "colour": "cast"
+  },
+  {
+   "name": "enclosure",
+   "axis": null,
+   "see_through": true,
+   "select": {
+    "labels": [
+     "35605-440_ENCLOSURE"
+    ]
+   },
+   "colour": "paint"
+  },
+  {
+   "name": "console",
+   "axis": null,
+   "source": "CONCEPT: PathPilot console (not in the vendor model), moved 20 mm right to clear the vendor enclosure",
+   "select": {
+    "concept": {
+     "labels": [
+      "operator_console",
+      "monitor",
+      "E-stop"
+     ],
+     "offset_mm": [
+      20,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "name": "frame",
+   "axis": null,
+   "select": "rest",
+   "colour": "paint"
+  }
+ ],
+ "keep_twin": [
+  "tool"
+ ],
+ "rig": {
+  "table_top_z": 1062.6,
+  "tool_z_at_home": 1341.6,
+  "spindle_axis": [
+   0,
+   0
+  ]
+ }
+}

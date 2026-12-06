@@ -1,0 +1,155 @@
+{
+ "machine_id": "tm-8l",
+ "step": "../../_vendor-cad/8l/8l_solid_models/8L Solid Models/37900_simlified (3).step",
+ "up": "Y",
+ "yaw_deg": 0,
+ "offset_mm": [
+  -522.0,
+  813.0,
+  -223.0
+ ],
+ "model_pose": {
+  "X": 52.15,
+  "Z": 127.0
+ },
+ "notes": "Bench 8L only (37900 simplified, 2021): Tormach publishes no stand model. Spindle axis: vendor Y -813 / height 1415, chuck face at vendor X 262, both measured on the chuck. Floor: the footprint drawing 50521 gives 1330 mm to the top of the closed door (= top of the model), so the floor is vendor Y 223 and the machine base sits 826 mm up on the stand. Spindle centre 1192 mm above the floor. Chuck face at twin X -260 (as in the CONCEPT rig). The model has no tools (one tool plate, 50523); the cross slide and carriage are taken as drawn at mid travel, with the tool point at the cross-slide centre.",
+ "groups": [
+  {
+   "name": "spindle",
+   "axis": null,
+   "spins": true,
+   "spin_axis": "x",
+   "centre": [
+    0,
+    0,
+    1192.0
+   ],
+   "select": {
+    "cut_box": [
+     [
+      -281,
+      -52,
+      1140
+     ],
+     [
+      -258,
+      52,
+      1244
+     ]
+    ]
+   },
+   "colour": "steel"
+  },
+  {
+   "name": "carriage",
+   "axis": "Z",
+   "sign": 1,
+   "zero": "min",
+   "world_axis": "x",
+   "origin_x": -194.0,
+   "select": {
+    "labels": [
+     "Part12"
+    ]
+   },
+   "colour": "cast"
+  },
+  {
+   "name": "cross_slide",
+   "axis": "X",
+   "sign": -1,
+   "zero": "tip",
+   "tip_y": -72,
+   "rides_on": "carriage",
+   "select": {
+    "labels": [
+     "Part13",
+     "50523"
+    ]
+   },
+   "colour": "cast"
+  },
+  {
+   "name": "stand",
+   "axis": null,
+   "source": "CONCEPT: 8L stand 50520 not published; box from footprint 50521 (1262 x 655, top 826 above the floor)",
+   "select": {
+    "make": "box",
+    "bounds": [
+     [
+      -769.1,
+      -251.0,
+      0
+     ],
+     [
+      493.4,
+      404.0,
+      826.4
+     ]
+    ]
+   },
+   "colour": "paint2"
+  },
+  {
+   "name": "coolant",
+   "axis": null,
+   "source": "CONCEPT: 8L machine-stand coolant kit 50931 (23 L tank + pump), moved 60 mm back to sit inside the footprint stand",
+   "select": {
+    "concept": {
+     "labels": [
+      "coolant_tank",
+      "coolant_pump"
+     ],
+     "offset_mm": [
+      0,
+      60,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "name": "coolant_nozzle",
+   "axis": null,
+   "source": "CONCEPT: coolant nozzle, raised 75.4 mm to the vendor spindle centre",
+   "select": {
+    "concept": {
+     "labels": [
+      "coolant_nozzle"
+     ],
+     "offset_mm": [
+      0,
+      0,
+      75.4
+     ]
+    }
+   }
+  },
+  {
+   "name": "console",
+   "axis": null,
+   "source": "CONCEPT: 8L PathPilot operator console 50926 (not in the vendor model), front right as in footprint 50521",
+   "select": {
+    "concept": {
+     "labels": [
+      "operator_console",
+      "monitor",
+      "E-stop"
+     ]
+    }
+   }
+  },
+  {
+   "name": "frame",
+   "axis": null,
+   "select": "rest",
+   "colour": "paint"
+  }
+ ],
+ "keep_twin": [],
+ "rig": {
+  "centre_z": 1192.0,
+  "chuck_face_x": -260.0,
+  "z_travel_dir": "+x away from chuck"
+ }
+}

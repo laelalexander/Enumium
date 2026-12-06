@@ -1,0 +1,125 @@
+{
+ "machine_id": "tm-24r",
+ "step": "../../_vendor-cad/24r/derived/39300_24R_Machine_RevA_from_IGES.step",
+ "step_source": "Tormach publishes the 24R machine only as IGES + Parasolid. The STEP is a local conversion of 39300_24R_Machine_RevA.IGS (OCP IGESCAFControl_Reader -> STEPCAFControl_Writer, closed free shells made solid), kept in _vendor-cad/24r/derived/.",
+ "up": "Y",
+ "yaw_deg": -90,
+ "offset_mm": [
+  16.0,
+  -82.0,
+  406.6
+ ],
+ "model_pose": {
+  "X": 278.3,
+  "Y": 620.0,
+  "Z": 170.18
+ },
+ "notes": "The vendor drew the long (Y) axis along its X with the gantry at its -X end; yaw -90 puts the gantry at the far end, the Y motor on the operator's left (as in footprint 39300) and the control arm and cabinet on the left side. Origin: mid travel, 50 mm in front of the vacuum-table centre: with the table centre as mid travel the gantry ran about 48 mm into the rear end block of the base at Y max, so mid travel was moved forward until the gantry just clears the rear end block of the base at Y max (Tormach does not publish where Y travel sits on the table; measure). Floor: bottom of the levelling feet. Spindle as drawn: 36 mm left of the table centre and 88 mm in front of mid travel (X 278.3, Y 620.0) at Z home: the overall height then matches the footprint (1944 vs 1956 mm with the cable chain). Nose to vacuum-table top at Z home: 170.5 mm.",
+ "groups": [
+  {
+   "name": "gantry",
+   "axis": "Y",
+   "sign": 1,
+   "zero": "mid",
+   "select": {
+    "labels": [
+     "39299_24R_Gantry"
+    ]
+   },
+   "colour": "alu"
+  },
+  {
+   "name": "carriage",
+   "axis": "X",
+   "sign": 1,
+   "zero": "mid",
+   "rides_on": "gantry",
+   "select": {
+    "labels": [
+     "39304_24"
+    ]
+   },
+   "colour": "alu"
+  },
+  {
+   "name": "head",
+   "axis": "Z",
+   "sign": 1,
+   "zero": "max",
+   "rides_on": "carriage",
+   "select": {
+    "labels": [
+     "38367_24R_Spindle_Head"
+    ]
+   },
+   "colour": "dark"
+  },
+  {
+   "name": "shop_options",
+   "axis": null,
+   "source": "CONCEPT: shop order items not in the vendor model (Storm vacuum pump + canister filter, 1 HP dust collector), placed as in the CONCEPT twin",
+   "select": {
+    "concept": {
+     "labels": [
+      "Storm_vacuum_pump",
+      "vacuum_canister_filter",
+      "dust_collector",
+      "30_micron_filter_bag"
+     ]
+    }
+   }
+  },
+  {
+   "name": "spindle_chiller",
+   "axis": null,
+   "source": "CONCEPT: spindle chiller moved 343 mm right so it clears the vendor electrical cabinet inside the stand",
+   "select": {
+    "concept": {
+     "labels": [
+      "spindle_chiller"
+     ],
+     "offset_mm": [
+      343,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "name": "tool_setter",
+   "axis": null,
+   "source": "CONCEPT: electronic tool setter (option 50388) set on the vendor vacuum-table top (+20 mm)",
+   "select": {
+    "concept": {
+     "labels": [
+      "electronic_tool_setter",
+      "tool_setter_contact"
+     ],
+     "offset_mm": [
+      0,
+      0,
+      20
+     ]
+    }
+   }
+  },
+  {
+   "name": "frame",
+   "axis": null,
+   "select": "rest",
+   "colour": "paint"
+  }
+ ],
+ "keep_twin": [
+  "tool"
+ ],
+ "rig": {
+  "table_top_z": 998.0,
+  "tool_z_at_home": 1168.5,
+  "spindle_axis": [
+   0,
+   0
+  ]
+ }
+}
