@@ -108,7 +108,14 @@ async function loadMachineScene(id) {
   S.scenes[id] = sc;
   // parts.json is optional: fetched only when the vendor manifest lists it, so a machine without one makes no request
   if (S.vendor?.[id]?.parts || S.vendor?.[id]?.files?.['parts.json']) fetch(`./models-vendor/${id}/parts.json`, { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).then((j) => { if (j) sc.parts = Object.fromEntries(Object.entries(j.parts ?? j).map(([k, v]) => [THREE.PropertyBinding.sanitizeNodeName(k), v])); }).catch(() => {});
-  try { sc.station = buildStation(THREE, { m, rig, fn: S.functions.machines?.[id] ?? {}, cv, root }); } catch (e) { console.warn('operator station', e); }
+  // the machine's own console carries the working controls: find its shelf, monitor and E-stop in the model
+  let consoleBoxes = null; { root.updateMatrixWorld(true); const bx = {};
+    const grow = (k, o) => { (bx[k] ??= new THREE.Box3()).expandByObject(o); };
+    root.traverse((o) => { if (!o.isMesh) return; const n = `${o.name} ${o.parent?.name ?? ''}`;
+      if (/monitor|console_screen/i.test(n)) grow('monitor', o); else if (/e-?stop/i.test(n)) { grow('estop', o); o.visible = false; } });
+    root.traverse((o) => { if (o.isMesh || !/operator.?console/i.test(o.name)) return; const b = new THREE.Box3().setFromObject(o); if (b.isEmpty()) return; const sz = b.getSize(new THREE.Vector3()); if (sz.y < Math.max(sz.x, sz.z) * 0.3) grow('shelf', o); });
+    if (Object.keys(bx).length) consoleBoxes = bx; }
+  try { sc.station = buildStation(THREE, { m, rig, fn: S.functions.machines?.[id] ?? {}, cv, root, consoleBoxes }); } catch (e) { console.warn('operator station', e); }
   if (m.family === 'plasma') {
     const glow = new THREE.PointLight(0x7fc8ff, 0, 0.6); const spark = new THREE.Mesh(new THREE.SphereGeometry(0.006, 12, 8), new THREE.MeshBasicMaterial({ color: 0xcfe9ff }));
     spark.visible = false; root.add(glow); root.add(spark); sc.arc = { glow, spark };
@@ -386,7 +393,7 @@ function frame(view) {
     if (m.family === 'mill') { const t = new THREE.Vector3(); sc.groups.table.holder.getWorldPosition(t); target = cv(0, 0, r.table_top_z + 30).add(t.sub(sc.groups.table.base)); pos = target.clone().add(new THREE.Vector3(-0.32, 0.26, 0.48)); }
     else if (m.family === 'lathe') { const sp = r.groups.find((g) => g.name === 'spindle'); target = cv(-120, 0, sp.centre[2]); pos = target.clone().add(new THREE.Vector3(0.1, 0.25, 0.42)); }
     else { target = cv(0, -150, (r.table_top_z ?? r.slat_top_z) + 10); pos = target.clone().add(new THREE.Vector3(-0.9, 1.25, 1.35)); }
-  } else if (view === 'station' && sc.station) { target = new THREE.Vector3(); sc.station.station.getWorldPosition(target); target.y += 1.15; pos = target.clone().add(new THREE.Vector3(-0.6, 0.45, 1.9)); }
+  } else if (view === 'station' && sc.station) { target = new THREE.Vector3(); sc.station.station.getWorldPosition(target); target.y += 0.15; pos = target.clone().add(new THREE.Vector3(-0.5, 0.45, 1.3)); }
   else pos = c.clone().add(new THREE.Vector3(-size * 0.85, size * 0.62, size * 1.1));
   camera.position.copy(pos); controls.target.copy(target); controls.update();
 }

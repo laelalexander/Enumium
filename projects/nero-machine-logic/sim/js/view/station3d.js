@@ -14,7 +14,7 @@ function label(T, text, wMm = 120, color = '#e8edf2', bg = 'rgba(12,15,19,0.85)'
   return s;
 }
 
-export function buildStation(T, { m, rig, fn, cv, root }) {
+export function buildStation(T, { m, rig, fn, cv, root, consoleBoxes = null }) {
   const B = rig.bbox_mm ?? [[-800, -800, 0], [800, 800, 1800]]; const floor = Math.min(0, B[0][2]);
   const grp = new T.Group(); grp.name = 'nero-station'; root.add(grp);
   const clickables = []; const parts = {};
@@ -24,44 +24,50 @@ export function buildStation(T, { m, rig, fn, cv, root }) {
   const click = (o, action, tip) => { o.traverse((x) => { x.userData.action = action; x.userData.tip = tip; }); clickables.push(o); return o; };
   const grey = MAT(T, 0x3a4048), dark = MAT(T, 0x1b1f24), steel = MAT(T, 0x9aa3ad, { m: 0.8, r: 0.35 }), yellow = MAT(T, 0xf2c230);
 
-  // ---------------------------------------------------------------- operator station (pedestal, console, screen)
-  const sx = B[1][0] + 380, sy = B[0][1] + 260; const st = new T.Group(); at(st, sx, sy, floor); grp.add(st);
-  const local = (o, x, y, z) => { o.position.set(x / 1000, z / 1000, -y / 1000); st.add(o); return o; };
-  local(box(420, 420, 18, dark), 0, 0, 9); local(box(90, 90, 980, grey), 0, 0, 500);
-  // main power disconnect: grey enclosure with a red rotary handle on a yellow plate
-  const disc = new T.Group(); local(disc, 0, -60, 760);
+  // ---------------------------------------------------------------- main power disconnect, on the side of the machine
+  const disc = new T.Group(); at(disc, B[1][0] + 4, (B[0][1] + B[1][1]) / 2 - 150, 1150); disc.rotation.y = Math.PI / 2; grp.add(disc);
   disc.add(at(box(160, 90, 220, MAT(T, 0x8c939b)), 0, 0, 0)); disc.add(at(box(120, 6, 120, yellow), 0, -47, 20));
   const handle = new T.Group(); handle.add(at(box(22, 30, 110, MAT(T, 0xc8262c)), 0, 0, 0)); handle.add(at(cyl(26, 30, MAT(T, 0xc8262c)), 0, 0, 0)); handle.children[1].rotation.x = Math.PI / 2;
   at(handle, 0, -65, 20); disc.add(handle); parts.handle = handle;
-  const dl = label(T, 'MAIN POWER', 150); at(dl, 0, -51, -80); dl.rotation.y = 0; disc.add(dl);
+  { const dl = label(T, 'MAIN POWER', 150); at(dl, 0, -51, -80); disc.add(dl); }
   click(disc, 'power', 'Main power switch: turn to switch the machine on or off');
-  // console box tilted toward the operator
-  const con = new T.Group(); local(con, 0, -40, 1060); con.rotation.x = 0.45;
-  con.add(at(box(460, 280, 110, grey), 0, 0, 0));
-  const face = (o, x, y) => { at(o, x, y, 58); con.add(o); return o; };
+
+  // ---------------------------------------------------------------- the machine's own console: buttons, E-stop, live screen, stack light
+  // console: { shelf, monitor, estop } boxes (scene units) of the model's console parts; the controls are fitted onto it
+  const cb = consoleBoxes ?? {}; const pod = new T.Group(); grp.add(pod); let st = pod;
+  const shelf = cb.shelf ?? cb.monitor; const sTop = shelf ? new T.Vector3(shelf.getCenter(new T.Vector3()).x, shelf.max.y, shelf.getCenter(new T.Vector3()).z) : cv(B[1][0] + 300, B[0][1] + 200, 1100);
+  pod.position.copy(sTop); pod.position.y += 0.02;
+  pod.add(box(240, 110, 40, MAT(T, 0x2a3038)));
   const btn = (x, y, color, act, tip, txt) => {
-    const g = new T.Group(); const ring = cyl(24, 10, steel); ring.rotation.x = 0; g.add(ring);
-    const cap = cyl(17, 14, MAT(T, color, { e: color, ei: 0.05 })); cap.position.y = 0.008; g.add(cap); g.userData.cap = cap;
-    face(g, x, y); click(g, act, tip); const l = label(T, txt, 90); l.rotation.x = -Math.PI / 2; at(l, x, y - 38, 58.5); con.add(l); return g;
+    const g = new T.Group(); g.add(cyl(15, 8, steel)); const cap = cyl(11, 12, MAT(T, color, { e: color, ei: 0.05 })); cap.position.y = 0.007; g.add(cap); g.userData.cap = cap;
+    at(g, x, y, 22); pod.add(g); click(g, act, tip); const l = label(T, txt, 60); l.rotation.x = -Math.PI / 2; at(l, x, y - 26, 20.5); pod.add(l); return g;
   };
-  parts.start = btn(-150, 50, 0x23b04f, 'start', 'Cycle start', 'CYCLE START');
-  parts.hold = btn(-50, 50, 0xf0b429, 'hold', 'Feed hold', 'FEED HOLD');
-  parts.stop = btn(50, 50, 0x30353b, 'stop', 'Stop the program', 'STOP');
-  parts.reset = btn(-150, -50, 0x2f7de1, 'reset', 'Reset (after the E-stop is released)', 'RESET');
-  // E-stop: red mushroom on a yellow collar
-  const es = new T.Group(); es.add(cyl(48, 8, yellow)); const mush = cyl(36, 26, MAT(T, 0xd21f26, { e: 0x400000 })); mush.position.y = 0.02; es.add(mush); es.userData.cap = mush;
-  face(es, 150, -20); click(es, 'estop', 'E-stop: press to stop everything; click again to release it'); parts.estop = es;
-  { const l = label(T, 'E-STOP', 90, '#111', 'rgba(242,194,48,0.95)'); l.rotation.x = -Math.PI / 2; at(l, 150, -88, 58.5); con.add(l); }
-  // screen on an arm with a live status page
-  local(box(40, 40, 260, grey), 0, 60, 1230);
-  const scv = document.createElement('canvas'); scv.width = 640; scv.height = 384; const stex = new T.CanvasTexture(scv);
-  const screen = new T.Group(); local(screen, 0, 40, 1500); screen.rotation.x = -0.12;
-  screen.add(box(600, 40, 380, dark)); const glass = new T.Mesh(new T.PlaneGeometry(0.56, 0.336), new T.MeshBasicMaterial({ map: stex })); glass.position.z = 0.021; screen.add(glass);
-  parts.screen = { canvas: scv, tex: stex, t: 1 };
-  // stack light: green, amber, red
-  const stack = new T.Group(); local(stack, 250, 60, 1300); stack.add(at(cyl(10, 120, grey), 0, 0, 60));
-  parts.lamps = [0x22c55e, 0xf59e0b, 0xef4444].map((c, i) => { const l = cyl(28, 46, MAT(T, c, { e: c, ei: 0, t: 0.92 })); l.position.y = (140 + i * 48) / 1000; stack.add(l); return l; });
-  { const l = label(T, 'NERO MACHINE LOGIC', 260, '#f07a1a'); at(l, 0, -158, 1150); l.rotation.x = -0.12; st.add(l); l.position.copy(new T.Vector3(0, 1.31, 0.06)); }
+  parts.start = btn(-85, 15, 0x23b04f, 'start', 'Cycle start', 'CYCLE START');
+  parts.hold = btn(-30, 15, 0xf0b429, 'hold', 'Feed hold', 'FEED HOLD');
+  parts.stop = btn(25, 15, 0x30353b, 'stop', 'Stop the program', 'STOP');
+  parts.reset = btn(80, 15, 0x2f7de1, 'reset', 'Reset (after the E-stop is released)', 'RESET');
+  // E-stop: on the model's E-stop position when there is one
+  const es = new T.Group(); es.add(cyl(30, 6, yellow)); const mush = cyl(22, 18, MAT(T, 0xd21f26, { e: 0x400000 })); mush.position.y = 0.014; es.add(mush); es.userData.cap = mush;
+  if (cb.estop) { es.position.copy(cb.estop.getCenter(new T.Vector3())); grp.add(es); } else { at(es, 0, -30, 22); pod.add(es); }
+  click(es, 'estop', 'E-stop: press to stop everything; click again to release it'); parts.estop = es;
+  // live status page drawn on the monitor's screen face
+  const scv = document.createElement('canvas'); scv.width = 640; scv.height = 384; const stex = new T.CanvasTexture(scv); parts.screen = { canvas: scv, tex: stex, t: 1 };
+  if (cb.monitor) {
+    const mb = cb.monitor; const sz = mb.getSize(new T.Vector3()); const c = mb.getCenter(new T.Vector3()); const thinX = sz.x < sz.z;
+    const w = (thinX ? sz.z : sz.x) * 0.92, h = sz.y * 0.9; const glass = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ map: stex, side: T.DoubleSide }));
+    if (thinX) { const out = c.x >= 0 ? 1 : -1; glass.position.set(out > 0 ? mb.max.x + 0.002 : mb.min.x - 0.002, c.y, c.z); glass.rotation.y = out * Math.PI / 2; }
+    else { glass.position.set(c.x, c.y, mb.max.z + 0.002); }
+    grp.add(glass);
+    // stack light on top of the monitor
+    const stack = new T.Group(); stack.position.set(c.x + (thinX ? 0 : w / 2 - 0.03), mb.max.y, c.z + (thinX ? w / 2 - 0.03 : 0)); grp.add(stack);
+    stack.add(Object.assign(cyl(8, 60, grey), {})); stack.children[0].position.y = 0.03;
+    parts.lamps = [0x22c55e, 0xf59e0b, 0xef4444].map((col, k) => { const l = cyl(20, 34, MAT(T, col, { e: col, ei: 0, t: 0.92 })); l.position.y = 0.075 + k * 0.036; stack.add(l); return l; });
+  } else {
+    const screen = new T.Group(); pod.add(screen); screen.position.set(0, 0.25, -0.03); screen.add(box(420, 30, 260, dark));
+    const glass = new T.Mesh(new T.PlaneGeometry(0.39, 0.234), new T.MeshBasicMaterial({ map: stex })); glass.position.z = 0.016; screen.add(glass);
+    const stack = new T.Group(); stack.position.set(0.2, 0.38, -0.03); pod.add(stack);
+    parts.lamps = [0x22c55e, 0xf59e0b, 0xef4444].map((col, k) => { const l = cyl(20, 34, MAT(T, col, { e: col, ei: 0, t: 0.92 })); l.position.y = k * 0.036; stack.add(l); return l; });
+  }
 
   // ---------------------------------------------------------------- on the machine
   const lu = fn.lubrication; const fam = m.family;
@@ -174,5 +180,5 @@ export function buildStation(T, { m, rig, fn, cv, root }) {
     return { wet };
   }
   function pulse(what) { if (what === 'oil' && parts.plunger) parts.plunger.userData.pull = 2; }
-  return { group: grp, clickables, update, pulse, station: st };
+  return { group: grp, clickables, update, pulse, station: pod };
 }
