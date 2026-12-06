@@ -5,11 +5,15 @@ import { MachineController, defaultTools } from './ctl/controller.js';
 
 // machines: machine definitions; programs: {machine_id: demo program text}; schema: machine-state schema
 export function runScenarios(machines, programs, schema) {
-  const byId = Object.fromEntries(machines.map((m) => [m.id, m]));
+  // A project may hold only some of the machines: a test that needs an absent machine is left out, not failed.
+  class Absent extends Error {}
+  const have = Object.fromEntries(machines.map((m) => [m.id, m]));
+  const byId = new Proxy(have, { get: (o, k) => { if (k in o || typeof k !== 'string' || !k.startsWith('tm-')) return o[k]; throw new Absent(k); } });
   const tests = [];
   const T = (name, requirement, fn) => {
+    if (typeof name === 'function') { try { name = name(); } catch (e) { if (e instanceof Absent) return; throw e; } }
     try { const r = fn(); tests.push({ name, requirement, result: r.ok ? (r.warn ? 'warn' : 'pass') : 'fail', detail: r.detail, margin: r.margin }); }
-    catch (e) { tests.push({ name, requirement, result: 'fail', detail: 'exception: ' + e.message }); }
+    catch (e) { if (e instanceof Absent) return; tests.push({ name, requirement, result: 'fail', detail: 'exception: ' + e.message }); }
   };
   const run = (id, src, o = {}) => interpret(src, byId[id], { tools: defaultTools(byId[id]), ...o });
   const prog = (id) => programs[id];
@@ -63,7 +67,7 @@ export function runScenarios(machines, programs, schema) {
     const v = 7620 / 60, a = 762; const expect = 400 / v + v / a;
     return { ok: Math.abs(p.total - expect) < 1e-6 && Math.abs(p.segs[0].vc * 60 - 7620) < 1e-6, detail: `planned ${p.total.toFixed(3)} s, analytic ${expect.toFixed(3)} s, peak ${(p.segs[0].vc * 60).toFixed(0)} mm/min` };
   });
-  for (const id of ['tm-440', 'tm-1100mx', 'tm-24r', 'tm-8l', 'tm-1300pl']) {
+  for (const id of ['tm-440', 'tm-1100mx', 'tm-24r', 'tm-8l', 'tm-1300pl'].filter((i) => have[i])) {
     T(`${byId[id].model}: no axis exceeds its acceleration or speed in the demo program`, 'TW-05 published feed and acceleration', () => {
       const m = byId[id]; const r = run(id, prog(id)); const p = plan(r.moves, m);
       let worstA = 0, worstV = 0, worstJump = 0, prev = null;
@@ -99,45 +103,53 @@ export function runScenarios(machines, programs, schema) {
     const peakRapid = Math.max(...p.segs.filter((s) => s.m.type === 'rapid' && s.len > 300).map((s) => s.vc * 60));
     return { ok: torchRapid === 0 && peakRapid > 25400, detail: `${torchRapid} XY rapids with the torch on, peak rapid ${(peakRapid / 25.4).toFixed(0)} IPM` };
   });
-  // 8. controller + data model
+  // 8. controller + data model (run on the preferred machine, else on one the project has)
+  const pick = (pref, ok = () => true) => (have[pref] ? pref : machines.find(ok)?.id ?? pref);
+  // a point at fractions of each linear axis's travel, for console tests on a machine other than the reference
+  const at = (m, f) => m.axes.filter((a) => a.kind === 'linear').map((a) => `${a.name}${+(a.min_mm + (f[a.name] ?? 0.5) * (a.max_mm - a.min_mm)).toFixed(3)}`).join(' ');
+  const dist = (m, p, q) => Math.hypot(...m.axes.map((a) => (p[a.name] ?? 0) - (q[a.name] ?? 0)));
+  const C1 = pick('tm-440'), C2 = pick('tm-1100mx'), C3 = pick('tm-24r'), CM = pick('tm-1100mx', (m) => m.family !== 'lathe');
   T('Controller: home, run, finish; state matches the shop data model', 'TW-08 MachineState for the master software', () => {
-    const c = new MachineController(byId['tm-440']); c.homeAll(); for (let i = 0; i < 2000 && c.mode === 'HOMING'; i++) c.step(0.05);
-    const ok1 = c.homed && c.mode === 'IDLE'; c.load(prog('tm-440'), { name: 'demo' }); c.cycleStart();
+    const c = new MachineController(byId[C1]); c.homeAll(); for (let i = 0; i < 2000 && c.mode === 'HOMING'; i++) c.step(0.05);
+    const ok1 = c.homed && c.mode === 'IDLE'; c.load(prog(C1), { name: 'demo' }); c.cycleStart();
     let n = 0; while (c.mode === 'RUN' && n++ < 100000) c.step(0.05);
     const st = c.state(); const missing = schema.required.filter((k) => st[k] === undefined);
     const badMode = !schema.properties.mode.enum.includes(st.mode);
     return { ok: ok1 && c.mode === 'IDLE' && !missing.length && !badMode, detail: `ran ${(n * 0.05).toFixed(1)} s sim time, final mode ${st.mode}, missing keys: ${missing.join(',') || 'none'}` };
   });
   T('Controller: E-stop stops motion and spindle at once and needs re-homing', 'TW-09 E-stop behaviour', () => {
-    const c = new MachineController(byId['tm-1100mx']); c.homeAll(); while (c.mode === 'HOMING') c.step(0.05);
-    c.load(prog('tm-1100mx')); c.cycleStart(); for (let i = 0; i < 300; i++) c.step(0.05);
+    const c = new MachineController(byId[C2]); c.homeAll(); while (c.mode === 'HOMING') c.step(0.05);
+    c.load(prog(C2)); c.cycleStart(); for (let i = 0; i < 300; i++) c.step(0.05);
     const before = { ...c.pos }; c.estop(); c.step(0.05);
-    const moved = Math.hypot(c.pos.X - before.X, c.pos.Y - before.Y, c.pos.Z - before.Z);
-    return { ok: c.mode === 'ESTOP' && moved === 0 && c.state().spindle.rpm_cmd === 0 && !c.homed, detail: `mode ${c.mode}, moved ${moved} mm after E-stop` };
+    const moved = dist(byId[C2], c.pos, before);
+    return { ok: c.mode === 'ESTOP' && moved === 0 && (c.state().spindle?.rpm_cmd ?? 0) === 0 && !c.homed, detail: `mode ${c.mode}, moved ${moved} mm after E-stop` };
   });
   T('Controller: feed hold ramps to a stop and resumes', 'TW-10 feed hold', () => {
-    const c = new MachineController(byId['tm-24r']); c.homeAll(); while (c.mode === 'HOMING') c.step(0.05);
-    c.load(prog('tm-24r')); c.cycleStart(); for (let i = 0; i < 400; i++) c.step(0.05);
+    const c = new MachineController(byId[C3]); c.homeAll(); while (c.mode === 'HOMING') c.step(0.05);
+    c.load(prog(C3)); c.cycleStart(); for (let i = 0; i < 400; i++) c.step(0.05);
     c.feedHold(); for (let i = 0; i < 20; i++) c.step(0.05); const held = { ...c.pos }; c.step(0.05);
-    const still = Math.hypot(c.pos.X - held.X, c.pos.Y - held.Y) < 1e-9; c.cycleStart(); for (let i = 0; i < 20; i++) c.step(0.05);
+    const still = dist(byId[C3], c.pos, held) < 1e-9; c.cycleStart(); for (let i = 0; i < 20; i++) c.step(0.05);
     return { ok: still && c.mode === 'RUN', detail: `stopped ${still}, resumed ${c.mode}` };
   });
 
   T('Controller: M1 optional stop holds only when M01 break is on', 'TW-11 operator console functions', () => {
-    const src = 'G21 G90 G0 X10 Y10 Z100\nM1\nG0 X40\nM30';
-    const runIt = (brk) => { const c = new MachineController(byId['tm-1100mx']); c.homeAll(); c.step(0.01); c.m01Break = brk; c.load(src); c.cycleStart(); let held = false; for (let i = 0; i < 400 && c.mode !== 'IDLE'; i++) { c.step(0.05); if (c.mode === 'HOLD') { held = true; c.cycleStart(); } } return held; };
+    const mc = byId[CM];
+    const src = CM === 'tm-1100mx' ? 'G21 G90 G0 X10 Y10 Z100\nM1\nG0 X40\nM30' : `G21 G90 G0 ${at(mc, { X: 0.1, Y: 0.1, Z: 0.9 })}\nM1\nG0 ${at(mc, { X: 0.3, Y: 0.1, Z: 0.9 })}\nM30`;
+    const runIt = (brk) => { const c = new MachineController(byId[CM]); c.homeAll(); c.step(0.01); c.m01Break = brk; c.load(src); c.cycleStart(); let held = false; for (let i = 0; i < 400 && c.mode !== 'IDLE'; i++) { c.step(0.05); if (c.mode === 'HOLD') { held = true; c.cycleStart(); } } return held; };
     const a = runIt(true), b = runIt(false);
     return { ok: a && !b, detail: `M01 break on: held ${a}; off: held ${b}` };
   });
   T('Controller: single block stops after every block', 'TW-11 operator console functions', () => {
-    const c = new MachineController(byId['tm-1100mx']); c.homeAll(); c.step(0.01); c.singleBlock = true;
-    c.load('G21 G90 G0 X10 Y10 Z100\nG1 X20 F3000\nG1 Y20\nG1 X10\nM30'); c.cycleStart();
+    const c = new MachineController(byId[CM]); c.homeAll(); c.step(0.01); c.singleBlock = true;
+    const mc = byId[CM]; const P = (x, y) => at(mc, { X: x, Y: y, Z: 0.9 });
+    c.load(CM === 'tm-1100mx' ? 'G21 G90 G0 X10 Y10 Z100\nG1 X20 F3000\nG1 Y20\nG1 X10\nM30' : `G21 G90 G0 ${P(0.1, 0.1)}\nG1 ${P(0.2, 0.1)} F3000\nG1 ${P(0.2, 0.2)}\nG1 ${P(0.1, 0.2)}\nM30`); c.cycleStart();
     let holds = 0; for (let i = 0; i < 2000 && c.mode !== 'IDLE'; i++) { c.step(0.02); if (c.mode === 'HOLD') { holds++; c.cycleStart(); } }
     return { ok: holds >= 3 && c.mode === 'IDLE', detail: `${holds} block stops for 4 motion blocks` };
   });
   T('Controller: MAXVEL 50 % lengthens a rapid-limited program', 'TW-11 operator console functions', () => {
-    const src = 'G21 G90 G0 X10 Y10 Z300\nG0 X400 Y250\nM30';
-    const t = (k) => { const c = new MachineController(byId['tm-1100mx']); c.homeAll(); c.step(0.01); c.maxVel = k; c.load(src); return c.job.plan.total; };
+    const mc = byId[CM];
+    const src = CM === 'tm-1100mx' ? 'G21 G90 G0 X10 Y10 Z300\nG0 X400 Y250\nM30' : `G21 G90 G0 ${at(mc, { X: 0.05, Y: 0.05, Z: 0.9 })}\nG0 ${at(mc, { X: 0.95, Y: 0.95, Z: 0.9 })}\nM30`;
+    const t = (k) => { const c = new MachineController(byId[CM]); c.homeAll(); c.step(0.01); c.maxVel = k; c.load(src); return c.job.plan.total; };
     const a = t(1), b = t(0.5);
     return { ok: b > a * 1.6, detail: `100 %: ${a.toFixed(2)} s, 50 %: ${b.toFixed(2)} s` };
   });

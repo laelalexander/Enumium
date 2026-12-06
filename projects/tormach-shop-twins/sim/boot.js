@@ -38,7 +38,7 @@
   };
   window.TwinLoad = {
     show(title) {
-      failed = false; for (const k in prog) prog[k] = 0;
+      failed = false; TwinLoad.finished = false; TwinLoad.failed = false; TwinLoad.lastError = null; for (const k in prog) prog[k] = 0;
       STAGES.forEach(([k]) => mark(k, '', ''));
       document.getElementById('ld-title').textContent = title || 'Loading';
       document.getElementById('ld-err').hidden = true;
@@ -53,10 +53,12 @@
       const mb = (b) => (b / 1048576).toFixed(1);
       this.stage(k, total ? got / total : 0, `${mb(got)} of ${mb(total)} MB${file ? ' - ' + file : ''}`);
     },
-    done() { for (const k in prog) { prog[k] = 1; mark(k, 'done'); } fill(); clearInterval(timer); setTimeout(() => { el.hidden = true; }, 250); },
+    done() { for (const k in prog) { prog[k] = 1; mark(k, 'done'); } fill(); clearInterval(timer); TwinLoad.finished = true; setTimeout(() => { el.hidden = true; }, 250); },
+    // register the assembled model so checks (and the hub) can see how it stands
+    model(object, THREE) { window.TwinModel = { object, THREE }; },
     fail(msg, file, status) {
-      failed = true; clearInterval(timer);
-      let m = msg; if (file) m += `<br><code>${file}</code>`; if (status) m += ` (HTTP ${status})`;
+      failed = true; TwinLoad.failed = true; clearInterval(timer);
+      let m = msg; TwinLoad.lastError = msg + (file ? ' ' + file : '') + (status ? ' (HTTP ' + status + ')' : ''); if (file) m += `<br><code>${file}</code>`; if (status) m += ` (HTTP ${status})`;
       if (status === 404) m += '<br>The file is missing from this copy of the twin. Re-copy the sim folder.';
       document.getElementById('ld-msg').innerHTML = m;
       document.getElementById('ld-err').hidden = false; el.hidden = false;
