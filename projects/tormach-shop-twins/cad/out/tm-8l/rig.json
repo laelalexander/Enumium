@@ -1,0 +1,58 @@
+{
+ "machine_id": "tm-8l",
+ "units": "mm",
+ "groups": [
+  {
+   "name": "frame",
+   "file": "frame.glb",
+   "axis": null
+  },
+  {
+   "name": "spindle",
+   "file": "spindle.glb",
+   "axis": null,
+   "spins": true,
+   "spin_axis": "x",
+   "centre": [
+    0,
+    0,
+    1116.6
+   ]
+  },
+  {
+   "name": "carriage",
+   "file": "carriage.glb",
+   "axis": "Z",
+   "sign": 1,
+   "zero": "min",
+   "world_axis": "x",
+   "origin_x": -220
+  },
+  {
+   "name": "cross_slide",
+   "file": "cross_slide.glb",
+   "axis": "X",
+   "sign": -1,
+   "zero": "tip",
+   "tip_y": -72,
+   "note": "tool tip sits at +radius (rear tooling), cutting edge faces -Y",
+   "rides_on": "carriage"
+  }
+ ],
+ "centre_z": 1116.6,
+ "chuck_face_x": -260,
+ "z_travel_dir": "+x away from chuck",
+ "bbox_mm": [
+  [
+   -600.0,
+   -732.0,
+   -0.0
+  ],
+  [
+   944.6,
+   360.0,
+   1510.0
+  ]
+ ],
+ "grade": "CONCEPT (published envelope; castings and covers styled until measured)"
+}

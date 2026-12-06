@@ -1,0 +1,273 @@
+{
+ "id": "tm-24r",
+ "make": "Tormach",
+ "model": "24R",
+ "family": "router",
+ "asset_tag": null,
+ "serial": null,
+ "axes": [
+  {
+   "name": "X",
+   "kind": "linear",
+   "travel_mm": 628.65,
+   "min_mm": 0.0,
+   "max_mm": 628.65,
+   "home": "max",
+   "vmax_mm_min": 5080.0,
+   "accel_mm_s2": 1524.0,
+   "drive": {
+    "type": "ball screw 16 mm",
+    "motor": "stepper"
+   },
+   "published": {
+    "travel_in": 24.75,
+    "max_ipm": 200,
+    "accel_in_s2": 60
+   },
+   "source": "kin"
+  },
+  {
+   "name": "Y",
+   "kind": "linear",
+   "travel_mm": 1416.05,
+   "min_mm": 0.0,
+   "max_mm": 1416.05,
+   "home": "max",
+   "vmax_mm_min": 5080.0,
+   "accel_mm_s2": 1524.0,
+   "drive": {
+    "type": "ball screw 16 mm",
+    "motor": "stepper"
+   },
+   "published": {
+    "travel_in": 55.75,
+    "max_ipm": 200,
+    "accel_in_s2": 60
+   },
+   "source": "kin"
+  },
+  {
+   "name": "Z",
+   "kind": "linear",
+   "travel_mm": 170.18,
+   "min_mm": 0.0,
+   "max_mm": 170.18,
+   "home": "max",
+   "vmax_mm_min": 5080.0,
+   "accel_mm_s2": 381.0,
+   "drive": {
+    "type": "ball screw 16 mm",
+    "motor": "stepper"
+   },
+   "published": {
+    "travel_in": 6.7,
+    "max_ipm": 200,
+    "accel_in_s2": 15
+   },
+   "source": "kin"
+  }
+ ],
+ "spindle": {
+  "kind": "router electrospindle",
+  "taper": "ER20 collet",
+  "power_kw": 1.5,
+  "drive": "direct, liquid cooled",
+  "ranges": [
+   {
+    "name": "single",
+    "min_rpm": 10000,
+    "max_rpm": 24000
+   }
+  ],
+  "reversible": true,
+  "rigid_tap": false,
+  "source": "24r"
+ },
+ "work": {
+  "table_mm": [
+   678.2,
+   1651.0
+  ],
+  "table_type": "integrated vacuum table",
+  "gantry_clearance_mm": 154,
+  "source": "24r",
+  "spindle_nose_to_table_max_mm": 200,
+  "assumed_fields": [
+   "spindle_nose_to_table_max_mm"
+  ],
+  "note": "Nose-to-table at Z home is not published; 200 mm assumed (Z travel 170 mm + 30 mm). Measure."
+ },
+ "tooling": {
+  "changer": null,
+  "tool_table_size": 1000,
+  "tool_setter": {
+   "fitted": true,
+   "part": "50388",
+   "type": "electronic tool setter"
+  },
+  "note": "No ATC (Pro package; the dust hose ordered is the non-ATC version)."
+ },
+ "dust_collection": {
+  "fitted": true,
+  "part": "50395",
+  "type": "1 HP dust collector, 30 micron bag",
+  "hose": "3 in ID x 5 m (50396)"
+ },
+ "software": [
+  "Aspire (31962)"
+ ],
+ "order": {
+  "package": "24R CNC Router Pro Package",
+  "ordered": "2026-12-05",
+  "items": [
+   [
+    "39300",
+    "24R CNC Router"
+   ],
+   [
+    "39534",
+    "24R Machine Owner's Kit"
+   ],
+   [
+    "No-Upgrade",
+    "Standard height adjustable machine foot"
+   ],
+   [
+    "50395",
+    "1HP Dust Collector with 30 micron bag filter"
+   ],
+   [
+    "50396",
+    "Dust Collection Hose 3 in ID x 5 m (not for ATC)"
+   ],
+   [
+    "51718",
+    "PathPilot Controller"
+   ],
+   [
+    "35575",
+    "Touch Screen Kit"
+   ],
+   [
+    "38722",
+    "Waterproof Mouse"
+   ],
+   [
+    "38437",
+    "Waterproof Mini-Keyboard"
+   ],
+   [
+    "38791",
+    "Controller Arm"
+   ],
+   [
+    "50382",
+    "PathPilot Controller VESA Mount"
+   ],
+   [
+    "30616",
+    "Jog Shuttle Controller"
+   ],
+   [
+    "50388",
+    "Electronic Tool Setter for 24R"
+   ],
+   [
+    "50462",
+    "Storm Vacuum Pump for 24R"
+   ],
+   [
+    "50463",
+    "Storm Vacuum System Canister Filter"
+   ],
+   [
+    "50464",
+    "Storm Vacuum Adapter Kit for 24R"
+   ],
+   [
+    "51069",
+    "Gasket, 5/16 in vacuum neoprene foam, 20 ft"
+   ],
+   [
+    "50470",
+    "24R Starter Cutting Tool Kit by Amana Tools"
+   ],
+   [
+    "31962",
+    "Aspire"
+   ]
+  ]
+ },
+ "accuracy": {
+  "resolution_mm": 0.00635,
+  "ballscrew_mm_per_300mm": 0.05,
+  "repeatability_mm": 0.0254,
+  "source": "24r"
+ },
+ "power": {
+  "phase": 1,
+  "volts": 115,
+  "breaker_a": 15,
+  "hz": [
+   50,
+   60
+  ],
+  "source": "24r"
+ },
+ "physical": {
+  "footprint_mm": [
+   1803.4,
+   990.6
+  ],
+  "height_mm": 1955.8,
+  "mass_kg": 408,
+  "source": "24r",
+  "construction": "cast iron base, welded steel stand, aluminum gantry bridge and supports"
+ },
+ "reference_envelope": {
+  "source": "Tormach footprint drawing 39300 rev A (24R machine footprint) and 24R spec sheet (02/25), supplied by the user; envelope numbers only",
+  "overall_length_mm": 1810,
+  "body_width_mm": 870,
+  "width_with_frame_mm": 890,
+  "width_with_x_motor_mm": 990,
+  "overall_height_mm": 1900,
+  "service_clearance_mm": {
+   "left": 710,
+   "right": 300,
+   "front": 1220
+  },
+  "scaled_from_drawing": {
+   "table_top_mm": 978,
+   "stand_width_mm": 686,
+   "note": "approximate, scaled off the 1:17 sheet; confirm in the survey"
+  }
+ },
+ "spindle_cooling": {
+  "type": "water-cooled electrospindle, chiller included",
+  "source": "24R spec sheet 02/25"
+ },
+ "dust_shoe": {
+  "fitted": true,
+  "note": "included with the machine (spec sheet 02/25)"
+ },
+ "vacuum": {
+  "fitted": true,
+  "pump": "Storm Vacuum Pump for 24R (50462) with canister filter (50463) and adapter kit (50464)"
+ },
+ "controller": {
+  "original": "Tormach PathPilot (not used or copied)",
+  "twin": "NERO ShopCtl twin controller"
+ },
+ "sources": [
+  {
+   "id": "kin",
+   "title": "Tormach knowledge base, Machine Kinematics (Max Feed, Travel Limits, Accelerations)",
+   "url": "https://tormach.atlassian.net/wiki/spaces/IMK/pages/3352756231/Machine+Kinematics+Max+Feed+Travel+Limits+Accelerations"
+  },
+  {
+   "id": "24r",
+   "title": "Tormach knowledge base, 24R machine specifications",
+   "url": "https://knowledgebase.tormach.com/24r/machine-specifications"
+  }
+ ]
+}

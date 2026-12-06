@@ -1,0 +1,52 @@
+{
+ "machine_id": "tm-1300pl",
+ "units": "mm",
+ "slat_top_z": 800,
+ "groups": [
+  {
+   "name": "frame",
+   "file": "frame.glb",
+   "axis": null
+  },
+  {
+   "name": "gantry",
+   "file": "gantry.glb",
+   "axis": "Y",
+   "sign": 1,
+   "zero": "mid"
+  },
+  {
+   "name": "carriage",
+   "file": "carriage.glb",
+   "axis": "X",
+   "sign": 1,
+   "zero": "mid",
+   "rides_on": "gantry"
+  },
+  {
+   "name": "torch",
+   "file": "torch.glb",
+   "axis": "Z",
+   "sign": 1,
+   "zero": "max",
+   "rides_on": "carriage"
+  }
+ ],
+ "torch_axis": [
+  0,
+  -200
+ ],
+ "bbox_mm": [
+  [
+   -840.0,
+   -1121.6,
+   0.0
+  ],
+  [
+   1302.7,
+   810.0,
+   1487.5
+  ]
+ ],
+ "grade": "CONCEPT (published envelope; castings and covers styled until measured)"
+}

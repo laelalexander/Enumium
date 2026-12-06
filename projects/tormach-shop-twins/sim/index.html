@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shop Twins - Tormach 24R, 440, 1100MX, 8L, 1300PL</title>
+<link rel="stylesheet" href="./style.css">
+<script type="importmap">{"imports": {"three": "./vendor/three/three.module.js", "three/addons/": "./vendor/three/addons/"}}</script>
+</head>
+<body>
+<div id="loader"></div>
+<script src="./boot.js"></script>
+<header>
+  <div class="brand">SHOP TWINS <span>NERO ShopCtl</span></div>
+  <nav id="tabs"></nav>
+  <div class="link"><span id="linkmode" class="pill sim">SIM</span><button id="hwbtn" title="Hardware link ships disabled until a machine adapter is connected" disabled>Connect hardware</button></div>
+</header>
+<main>
+  <section id="view">
+    <canvas id="c"></canvas>
+    <div id="hud"></div>
+    <div id="viewbtns"><button data-v="iso">Iso</button><button data-v="front">Front</button><button data-v="top">Top</button><button data-v="work">Work</button><label><input type="checkbox" id="showpath" checked> Toolpath</label></div>
+  </section>
+  <aside id="panel">
+    <div class="row head"><div id="mname"></div><div id="mode" class="mode"></div></div>
+    <div id="dro"></div>
+    <div id="spin"></div>
+    <div class="row btns">
+      <button id="estop" class="estop">E-STOP</button>
+      <button id="reset">Reset</button><button id="home">Home</button>
+    </div>
+    <div class="row btns">
+      <button id="start" class="go">Cycle start</button><button id="hold">Feed hold</button><button id="stop">Stop</button>
+    </div>
+    <div class="row" id="spinrow"><label>Spindle</label><input id="rpm" type="number" value="3000" step="100" style="width:90px"><span class="hint">rpm</span><button id="fwd">FWD</button><button id="rev">REV</button><button id="sstop">STOP</button></div>
+    <div class="row toggles"><label><input type="checkbox" id="sblock"> Single block</label><label><input type="checkbox" id="m01" checked> M01 break</label><label>Units <select id="units"><option value="mm">mm</option><option value="in">inch</option></select></label><button id="g30">Go to G30</button></div>
+    <div class="row"><label>Feed override <b id="fov">100 %</b></label><input id="fo" type="range" min="10" max="200" value="100" step="5"></div>
+    <div class="row" id="rpmovrow"><label>Spindle override <b id="sov">100 %</b></label><input id="so" type="range" min="50" max="150" value="100" step="5"></div>
+    <div class="row"><label>Max velocity <b id="mvv">100 %</b></label><input id="mv" type="range" min="10" max="100" value="100" step="5"></div>
+    <div class="row"><label>Sim speed <b id="simspd">1x</b></label><input id="ss" type="range" min="0" max="5" value="0" step="1"></div>
+    <div id="jog" class="row jog"></div>
+    <div class="tabs2"><button data-p="prog" class="on">Program</button><button data-p="mdi">MDI</button><button data-p="tests">Tests</button><button data-p="spec">Spec</button><button data-p="alarms">Alarms</button></div>
+    <div class="pane" id="p-prog">
+      <div class="row"><select id="progsel"></select><button id="load">Load + verify</button></div>
+      <div id="verify"></div>
+      <textarea id="src" spellcheck="false"></textarea>
+      <pre id="listing"></pre>
+    </div>
+    <div class="pane" id="p-mdi" hidden><div class="row"><input id="mdi" placeholder="e.g. G21 G90 G0 X0 Y0"><button id="mdigo">Run</button></div><p class="hint">Runs one block with the same interpreter, limits and planner as a program.</p></div>
+    <div class="pane" id="p-tests" hidden><button id="runtests">Run all scenarios</button><div id="testres"></div></div>
+    <div class="pane" id="p-spec" hidden><div id="spec"></div></div>
+    <div class="pane" id="p-alarms" hidden><div id="alarms"></div></div>
+  </aside>
+</main>
+<section id="shop" hidden>
+  <h2>Shop floor <small>all five machines, live MachineState (the master software's data model)</small> <button id="runall" style="float:right;font-size:13px">Home and run every demo program</button></h2>
+  <div id="cards"></div>
+</section>
+<footer>Noitavonne Manufacturing &middot; NERO Design Studios CAD (Prototype / Mechanical / CAD / Industrial Design) &middot; <span id="gradeNote">Twin models are CONCEPT grade from published specifications until shop measurements are taken.</span> Tormach, PathPilot and Powermax are trademarks of their owners; this twin uses its own controller software.</footer>
+<script type="module" src="./app.js"></script>
+</body>
+</html>

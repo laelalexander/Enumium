@@ -1,0 +1,183 @@
+{
+ "id": "tm-8l",
+ "make": "Tormach",
+ "model": "8L",
+ "family": "lathe",
+ "asset_tag": null,
+ "serial": null,
+ "axes": [
+  {
+   "name": "X",
+   "kind": "linear",
+   "travel_mm": 114.3,
+   "min_mm": -5.0,
+   "max_mm": 109.3,
+   "home": "max",
+   "vmax_mm_min": 3810.0,
+   "accel_mm_s2": 762.0,
+   "drive": {
+    "type": "ball screw",
+    "motor": "stepper",
+    "assumed": true
+   },
+   "published": {
+    "travel_in": 4.5,
+    "max_ipm": 150,
+    "accel_in_s2": 30
+   },
+   "source": "kin",
+   "note": "X is tool-tip radius from the spindle axis (-5 mm lets tools cross centre). The KB spec page says 10 in, the kinematics table 4.5 in; 4.5 in used. Measure."
+  },
+  {
+   "name": "Z",
+   "kind": "linear",
+   "travel_mm": 254.0,
+   "min_mm": 0.0,
+   "max_mm": 254.0,
+   "home": "max",
+   "vmax_mm_min": 3810.0,
+   "accel_mm_s2": 762.0,
+   "drive": {
+    "type": "ball screw",
+    "motor": "stepper",
+    "assumed": true
+   },
+   "published": {
+    "travel_in": 10,
+    "max_ipm": 150,
+    "accel_in_s2": 30
+   },
+   "source": "kin"
+  }
+ ],
+ "spindle": {
+  "kind": "lathe headstock",
+  "bore_mm": 25.4,
+  "power_kw": null,
+  "power_note": "Read from motor nameplate",
+  "ranges": [
+   {
+    "name": "low",
+    "min_rpm": 180,
+    "max_rpm": 2500
+   },
+   {
+    "name": "high",
+    "min_rpm": 350,
+    "max_rpm": 5000
+   }
+  ],
+  "reversible": true,
+  "css": true,
+  "source": "8l"
+ },
+ "work": {
+  "swing_over_bed_mm": 203.2,
+  "swing_over_carriage_mm": 101.6,
+  "max_length_with_tailstock_mm": 254,
+  "table_mm": [
+   190.5,
+   101.6
+  ],
+  "source": "8l"
+ },
+ "tailstock": {
+  "taper": "MT2",
+  "quill_dia_mm": 22.86,
+  "quill_travel_mm": 55.88,
+  "source": "8l"
+ },
+ "tooling": {
+  "changer": null,
+  "kind": "0XA quick-change tool post (0XA Tool Holder Kit for 8L, 50929)",
+  "tool_table_size": 99,
+  "kit": "Deluxe Professional Lathe Tool Kit (37177)"
+ },
+ "coolant": {
+  "flood": true,
+  "tank_l": 23,
+  "kit": "8L Machine Stand Coolant kit (50931)",
+  "source": "8l"
+ },
+ "order": {
+  "package": "8L Premium Package",
+  "ordered": "2026-12-05",
+  "items": [
+   [
+    "37900",
+    "8L Lathe (package base)"
+   ],
+   [
+    "50520",
+    "8L Lathe Stand"
+   ],
+   [
+    "50816",
+    "8L Lathe Machine Owners Kit"
+   ],
+   [
+    "50926",
+    "8L Lathe PathPilot Operator Console"
+   ],
+   [
+    "38437",
+    "Waterproof Mini-Keyboard"
+   ],
+   [
+    "38722",
+    "Waterproof Mouse"
+   ],
+   [
+    "37177",
+    "Deluxe Professional Lathe Tool Kit"
+   ],
+   [
+    "50929",
+    "0XA Tool Holder Kit for 8L"
+   ],
+   [
+    "50931",
+    "8L Machine Stand Coolant kit"
+   ]
+  ]
+ },
+ "power": {
+  "phase": 1,
+  "volts": 115,
+  "breaker_a": 15,
+  "hz": [
+   50,
+   60
+  ],
+  "source": "8l"
+ },
+ "physical": {
+  "footprint_mm": [
+   1066.8,
+   914.4
+  ],
+  "height_mm": 1320.8,
+  "mass_kg": 272,
+  "source": "8l",
+  "note": "KB lists height as 52 in (1.8 m); the inch figure is used."
+ },
+ "program": {
+  "diameter_mode": true
+ },
+ "controller": {
+  "original": "Tormach PathPilot (not used or copied)",
+  "twin": "NERO ShopCtl twin controller"
+ },
+ "sources": [
+  {
+   "id": "kin",
+   "title": "Tormach knowledge base, Machine Kinematics (Max Feed, Travel Limits, Accelerations)",
+   "url": "https://tormach.atlassian.net/wiki/spaces/IMK/pages/3352756231/Machine+Kinematics+Max+Feed+Travel+Limits+Accelerations"
+  },
+  {
+   "id": "8l",
+   "title": "Tormach knowledge base, 8L machine specifications",
+   "url": "https://knowledgebase.tormach.com/8l/machine-specifications"
+  }
+ ]
+}

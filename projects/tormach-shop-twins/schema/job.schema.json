@@ -1,0 +1,133 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "nero-shop/job",
+ "title": "Job",
+ "description": "A program run on a machine; the master software queues and tracks these.",
+ "type": "object",
+ "required": [
+  "job_id",
+  "machine_id",
+  "program",
+  "status"
+ ],
+ "properties": {
+  "job_id": {
+   "type": "string"
+  },
+  "machine_id": {
+   "type": "string"
+  },
+  "status": {
+   "enum": [
+    "DRAFT",
+    "QUEUED",
+    "VERIFIED",
+    "RUNNING",
+    "PAUSED",
+    "DONE",
+    "FAILED",
+    "CANCELLED"
+   ]
+  },
+  "program": {
+   "type": "object",
+   "required": [
+    "name",
+    "sha256"
+   ],
+   "properties": {
+    "name": {
+     "type": "string"
+    },
+    "sha256": {
+     "type": "string"
+    },
+    "lines": {
+     "type": "integer"
+    },
+    "units": {
+     "enum": [
+      "mm",
+      "in"
+     ]
+    }
+   }
+  },
+  "part": {
+   "type": "object",
+   "properties": {
+    "part_number": {
+     "type": "string"
+    },
+    "revision": {
+     "type": "string"
+    },
+    "qty": {
+     "type": "integer"
+    },
+    "material": {
+     "type": "string"
+    },
+    "stock": {
+     "type": "string"
+    }
+   }
+  },
+  "tools": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "number": {
+      "type": "integer"
+     },
+     "description": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "verify": {
+   "type": "object",
+   "description": "Result of running the program through the twin first",
+   "properties": {
+    "ok": {
+     "type": "boolean"
+    },
+    "cycle_time_s": {
+     "type": "number"
+    },
+    "extents_mm": {
+     "type": "object"
+    },
+    "warnings": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "errors": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "operator": {
+   "type": "string"
+  },
+  "created": {
+   "type": "string",
+   "format": "date-time"
+  },
+  "started": {
+   "type": "string",
+   "format": "date-time"
+  },
+  "finished": {
+   "type": "string",
+   "format": "date-time"
+  }
+ }
+}

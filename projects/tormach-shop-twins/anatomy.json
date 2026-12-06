@@ -1,0 +1,8 @@
+{
+ "apps": [
+  {"name": "Shop twins (24R, 440, 1100MX, 8L, 1300PL)", "kind": "simulator",
+   "description": "Digital twins of the five shop machines on the NERO ShopCtl controller, with a shop-floor view of every machine's live state",
+   "cwd": "sim", "run": ["python -m http.server 8796 --bind 127.0.0.1"], "url": "http://127.0.0.1:8796/", "web": "sim/index.html", "startup_ms": 2000}
+ ],
+ "tests": {"cwd": "sim", "run": "node run-tests.js", "results": "sim/results/latest.json"}
+}

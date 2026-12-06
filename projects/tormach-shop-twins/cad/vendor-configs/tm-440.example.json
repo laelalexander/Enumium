@@ -1,0 +1,16 @@
+{
+ "machine_id": "tm-440",
+ "step": "../../_vendor-cad/440/<PCNC 440 STEP file>.STEP",
+ "up": "Y",
+ "yaw_deg": 0,
+ "offset_mm": [0, 0, 0],
+ "model_pose": {"X": 127.0, "Y": 79.375, "Z": 254.0},
+ "groups": [
+  {"name": "saddle", "axis": "Y", "sign": -1, "zero": "mid", "select": {"labels": ["saddle"]}, "colour": "cast"},
+  {"name": "table", "axis": "X", "sign": -1, "zero": "mid", "rides_on": "saddle", "select": {"labels": ["table"]}, "colour": "cast"},
+  {"name": "head", "axis": "Z", "sign": 1, "zero": "max", "select": {"labels": ["head", "spindle", "motor"]}},
+  {"name": "frame", "axis": null, "select": "rest", "colour": "paint"}
+ ],
+ "keep_twin": ["tool"],
+ "rig": {"table_top_z": 0, "tool_z_at_home": 0, "spindle_axis": [0, 0]}
+}
