@@ -80,12 +80,13 @@ async function loadMachineScene(id) {
   if (S.scenes[id]) return S.scenes[id];
   const m = S.byId[id];
   TL.show(`Loading the ${m.make} ${m.model} twin`); TL.stage('engine', 1); TL.stage('data', 1);
-  const rig = S.rigs[id] ?? (S.rigs[id] = await getJSON(`./models/${id}/rig.json`));
-  const total = S.manifest[id]?.total_bytes ?? 1; let got = 0;
+  const dir = S.vendor?.[id] ? 'models-vendor' : 'models'; // private 1:1 manufacturer geometry when this PC has it
+  const rig = S.rigs[id] ?? (S.rigs[id] = await getJSON(`./${dir}/${id}/rig.json`));
+  const total = (S.vendor?.[id] ?? S.manifest[id])?.total_bytes ?? 1; let got = 0;
   const root = new THREE.Group(); root.name = id; root.visible = false; scene.add(root);
   const groups = {};
   for (const g of rig.groups) {
-    const url = `./models/${id}/${g.file}`;
+    const url = `./${dir}/${id}/${g.file}`;
     const buf = await fetchBytes(url, (n) => { got += n; TL.bytes('model', got, total, g.file); });
     const gltf = await new Promise((res, rej) => loader.parse(buf, './', res, (e) => rej(Object.assign(new Error('A 3D model file could not be read: ' + (e?.message ?? e)), { file: url }))));
     const holder = new THREE.Group(); holder.name = g.name; tuneMaterials(gltf.scene);
@@ -382,6 +383,8 @@ async function boot() {
     const md = await getJSON('./data/machines.json'); S.machines = md.machines; for (const m of S.machines) S.byId[m.id] = m;
     S.schema = await getJSON('./data/machine-state.schema.json');
     S.manifest = await getJSON('./models/manifest.json');
+    try { const r = await fetch('./models-vendor/manifest.json', { cache: 'no-store' }); S.vendor = r.ok ? await r.json() : null; } catch { S.vendor = null; } // optional, never on the hub
+    if (S.vendor && $('gradeNote')) $('gradeNote').textContent = `This PC has the manufacturer's 1:1 geometry for ${Object.keys(S.vendor).length} machine(s) (private, not distributed); the rest are CONCEPT grade.`;
     TL.stage('data', 0.4, 'programs');
     S.index = await getJSON('./programs/index.json');
     let n = 0; for (const p of S.index.programs) { S.progs[p.file] = await getText(`./programs/${p.file}`); TL.stage('data', 0.4 + 0.6 * (++n / S.index.programs.length), p.file); }
