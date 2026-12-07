@@ -15,6 +15,7 @@ function label(T, text, wMm = 120, color = '#e8edf2', bg = 'rgba(12,15,19,0.85)'
 }
 
 export function buildStation(T, { m, rig, fn, cv, root, consoleBoxes = null, named = {} }) {
+  const ns = rig.pose === 'generic' || rig.no_standins === true; // in-house engineered models: show only the parts they have, never stand-ins
   const N = named ?? {};
   const B = rig.bbox_mm ?? [[-800, -800, 0], [800, 800, 1800]]; const floor = Math.min(0, B[0][2]);
   const grp = new T.Group(); grp.name = 'nero-station'; root.add(grp);
@@ -30,7 +31,7 @@ export function buildStation(T, { m, rig, fn, cv, root, consoleBoxes = null, nam
 
   // ---------------------------------------------------------------- main power disconnect, on the side of the machine
   if (N.main_power_switch) { for (const o of [N.main_power_switch, N.main_power_switch_handle].filter(Boolean)) click(o, 'power', 'Main disconnect: turn to switch the machine on or off'); }
-  else {
+  else if (!ns) {
   const disc = new T.Group(); at(disc, B[1][0] + 4, (B[0][1] + B[1][1]) / 2 - 150, 1150); disc.rotation.y = Math.PI / 2; grp.add(disc);
   disc.add(at(box(160, 90, 220, MAT(T, 0x8c939b)), 0, 0, 0)); disc.add(at(box(120, 6, 120, yellow), 0, -47, 20));
   const handle = new T.Group(); handle.add(at(box(22, 30, 110, MAT(T, 0xc8262c)), 0, 0, 0)); handle.add(at(cyl(26, 30, MAT(T, 0xc8262c)), 0, 0, 0)); handle.children[1].rotation.x = Math.PI / 2;
@@ -51,7 +52,7 @@ export function buildStation(T, { m, rig, fn, cv, root, consoleBoxes = null, nam
     if (N.base_estop) { own(N.base_estop); click(N.base_estop, 'estop', 'Base E-stop: press to stop everything; click again to release it and reset'); parts.estopModel2 = N.base_estop; }
     if (N.base_reset) { own(N.base_reset); click(N.base_reset, 'reset', 'Base Reset (after the E-stop is released)'); parts.resetModel2 = N.base_reset; }
     for (const o of [N.jog_shuttle, N.jog_shuttle_ring].filter(Boolean)) click(o, 'jog', 'Jog shuttle: jog the axes (opens the jog panel)');
-  } else {
+  } else if (!ns) {
   const cb = consoleBoxes ?? {}; const pod = new T.Group(); grp.add(pod); parts.pod = pod;
     const shelf = cb.shelf ?? cb.monitor; const sTop = shelf ? new T.Vector3(shelf.getCenter(new T.Vector3()).x, shelf.max.y, shelf.getCenter(new T.Vector3()).z) : cv(B[1][0] + 300, B[0][1] + 200, 1100);
     pod.position.copy(sTop); pod.position.y += 0.02;
@@ -92,7 +93,7 @@ export function buildStation(T, { m, rig, fn, cv, root, consoleBoxes = null, nam
   const lu = fn.lubrication; const fam = m.family;
   if (N.oiler || N.oiler_plunger) { const o = N.oiler ?? N.oiler_plunger; for (const x of [N.oiler, N.oiler_body, N.oiler_plunger].filter(Boolean)) click(x, 'oil', `Way oiler: pull the plunger, hold 2 s, release (${lu?.oil ?? 'way oil'})`);
     const glow = new T.PointLight(0xffb020, 0, 0.6); o.updateWorldMatrix(true, false); new T.Box3().setFromObject(o).getCenter(glow.position); grp.add(glow); parts.oilGlow = glow; parts.plungerModel = N.oiler_plunger ?? null; }
-  else if (lu?.kind === 'manual oiler') { // reservoir and pull plunger at the front left of the machine
+  else if (!ns && lu?.kind === 'manual oiler') { // reservoir and pull plunger at the front left of the machine
     const ox = B[0][0] + 140, oy = B[0][1] + 120, oz = (rig.table_top_z ?? rig.centre_z ?? 1000) - 140;
     const og = new T.Group(); at(og, ox, oy, oz); grp.add(og);
     og.add(at(box(90, 70, 40, grey), 0, 0, -20)); og.add(at(cyl(32, 130, MAT(T, 0xe0b040, { t: 0.55, r: 0.1 })), 0, 0, 65));
@@ -100,7 +101,7 @@ export function buildStation(T, { m, rig, fn, cv, root, consoleBoxes = null, nam
     const glow = new T.PointLight(0xffb020, 0, 0.5); glow.position.y = 0.2; og.add(glow); parts.oilGlow = glow;
     const l = label(T, 'WAY OIL', 100); at(l, 0, -40, -60); og.add(l);
     click(og, 'oil', `Way oiler: pull the plunger, hold 2 s, release (${lu.oil})`);
-  } else if (lu?.kind === 'grease') {
+  } else if (!ns && lu?.kind === 'grease') {
     const gg = new T.Group(); at(gg, B[0][0] + 160, B[0][1] + 120, (rig.table_top_z ?? 900) - 160); grp.add(gg);
     gg.add(at(box(120, 40, 70, grey), 0, 0, 0)); [-35, 0, 35].forEach((x) => gg.add(at(cyl(7, 24, MAT(T, 0xd4af37, { m: 0.8 })), x, -25, 20)));
     const l = label(T, 'GREASE PORTS', 130); at(l, 0, -24, -50); gg.add(l);
@@ -108,7 +109,7 @@ export function buildStation(T, { m, rig, fn, cv, root, consoleBoxes = null, nam
   }
   const air = fn.services?.air;
   if (N.air_regulator) click(N.air_regulator, 'air', `Compressed air: ${air?.what ?? 'air supply'}. Click when the air is on.`);
-  else if (air?.required) { // filter-regulator with a gauge on the left side of the frame
+  else if (!ns && air?.required) { // filter-regulator with a gauge on the left side of the frame
     const ag = new T.Group(); at(ag, B[0][0] + 60, B[0][1] + 420, 1150); grp.add(ag);
     ag.add(at(box(70, 70, 70, grey), 0, 0, 0)); ag.add(at(cyl(26, 90, MAT(T, 0xcfd8e0, { t: 0.5 })), 0, 0, -90));
     const gauge = cyl(34, 18, MAT(T, 0xf4f4f0)); gauge.rotation.x = Math.PI / 2; at(gauge, 0, -50, 50); ag.add(gauge);
@@ -161,7 +162,7 @@ export function buildStation(T, { m, rig, fn, cv, root, consoleBoxes = null, nam
     if (parts.cycle_startModel) glowNode(parts.cycle_startModel, mode === 'RUN', 0x22c55e, 1.2);
     if (parts.feed_holdModel) glowNode(parts.feed_holdModel, mode === 'HOLD', 0xf59e0b, 1.2);
     // the screen: mode, position, next step
-    parts.screen.t += dt; if (parts.screen.t > 0.25 || lastPower !== powered) {
+    if (parts.screen) parts.screen.t += dt; if (parts.screen && (parts.screen.t > 0.25 || lastPower !== powered)) {
       parts.screen.t = 0; lastPower = powered; const g2 = parts.screen.canvas.getContext('2d'); const SH = parts.screen.canvas.height; g2.fillStyle = powered ? '#0c1117' : '#050607'; g2.fillRect(0, 0, 640, SH);
       if (powered) {
         g2.fillStyle = '#f07a1a'; g2.font = 'bold 30px Segoe UI, sans-serif'; g2.fillText(`NERO  ${m.model}`, 24, 46);

@@ -44,7 +44,7 @@ export function readiness(c, ctx = {}) {
     if (!fl.length || fl.every((f) => f.mode === 'dry')) add({ key: 'fluid', label: 'Cutting fluid', detail: materialClass(job.material) === 'wood' ? 'None: wood is cut dry' : 'None: this job runs dry', state: 'na' });
     if (fn.coolant?.tank) { if ((ctx.slidOut ?? []).includes('coolant_tank')) add({ key: 'drain', label: `${fn.coolant.tank.name}`, detail: 'The tank is rolled out: push it back in under the drain before running, or coolant and chips land on the floor', state: 'todo' });
       else ticked('drain', `${fn.coolant.tank.name}`, `${fn.coolant.tank.check} (${fn.coolant.tank.refs})`); }
-    if (fn.dust?.fitted) add({ key: 'dust', label: 'Dust collection', detail: fn.dust.auto_with_spindle ? `${fn.dust.units.join(' and ')}: the collector starts with the spindle. Turn the vacuum on if the part is held by vacuum.` : fn.dust.units.join(', '), state: 'ok' });
+    if (fn.dust?.fitted) add({ key: 'dust', label: 'Dust collection', detail: fn.dust.auto_with_spindle ? `${fn.dust.units.join(' and ')}: ${fn.dust.units.length > 1 ? 'the collector starts' : 'it starts'} with the spindle.${fn.dust.units.some((u) => /vacuum/i.test(u)) ? ' Turn the vacuum on if the part is held by vacuum.' : ''}${fn.dust.note ? ' ' + fn.dust.note : ''}` : fn.dust.units.join(', '), state: 'ok' });
     if (sv.water_table) add({ key: 'water', label: 'Water table', detail: sv.water_table, state: 'na' });
   }
   const loaded = c.job && !c.job.mdi;

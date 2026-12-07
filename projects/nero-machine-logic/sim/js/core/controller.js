@@ -157,6 +157,10 @@ export class MachineController {
       case 'vfd': this.alarm('SPINDLE_FAULT', 'Spindle drive fault: spindle and motion stopped. Clear the VFD fault, then reset', undefined, 'alarm'); break;
       case 'chuck_guard': if (this.mode === 'RUN') this.alarm('CHUCK_GUARD', 'Chuck guard open: spindle and motion stopped', undefined, 'alarm'); else this.alarm('CHUCK_GUARD', 'Chuck guard open: close it before starting the spindle', undefined, 'warning'); break;
       case 'breakaway': this.alarm('TORCH_BREAKAWAY', 'Torch breakaway tripped: motion stopped. Re-seat the torch, reset', undefined, 'alarm'); break;
+      case 'downdraft': // DCG-38: the spindle may only run with the downdraft table running (IN6)
+        if (this.mode === 'RUN' || this.mode === 'HOLD') { this.mode = 'HOLD'; this.holdRamp = 0; this.doorStop = { dir: this.spindle.dir, rpm: this.spindle.rpm_cmd }; this.spindle.rpm_cmd = 0; }
+        this.alarm('DOWNDRAFT_STOPPED', 'Downdraft table stopped: spindle stopped and motion held. Start the downdraft, then press Cycle start', undefined, 'warning'); break;
+      case 'spindle_coolant': this.alarm('SPINDLE_COOLANT', 'Spindle coolant flow lost: spindle and motion stopped. Check the pump and the 10 L tank, then reset', undefined, 'alarm'); break;
       case 'air': this.alarm('AIR_LOW', 'Plasma air pressure low: cutting stopped', undefined, 'alarm'); break;
       default: this.alarm('INPUT', `${name} not OK`, undefined, 'alarm');
     }
@@ -434,7 +438,7 @@ export class MachineController {
   }
 }
 
-const SAFETY_LABEL = (k) => ({ estop: 'E-stop', drives: 'servo drives', limits: 'limit switches', vfd: 'spindle drive', door: 'enclosure door', chuck_guard: 'chuck guard', breakaway: 'torch breakaway', air: 'plasma air' })[k] ?? k;
+const SAFETY_LABEL = (k) => ({ estop: 'E-stop', drives: 'servo drives', limits: 'limit switches', vfd: 'spindle drive', door: 'enclosure door', chuck_guard: 'chuck guard', breakaway: 'torch breakaway', air: 'plasma air', downdraft: 'downdraft table', spindle_coolant: 'spindle coolant flow' })[k] ?? k;
 export { SAFETY_LABEL };
 export function latheKind(t) { const k = t?.kind ?? 'od'; return k === 'drill' ? 'drill' : k === 'id' || k === 'bore' ? 'id' : 'od'; }
 

@@ -418,6 +418,14 @@ M2`, lathe));
     for (let n = 0; n < 4000 && e.mode !== 'IDLE'; n++) { if (e.atcBusy) busy = true; if (e.mode === 'HOLD' && e.prompt) e.cycleStart(); e.step(0.1); } expect(busy, 'carousel never moved out for a tool change'); expect(!e.atcBusy, 'carousel left out after the program');
     return `A at ${d.pos.A} deg, ${stops} hand change`;
   }); }
+  if (by['dcg-38']) T('DCG-38: the spindle runs only with the downdraft table running; losing it holds motion and stops the spindle', () => {
+    const m = by['dcg-38']; const c = ctlFor(m); expect(m.axes.find((a) => a.name === 'X')?.gantry_joints?.length === 2, 'X is not a squared pair');
+    c.load('G21 G90 G54\nT1 M6 G43 H1\nS12000 M3\nG0 X100 Y100\nG1 X400 F3000\nG1 X100\nM5\nM2', { name: 'downdraft' }); expect(c.cycleStart(), 'did not start');
+    for (let n = 0; n < 4000 && !(c.mode === 'RUN' && c.spindle.rpm > 1000); n++) { if (c.mode === 'HOLD' && c.prompt) c.cycleStart(); c.step(0.1); }
+    expect(c.dust.collector, 'downdraft not started with the spindle'); c.setSafetyInput('downdraft', false);
+    expect(c.mode === 'HOLD' && c.spindle.rpm_cmd === 0, `mode ${c.mode}, rpm_cmd ${c.spindle.rpm_cmd}`); expect(c.alarms.some((a) => a.code === 'DOWNDRAFT_STOPPED'), 'no downdraft alarm');
+    c.setSafetyInput('downdraft', true); return c.alarms.find((a) => a.code === 'DOWNDRAFT_STOPPED').message;
+  });
 
   // ------------------------------------------------------------ part journey across the shop
   T('Part journey: every demo part runs its routing across the machines and is tracked to complete', () => {

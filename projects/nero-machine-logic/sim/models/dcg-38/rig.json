@@ -1,0 +1,63 @@
+{
+ "machine_id": "dcg-38",
+ "units": "mm",
+ "gltf": "glTF 2.0 binary, metres, Y-up (standard); multiply by 1000 for the mm frame below (Z-up)",
+ "table_top_z": 944.0,
+ "groups": [
+  {
+   "name": "downdraft_table",
+   "file": "ddt38_table.glb",
+   "axis": null,
+   "source": "DDT-38 downdraft table (downdraft-cnc-gantry project, sim/models/ddt-38/table.glb)"
+  },
+  {
+   "name": "frame",
+   "file": "frame.glb",
+   "axis": null
+  },
+  {
+   "name": "gantry",
+   "file": "gantry.glb",
+   "axis": "X",
+   "sign": 1,
+   "zero": "pos",
+   "model_pos_mm": 451.1
+  },
+  {
+   "name": "carriage",
+   "file": "carriage.glb",
+   "axis": "Y",
+   "sign": 1,
+   "zero": "mid",
+   "rides_on": "gantry"
+  },
+  {
+   "name": "head",
+   "file": "head.glb",
+   "axis": "Z",
+   "sign": 1,
+   "zero": "pos",
+   "rides_on": "carriage",
+   "model_pos_mm": 0.0
+  },
+  {
+   "name": "tool",
+   "file": "tool.glb",
+   "axis": "Z",
+   "sign": 1,
+   "zero": "pos",
+   "at_nose": 929.0,
+   "spins": true,
+   "rides_on": "carriage",
+   "model_pos_mm": 0.0
+  }
+ ],
+ "tool_z_at_home": 1109.0,
+ "spindle_axis": [
+  820.0,
+  509.0
+ ],
+ "grade": "ENGINEERED (in-house design; the table's own dimensions are survey items, DDT-S01)",
+ "pose": "generic",
+ "nml_note": "NML: pose=generic moves each group by sign*(axis - drawn position) plus what it rides on; head/tool drawn at Z=0 (nose = 929 + Z mm), not at the 20 mm soft minimum."
+}

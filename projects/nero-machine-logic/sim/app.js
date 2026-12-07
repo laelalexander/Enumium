@@ -107,7 +107,8 @@ async function loadMachineScene(id) {
   const sc = { root, groups, rig, path: null, stockMesh: null, stockVer: -1 };
   S.scenes[id] = sc;
   // parts.json is optional: fetched only when the vendor manifest lists it, so a machine without one makes no request
-  if (S.vendor?.[id]?.parts || S.vendor?.[id]?.files?.['parts.json']) fetch(`./models-vendor/${id}/parts.json`, { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).then((j) => { if (j) sc.parts = Object.fromEntries(Object.entries(j.parts ?? j).map(([k, v]) => [THREE.PropertyBinding.sanitizeNodeName(k), v])); }).catch(() => {});
+  const partsDir = S.vendor?.[id] ? 'models-vendor' : 'models'; const pm = S.vendor?.[id] ?? S.manifest[id];
+  if (pm?.parts || pm?.files?.['parts.json']) fetch(`./${partsDir}/${id}/parts.json`, { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).then((j) => { if (j) sc.parts = Object.fromEntries(Object.entries(j.parts ?? j).map(([k, v]) => [THREE.PropertyBinding.sanitizeNodeName(k), v])); }).catch(() => {});
   // the machine's own console carries the working controls: find its shelf, monitor and E-stop in the model
   let consoleBoxes = null; { root.updateMatrixWorld(true); const bx = {};
     const grow = (k, o) => { (bx[k] ??= new THREE.Box3()).expandByObject(o); };
@@ -143,15 +144,27 @@ async function loadMachineScene(id) {
 // posed with the head at any height (a manufacturer STEP is), so the head is moved to match the data: then
 // the table, the stock on it and the tool all meet where the controller says they do.
 function alignRig(m, rig) {
-  if (rig._aligned || !(m.family === 'mill' || m.family === 'router') || rig.table_top_z === undefined) return;
+  if (rig._aligned || rig.pose === 'generic' || !(m.family === 'mill' || m.family === 'router') || rig.table_top_z === undefined) return;
   const zmax = m.axes.find((a) => a.name === 'Z').max_mm; const want = rig.table_top_z - (defaultWcs(m).Z - zmax);
   rig.head_z_fix = want - rig.tool_z_at_home; rig.tool_z_at_home = want; rig._aligned = true;
 }
 const mid = (a) => (a.min_mm + a.max_mm) / 2;
+// where an axis stood when the model was drawn: a group's model_pos_mm (generic rigs), else mid travel
+function axRef(rig, A, ax) { if (rig.pose !== 'generic') return mid(A[ax]); const g = rig.groups.find((x) => x.axis === ax && x.name !== 'tool'); return g ? zeroRef(g, A[ax]) : mid(A[ax]); }
+const zeroRef = (g, a) => (g.zero === 'pos' ? g.model_pos_mm : g.zero === 'min' ? a.min_mm : g.zero === 'max' ? a.max_mm : (a.min_mm + a.max_mm) / 2);
+// a generic rig: every group with an axis moves by sign * (position - where it was drawn), plus whatever it rides on
+function poseGeneric(sc, m, p) {
+  const A = Object.fromEntries(m.axes.map((a) => [a.name, a])); const off = {}; const defs = Object.fromEntries(sc.rig.groups.map((g) => [g.name, g]));
+  const offOf = (name, depth = 0) => { if (off[name]) return off[name]; const g = defs[name]; const v = [0, 0, 0]; if (!g || depth > 6) return v;
+    if (g.axis && A[g.axis]) v['XYZ'.indexOf(g.axis)] = (g.sign ?? 1) * ((p[g.axis] ?? 0) - zeroRef(g, A[g.axis]));
+    if (g.rides_on) { const r = offOf(g.rides_on, depth + 1); for (let k = 0; k < 3; k++) if (!(g.axis && 'XYZ'.indexOf(g.axis) === k)) v[k] += r[k]; }
+    return (off[name] = v); };
+  for (const [name, g] of Object.entries(sc.groups)) if (defs[name]?.axis || defs[name]?.rides_on) g.holder.position.copy(g.base).add(cv(...offOf(name)));
+}
 function tipWorld(m, rig, p, toolLen) {
   const A = Object.fromEntries(m.axes.map((a) => [a.name, a]));
   if (m.family === 'mill') return [p.X - mid(A.X), p.Y - mid(A.Y), rig.tool_z_at_home + p.Z - A.Z.max_mm - toolLen];
-  if (m.family === 'router') return [p.X - mid(A.X) + rig.spindle_axis[0], p.Y - mid(A.Y) + rig.spindle_axis[1], rig.tool_z_at_home + p.Z - A.Z.max_mm - toolLen];
+  if (m.family === 'router') return [p.X - axRef(rig, A, 'X') + rig.spindle_axis[0], p.Y - axRef(rig, A, 'Y') + rig.spindle_axis[1], rig.tool_z_at_home + p.Z - A.Z.max_mm - toolLen];
   if (m.family === 'plasma') return [p.X - mid(A.X) + rig.torch_axis[0], p.Y - mid(A.Y) + rig.torch_axis[1], rig.slat_top_z + p.Z];
   const c = rig.groups.find((g) => g.name === 'carriage'); const sp = rig.groups.find((g) => g.name === 'spindle'); return [c.origin_x + p.Z, p.X, sp.centre[2]];
 }
@@ -166,6 +179,8 @@ function applyPose(id, dt) {
     set('table', -(p.X - mid(A.X)), -(p.Y - mid(A.Y)), 0); set('rotary', -(p.X - mid(A.X)), -(p.Y - mid(A.Y)), 0);
     if (sc.rotary) sc.rotary.piv.quaternion.setFromAxisAngle(sc.rotary.axis, sc.rotary.sign * (p[sc.rotary.letter] ?? 0) * Math.PI / 180); set('saddle', 0, -(p.Y - mid(A.Y)), 0); set('head', 0, 0, p.Z - A.Z.max_mm + (rig.head_z_fix ?? 0));
     const t = G.tool; if (t) { t.holder.position.copy(cv(rig.spindle_axis[0], rig.spindle_axis[1], rig.tool_z_at_home + p.Z - A.Z.max_mm)); t.holder.scale.set(1, Math.max(L, 1) / 60, 1); t.holder.visible = c.tool > 0; t.holder.rotation.y -= rpm / 60 * 2 * Math.PI * dt * 0.15; }
+  } else if (m.family === 'router' && rig.pose === 'generic') {
+    poseGeneric(sc, m, p); if (G.tool) G.tool.holder.visible = c.tool > 0;
   } else if (m.family === 'router') {
     const dx = p.X - mid(A.X), dy = p.Y - mid(A.Y), dz = p.Z - A.Z.max_mm;
     set('gantry', 0, dy, 0); set('carriage', dx, dy, 0); set('head', dx, dy, dz + (rig.head_z_fix ?? 0));
@@ -275,7 +290,7 @@ function partFor(id, obj) {
   for (let o = obj; o && o !== sc.root; o = o.parent) { if (o.name) chain.push(o.name); const g = Object.values(sc.groups).find((x) => x.holder === o); if (g) { group = g.def.name; break; } }
   if (obj === sc.stockMesh || obj.parent === sc.stockMesh) { const j = jobOf(id); return { name: `Stock: ${j.material}`, what: 'The material for this job, as clamped on the machine. It is cut away as the program runs.', care: j.note ?? null, src: 'job' }; }
   const db = sc.parts ?? {};
-  for (const n of chain) if (db[n]) return { ...db[n], node: n, group, src: 'parts' };
+  for (const n of chain) if (db[n]) return { pn: /^[A-Z]{2,4}-[A-Z]?\d/.test(n) ? n : undefined, ...db[n], node: n, group, src: 'parts' };
   const pn = chain.map((n) => /(?:^|[^0-9])(\d{5})(?:[^0-9]|$)/.exec(n)?.[1]).find(Boolean);
   if (pn) { const hit = Object.entries(db).find(([, v]) => String(v.pn) === pn); if (hit) return { ...hit[1], node: hit[0], group, src: 'parts' }; }
   const fam = S.partText.families?.[m.family] ?? {}; const g = fam[group] ?? {};
@@ -288,7 +303,7 @@ function showPart(obj) {
   const refs = (p.manual_refs ?? p.manual ?? p.refs ?? []); const list = Array.isArray(refs) ? refs : [refs];
   const man = list.filter(Boolean).map((r) => typeof r === 'string' ? `<div class="hint">Manual: ${esc(r)}</div>` : `<div>${r.file ? `<a href="./${esc(r.file)}#page=${r.page ?? 1}" target="_blank" rel="noopener">${esc(r.doc ?? 'Manual')}${r.page ? `, page ${r.page}` : ''}${r.section ? ` (${esc(r.section)})` : ''}</a>` : `<span class="hint">Manual: ${esc(r.doc ?? '')}${r.page ? `, page ${r.page}` : ''}${r.section ? ` (${esc(r.section)})` : ''}</span>`}</div>`).join('');
   el.innerHTML = `<button class="x" title="Close">×</button><b>${esc(p.name ?? '')}</b>${p.pn ? ` <span class="chip">PN ${esc(p.pn)}</span>` : ''}${(p.class ?? p.cls) ? ` <span class="chip">${esc(p.class ?? p.cls)}</span>` : ''}
-    ${p.assembly ? `<div class="hint">${esc(p.assembly)}</div>` : ''}${p.what ? `<p>${esc(p.what)}</p>` : ''}${p.care ? `<p class="care">Care: ${esc(p.care)}</p>` : ''}${p.tool ? `<p>Tool: ${esc(typeof p.tool === 'string' ? p.tool : Object.values(p.tool).join(', '))}</p>` : ''}
+    ${p.assembly ? `<div class="hint">${esc(p.assembly)}</div>` : ''}${p.kind ? `<div class="hint">${esc(p.kind)}${p.machine ? ' · ' + esc(p.machine) : ''}${p.drawing ? ' · drawing ' + esc(p.drawing) : ''}${p.qty ? ' · qty ' + esc(p.qty) : ''}</div>` : ''}${p.material ? `<p>Material: ${esc(p.material)}</p>` : ''}${p.process ? `<p>Made by: ${esc(p.process)}</p>` : ''}${p.what ? `<p>${esc(p.what)}</p>` : ''}${p.care ? `<p class="care">Care: ${esc(p.care)}</p>` : ''}${p.tool ? `<p>Tool: ${esc(typeof p.tool === 'string' ? p.tool : Object.values(p.tool).join(', '))}</p>` : ''}
     ${man}${p.src === 'section' ? `<div class="hint">Detailed part numbers and manual pages for this machine are being added.</div>` : ''}`;
   el.hidden = false; el.querySelector('.x').onclick = hidePart;
 }
@@ -401,6 +416,7 @@ function drawToolpath(id) {
 // ---------------------------------------------------------------- camera
 function frame(view) {
   const sc = S.scenes[S.cur]; if (!sc) return;
+  if (!sc.rig.bbox_mm) { const b = new THREE.Box3(); for (const g of Object.values(sc.groups)) b.expandByObject(g.holder); const mm = (v) => [v.x * 1000, -v.z * 1000, v.y * 1000]; const p0 = mm(b.min), p1 = mm(b.max); sc.rig.bbox_mm = [[0, 1, 2].map((k) => Math.min(p0[k], p1[k])), [0, 1, 2].map((k) => Math.max(p0[k], p1[k]))]; } // a rig without a box: measure the model
   const [lo, hi] = sc.rig.bbox_mm; const c = cv((lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, (lo[2] + hi[2]) / 2);
   const size = Math.max(hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2]) / 1000; const m = S.byId[S.cur];
   let target = c.clone(), pos;
@@ -701,7 +717,7 @@ function renderStatus() {
 function renderSpec() {
   const m = S.byId[S.cur]; const rows = [];
   const add = (k, v, assumed) => rows.push(`<tr><td>${k}</td><td class="${assumed ? 'assumed' : ''}">${v}${assumed ? ' (assumed)' : ''}</td></tr>`);
-  for (const a of m.axes) if (a.kind === 'rotary') add(`${a.name} rotary (${a.drive?.type ?? ''})`, `${a.published?.table_in ?? '?'} in table, ${a.published?.resolution_arcsec ?? '?'}" resolution, ${a.published?.backlash_arcsec ?? '?'}" backlash; max ${a.vmax_mm_min} deg/min`, a.accel_assumed); else add(`${a.name} travel / max speed / accel`, `${a.travel_mm} mm [${a.published.travel_in} in] / ${a.vmax_mm_min} mm/min [${a.published.max_ipm} IPM] / ${a.accel_mm_s2} mm/s²`, a.accel_assumed);
+  for (const a of m.axes) if (a.kind === 'rotary') add(`${a.name} rotary (${a.drive?.type ?? ''})`, `${a.published?.table_in ?? '?'} in table, ${a.published?.resolution_arcsec ?? '?'}" resolution, ${a.published?.backlash_arcsec ?? '?'}" backlash; max ${a.vmax_mm_min} deg/min`, a.accel_assumed); else add(`${a.name} travel / max speed / accel`, `${a.travel_mm} mm [${(a.published?.travel_in ?? a.travel_mm / 25.4).toFixed?.(2) ?? a.published?.travel_in} in] / ${a.vmax_mm_min} mm/min [${(a.published?.max_ipm ?? a.vmax_mm_min / 25.4).toFixed?.(0)} IPM] / ${a.accel_mm_s2} mm/s²`, a.accel_assumed);
   if (m.spindle) add('Spindle', `${m.spindle.taper ?? ''} ${m.spindle.power_kw ? m.spindle.power_kw + ' kW' : ''}, ${m.spindle.ranges.map((r) => `${r.name} ${r.min_rpm}-${r.max_rpm} rpm`).join(', ')}${m.spindle.rigid_tap ? ', rigid tapping' : ''}`, m.spindle.ranges_assumed);
   if (m.torch) add('Torch / plasma source', `${m.torch.fitted ?? 'none fitted (table only): programs run as dry runs'}, THC ${m.torch.thc}`, m.torch.assumed);
   if (m.order) add('Ordered package', m.order.package ?? m.order.note);
@@ -709,8 +725,8 @@ function renderSpec() {
   if (m.coolant) add('Coolant', m.coolant.flood ? (m.coolant.kit ?? 'flood') : (m.coolant.note ?? 'none'));
   if (m.work.table_mm) add('Table', `${m.work.table_mm.join(' x ')} mm`);
   add('Tool changer', m.tooling?.changer ? `${m.tooling.changer.type}, ${m.tooling.changer.pockets} pockets` : (m.tooling?.kind ?? `manual${m.tooling?.holders ? ', ' + m.tooling.holders : ''}`));
-  add('Power', `${m.power.phase}-phase ${m.power.volts} V, ${m.power.breaker_a} A, ${m.power.hz.join('/')} Hz`);
-  add('Weight / footprint', `${m.physical.mass_kg} kg / ${m.physical.footprint_mm.join(' x ')} mm`);
+  if (m.power) add('Power', m.power.supply ?? `${m.power.phase}-phase ${m.power.volts} V, ${m.power.breaker_a} A, ${(m.power.hz ?? []).join('/')} Hz`);
+  if (m.physical) add('Weight / footprint', `${m.physical.mass_kg ?? '?'} kg / ${(m.physical.footprint_mm ?? []).join(' x ')} mm`);
   add('Control', S.ctl[S.cur].backend === 'sim' ? 'Nero Machine Logic in simulation (digital twin). Real machine: our software on the LinuxCNC real-time core, see docs/hardware-link.md' : 'live');
   add('3D model grade', S.rigs[S.cur]?.grade ?? '');
   $('spec').innerHTML = `<table class="spec">${rows.join('')}</table>`;
