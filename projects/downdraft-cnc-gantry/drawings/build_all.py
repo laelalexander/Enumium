@@ -161,7 +161,7 @@ def gantry_sets():
                            crop=((pin_x - 200, -420, 600), (pin_x + 200, 260, 1450)))
     if v:
         items = []
-        for pn in ["DCG-101", "DCG-B01", "DCG-B02", "DCG-B03", "DCG-B04", "DCG-201", "DCG-202", "DCG-203", "DCG-204", "DCG-205", "DCG-102", "DDT-110"]:
+        for pn in ["DCG-101", "DCG-B01", "DCG-B02", "DCG-B05", "DCG-B06", "DCG-201", "DCG-202", "DCG-203", "DCG-204", "DCG-205", "DCG-102", "DDT-110"]:
             p = by.get(pn) or next((q for q in table.PARTS if q.pn == pn), None)
             if p and p.place:
                 c = p.placed()[0].bounding_box().center()

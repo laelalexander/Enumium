@@ -1,18 +1,18 @@
 {
  "ddt-38": {
   "files": {
-   "table.glb": 3622472
+   "table.glb": 3622488
   },
-  "total_bytes": 3622472
+  "total_bytes": 3622488
  },
  "dcg-38": {
   "files": {
-   "frame.glb": 3833840,
+   "frame.glb": 3833856,
    "gantry.glb": 431428,
    "carriage.glb": 457720,
    "head.glb": 274288,
    "tool.glb": 42088
   },
-  "total_bytes": 5039364
+  "total_bytes": 5039380
  }
 }

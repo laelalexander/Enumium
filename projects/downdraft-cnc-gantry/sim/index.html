@@ -163,7 +163,7 @@ function build() {
   jx.min = 0; jx.max = G.x_travel; jy.min = 0; jy.max = G.y_travel; jz.min = 20; jz.max = G.z_travel;
   setPos(G.x_model, G.y_travel / 2, G.z_travel);
   for (const [el, k] of [[jx, 'x'], [jy, 'y'], [jz, 'z']]) el.oninput = () => { const p = { x: +jx.value, y: +jy.value, z: +jz.value }; setPos(p.x, p.y, p.z); };
-  setMachine('dcg');
+  setMachine(new URLSearchParams(location.search).get('m') === 'ddt' ? 'ddt' : 'dcg');
   airCard();
   animate();
 }
