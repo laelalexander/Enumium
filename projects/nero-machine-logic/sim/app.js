@@ -429,9 +429,15 @@ function frame(view) {
     else { target = cv(0, -150, (r.table_top_z ?? r.slat_top_z) + 10); pos = target.clone().add(new THREE.Vector3(-0.9, 1.25, 1.35)); }
   } else if (view === 'station' && sc.station) { const st = sc.station.station; target = new THREE.Box3().setFromObject(st).getCenter(new THREE.Vector3());
     // the screen faces along its thinnest side; the operator stands on the side away from the machine's middle
-    let nrm = null, quad = false; st.traverse((x) => { if (nrm || !x.isMesh || !/screen/i.test(x.name + (x.parent?.name ?? ''))) return; x.geometry.computeBoundingBox(); const e = x.geometry.boundingBox.getSize(new THREE.Vector3()).multiply(x.getWorldScale(new THREE.Vector3())).toArray().map(Math.abs);
-      const k = e.indexOf(Math.min(...e)); const g = x.geometry, P = g.attributes.position; quad = P.count <= 6; const I = (j) => (g.index ? g.index.getX(j) : j); const tri = quad ? [0, 1, 2].map((j) => new THREE.Vector3().fromBufferAttribute(P, I(j))) : null; nrm = (quad ? tri[1].sub(tri[0]).cross(tri[2].sub(tri[0])).normalize() : new THREE.Vector3(k === 0 ? 1 : 0, k === 1 ? 1 : 0, k === 2 ? 1 : 0)).transformDirection(x.matrixWorld); target = new THREE.Box3().setFromObject(x).getCenter(new THREE.Vector3()); });
-    if (nrm) { const mc = new THREE.Box3().setFromObject(sc.root).getCenter(new THREE.Vector3()); const out = target.clone().sub(mc); out.y = 0; nrm.y = 0; nrm.normalize(); if (!quad && nrm.dot(out) < 0) nrm.negate(); /* a screen quad's own normal is its lit face */ target.y -= 0.2; pos = target.clone().addScaledVector(nrm, 1.1).add(new THREE.Vector3(0, 0.2, 0)); }
+    // the screen's face: the biggest flat face named *screen*; a quad's own winding says which way it faces,
+    // a screen built as a thin box (several faces) faces away from the middle of the machine
+    let nrm = null, quad = false; const cands = []; st.traverse((x) => { if (!x.isMesh || !/screen/i.test(x.name + (x.parent?.name ?? ''))) return; x.geometry.computeBoundingBox();
+      const e = x.geometry.boundingBox.getSize(new THREE.Vector3()).multiply(x.getWorldScale(new THREE.Vector3())).toArray().map(Math.abs); const sd = [...e].sort((a, b) => b - a); cands.push({ x, e, area: sd[0] * sd[1] }); });
+    const best = cands.reduce((b, c) => (!b || c.area > b.area * 1.05 ? c : b), null);
+    if (best) { const x = best.x, e = best.e; const k = e.indexOf(Math.min(...e)); const g = x.geometry, P = g.attributes.position; quad = P.count <= 6 && cands.length === 1; const I = (j) => (g.index ? g.index.getX(j) : j);
+      const tri = quad ? [0, 1, 2].map((j) => new THREE.Vector3().fromBufferAttribute(P, I(j))) : null; nrm = (quad ? tri[1].sub(tri[0]).cross(tri[2].sub(tri[0])).normalize() : new THREE.Vector3(k === 0 ? 1 : 0, k === 1 ? 1 : 0, k === 2 ? 1 : 0)).transformDirection(x.matrixWorld);
+      target = new THREE.Box3().setFromObject(x).getCenter(new THREE.Vector3()); }
+    if (nrm) { const mb = new THREE.Box3(); for (const g of Object.values(sc.groups)) mb.expandByObject(g.holder); const mc = mb.getCenter(new THREE.Vector3()); const out = target.clone().sub(mc); out.y = 0; nrm.y = 0; nrm.normalize(); if (!quad && nrm.dot(out) < 0) nrm.negate(); /* a screen quad's own normal is its lit face */ target.y -= 0.2; /* stand back further from a big screen so it and the buttons below it fit */ const sw = best ? Math.max(...best.e) : 0; pos = target.clone().addScaledVector(nrm, Math.max(1.1, sw * 3.6)).add(new THREE.Vector3(0, 0.2, 0)); }
     else { target.y += 0.15; pos = target.clone().add(new THREE.Vector3(-0.5, 0.45, 1.3)); } }
   else pos = c.clone().add(new THREE.Vector3(-size * 0.85, size * 0.62, size * 1.1));
   camera.position.copy(pos); controls.target.copy(target); controls.update();
@@ -1220,5 +1226,5 @@ async function boot() {
     requestAnimationFrame(loop);
   } catch (e) { TL.onRetry = () => location.reload(); TL.fail(e.message, e.file, e.status); console.error(e); }
 }
-window.__nml = S; window.__nmlDbg = { showPart, partFor, stationAction, camera, controls, THREE };
+window.__nml = S; window.__nmlDbg = { showPart, partFor, stationAction, camera, controls, THREE, scene };
 boot();

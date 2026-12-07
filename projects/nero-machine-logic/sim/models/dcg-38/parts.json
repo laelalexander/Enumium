@@ -1201,6 +1201,47 @@
    "machine": "DCG-38",
    "maker_pn": "nVent Hoffman CSD20168 + CP2016",
    "vendor": "nVent Hoffman"
+  },
+  "DCG-B14": {
+   "name": "Operator console: 21.5 in capacitive touch monitor (VESA 100) on pole + arm, fanless controller PC (Nero Machine Logic, 2 x Ethernet)",
+   "kind": "bought",
+   "qty": 1,
+   "material": "-",
+   "finish": "",
+   "process": "",
+   "drawing": "BOUGHT",
+   "notes": [],
+   "machine": "DCG-38",
+   "maker_pn": "Touch monitor 21.5 in IP65 front (Hope Industrial / Elo 2202L class) + fanless PC i5, 16 GB, 2 x Intel NIC (OnLogic / Advantech class)",
+   "vendor": "industrial PC supplier"
+  },
+  "DCG-B15": {
+   "name": "Enclosure door operator devices: main switch handle (Q0), E-stop S1, RESET S3, RUN lamp",
+   "kind": "bought",
+   "qty": 1,
+   "material": "-",
+   "finish": "",
+   "process": "",
+   "drawing": "BOUGHT",
+   "notes": [
+    "Priced inside the electrical BOM (Q0, S1, S3); this line places them on the door."
+   ],
+   "machine": "DCG-38",
+   "maker_pn": "ABB OHB45J6 + Siemens 3SU1150-1HB20 / 3SU1000-0AB50 / 3SU1001-6AA40",
+   "vendor": "ABB / Siemens"
+  },
+  "DCG-B16": {
+   "name": "Hand pendant: cycle start, feed hold, E-stop S2 (2 NC) on 3 m coiled cable, hook plate",
+   "kind": "bought",
+   "qty": 1,
+   "material": "-",
+   "finish": "",
+   "process": "",
+   "drawing": "BOUGHT",
+   "notes": [],
+   "machine": "DCG-38",
+   "maker_pn": "Siemens 3SU1803-0AA00 class 3-hole pendant + devices; hangs on the enclosure front side",
+   "vendor": "Siemens"
   }
  },
  "meta": {

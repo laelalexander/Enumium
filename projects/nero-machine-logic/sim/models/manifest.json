@@ -51,13 +51,13 @@
  "dcg-38": {
   "files": {
    "ddt38_table.glb": 3622488,
-   "frame.glb": 3833856,
+   "frame.glb": 3968320,
    "gantry.glb": 431428,
    "carriage.glb": 457720,
    "head.glb": 274288,
    "tool.glb": 42088
   },
-  "total_bytes": 8661868,
+  "total_bytes": 8796332,
   "parts": true
  }
 }
