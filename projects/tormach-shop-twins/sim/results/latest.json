@@ -1,10 +1,10 @@
 {
- "when": "2026-12-07T20:34:12.742Z",
+ "when": "2026-12-07T20:36:46.614Z",
  "passed": 27,
  "failed": 0,
  "tests": [
   {
-   "name": "440M: demo program verifies and fits the travel",
+   "name": "PCNC 440MX: demo program verifies and fits the travel",
    "requirement": "TW-01 programs verified against the real envelope",
    "result": "pass",
    "detail": "221 moves, cycle 187.5 s, 0 warnings",
@@ -88,7 +88,7 @@
    "detail": "planned 3.316 s, analytic 3.316 s, peak 7620 mm/min"
   },
   {
-   "name": "440M: no axis exceeds its acceleration or speed in the demo program",
+   "name": "PCNC 440MX: no axis exceeds its acceleration or speed in the demo program",
    "requirement": "TW-05 published feed and acceleration",
    "result": "pass",
    "detail": "peak 100 % of axis accel, 100 % of axis speed; largest per-axis corner speed step 257 mm/min (0.02 mm corner tolerance)",

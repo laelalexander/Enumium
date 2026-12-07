@@ -41,7 +41,7 @@ def src(*keys):
 
 MACHINES = [
  {
-  "id": "tm-440", "make": "Tormach", "model": "440M", "family": "mill", "asset_tag": None, "serial": None,
+  "id": "tm-440", "make": "Tormach", "model": "PCNC 440MX", "model_year": 2024, "model_source": "owner 2026-12-07", "family": "mill", "asset_tag": None, "serial": None,
   "axes": [axis("X", 10, 240, 15, {"type": "ball screw", "motor": "stepper"}, "440m", accel_assumed=True),
            axis("Y", 6.25, 240, 15, {"type": "ball screw", "motor": "stepper"}, "440m", accel_assumed=True),
            axis("Z", 10, 240, 15, {"type": "ball screw", "motor": "stepper"}, "440m", accel_assumed=True,
@@ -71,8 +71,8 @@ MACHINES = [
   "physical": {"footprint_mm": [1066.8, 914.4], "height_mm": 2083, "mass_kg": 410, "source": "440m",
                "construction": "cast iron frame and table, hand-scraped hydrodynamic ways, PTFE-filled acetal way surfaces, solid Y way cover, Z bellows"},
   "order": {"package": "PCNC 440 Premium Package With ATC", "order_total_usd": 85296.85, "order_total_covers": "whole order: 2x ZA6 starter, AF50, PCNC 440", "source": "owner order list 2026-12-07",
-            "model_to_confirm": True,
-            "note": "The order names a PCNC 440 (SKU 37236); the earlier spec sheet and certificate TD10886 are for a 440M. Owner asked which one is in the shop; geometry stays PCNC 440 until answered."},
+            "model_to_confirm": False,
+            "note": "Owner 2026-12-07: the shop's mill is a PCNC 440MX, 2024 model year, bought as the PCNC 440 Premium Package (SKU 37236). Tormach's public pages list PCNC 440 and 440M but no '440MX', so the nameplate is to be read in the survey. Twin geometry is PCNC 440; 440M sheet values (axes, mass, certificate TD10886) are kept, marked to check against the nameplate."},
   "controller": {"original": "Tormach PathPilot (not used or copied)", "twin": "NERO ShopCtl twin controller"},
   "sources": src("440m", "440m_cert"),
  },

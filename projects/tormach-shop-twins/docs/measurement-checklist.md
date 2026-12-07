@@ -13,6 +13,7 @@ Record in mm or inches (say which). Photos: square-on, with a tape or rule in th
 6. Axis travel check: jog each axis end to end and read the DRO (confirms the published travel).
 
 ## Mills (PCNC 440, 1100MX)
+- 440MX: photo the nameplate (model, serial, build date); confirm X/Y/Z travel, max feed and spindle max rpm from the controller config; ATC carousel position, power drawbar, 4th axis mounting.
 - Table: length, width, thickness; T-slot pitch from the front edge, slot width and depth, undercut width and depth.
 - Spindle nose to table at Z top and at Z bottom (gauge line, no tool); spindle centre to column face.
 - Column: width, depth, height; head width, depth; belt cover height.

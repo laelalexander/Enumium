@@ -1,4 +1,4 @@
-# Shop machine digital twins (Tormach 24R, 440M, 1100MX, 8L, 1300PL)
+# Shop machine digital twins (Tormach 24R, PCNC 440MX, 1100MX, 8L, 1300PL)
 
 Digital twins of the five Tormach machines in the shop, mechanical and control, built as if we were rebuilding them.
 The twins run on our own controller software (NERO ShopCtl). No Tormach PathPilot code is used or copied: the
@@ -19,7 +19,7 @@ twins are built from Tormach's published specifications, manuals and, next, meas
 ## Shop inputs used (rev A.1)
 - Tormach order of 2026-12-05: 8L Premium, 1100MX Standard, 24R Pro and 1300PL Standard packages. Every ordered part number is in each machine's `order` block; options follow it (1100MX: enclosure, no ATC, flood coolant fitted (owner confirmed 2026-12-07, stand coolant tank 37530 with pump 33128); 24R: tool setter, Storm vacuum pump, dust collector, no ATC; 8L: 0XA quick-change tool post, stand coolant; 1300PL: levelling casters, table only with no plasma cutter fitted (owner confirmed), so plasma programs run as dry runs with no arc).
 - 440M spec sheet (11/26) and TD10886 certificate of inspection: the shop's mill is a 440M (240 IPM, 1.1 kW, TTS/R8, 101-355 mm nose to table, 2083 mm tall, 410 kg); factory tolerances are its accuracy model.
-- Owner order list (2026-12-07): PCNC 440 Premium Package With ATC, so the 440 now carries an 8-pocket ATC (35900), power drawbar (35927), flood coolant (35719), enclosure (51469) with door switch (38825), stand (51497), chip pan (51499), microARC 4 4th axis (38412/38712) and USB M-code I/O (32616). The order names a PCNC 440 while the spec sheet and certificate are for a 440M: still to confirm with the owner.
+- Owner order list (2026-12-07): PCNC 440 Premium Package With ATC, so the 440 now carries an 8-pocket ATC (35900), power drawbar (35927), flood coolant (35719), enclosure (51469) with door switch (38825), stand (51497), chip pan (51499), microARC 4 4th axis (38412/38712) and USB M-code I/O (32616). Owner confirmed 2026-12-07 the mill is a PCNC 440MX, 2024 model year; the nameplate is to be read in the shop survey since Tormach publishes no "440MX" sheet.
 - Footprint drawings 37998 (1100M/MX) and 39300 (24R): overall envelope, enclosure, stand, table height and controller-arm swing. These are Tormach documents marked proprietary; only their envelope numbers are used and they are not stored in this repository.
 - Console reference: the operator functions of the existing controller (single block, M01 break, distance to go, spindle FWD/REV/STOP and override, max-velocity override, Go to G30, inch/mm) are in the twin console. Conversational programming is not in the twin yet.
 
