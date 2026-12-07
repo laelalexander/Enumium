@@ -17,7 +17,7 @@ export class MachineController {
   constructor(machine, opts = {}) {
     this.m = machine;
     this.axes = machine.axes.map((a) => a.name);
-    this.home = {}; for (const a of machine.axes) this.home[a.name] = a.home === 'min' ? a.min_mm : a.max_mm;
+    this.home = {}; for (const a of machine.axes) this.home[a.name] = a.home === 'zero' ? 0 : a.home === 'min' ? a.min_mm : a.max_mm;
     this.pos = { ...this.home };
     this.mode = 'NOT_HOMED'; this.homed = false;
     // main power: the console starts with the machine switched off (opts.power false); tests and tools start powered

@@ -13,13 +13,29 @@
    },
    "coolant": {
     "flood": "M8",
-    "mist": "M7",
-    "assumed": true
+    "mist": null,
+    "kit": "35719",
+    "note": "Flood coolant kit (order 2026-12-07); no mist unit ordered."
    },
    "dust": null,
    "atc": {
-    "fitted": false,
-    "offered": "8-pocket ATC with power drawbar"
+    "fitted": true,
+    "pockets": {
+     "1": 1,
+     "2": 2,
+     "3": 3,
+     "4": 4,
+     "5": 5,
+     "6": 6,
+     "7": 7,
+     "8": 8
+    },
+    "change_s": 8,
+    "change_assumed": true,
+    "kit": "35900 + power drawbar 35927",
+    "note": "Change time not published; 8 s assumed until timed. Needs shop air for the drawbar.",
+    "pocket_count": 8,
+    "pockets_note": "Pocket -> tool. T1-T8 in pockets 1-8 assumed until the operator loads the carousel; any other tool stops for a hand change."
    },
    "tool_setter": {
     "fitted": false
@@ -35,10 +51,13 @@
      "estop",
      "drives",
      "limits",
-     "vfd"
+     "vfd",
+     "door"
     ],
-    "enclosure_interlock": false,
-    "assumed": true
+    "enclosure_interlock": true,
+    "assumed": true,
+    "door_open_action": "feed hold and spindle stop; close the door and press Cycle start to resume",
+    "note": "Enclosure door switch kit 38825 (order 2026-12-07)"
    },
    "calibration": {
     "backlash_mm": {
@@ -62,10 +81,21 @@
     "source": "Tormach knowledge base, machine maintenance pages (knowledgebase.tormach.com)"
    },
    "services": {
-    "air": null,
+    "air": {
+     "required": true,
+     "what": "compressed air for the power drawbar and the ATC (California Air Tools 4610XC compressor on the order)",
+     "pressure_assumed": true
+    },
     "power_switch": "main disconnect on the electrical cabinet",
     "warm_up": "run the spindle at low speed a few minutes before heavy cuts",
     "assumed": true
+   },
+   "mcode_io": {
+    "fitted": true,
+    "kit": "USB M-code I/O Interface Kit 32616",
+    "outputs": "M64/M65 P0-P3",
+    "inputs": "M66 P0-P3",
+    "note": "4 relay outputs and 4 inputs (Tormach USB M-code I/O); wiring per shop"
    }
   },
   "tm-1100mx": {

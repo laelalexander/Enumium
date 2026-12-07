@@ -695,7 +695,7 @@ function renderStatus() {
 function renderSpec() {
   const m = S.byId[S.cur]; const rows = [];
   const add = (k, v, assumed) => rows.push(`<tr><td>${k}</td><td class="${assumed ? 'assumed' : ''}">${v}${assumed ? ' (assumed)' : ''}</td></tr>`);
-  for (const a of m.axes) add(`${a.name} travel / max speed / accel`, `${a.travel_mm} mm [${a.published.travel_in} in] / ${a.vmax_mm_min} mm/min [${a.published.max_ipm} IPM] / ${a.accel_mm_s2} mm/s²`, a.accel_assumed);
+  for (const a of m.axes) if (a.kind === 'rotary') add(`${a.name} rotary (${a.drive?.type ?? ''})`, `${a.published?.table_in ?? '?'} in table, ${a.published?.resolution_arcsec ?? '?'}" resolution, ${a.published?.backlash_arcsec ?? '?'}" backlash; max ${a.vmax_mm_min} deg/min`, a.accel_assumed); else add(`${a.name} travel / max speed / accel`, `${a.travel_mm} mm [${a.published.travel_in} in] / ${a.vmax_mm_min} mm/min [${a.published.max_ipm} IPM] / ${a.accel_mm_s2} mm/s²`, a.accel_assumed);
   if (m.spindle) add('Spindle', `${m.spindle.taper ?? ''} ${m.spindle.power_kw ? m.spindle.power_kw + ' kW' : ''}, ${m.spindle.ranges.map((r) => `${r.name} ${r.min_rpm}-${r.max_rpm} rpm`).join(', ')}${m.spindle.rigid_tap ? ', rigid tapping' : ''}`, m.spindle.ranges_assumed);
   if (m.torch) add('Torch / plasma source', `${m.torch.fitted ?? 'none fitted (table only): programs run as dry runs'}, THC ${m.torch.thc}`, m.torch.assumed);
   if (m.order) add('Ordered package', m.order.package ?? m.order.note);

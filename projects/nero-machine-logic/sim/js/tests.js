@@ -406,6 +406,16 @@ M2`, lathe));
     expect(stops === 1, `${stops} operator stops (expected 1, for T5 outside the carousel)`);
   });
 
+  { const m440 = by['tm-440']; if (m440 && FN('tm-440').atc?.fitted) T('440 options from the order: 8-pocket ATC, door interlock, flood coolant and a microARC 4 rotary A axis in degrees', () => {
+    const fn = FN('tm-440'); const c = ctlFor(m440, fn); c.belt = 'high';
+    c.load('G21 G90 G54\nT1 M6 G43 H1\nT8 M6 G43 H8\nT12 M6 G43 H12\nM2', { name: 'atc 440' });
+    const stops = c.job.result.moves.filter((x) => x.stop).length; expect(stops === 1, `${stops} operator stops (expected 1, for T12 outside the 8 pockets)`);
+    expect(fn.safety.enclosure_interlock && fn.coolant.flood === 'M8' && fn.services.air?.required, 'door switch, flood or drawbar air missing');
+    const A = m440.axes.find((x) => x.name === 'A'); expect(A?.kind === 'rotary', 'no rotary A axis');
+    const d = ctlFor(m440, fn); d.load('G20 G90 G54\nG0 A90\nG91 G0 A-30\nM2', { name: 'rotary' }); expect(d.cycleStart(), 'rotary program did not start'); runToEnd(d);
+    expect(Math.abs((d.pos.A ?? 0) - 60) < 1e-6, `A ended at ${d.pos.A} (G20 must not scale degrees)`);
+    return `A at ${d.pos.A} deg, ${stops} hand change`;
+  }); }
 
   // ------------------------------------------------------------ part journey across the shop
   T('Part journey: every demo part runs its routing across the machines and is tracked to complete', () => {

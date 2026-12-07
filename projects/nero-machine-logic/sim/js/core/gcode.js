@@ -196,7 +196,7 @@ export function interpret(src, machine, opts = {}) {
   const params = opts.params ?? new Map();
   const tools = opts.tools ?? {};
   const wcsTable = newWcsTable(machine, opts.wcs ?? {});
-  const home = {}; for (const a of machine.axes) home[a.name] = a.home === 'min' ? a.min_mm : a.max_mm;
+  const home = {}; for (const a of machine.axes) home[a.name] = a.home === 'zero' ? 0 : a.home === 'min' ? a.min_mm : a.max_mm;
   const maxBlocks = opts.maxBlocks ?? 2e6;
 
   const st = {
@@ -243,14 +243,15 @@ export function interpret(src, machine, opts = {}) {
     if (a === 'Z' && st.tloOn) return st.tlo;
     return 0;
   };
+  const UA = (a) => (axisDef[a]?.kind === 'rotary' ? 1 : st.units); // a rotary axis is in degrees in G20 and G21 alike
   const prog2mach = (a, v) => {
-    let mm = v * st.units; if (lathe && a === 'X' && st.diameter) mm /= 2;
+    let mm = v * UA(a); if (lathe && a === 'X' && st.diameter) mm /= 2;
     return mm + (wcsTable[st.wcs][a] ?? 0) + (st.g92[a] ?? 0) + toolOff(a);
   };
   function mach2prog(a, m) {
     let mm = m - (wcsTable[st.wcs][a] ?? 0) - (st.g92[a] ?? 0) - toolOff(a);
     if (lathe && a === 'X' && st.diameter) mm *= 2;
-    return mm / st.units;
+    return mm / UA(a);
   }
   const checkLimits = (p, line) => {
     if (!limits) return;
@@ -724,7 +725,7 @@ export function interpret(src, machine, opts = {}) {
         const name = Pn === 0 ? st.wcs : wcsName(Pn);
         if (!wcsTable[name]) wcsTable[name] = { X: 0, Y: 0, Z: 0, A: 0 };
         for (const a of axes) if (w[a] !== undefined) {
-          let mm = w[a] * st.units; if (lathe && a === 'X' && st.diameter) mm /= 2;
+          let mm = w[a] * UA(a); if (lathe && a === 'X' && st.diameter) mm /= 2;
           if (L === 2) wcsTable[name][a] = mm;
           else wcsTable[name][a] = st.pos[a] - toolOff(a) - mm - (st.g92[a] ?? 0);
         }
@@ -746,7 +747,7 @@ export function interpret(src, machine, opts = {}) {
       if (st.comp) throw new GcodeError(`G${G.includes(28) ? 28 : 30} with cutter compensation on`, line);
       const stored = G.includes(28) ? st.g28 : st.g30;
       // intermediate point: absolute in G90, a distance from here in G91 (the common "G91 G28 Z0" idiom)
-      const via = { ...st.pos }; for (const a of axes) if (w[a] !== undefined) via[a] = st.abs ? prog2mach(a, w[a]) : st.pos[a] + w[a] * st.units * (lathe && a === 'X' && st.diameter ? 0.5 : 1);
+      const via = { ...st.pos }; for (const a of axes) if (w[a] !== undefined) via[a] = st.abs ? prog2mach(a, w[a]) : st.pos[a] + w[a] * UA(a) * (lathe && a === 'X' && st.diameter ? 0.5 : 1);
       pushMove('rapid', via, line);
       const named = axes.filter((a) => w[a] !== undefined);
       const tgt = { ...st.pos }; for (const a of (named.length ? named : axes)) tgt[a] = stored[a];
@@ -772,7 +773,7 @@ export function interpret(src, machine, opts = {}) {
     if (CYCLES.has(st.motion)) { cycleMove(w, line, st.motion); return directive; }
     const base = st.prog;
     const tgt = { ...base };
-    for (const a of axes) if (w[a] !== undefined) tgt[a] = st.abs ? prog2mach(a, w[a]) : base[a] + w[a] * st.units * (lathe && a === 'X' && st.diameter ? 0.5 : 1);
+    for (const a of axes) if (w[a] !== undefined) tgt[a] = st.abs ? prog2mach(a, w[a]) : base[a] + w[a] * UA(a) * (lathe && a === 'X' && st.diameter ? 0.5 : 1);
     if (st.motion === 0) linear('rapid', tgt, line);
     else if (st.motion === 1) linear('feed', tgt, line);
     else if (st.motion === 2 || st.motion === 3) arcMove(st.motion === 2, tgt, w, line);

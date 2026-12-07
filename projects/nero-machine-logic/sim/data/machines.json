@@ -71,6 +71,33 @@
      "source": "440m",
      "accel_assumed": true,
      "note": "Acceleration not published for the 440M; PCNC 440 value (15 in/s^2) used until measured."
+    },
+    {
+     "name": "A",
+     "kind": "rotary",
+     "units": "deg",
+     "travel_mm": null,
+     "min_mm": -99999.0,
+     "max_mm": 99999.0,
+     "home": "zero",
+     "vmax_mm_min": 3600.0,
+     "accel_mm_s2": 360.0,
+     "drive": {
+      "type": "worm gear 1:50",
+      "motor": "stepper (NEMA 23, 4 A)"
+     },
+     "published": {
+      "table_in": 3.9,
+      "chuck_mm": 160,
+      "resolution_arcsec": 26,
+      "backlash_arcsec": 18,
+      "holding_torque_nm": 39,
+      "through_bore_mm": 19,
+      "weight_kg": 17
+     },
+     "source": "microARC 4 4th axis 38412 + 440 driver kit 38712 (order 2026-12-07; Tormach 4th axis comparison sheet 0224)",
+     "accel_assumed": true,
+     "note": "A is in degrees (the _mm fields hold degrees). Max speed and acceleration are not published: 3600 deg/min and 360 deg/s^2 assumed until measured. No home switch assumed: A homes where it is (zero)."
     }
    ],
    "spindle": {
@@ -117,15 +144,19 @@
     "note": "Spindle centre to column from the PCNC 440 (not on the 440M sheet)."
    },
    "tooling": {
-    "changer": null,
+    "changer": {
+     "type": "8-pocket automatic tool changer (35900) with power drawbar (35927)",
+     "pockets": 8
+    },
     "tool_table_size": 1000,
-    "assumed": true,
-    "note": "Options on the shop's 440M not known yet (ATC 8-pocket, power drawbar, coolant, enclosure, tool setter, 4th axis are offered)."
+    "holders": "TTS (TTS CNC Operator Set 32284)",
+    "note": "Order 2026-12-07 (user confirmed this PCNC 440 is the shop's 440M)."
    },
    "coolant": {
     "flood": true,
-    "mist": true,
-    "assumed": true
+    "mist": false,
+    "kit": "Flood Coolant Kit for PCNC 440 (35719)",
+    "source": "order 2026-12-07"
    },
    "accuracy": {
     "source": "440M certificate of inspection TD10886 (1026A), factory tolerances",
@@ -165,8 +196,26 @@
     "construction": "cast iron frame and table, hand-scraped hydrodynamic ways, PTFE-filled acetal way surfaces, solid Y way cover, Z bellows"
    },
    "order": {
-    "package": null,
-    "note": "Bought separately from the 2026-12-05 order (24R, 1100MX, 8L, 1300PL). Options to confirm."
+    "package": "PCNC 440 Premium Package With ATC",
+    "date": "2026-12-07",
+    "options": [
+     "stand 51497",
+     "chip pan 51499",
+     "enclosure kit 51469",
+     "enclosure door switch 38825",
+     "8-pocket ATC 35900",
+     "power drawbar 35927",
+     "air compressor 31945 (California Air Tools 4610XC)",
+     "flood coolant 35719",
+     "USB M-code I/O 32616",
+     "microARC 4 100 mm 38412 + driver kit 38712",
+     "passive probe kit 32309",
+     "Haimer 3D sensor 33072",
+     "4 in CNC vise 35285",
+     "TTS operator set 32284",
+     "SprutCAM 16 OEM 51911"
+    ],
+    "note": "User 2026-12-07: same machine as the 440M on record."
    },
    "controller": {
     "original": "Tormach PathPilot (not used or copied)",
