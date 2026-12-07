@@ -1,0 +1,203 @@
+{
+  "custom_parts": [
+    {
+      "part": "NA-XL-101_rear_housing",
+      "material": "7075-T651",
+      "machine": "PCNC 440MX (turned blank 8L)",
+      "mass_g": 476.0,
+      "envelope_mm": [
+        120.0,
+        120.0,
+        52.0
+      ],
+      "valid": true
+    },
+    {
+      "part": "NA-XL-102_front_housing",
+      "material": "7075-T651",
+      "machine": "PCNC 440MX (turned blank 8L)",
+      "mass_g": 402.0,
+      "envelope_mm": [
+        140.0,
+        140.0,
+        47.0
+      ],
+      "valid": true
+    },
+    {
+      "part": "NA-XL-103_output_flange",
+      "material": "7075-T651",
+      "machine": "8L lathe + PCNC 440MX",
+      "mass_g": 202.4,
+      "envelope_mm": [
+        105.0,
+        105.0,
+        14.0
+      ],
+      "valid": true
+    },
+    {
+      "part": "NA-XL-104_rotor_hub",
+      "material": "7075-T6 bar",
+      "machine": "8L lathe + PCNC 440MX (key seat)",
+      "mass_g": 83.8,
+      "envelope_mm": [
+        45.0,
+        45.0,
+        64.0
+      ],
+      "valid": true
+    },
+    {
+      "part": "NA-XL-105_rear_cover",
+      "material": "6061-T6",
+      "machine": "PCNC 440MX",
+      "mass_g": 186.3,
+      "envelope_mm": [
+        120.0,
+        120.0,
+        14.0
+      ],
+      "valid": true
+    },
+    {
+      "part": "NA-XL-106_rear_cap",
+      "material": "6061-T6 plate 3 mm",
+      "machine": "PCNC 440MX",
+      "mass_g": 39.9,
+      "envelope_mm": [
+        99.8,
+        99.8,
+        2.0
+      ],
+      "valid": true
+    },
+    {
+      "part": "NA-XL-107_outer_clamp_ring",
+      "material": "7075-T651 plate",
+      "machine": "PCNC 440MX",
+      "mass_g": 25.4,
+      "envelope_mm": [
+        124.0,
+        124.0,
+        3.0
+      ],
+      "valid": true
+    },
+    {
+      "part": "NA-XL-108_fs_clamp_washer",
+      "material": "7075-T651 plate",
+      "machine": "PCNC 440MX",
+      "mass_g": 55.9,
+      "envelope_mm": [
+        105.0,
+        105.0,
+        3.0
+      ],
+      "valid": true
+    },
+    {
+      "part": "NA-XL-109_encoder_rod",
+      "material": "Ti-6Al-4V rod 4 h6",
+      "machine": "8L lathe",
+      "mass_g": 6.3,
+      "envelope_mm": [
+        4.0,
+        4.0,
+        114.0
+      ],
+      "valid": true
+    }
+  ],
+  "bought": [
+    {
+      "pn": "RI100 KV105 (no Hall)",
+      "desc": "CubeMars frameless motor, stator + rotor",
+      "qty": 1,
+      "source": "cubemars.com"
+    },
+    {
+      "pn": "CSG-32-50-2A-GR",
+      "desc": "Harmonic Drive component set (genuine)",
+      "qty": 1,
+      "source": "harmonicdrive.net, RFQ"
+    },
+    {
+      "pn": "CRBS 1008 V UU T1",
+      "desc": "IKO slim crossed roller bearing 100x116x8",
+      "qty": 1,
+      "source": "IKO / Misumi"
+    },
+    {
+      "pn": "6803-2RS",
+      "desc": "Deep-groove bearing 17x26x5",
+      "qty": 1,
+      "source": "SKF/NSK"
+    },
+    {
+      "pn": "6805-2RS",
+      "desc": "Deep-groove bearing 25x37x7",
+      "qty": 1,
+      "source": "SKF/NSK"
+    },
+    {
+      "pn": "ISO 4762 M5x35 12.9",
+      "desc": "CS clamp screws, 9.0 Nm",
+      "qty": 16,
+      "source": "McMaster"
+    },
+    {
+      "pn": "ISO 4762 M8x20 12.9",
+      "desc": "FS boss screws, 44.4 Nm, Loctite 243",
+      "qty": 8,
+      "source": "McMaster"
+    },
+    {
+      "pn": "ISO 4762 M4x16 10.9",
+      "desc": "Rear cover screws",
+      "qty": 8,
+      "source": "McMaster"
+    },
+    {
+      "pn": "ISO 7380 M3x8 10.9",
+      "desc": "Outer clamp ring screws",
+      "qty": 8,
+      "source": "McMaster"
+    },
+    {
+      "pn": "ISO 8734 5x12 m6",
+      "desc": "Dowel pins FS boss",
+      "qty": 4,
+      "source": "McMaster"
+    },
+    {
+      "pn": "DIN 6885 A 5x5x12",
+      "desc": "WG key",
+      "qty": 1,
+      "source": "McMaster"
+    },
+    {
+      "pn": "DIN 471 14x1",
+      "desc": "WG retaining ring",
+      "qty": 1,
+      "source": "McMaster"
+    },
+    {
+      "pn": "Diametric magnet 6x2.5 N42SH",
+      "desc": "Output encoder magnet",
+      "qty": 1,
+      "source": "K&J"
+    },
+    {
+      "pn": "Diametric ring magnet 24x10x2 N42SH",
+      "desc": "Motor encoder magnet",
+      "qty": 1,
+      "source": "K&J"
+    }
+  ],
+  "custom_mass_kg": 1.478,
+  "bought_mass_kg": 1.694,
+  "total_mass_kg": 3.172,
+  "length_mm": 124.0,
+  "od_mm": 140.0
+}
