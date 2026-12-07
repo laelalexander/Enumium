@@ -297,9 +297,10 @@
     "note": "No ATC on the order: tools are changed by hand at the spindle."
    },
    "coolant": {
-    "flood": false,
+    "flood": true,
     "mist": false,
-    "note": "No coolant system on the order (Smart Cool not ordered)."
+    "pump": "33128 (1/8 HP) in coolant tank assembly 37530",
+    "note": "Owner confirmed 2026-12-07: flood coolant pump fitted (stand coolant tank rolls in under the chip-tray drain, UM10586 p303-307). Smart Cool mist not ordered."
    },
    "enclosure": {
     "fitted": true,

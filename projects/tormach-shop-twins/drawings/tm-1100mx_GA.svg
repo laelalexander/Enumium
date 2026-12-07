@@ -4025,7 +4025,7 @@
 <text x="580.00" y="117.60" font-family="Arial,Helvetica,sans-serif" font-size="3.5" text-anchor="end" fill="#111">1100MX Standard Package</text>
 <line x1="419.0" y1="125.60" x2="581.0" y2="125.60" stroke="#bbb" stroke-width="0.2"/>
 <text x="420.00" y="123.80" font-family="Arial,Helvetica,sans-serif" font-size="3.5" text-anchor="start" fill="#111">Options fitted</text>
-<text x="580.00" y="123.80" font-family="Arial,Helvetica,sans-serif" font-size="3.5" text-anchor="end" fill="#111">enclosure</text>
+<text x="580.00" y="123.80" font-family="Arial,Helvetica,sans-serif" font-size="3.5" text-anchor="end" fill="#111">enclosure, coolant</text>
 <line x1="419.0" y1="131.80" x2="581.0" y2="131.80" stroke="#bbb" stroke-width="0.2"/>
 <text x="420.00" y="130.00" font-family="Arial,Helvetica,sans-serif" font-size="3.5" text-anchor="start" fill="#111">Tool change</text>
 <text x="580.00" y="130.00" font-family="Arial,Helvetica,sans-serif" font-size="3.5" text-anchor="end" fill="#111">manual</text>

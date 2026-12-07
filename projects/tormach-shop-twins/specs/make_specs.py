@@ -81,7 +81,7 @@ MACHINES = [
            "note": "One Tormach page gives 17.25 in (438 mm) nose-to-table; the KB page gives 18 in. Measure."},
   "tooling": {"changer": None, "tool_table_size": 1000, "holders": "BT30 (BT30 Operator's Kit, inch)",
               "note": "No ATC on the order: tools are changed by hand at the spindle."},
-  "coolant": {"flood": False, "mist": False, "note": "No coolant system on the order (Smart Cool not ordered)."},
+  "coolant": {"flood": True, "mist": False, "pump": "33128 (1/8 HP) in coolant tank assembly 37530", "note": "Owner confirmed 2026-12-07: flood coolant pump fitted (stand coolant tank rolls in under the chip-tray drain, UM10586 p303-307). Smart Cool mist not ordered."},
   "enclosure": {"fitted": True, "part": "39044"},
   "reference_envelope": {
       "source": "Tormach footprint drawing 37998 rev A (1100M machine footprint, same frame as 1100MX), supplied by the user; envelope numbers only",
