@@ -324,6 +324,12 @@ M2`, lathe));
     for (let n = 0; n < 2e5 && c.mode !== 'IDLE'; n++) { if (c.mode === 'HOLD' && c.prompt) { if (c.prompt.fluid && !seen) { seen = c.prompt.message; expect(c.spindle.rpm === 0 || c.spindle.dir === 'OFF', 'spindle still turning at the fluid stop'); } c.cycleStart(); } if (c.mode === 'ALARM' || c.mode === 'ESTOP') break; c.step(0.25); }
     expect(seen, `no fluid stop while running (ended ${c.mode}: ${c.alarms.slice(-2).map((a) => a.message).join('; ')})`); expect(c.mode === 'IDLE', `ended ${c.mode}`); return seen;
   });
+  if (mill && FN(mill.id).coolant?.tank) T('Coolant tank rolled out: start-up says to push it back in under the drain', () => {
+    const c = ctlFor(mill); const j = demoJob(mill); const base = { job: j, checks: {}, tools: [], fluids: [] };
+    const inn = readiness(c, base).items.find((i) => i.key === 'drain'); expect(inn?.check, 'tank check missing');
+    const outIt = readiness(c, { ...base, slidOut: ['coolant_tank'] }).items.find((i) => i.key === 'drain'); expect(outIt && !outIt.check && outIt.state === 'todo' && /push it back/.test(outIt.detail), JSON.stringify(outIt));
+    return outIt.detail;
+  });
   if (mill) T('Flood coolant on the 1100MX: the program turns the pump on with M8 for metal and off with M9', () => {
     const j = demoJob(mill); j.fluids = 'auto'; const b = buildProgram(j, mill, ctlFor(mill).tools, FN(mill.id));
     expect(/\bM8\b/.test(b.text), 'no M8 in the program'); expect(/\bM9\b/.test(b.text), 'no M9 in the program'); expect(!/\(MSG, FLUID:/.test(b.text), 'still asks for hand fluid');

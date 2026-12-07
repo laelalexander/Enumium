@@ -42,7 +42,8 @@ export function readiness(c, ctx = {}) {
     if (flood || mist) ticked('coolant', `Coolant ${flood ? 'tank' : 'mist unit'} filled`, `${flood ? 'Check the tank level and the nozzle aims at the tool' : 'Fill the mist reservoir and check the air'}`);
     if (hand.length) ticked('fluid', 'Cutting fluid at the machine', `${[...new Set(hand.map((f) => f.fluid))].join(', ')} and a brush: the program stops and asks for it`);
     if (!fl.length || fl.every((f) => f.mode === 'dry')) add({ key: 'fluid', label: 'Cutting fluid', detail: materialClass(job.material) === 'wood' ? 'None: wood is cut dry' : 'None: this job runs dry', state: 'na' });
-    if (fn.coolant?.tank) ticked('drain', `${fn.coolant.tank.name}`, `${fn.coolant.tank.check} (${fn.coolant.tank.refs})`);
+    if (fn.coolant?.tank) { if ((ctx.slidOut ?? []).includes('coolant_tank')) add({ key: 'drain', label: `${fn.coolant.tank.name}`, detail: 'The tank is rolled out: push it back in under the drain before running, or coolant and chips land on the floor', state: 'todo' });
+      else ticked('drain', `${fn.coolant.tank.name}`, `${fn.coolant.tank.check} (${fn.coolant.tank.refs})`); }
     if (fn.dust?.fitted) add({ key: 'dust', label: 'Dust collection', detail: fn.dust.auto_with_spindle ? `${fn.dust.units.join(' and ')}: the collector starts with the spindle. Turn the vacuum on if the part is held by vacuum.` : fn.dust.units.join(', '), state: 'ok' });
     if (sv.water_table) add({ key: 'water', label: 'Water table', detail: sv.water_table, state: 'na' });
   }

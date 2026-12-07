@@ -119,6 +119,11 @@ async function loadMachineScene(id) {
   const named = {}; root.traverse((o) => { if (CTL.includes(o.name) && !named[o.name]) named[o.name] = o; });
   if (named.estop) for (const k of ['estop', 'estop_collar', 'base_estop', 'base_estop_collar']) named[k]?.traverse((x) => { x.visible = true; });
   try { sc.station = buildStation(THREE, { m, rig, fn: S.functions.machines?.[id] ?? {}, cv, root, consoleBoxes, named }); } catch (e) { console.warn('operator station', e); }
+  // parts that roll or slide out (the 1100MX coolant tank): click to pull out / push in
+  sc.slides = {}; for (const [name, g] of Object.entries(groups)) { const sl = g.def.slide; if (!sl || !sc.station) continue;
+    sc.slides[name] = { g, sl, pos: sl.default === 'open' ? sl.open_mm : sl.closed_mm, to: sl.default === 'open' ? sl.open_mm : sl.closed_mm };
+    const tip = `${g.def.name.replace(/_/g, ' ')}: click to roll it out or push it back in`;
+    g.holder.traverse((x) => { x.userData.action = 'slide:' + name; x.userData.tip = tip; }); sc.station.clickables.push(g.holder); }
   if (m.family === 'plasma') {
     const glow = new THREE.PointLight(0x7fc8ff, 0, 0.6); const spark = new THREE.Mesh(new THREE.SphereGeometry(0.006, 12, 8), new THREE.MeshBasicMaterial({ color: 0xcfe9ff }));
     spark.visible = false; root.add(glow); root.add(spark); sc.arc = { glow, spark };
@@ -293,6 +298,7 @@ function stationAction(a) {
   else if (a === 'vacuum') { (S.vacuum ??= {})[id] = !S.vacuum[id]; }
   else if (a === 'chiller') c.alarm('CHILLER', 'Spindle chiller: switch it on before the spindle; the spindle stops if it faults', undefined, 'info');
   else if (a === 'info') { /* the part card says what it is */ }
+  else if (a.startsWith('slide:')) { const sd = sc.slides?.[a.slice(6)]; if (sd) { sd.to = sd.to === sd.sl.open_mm ? sd.sl.closed_mm : sd.sl.open_mm; renderReady(); } }
   else if (a === 'jog') { document.querySelector('#ptabs [data-p=setup]')?.click(); }
   else if (a === 'grease') c.alarm('GREASE', S.functions.machines?.[id]?.lubrication?.how ?? 'Grease schedule', undefined, 'info');
   renderAlarms(); renderStatus(); renderReady();
@@ -724,12 +730,18 @@ function renderAlarms() {
 
 // ---------------------------------------------------------------- live panel
 // Start-up list on the machine view: what this machine needs before it can run this job, in order
+function slideStep(id, dt) { // ease each sliding part toward where the operator put it (about 0.6 m/s, like a hand pull)
+  for (const sd of Object.values(S.scenes[id]?.slides ?? {})) { if (sd.pos === sd.to && sd.g._done) continue;
+    const d = sd.to - sd.pos; sd.pos += Math.sign(d) * Math.min(Math.abs(d), 600 * dt); const ax = sd.sl.axis === 'x' ? 0 : sd.sl.axis === 'z' ? 2 : 1; const v = [0, 0, 0]; v[ax] = (sd.sl.sign ?? 1) * sd.pos;
+    sd.g.holder.position.copy(sd.g.base).add(cv(...v)); sd.g._done = sd.pos === sd.to; }
+}
 function readyCtx(id) {
   const c = S.ctl[id]; const j = jobOf(id); const p = S.prog[id];
   const tools = p?.text ? [...p.text.matchAll(/\bT(\d+)\s*M6\b|\bT(\d{2})(\d{2})\b/g)].map((x) => +(x[1] ?? x[2])) : Object.keys(j.tools ?? {}).map(Number);
   const fn = S.functions.machines?.[id] ?? {}; const m = S.byId[id];
   const fluids = p?.kind === 'job' && p.results?.some((x) => x.fluid) ? p.results.map((x) => x.fluid).filter(Boolean) : j.fluids === 'auto' && m.family !== 'plasma' ? j.ops.filter((o) => OPS[o.id]).map((o) => fluidFor(m, j.material, opKind(o, { ...defaults(o.id), ...o.params }), fn)) : [];
-  return { job: j, checks: (S.checks[id] ??= {}), tools, fluids, c };
+  const out = Object.entries(S.scenes[id]?.slides ?? {}).filter(([, sd]) => sd.to !== sd.sl.closed_mm).map(([n]) => n);
+  return { job: j, checks: (S.checks[id] ??= {}), tools, fluids, c, slidOut: out };
 }
 function renderReady() {
   const id = S.cur; const c = S.ctl[id]; if (!c) return; const el = $('ready');
@@ -1143,7 +1155,7 @@ function loop(now) {
   const dt = Math.min(0.1, (now - lastT) / 1000); lastT = now;
   const sub = Math.min(400, Math.ceil(S.simSpeed * dt / 0.01));
   for (const id in S.ctl) for (let k = 0; k < sub; k++) S.ctl[id].step(S.simSpeed * dt / sub);
-  if (S.cur) { applyPose(S.cur, dt * S.simSpeed); updateStation(S.cur, dt); const sc = S.scenes[S.cur]; if (sc?.pickBox) sc.pickBox.update(); }
+  if (S.cur) { applyPose(S.cur, dt * S.simSpeed); slideStep(S.cur, dt); updateStation(S.cur, dt); const sc = S.scenes[S.cur]; if (sc?.pickBox) sc.pickBox.update(); }
   for (const id in S.ctl) { const el = $(`st-${id}`); if (el) el.className = 'st ' + S.ctl[id].mode; }
   uiT += dt; if (uiT > 0.1) { uiT = 0; renderPanel(); }
   stockT += dt; if (stockT > 0.2 && S.cur) { stockT = 0; updateStock(S.cur); }
