@@ -1,5 +1,5 @@
 {
- "when": "2026-12-07T20:06:59.614Z",
+ "when": "2026-12-07T20:34:12.742Z",
  "passed": 27,
  "failed": 0,
  "tests": [
@@ -7,7 +7,7 @@
    "name": "440M: demo program verifies and fits the travel",
    "requirement": "TW-01 programs verified against the real envelope",
    "result": "pass",
-   "detail": "221 moves, cycle 253.5 s, 3 warnings",
+   "detail": "221 moves, cycle 187.5 s, 0 warnings",
    "margin": "0.00 mm to the nearest travel limit"
   },
   {
@@ -144,7 +144,7 @@
    "name": "Controller: home, run, finish; state matches the shop data model",
    "requirement": "TW-08 MachineState for the master software",
    "result": "pass",
-   "detail": "ran 253.6 s sim time, final mode IDLE, missing keys: none"
+   "detail": "ran 187.6 s sim time, final mode IDLE, missing keys: none"
   },
   {
    "name": "Controller: E-stop stops motion and spindle at once and needs re-homing",

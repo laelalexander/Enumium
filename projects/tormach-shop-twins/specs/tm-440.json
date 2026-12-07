@@ -115,15 +115,44 @@
   "note": "Spindle centre to column from the PCNC 440 (not on the 440M sheet)."
  },
  "tooling": {
-  "changer": null,
+  "changer": {
+   "type": "ATC",
+   "pockets": 8,
+   "pn": "35900"
+  },
+  "power_drawbar": {
+   "pn": "35927"
+  },
   "tool_table_size": 1000,
-  "assumed": true,
-  "note": "Options on the shop's 440M not known yet (ATC 8-pocket, power drawbar, coolant, enclosure, tool setter, 4th axis are offered)."
+  "assumed": false,
+  "source": "order",
+  "note": "From the owner's PCNC 440 Premium Package order (2026-12-07): 8-pocket ATC 35900 with power drawbar 35927."
  },
  "coolant": {
   "flood": true,
-  "mist": true,
-  "assumed": true
+  "mist": false,
+  "kit": "35719",
+  "source": "order",
+  "note": "Flood coolant kit 35719 on the order; mist not ordered."
+ },
+ "options": {
+  "enclosure": "51469",
+  "door_switch": "38825",
+  "stand": "51497",
+  "chip_pan": "51499",
+  "fourth_axis": {
+   "name": "microARC 4, 100 mm",
+   "pn": [
+    "38412",
+    "38712"
+   ]
+  },
+  "usb_mcode_io": "32616",
+  "controller": "50848",
+  "probe": "passive probe",
+  "cam": "SprutCAM 16",
+  "source": "order",
+  "note": "Probing and workholding lines on the order still to be itemised against the machine."
  },
  "accuracy": {
   "source": "440M certificate of inspection TD10886 (1026A), factory tolerances",
@@ -163,8 +192,12 @@
   "construction": "cast iron frame and table, hand-scraped hydrodynamic ways, PTFE-filled acetal way surfaces, solid Y way cover, Z bellows"
  },
  "order": {
-  "package": null,
-  "note": "Bought separately from the 2026-12-05 order (24R, 1100MX, 8L, 1300PL). Options to confirm."
+  "package": "PCNC 440 Premium Package With ATC",
+  "order_total_usd": 85296.85,
+  "order_total_covers": "whole order: 2x ZA6 starter, AF50, PCNC 440",
+  "source": "owner order list 2026-12-07",
+  "model_to_confirm": true,
+  "note": "The order names a PCNC 440 (SKU 37236); the earlier spec sheet and certificate TD10886 are for a 440M. Owner asked which one is in the shop; geometry stays PCNC 440 until answered."
  },
  "controller": {
   "original": "Tormach PathPilot (not used or copied)",
