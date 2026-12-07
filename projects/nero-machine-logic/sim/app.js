@@ -1198,5 +1198,5 @@ async function boot() {
     requestAnimationFrame(loop);
   } catch (e) { TL.onRetry = () => location.reload(); TL.fail(e.message, e.file, e.status); console.error(e); }
 }
-window.__nml = S; window.__nmlDbg = { showPart, partFor, stationAction };
+window.__nml = S; window.__nmlDbg = { showPart, partFor, stationAction, camera, controls, THREE };
 boot();

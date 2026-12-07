@@ -39,7 +39,7 @@ export function readiness(c, ctx = {}) {
     if (used.length) ticked('tools', `Tools: ${used.map((n) => 'T' + n).join(', ')}`, used.map((n) => `T${n} ${c.tools[n]?.description ?? '?'}`).join('; '));
     const fl = (ctx.fluids ?? []).filter(Boolean);
     const flood = fl.some((f) => f.mode === 'flood'), mist = fl.some((f) => f.mode === 'mist'), hand = fl.filter((f) => f.mode === 'hand');
-    if (flood || mist) ticked('coolant', `Coolant ${flood ? 'tank' : 'mist unit'} filled`, `${flood ? 'Check the tank level and the nozzle aims at the tool' : 'Fill the mist reservoir and check the air'}`);
+    if ((flood && !fn.coolant?.tank) || mist) ticked('coolant', `Coolant ${flood ? 'tank' : 'mist unit'} filled`, `${flood ? 'Check the tank level and the nozzle aims at the tool' : 'Fill the mist reservoir and check the air'}`);
     if (hand.length) ticked('fluid', 'Cutting fluid at the machine', `${[...new Set(hand.map((f) => f.fluid))].join(', ')} and a brush: the program stops and asks for it`);
     if (!fl.length || fl.every((f) => f.mode === 'dry')) add({ key: 'fluid', label: 'Cutting fluid', detail: materialClass(job.material) === 'wood' ? 'None: wood is cut dry' : 'None: this job runs dry', state: 'na' });
     if (fn.coolant?.tank) { if ((ctx.slidOut ?? []).includes('coolant_tank')) add({ key: 'drain', label: `${fn.coolant.tank.name}`, detail: 'The tank is rolled out: push it back in under the drain before running, or coolant and chips land on the floor', state: 'todo' });
