@@ -1,0 +1,220 @@
+{
+ "id": "tm-440",
+ "make": "Tormach",
+ "model": "PCNC 440MX",
+ "model_year": 2024,
+ "model_source": "owner 2026-12-07",
+ "family": "mill",
+ "asset_tag": null,
+ "serial": null,
+ "axes": [
+  {
+   "name": "X",
+   "kind": "linear",
+   "travel_mm": 254.0,
+   "min_mm": 0.0,
+   "max_mm": 254.0,
+   "home": "max",
+   "vmax_mm_min": 6096.0,
+   "accel_mm_s2": 381.0,
+   "drive": {
+    "type": "ball screw",
+    "motor": "stepper"
+   },
+   "published": {
+    "travel_in": 10,
+    "max_ipm": 240,
+    "accel_in_s2": 15
+   },
+   "source": "440m",
+   "accel_assumed": true
+  },
+  {
+   "name": "Y",
+   "kind": "linear",
+   "travel_mm": 158.75,
+   "min_mm": 0.0,
+   "max_mm": 158.75,
+   "home": "max",
+   "vmax_mm_min": 6096.0,
+   "accel_mm_s2": 381.0,
+   "drive": {
+    "type": "ball screw",
+    "motor": "stepper"
+   },
+   "published": {
+    "travel_in": 6.25,
+    "max_ipm": 240,
+    "accel_in_s2": 15
+   },
+   "source": "440m",
+   "accel_assumed": true
+  },
+  {
+   "name": "Z",
+   "kind": "linear",
+   "travel_mm": 254.0,
+   "min_mm": 0.0,
+   "max_mm": 254.0,
+   "home": "max",
+   "vmax_mm_min": 6096.0,
+   "accel_mm_s2": 381.0,
+   "drive": {
+    "type": "ball screw",
+    "motor": "stepper"
+   },
+   "published": {
+    "travel_in": 10,
+    "max_ipm": 240,
+    "accel_in_s2": 15
+   },
+   "source": "440m",
+   "accel_assumed": true,
+   "note": "Acceleration not published for the 440M; PCNC 440 value (15 in/s^2) used until measured."
+  }
+ ],
+ "spindle": {
+  "kind": "milling",
+  "taper": "TTS / R8",
+  "power_kw": 1.1,
+  "drive": "Poly-V belt, belt-change ranges",
+  "ranges": [
+   {
+    "name": "low",
+    "min_rpm": 300,
+    "max_rpm": 4500
+   },
+   {
+    "name": "high",
+    "min_rpm": 650,
+    "max_rpm": 10000
+   }
+  ],
+  "ranges_assumed": true,
+  "ranges_note": "440M spec sheet gives 10,000 rpm max only; belt ranges taken from the PCNC 440 until read off the machine.",
+  "reversible": true,
+  "rigid_tap": false,
+  "source": "440m"
+ },
+ "work": {
+  "table_mm": [
+   457.2,
+   160.0
+  ],
+  "t_slots": {
+   "count": 3,
+   "width_mm": 9.5,
+   "centres_mm": 50
+  },
+  "max_table_load_kg": 68,
+  "spindle_nose_to_table_max_mm": 355,
+  "spindle_nose_to_table_min_mm": 101,
+  "spindle_to_column_mm": 165.1,
+  "assumed_fields": [
+   "spindle_to_column_mm"
+  ],
+  "source": "440m",
+  "note": "Spindle centre to column from the PCNC 440 (not on the 440M sheet)."
+ },
+ "tooling": {
+  "changer": {
+   "type": "ATC",
+   "pockets": 8,
+   "pn": "35900"
+  },
+  "power_drawbar": {
+   "pn": "35927"
+  },
+  "tool_table_size": 1000,
+  "assumed": false,
+  "source": "order",
+  "note": "From the owner's PCNC 440 Premium Package order (2026-12-07): 8-pocket ATC 35900 with power drawbar 35927."
+ },
+ "coolant": {
+  "flood": true,
+  "mist": false,
+  "kit": "35719",
+  "source": "order",
+  "note": "Flood coolant kit 35719 on the order; mist not ordered."
+ },
+ "options": {
+  "enclosure": "51469",
+  "door_switch": "38825",
+  "stand": "51497",
+  "chip_pan": "51499",
+  "fourth_axis": {
+   "name": "microARC 4, 100 mm",
+   "pn": [
+    "38412",
+    "38712"
+   ]
+  },
+  "usb_mcode_io": "32616",
+  "controller": "50848",
+  "probe": "passive probe",
+  "cam": "SprutCAM 16",
+  "source": "order",
+  "note": "Probing and workholding lines on the order still to be itemised against the machine."
+ },
+ "accuracy": {
+  "source": "440M certificate of inspection TD10886 (1026A), factory tolerances",
+  "repeatability_mm": 0.02,
+  "lost_motion_mm": {
+   "X": 0.03,
+   "Y": 0.03,
+   "Z": 0.04
+  },
+  "spindle_runout_mm": {
+   "at_face": 0.02,
+   "at_100mm": 0.03
+  },
+  "xy_squareness_mm_per_200": 0.04,
+  "spindle_to_table_perp_mm_per_200": 0.04,
+  "table_load_displacement_mm": 0.04
+ },
+ "power": {
+  "phase": 1,
+  "volts": 115,
+  "breaker_a": 15,
+  "hz": [
+   50,
+   60
+  ],
+  "plug": "NEMA 5-15P",
+  "source": "440m"
+ },
+ "physical": {
+  "footprint_mm": [
+   1066.8,
+   914.4
+  ],
+  "height_mm": 2083,
+  "mass_kg": 410,
+  "source": "440m",
+  "construction": "cast iron frame and table, hand-scraped hydrodynamic ways, PTFE-filled acetal way surfaces, solid Y way cover, Z bellows"
+ },
+ "order": {
+  "package": "PCNC 440 Premium Package With ATC",
+  "order_total_usd": 85296.85,
+  "order_total_covers": "whole order: 2x ZA6 starter, AF50, PCNC 440",
+  "source": "owner order list 2026-12-07",
+  "model_to_confirm": false,
+  "note": "Owner 2026-12-07: the shop's mill is a PCNC 440MX, 2024 model year, bought as the PCNC 440 Premium Package (SKU 37236). Tormach's public pages list PCNC 440 and 440M but no '440MX', so the nameplate is to be read in the survey. Twin geometry is PCNC 440; 440M sheet values (axes, mass, certificate TD10886) are kept, marked to check against the nameplate."
+ },
+ "controller": {
+  "original": "Tormach PathPilot (not used or copied)",
+  "twin": "NERO ShopCtl twin controller"
+ },
+ "sources": [
+  {
+   "id": "440m",
+   "title": "Tormach 440M CNC milling machine spec sheet (11/26), supplied by the user",
+   "url": "https://tormach.com/440m"
+  },
+  {
+   "id": "440m_cert",
+   "title": "Tormach TD10886 440M certificate of inspection (1026A), supplied by the user",
+   "url": "https://tormach.com/440m"
+  }
+ ]
+}

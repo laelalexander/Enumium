@@ -1,0 +1,53 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "nero-shop/telemetry",
+ "title": "TelemetrySample",
+ "description": "Compact time-series sample for history/OEE. Topic shop/<machine_id>/telemetry.",
+ "type": "object",
+ "required": [
+  "machine_id",
+  "t"
+ ],
+ "properties": {
+  "machine_id": {
+   "type": "string"
+  },
+  "t": {
+   "type": "number",
+   "description": "unix seconds"
+  },
+  "mode": {
+   "type": "string"
+  },
+  "x": {
+   "type": "number"
+  },
+  "y": {
+   "type": "number"
+  },
+  "z": {
+   "type": "number"
+  },
+  "a": {
+   "type": "number"
+  },
+  "feed": {
+   "type": "number"
+  },
+  "rpm": {
+   "type": "number"
+  },
+  "load": {
+   "type": "number"
+  },
+  "tool": {
+   "type": "integer"
+  },
+  "line": {
+   "type": "integer"
+  },
+  "arc_v": {
+   "type": "number"
+  }
+ }
+}

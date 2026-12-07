@@ -1,0 +1,180 @@
+{
+ "when": "2026-12-07T20:36:46.614Z",
+ "passed": 27,
+ "failed": 0,
+ "tests": [
+  {
+   "name": "PCNC 440MX: demo program verifies and fits the travel",
+   "requirement": "TW-01 programs verified against the real envelope",
+   "result": "pass",
+   "detail": "221 moves, cycle 187.5 s, 0 warnings",
+   "margin": "0.00 mm to the nearest travel limit"
+  },
+  {
+   "name": "1100MX: demo program verifies and fits the travel",
+   "requirement": "TW-01 programs verified against the real envelope",
+   "result": "pass",
+   "detail": "513 moves, cycle 202.7 s, 3 warnings",
+   "margin": "0.00 mm to the nearest travel limit"
+  },
+  {
+   "name": "24R: demo program verifies and fits the travel",
+   "requirement": "TW-01 programs verified against the real envelope",
+   "result": "pass",
+   "detail": "351 moves, cycle 265.7 s, 1 warnings",
+   "margin": "0.00 mm to the nearest travel limit"
+  },
+  {
+   "name": "8L: demo program verifies and fits the travel",
+   "requirement": "TW-01 programs verified against the real envelope",
+   "result": "pass",
+   "detail": "113 moves, cycle 89.2 s, 0 warnings",
+   "margin": "0.00 mm to the nearest travel limit"
+  },
+  {
+   "name": "1300PL: demo program verifies and fits the travel",
+   "requirement": "TW-01 programs verified against the real envelope",
+   "result": "pass",
+   "detail": "180 moves, cycle 37.9 s, 1 warnings",
+   "margin": "0.00 mm to the nearest travel limit"
+  },
+  {
+   "name": "1100MX: move past X travel is refused",
+   "requirement": "TW-02 soft limits match published travel",
+   "result": "pass",
+   "detail": "line 1: soft limit: X would go to 470.000 mm machine (travel 0..457.2 mm)"
+  },
+  {
+   "name": "440M: a 20 mm tool cannot reach the table (Z envelope)",
+   "requirement": "TW-02 soft limits + spindle-to-table clearance",
+   "result": "pass",
+   "detail": "line 3: soft limit: Z would go to -81.000 mm machine (travel 0..254 mm)"
+  },
+  {
+   "name": "440M: S12000 refused (10,000 rpm max)",
+   "requirement": "TW-03 spindle limits from spec",
+   "result": "pass",
+   "detail": "line 1: S12000 is above the spindle maximum 10000 rpm"
+  },
+  {
+   "name": "24R: S8000 warns below the 10,000 rpm electrospindle minimum",
+   "requirement": "TW-03 spindle limits from spec",
+   "result": "pass",
+   "detail": "S8000 is below the spindle minimum 10000 rpm"
+  },
+  {
+   "name": "Arc end-radius mismatch is an error",
+   "requirement": "TW-04 G-code correctness checks",
+   "result": "pass",
+   "detail": "line 3: arc end radius 6.0000 mm differs from start radius 4.0000 mm"
+  },
+  {
+   "name": "Full-circle G3 returns to its start within 1 um",
+   "requirement": "TW-04 arc interpolation",
+   "result": "pass",
+   "detail": "closure 0.000 um, chord deviation 4.93 um",
+   "margin": "chord tol 5 um"
+  },
+  {
+   "name": "G20 inch program moves 25.4 mm per inch",
+   "requirement": "TW-04 units",
+   "result": "pass",
+   "detail": "25.400000000000006 mm"
+  },
+  {
+   "name": "1100MX: 400 mm X move reaches 300 IPM and times correctly",
+   "requirement": "TW-05 published feed and acceleration",
+   "result": "pass",
+   "detail": "planned 3.316 s, analytic 3.316 s, peak 7620 mm/min"
+  },
+  {
+   "name": "PCNC 440MX: no axis exceeds its acceleration or speed in the demo program",
+   "requirement": "TW-05 published feed and acceleration",
+   "result": "pass",
+   "detail": "peak 100 % of axis accel, 100 % of axis speed; largest per-axis corner speed step 257 mm/min (0.02 mm corner tolerance)",
+   "margin": "0 % accel headroom"
+  },
+  {
+   "name": "1100MX: no axis exceeds its acceleration or speed in the demo program",
+   "requirement": "TW-05 published feed and acceleration",
+   "result": "pass",
+   "detail": "peak 100 % of axis accel, 100 % of axis speed; largest per-axis corner speed step 386 mm/min (0.02 mm corner tolerance)",
+   "margin": "-0 % accel headroom"
+  },
+  {
+   "name": "24R: no axis exceeds its acceleration or speed in the demo program",
+   "requirement": "TW-05 published feed and acceleration",
+   "result": "pass",
+   "detail": "peak 100 % of axis accel, 100 % of axis speed; largest per-axis corner speed step 515 mm/min (0.02 mm corner tolerance)",
+   "margin": "-0 % accel headroom"
+  },
+  {
+   "name": "8L: no axis exceeds its acceleration or speed in the demo program",
+   "requirement": "TW-05 published feed and acceleration",
+   "result": "pass",
+   "detail": "peak 100 % of axis accel, 100 % of axis speed; largest per-axis corner speed step 994 mm/min (0.02 mm corner tolerance)",
+   "margin": "0 % accel headroom"
+  },
+  {
+   "name": "1300PL: no axis exceeds its acceleration or speed in the demo program",
+   "requirement": "TW-05 published feed and acceleration",
+   "result": "pass",
+   "detail": "peak 100 % of axis accel, 100 % of axis speed; largest per-axis corner speed step 392 mm/min (0.02 mm corner tolerance)",
+   "margin": "0 % accel headroom"
+  },
+  {
+   "name": "8L: G96 CSS clamps at D3000 near the centreline",
+   "requirement": "TW-06 lathe spindle control",
+   "result": "pass",
+   "detail": "rpm at dia 25 = 2292 (expected 2292), at centre 3000"
+  },
+  {
+   "name": "8L: G76 M20x1.5 reaches full thread depth with spring passes",
+   "requirement": "TW-06 lathe threading",
+   "result": "pass",
+   "detail": "18 passes, root radius 9.080 mm (dia 18.160)"
+  },
+  {
+   "name": "1300PL: torch only on during cutting moves; rapids at 1,200 IPM",
+   "requirement": "TW-07 plasma torch logic",
+   "result": "pass",
+   "detail": "0 XY rapids with the torch on, peak rapid 1670 IPM"
+  },
+  {
+   "name": "Controller: home, run, finish; state matches the shop data model",
+   "requirement": "TW-08 MachineState for the master software",
+   "result": "pass",
+   "detail": "ran 187.6 s sim time, final mode IDLE, missing keys: none"
+  },
+  {
+   "name": "Controller: E-stop stops motion and spindle at once and needs re-homing",
+   "requirement": "TW-09 E-stop behaviour",
+   "result": "pass",
+   "detail": "mode ESTOP, moved 0 mm after E-stop"
+  },
+  {
+   "name": "Controller: feed hold ramps to a stop and resumes",
+   "requirement": "TW-10 feed hold",
+   "result": "pass",
+   "detail": "stopped true, resumed RUN"
+  },
+  {
+   "name": "Controller: M1 optional stop holds only when M01 break is on",
+   "requirement": "TW-11 operator console functions",
+   "result": "pass",
+   "detail": "M01 break on: held true; off: held false"
+  },
+  {
+   "name": "Controller: single block stops after every block",
+   "requirement": "TW-11 operator console functions",
+   "result": "pass",
+   "detail": "3 block stops for 4 motion blocks"
+  },
+  {
+   "name": "Controller: MAXVEL 50 % lengthens a rapid-limited program",
+   "requirement": "TW-11 operator console functions",
+   "result": "pass",
+   "detail": "100 %: 1.91 s, 50 %: 3.54 s"
+  }
+ ]
+}
