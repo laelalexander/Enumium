@@ -1,0 +1,9 @@
+Part,Name,Kind,Qty,Material,Stock,Mass ea kg,Mass tot kg,Route / process,Finish,Drawing,Status
+F01-1,Rail gauge bar,MP,1,"Aluminium 6061-T6 bar 2 x 1 in [50.8 x 25.4], finished 50 x 25",blank 1194 x 56 x 25.0 mm,4.0,4.0,"Saw, fly-cut both faces on the 1100MX (flat within 0.02 over the length in 2 set-ups), drill and tap",Clear anodise,F01-1,ENGINEERED
+F01-2,Rail locator pad (reference side),MP,1,"Tool steel O1, hardened 58-60 HRC",blank 46 x 36 x 12.0 mm,0.09,0.09,"Mill on the 440MX, harden, surface grind the locating faces",Ground,F01-2,ENGINEERED
+F01-3,Indicator holder block,MP,1,Aluminium 6061-T6,blank 46 x 46 x 20.0 mm,0.08,0.08,"Mill on the 440MX; ream Ø8 H7; slit to the bore, M4 pinch screw from the side",Clear anodise,F01-3,ENGINEERED
+F02-1,Bracket fixture base plate,MP,1,"Steel ASTM A36 plate 3/4 in, blanchard ground 20",blank 326 x 266 x 20.0 mm,12.95,12.95,"Plasma blank on the 1300PL, grind both faces, machine on the 1100MX",Black oxide,F02-1,ENGINEERED
+F02-2,Square stop block (upright locator),MP,1,Steel ASTM A36,blank 186 x 66 x 40.0 mm,3.29,3.29,Mill on the 1100MX: the locating face square to the base within 0.02,Black oxide,F02-2,ENGINEERED
+F02-3,Drill bush plate (upright hole pattern),MP,1,"Tool steel O1, hardened 56-58 HRC",blank 146 x 86 x 15.0 mm,1.24,1.24,"Mill on the 440MX, harden, jig-grind bush holes",Ground,F02-3,ENGINEERED
+F01-B1,"Dial indicator 0.01 mm, 10 mm range, Ø8 stem, flat back",Mitutoyo 2046AB (or equal),Mitutoyo,,,,,,,,
+F02-B1,Vertical toggle clamp 227 kg,DESTACO 247-U (or equal),DESTACO,,,,,,,,

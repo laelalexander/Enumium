@@ -1,0 +1,438 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3456" height="2304" viewBox="0 0 3456 2304" font-family="Helvetica,Arial,sans-serif">
+<rect width="100%" height="100%" fill="#fff"/>
+<defs><pattern id="hA" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#546e7a" stroke-width="1"/></pattern><pattern id="hB" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(135)"><line x1="0" y1="0" x2="0" y2="8" stroke="#546e7a" stroke-width="1"/></pattern><pattern id="hC" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" stroke="#546e7a" stroke-width="0.9"/></pattern><pattern id="hS" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="14" stroke="#546e7a" stroke-width="0.8"/><line x1="4" y1="0" x2="4" y2="14" stroke="#546e7a" stroke-width="0.8"/></pattern></defs>
+<rect x="24" y="24" width="3408" height="2256" fill="none" stroke="#111" stroke-width="3"/>
+<text x="237.0" y="18" font-size="14" text-anchor="middle">8</text><text x="237.0" y="2298" font-size="14" text-anchor="middle">8</text>
+<text x="663.0" y="18" font-size="14" text-anchor="middle">7</text><text x="663.0" y="2298" font-size="14" text-anchor="middle">7</text>
+<text x="1089.0" y="18" font-size="14" text-anchor="middle">6</text><text x="1089.0" y="2298" font-size="14" text-anchor="middle">6</text>
+<text x="1515.0" y="18" font-size="14" text-anchor="middle">5</text><text x="1515.0" y="2298" font-size="14" text-anchor="middle">5</text>
+<text x="1941.0" y="18" font-size="14" text-anchor="middle">4</text><text x="1941.0" y="2298" font-size="14" text-anchor="middle">4</text>
+<text x="2367.0" y="18" font-size="14" text-anchor="middle">3</text><text x="2367.0" y="2298" font-size="14" text-anchor="middle">3</text>
+<text x="2793.0" y="18" font-size="14" text-anchor="middle">2</text><text x="2793.0" y="2298" font-size="14" text-anchor="middle">2</text>
+<text x="3219.0" y="18" font-size="14" text-anchor="middle">1</text><text x="3219.0" y="2298" font-size="14" text-anchor="middle">1</text>
+<text x="12" y="212.0" font-size="14" text-anchor="middle">F</text><text x="3444" y="212.0" font-size="14" text-anchor="middle">F</text>
+<text x="12" y="588.0" font-size="14" text-anchor="middle">E</text><text x="3444" y="588.0" font-size="14" text-anchor="middle">E</text>
+<text x="12" y="964.0" font-size="14" text-anchor="middle">D</text><text x="3444" y="964.0" font-size="14" text-anchor="middle">D</text>
+<text x="12" y="1340.0" font-size="14" text-anchor="middle">C</text><text x="3444" y="1340.0" font-size="14" text-anchor="middle">C</text>
+<text x="12" y="1716.0" font-size="14" text-anchor="middle">B</text><text x="3444" y="1716.0" font-size="14" text-anchor="middle">B</text>
+<text x="12" y="2092.0" font-size="14" text-anchor="middle">A</text><text x="3444" y="2092.0" font-size="14" text-anchor="middle">A</text>
+<g><rect x="2312" y="1850" width="1120" height="430" fill="#fff" stroke="#111" stroke-width="2"/>
+<text x="2324" y="1884" font-size="26" font-weight="bold">SCHEMATIC - MOTION (STEP/DIR, DRIVERS, MOTORS)</text>
+<text x="2324" y="1910" font-size="16">DCG-38 CNC router gantry for the DDT-38 table · rev A</text>
+<line x1="2312" y1="1922" x2="3432" y2="1922" stroke="#111"/>
+<rect x="2312.0" y="1922" width="560.0" height="50" fill="none" stroke="#90a4ae" stroke-width="0.8"/><text x="2318.0" y="1938" font-size="14" fill="#555">DRAWING NO.</text>
+<text x="2318.0" y="1962" font-size="18" font-weight="bold">DCG-E02</text>
+<rect x="2872.0" y="1922" width="280.0" height="50" fill="none" stroke="#90a4ae" stroke-width="0.8"/><text x="2878.0" y="1938" font-size="14" fill="#555">REV</text>
+<text x="2878.0" y="1962" font-size="18" font-weight="bold">A</text>
+<rect x="3152.0" y="1922" width="280.0" height="50" fill="none" stroke="#90a4ae" stroke-width="0.8"/><text x="3158.0" y="1938" font-size="14" fill="#555">SCALE</text>
+<text x="3158.0" y="1962" font-size="18" font-weight="normal">NONE</text>
+<rect x="2312.0" y="1972" width="1120.0" height="50" fill="none" stroke="#90a4ae" stroke-width="0.8"/><text x="2318.0" y="1988" font-size="14" fill="#555">MATERIAL</text>
+<text x="2318.0" y="2012" font-size="18" font-weight="normal">-</text>
+<rect x="2312.0" y="2022" width="1120.0" height="50" fill="none" stroke="#90a4ae" stroke-width="0.8"/><text x="2318.0" y="2038" font-size="14" fill="#555">FINISH</text>
+<text x="2318.0" y="2062" font-size="18" font-weight="normal">-</text>
+<rect x="2312.0" y="2072" width="280.0" height="50" fill="none" stroke="#90a4ae" stroke-width="0.8"/><text x="2318.0" y="2088" font-size="14" fill="#555">MASS (CALC.)</text>
+<text x="2318.0" y="2112" font-size="18" font-weight="normal">-</text>
+<rect x="2592.0" y="2072" width="280.0" height="50" fill="none" stroke="#90a4ae" stroke-width="0.8"/><text x="2598.0" y="2088" font-size="14" fill="#555">QTY PER MACHINE</text>
+<text x="2598.0" y="2112" font-size="18" font-weight="normal">1</text>
+<rect x="2872.0" y="2072" width="280.0" height="50" fill="none" stroke="#90a4ae" stroke-width="0.8"/><text x="2878.0" y="2088" font-size="14" fill="#555">UNITS</text>
+<text x="2878.0" y="2112" font-size="18" font-weight="normal">mm [in]</text>
+<rect x="3152.0" y="2072" width="280.0" height="50" fill="none" stroke="#90a4ae" stroke-width="0.8"/><text x="3158.0" y="2088" font-size="14" fill="#555">SHEET</text>
+<text x="3158.0" y="2112" font-size="18" font-weight="normal">ARCH D · 1 of 1</text>
+<rect x="2312.0" y="2122" width="560.0" height="50" fill="none" stroke="#90a4ae" stroke-width="0.8"/><text x="2318.0" y="2138" font-size="14" fill="#555">DRAWN</text>
+<text x="2318.0" y="2162" font-size="18" font-weight="normal">NERO Design Studios</text>
+<rect x="2872.0" y="2122" width="280.0" height="50" fill="none" stroke="#90a4ae" stroke-width="0.8"/><text x="2878.0" y="2138" font-size="14" fill="#555">DATE</text>
+<text x="2878.0" y="2162" font-size="18" font-weight="normal">2026-12-07</text>
+<rect x="3152.0" y="2122" width="280.0" height="50" fill="none" stroke="#90a4ae" stroke-width="0.8"/><text x="3158.0" y="2138" font-size="14" fill="#555">STATUS</text>
+<text x="3158.0" y="2162" font-size="18" font-weight="normal">FOR REVIEW</text>
+<text x="2324" y="2192" font-size="14">UNLESS NOTED: WIRING TO NFPA 79 / UL 508A · WIRE NUMBERS = NODE NUMBERS · COLOURS PER LEGEND · THIRD-ANGLE PROJECTION · BREAK EDGES 0.5</text>
+<text x="2324" y="2210" font-size="14">[.02] · ASME Y14.5</text>
+<text x="2324" y="2228" font-size="14" fill="#333">Noitavonne Manufacturing | NERO Design Studios CAD (Prototype / Mechanical / CAD / Industrial Design) | Noitavonne on-prem engineering</text>
+<text x="2324" y="2246" font-size="14" fill="#333">system. Nero and Anatomy are built by Noitavonne.</text>
+</g>
+<text x="100" y="120" font-size="20" text-anchor="start" fill="#111" font-weight="bold">MOTION  Mesa 7I96S channel 0 X1, 1 X2 (squared pair), 2 Y, 3 Z</text>
+<rect x="100" y="150" width="300" height="578" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<text x="108" y="172" font-size="17" font-weight="bold">A1</text>
+<text x="108" y="192" font-size="14" fill="#607d8b">Mesa 7I96S  TB1 step/dir (5 V different</text>
+<circle cx="400" cy="212" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="391" y="217" font-size="14" text-anchor="end">1 GND</text>
+<circle cx="400" cy="242" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="391" y="247" font-size="14" text-anchor="end">2 STEP0-</text>
+<circle cx="400" cy="272" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="391" y="277" font-size="14" text-anchor="end">3 STEP0+</text>
+<circle cx="400" cy="302" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="391" y="307" font-size="14" text-anchor="end">4 DIR0-</text>
+<circle cx="400" cy="332" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="391" y="337" font-size="14" text-anchor="end">5 DIR0+</text>
+<circle cx="400" cy="362" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="391" y="367" font-size="14" text-anchor="end">8 STEP1-</text>
+<circle cx="400" cy="392" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="391" y="397" font-size="14" text-anchor="end">9 STEP1+</text>
+<circle cx="400" cy="422" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="391" y="427" font-size="14" text-anchor="end">10 DIR1-</text>
+<circle cx="400" cy="452" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="391" y="457" font-size="14" text-anchor="end">11 DIR1+</text>
+<circle cx="400" cy="482" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="391" y="487" font-size="14" text-anchor="end">14 STEP2-</text>
+<circle cx="400" cy="512" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="391" y="517" font-size="14" text-anchor="end">15 STEP2+</text>
+<circle cx="400" cy="542" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="391" y="547" font-size="14" text-anchor="end">16 DIR2-</text>
+<circle cx="400" cy="572" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="391" y="577" font-size="14" text-anchor="end">17 DIR2+</text>
+<circle cx="400" cy="602" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="391" y="607" font-size="14" text-anchor="end">20 STEP3-</text>
+<circle cx="400" cy="632" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="391" y="637" font-size="14" text-anchor="end">21 STEP3+</text>
+<circle cx="400" cy="662" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="391" y="667" font-size="14" text-anchor="end">22 DIR3-</text>
+<circle cx="400" cy="692" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="391" y="697" font-size="14" text-anchor="end">23 DIR3+</text>
+<rect x="900" y="150" width="240" height="248" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<text x="908" y="172" font-size="17" font-weight="bold">U2</text>
+<text x="908" y="192" font-size="14" fill="#607d8b">X1  CL86T</text>
+<circle cx="900" cy="212" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="909" y="217" font-size="14" text-anchor="start">PUL+</text>
+<circle cx="900" cy="242" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="909" y="247" font-size="14" text-anchor="start">PUL-</text>
+<circle cx="900" cy="272" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="909" y="277" font-size="14" text-anchor="start">DIR+</text>
+<circle cx="900" cy="302" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="909" y="307" font-size="14" text-anchor="start">DIR-</text>
+<circle cx="900" cy="332" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="909" y="337" font-size="14" text-anchor="start">ENA+</text>
+<circle cx="900" cy="362" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="909" y="367" font-size="14" text-anchor="start">ENA-</text>
+<circle cx="1140" cy="212" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="1131" y="217" font-size="14" text-anchor="end">A+</text>
+<circle cx="1140" cy="242" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="1131" y="247" font-size="14" text-anchor="end">A-</text>
+<circle cx="1140" cy="272" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="1131" y="277" font-size="14" text-anchor="end">B+</text>
+<circle cx="1140" cy="302" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="1131" y="307" font-size="14" text-anchor="end">B-</text>
+<circle cx="1140" cy="332" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="1131" y="337" font-size="14" text-anchor="end">+Vdc</text>
+<circle cx="1140" cy="362" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="1131" y="367" font-size="14" text-anchor="end">GND</text>
+<rect x="1500" y="150" width="220" height="203" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<text x="1508" y="172" font-size="17" font-weight="bold">M3</text>
+<text x="1508" y="192" font-size="14" fill="#607d8b">X1 NEMA 34</text>
+<text x="1508" y="208" font-size="14" fill="#607d8b">encoder: maker cable to driv</text>
+<circle cx="1500" cy="227" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="1509" y="232" font-size="14" text-anchor="start">A+</text>
+<circle cx="1500" cy="257" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="1509" y="262" font-size="14" text-anchor="start">A-</text>
+<circle cx="1500" cy="287" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="1509" y="292" font-size="14" text-anchor="start">B+</text>
+<circle cx="1500" cy="317" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="1509" y="322" font-size="14" text-anchor="start">B-</text>
+<rect x="900" y="450" width="240" height="248" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<text x="908" y="472" font-size="17" font-weight="bold">U3</text>
+<text x="908" y="492" font-size="14" fill="#607d8b">X2  CL86T</text>
+<circle cx="900" cy="512" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="909" y="517" font-size="14" text-anchor="start">PUL+</text>
+<circle cx="900" cy="542" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="909" y="547" font-size="14" text-anchor="start">PUL-</text>
+<circle cx="900" cy="572" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="909" y="577" font-size="14" text-anchor="start">DIR+</text>
+<circle cx="900" cy="602" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="909" y="607" font-size="14" text-anchor="start">DIR-</text>
+<circle cx="900" cy="632" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="909" y="637" font-size="14" text-anchor="start">ENA+</text>
+<circle cx="900" cy="662" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="909" y="667" font-size="14" text-anchor="start">ENA-</text>
+<circle cx="1140" cy="512" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="1131" y="517" font-size="14" text-anchor="end">A+</text>
+<circle cx="1140" cy="542" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="1131" y="547" font-size="14" text-anchor="end">A-</text>
+<circle cx="1140" cy="572" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="1131" y="577" font-size="14" text-anchor="end">B+</text>
+<circle cx="1140" cy="602" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="1131" y="607" font-size="14" text-anchor="end">B-</text>
+<circle cx="1140" cy="632" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="1131" y="637" font-size="14" text-anchor="end">+Vdc</text>
+<circle cx="1140" cy="662" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="1131" y="667" font-size="14" text-anchor="end">GND</text>
+<rect x="1500" y="450" width="220" height="203" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<text x="1508" y="472" font-size="17" font-weight="bold">M4</text>
+<text x="1508" y="492" font-size="14" fill="#607d8b">X2 NEMA 34</text>
+<text x="1508" y="508" font-size="14" fill="#607d8b">encoder: maker cable to driv</text>
+<circle cx="1500" cy="527" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="1509" y="532" font-size="14" text-anchor="start">A+</text>
+<circle cx="1500" cy="557" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="1509" y="562" font-size="14" text-anchor="start">A-</text>
+<circle cx="1500" cy="587" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="1509" y="592" font-size="14" text-anchor="start">B+</text>
+<circle cx="1500" cy="617" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="1509" y="622" font-size="14" text-anchor="start">B-</text>
+<rect x="900" y="750" width="240" height="248" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<text x="908" y="772" font-size="17" font-weight="bold">U4</text>
+<text x="908" y="792" font-size="14" fill="#607d8b">Y  CL86T</text>
+<circle cx="900" cy="812" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="909" y="817" font-size="14" text-anchor="start">PUL+</text>
+<circle cx="900" cy="842" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="909" y="847" font-size="14" text-anchor="start">PUL-</text>
+<circle cx="900" cy="872" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="909" y="877" font-size="14" text-anchor="start">DIR+</text>
+<circle cx="900" cy="902" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="909" y="907" font-size="14" text-anchor="start">DIR-</text>
+<circle cx="900" cy="932" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="909" y="937" font-size="14" text-anchor="start">ENA+</text>
+<circle cx="900" cy="962" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="909" y="967" font-size="14" text-anchor="start">ENA-</text>
+<circle cx="1140" cy="812" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="1131" y="817" font-size="14" text-anchor="end">A+</text>
+<circle cx="1140" cy="842" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="1131" y="847" font-size="14" text-anchor="end">A-</text>
+<circle cx="1140" cy="872" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="1131" y="877" font-size="14" text-anchor="end">B+</text>
+<circle cx="1140" cy="902" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="1131" y="907" font-size="14" text-anchor="end">B-</text>
+<circle cx="1140" cy="932" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="1131" y="937" font-size="14" text-anchor="end">+Vdc</text>
+<circle cx="1140" cy="962" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="1131" y="967" font-size="14" text-anchor="end">GND</text>
+<rect x="1500" y="750" width="220" height="203" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<text x="1508" y="772" font-size="17" font-weight="bold">M5</text>
+<text x="1508" y="792" font-size="14" fill="#607d8b">Y NEMA 34</text>
+<text x="1508" y="808" font-size="14" fill="#607d8b">encoder: maker cable to driv</text>
+<circle cx="1500" cy="827" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="1509" y="832" font-size="14" text-anchor="start">A+</text>
+<circle cx="1500" cy="857" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="1509" y="862" font-size="14" text-anchor="start">A-</text>
+<circle cx="1500" cy="887" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="1509" y="892" font-size="14" text-anchor="start">B+</text>
+<circle cx="1500" cy="917" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="1509" y="922" font-size="14" text-anchor="start">B-</text>
+<rect x="900" y="1050" width="240" height="248" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<text x="908" y="1072" font-size="17" font-weight="bold">U5</text>
+<text x="908" y="1092" font-size="14" fill="#607d8b">Z  CL57T</text>
+<circle cx="900" cy="1112" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="909" y="1117" font-size="14" text-anchor="start">PUL+</text>
+<circle cx="900" cy="1142" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="909" y="1147" font-size="14" text-anchor="start">PUL-</text>
+<circle cx="900" cy="1172" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="909" y="1177" font-size="14" text-anchor="start">DIR+</text>
+<circle cx="900" cy="1202" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="909" y="1207" font-size="14" text-anchor="start">DIR-</text>
+<circle cx="900" cy="1232" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="909" y="1237" font-size="14" text-anchor="start">ENA+</text>
+<circle cx="900" cy="1262" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="909" y="1267" font-size="14" text-anchor="start">ENA-</text>
+<circle cx="1140" cy="1112" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="1131" y="1117" font-size="14" text-anchor="end">A+</text>
+<circle cx="1140" cy="1142" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="1131" y="1147" font-size="14" text-anchor="end">A-</text>
+<circle cx="1140" cy="1172" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="1131" y="1177" font-size="14" text-anchor="end">B+</text>
+<circle cx="1140" cy="1202" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="1131" y="1207" font-size="14" text-anchor="end">B-</text>
+<circle cx="1140" cy="1232" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="1131" y="1237" font-size="14" text-anchor="end">+Vdc</text>
+<circle cx="1140" cy="1262" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="1131" y="1267" font-size="14" text-anchor="end">GND</text>
+<rect x="1500" y="1050" width="220" height="203" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<text x="1508" y="1072" font-size="17" font-weight="bold">M6</text>
+<text x="1508" y="1092" font-size="14" fill="#607d8b">Z NEMA 23</text>
+<text x="1508" y="1108" font-size="14" fill="#607d8b">encoder: maker cable to driv</text>
+<circle cx="1500" cy="1127" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="1509" y="1132" font-size="14" text-anchor="start">A+</text>
+<circle cx="1500" cy="1157" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="1509" y="1162" font-size="14" text-anchor="start">A-</text>
+<circle cx="1500" cy="1187" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="1509" y="1192" font-size="14" text-anchor="start">B+</text>
+<circle cx="1500" cy="1217" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="1509" y="1222" font-size="14" text-anchor="start">B-</text>
+<rect x="1900" y="300" width="180" height="263" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<text x="1908" y="322" font-size="17" font-weight="bold">PS3</text>
+<text x="1908" y="342" font-size="14" fill="#607d8b">70 V DC</text>
+<text x="1908" y="358" font-size="14" fill="#607d8b">(see DCG-E01)</text>
+<circle cx="1900" cy="377" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="1909" y="382" font-size="14" text-anchor="start">+70.1</text>
+<circle cx="1900" cy="407" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="1909" y="412" font-size="14" text-anchor="start">+70.2</text>
+<circle cx="1900" cy="437" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="1909" y="442" font-size="14" text-anchor="start">+70.3</text>
+<circle cx="1900" cy="467" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="1909" y="472" font-size="14" text-anchor="start">0V.1</text>
+<circle cx="1900" cy="497" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="1909" y="502" font-size="14" text-anchor="start">0V.2</text>
+<circle cx="1900" cy="527" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="1909" y="532" font-size="14" text-anchor="start">0V.3</text>
+<rect x="1900" y="1050" width="180" height="143" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<text x="1908" y="1072" font-size="17" font-weight="bold">PS4</text>
+<text x="1908" y="1092" font-size="14" fill="#607d8b">48 V DC</text>
+<text x="1908" y="1108" font-size="14" fill="#607d8b">(see DCG-E01)</text>
+<circle cx="1900" cy="1127" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="1909" y="1132" font-size="14" text-anchor="start">+48</text>
+<circle cx="1900" cy="1157" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="1909" y="1162" font-size="14" text-anchor="start">-V</text>
+<rect x="100" y="1000" width="300" height="158" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<text x="108" y="1022" font-size="17" font-weight="bold">A1O</text>
+<text x="108" y="1042" font-size="14" fill="#607d8b">7I96S TB3 OUT2 (driver enable)</text>
+<circle cx="400" cy="1062" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="391" y="1067" font-size="14" text-anchor="end">14 OUT0+</text>
+<circle cx="400" cy="1092" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="391" y="1097" font-size="14" text-anchor="end">17 OUT2-</text>
+<circle cx="400" cy="1122" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="391" y="1127" font-size="14" text-anchor="end">18 OUT2+</text>
+<rect x="100" y="1200" width="220" height="188" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<text x="108" y="1222" font-size="17" font-weight="bold">X1E</text>
+<text x="108" y="1242" font-size="14" fill="#607d8b">X1 +24 / 0 V</text>
+<circle cx="320" cy="1262" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="311" y="1267" font-size="14" text-anchor="end">+24.3</text>
+<circle cx="320" cy="1292" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="311" y="1297" font-size="14" text-anchor="end">0V.3</text>
+<circle cx="320" cy="1322" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="311" y="1327" font-size="14" text-anchor="end">+24.4</text>
+<circle cx="320" cy="1352" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="311" y="1357" font-size="14" text-anchor="end">0V.4</text>
+<path d="M400,272 L424,272 L424,212 L900,212" fill="none" stroke="#6a1b9a" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="408" y="267" font-size="14" text-anchor="start" fill="#0d47a1">S0+</text>
+<text x="892" y="207" font-size="14" text-anchor="end" fill="#0d47a1">S0+</text>
+<path d="M400,242 L437,242 L437,242 L900,242" fill="none" stroke="#6a1b9a" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="408" y="237" font-size="14" text-anchor="start" fill="#0d47a1">S0-</text>
+<text x="892" y="237" font-size="14" text-anchor="end" fill="#0d47a1">S0-</text>
+<path d="M400,332 L450,332 L450,272 L900,272" fill="none" stroke="#6a1b9a" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="408" y="327" font-size="14" text-anchor="start" fill="#0d47a1">D0+</text>
+<text x="892" y="267" font-size="14" text-anchor="end" fill="#0d47a1">D0+</text>
+<path d="M400,302 L463,302 L463,302 L900,302" fill="none" stroke="#6a1b9a" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="408" y="297" font-size="14" text-anchor="start" fill="#0d47a1">D0-</text>
+<text x="892" y="297" font-size="14" text-anchor="end" fill="#0d47a1">D0-</text>
+<path d="M1140,212 L1164,212 L1164,227 L1500,227" fill="none" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="1148" y="207" font-size="14" text-anchor="start" fill="#0d47a1">X1-A+</text>
+<text x="1492" y="222" font-size="14" text-anchor="end" fill="#0d47a1">X1-A+</text>
+<path d="M1140,242 L1177,242 L1177,257 L1500,257" fill="none" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="1148" y="237" font-size="14" text-anchor="start" fill="#0d47a1">X1-A-</text>
+<text x="1492" y="252" font-size="14" text-anchor="end" fill="#0d47a1">X1-A-</text>
+<path d="M1140,272 L1190,272 L1190,287 L1500,287" fill="none" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="1148" y="267" font-size="14" text-anchor="start" fill="#0d47a1">X1-B+</text>
+<text x="1492" y="282" font-size="14" text-anchor="end" fill="#0d47a1">X1-B+</text>
+<path d="M1140,302 L1203,302 L1203,317 L1500,317" fill="none" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="1148" y="297" font-size="14" text-anchor="start" fill="#0d47a1">X1-B-</text>
+<text x="1492" y="312" font-size="14" text-anchor="end" fill="#0d47a1">X1-B-</text>
+<path d="M400,392 L476,392 L476,512 L900,512" fill="none" stroke="#6a1b9a" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="408" y="387" font-size="14" text-anchor="start" fill="#0d47a1">S1+</text>
+<text x="892" y="507" font-size="14" text-anchor="end" fill="#0d47a1">S1+</text>
+<path d="M400,362 L489,362 L489,542 L900,542" fill="none" stroke="#6a1b9a" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="408" y="357" font-size="14" text-anchor="start" fill="#0d47a1">S1-</text>
+<text x="892" y="537" font-size="14" text-anchor="end" fill="#0d47a1">S1-</text>
+<path d="M400,452 L502,452 L502,572 L900,572" fill="none" stroke="#6a1b9a" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="408" y="447" font-size="14" text-anchor="start" fill="#0d47a1">D1+</text>
+<text x="892" y="567" font-size="14" text-anchor="end" fill="#0d47a1">D1+</text>
+<path d="M400,422 L515,422 L515,602 L900,602" fill="none" stroke="#6a1b9a" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="408" y="417" font-size="14" text-anchor="start" fill="#0d47a1">D1-</text>
+<text x="892" y="597" font-size="14" text-anchor="end" fill="#0d47a1">D1-</text>
+<path d="M1140,512 L1164,512 L1164,527 L1500,527" fill="none" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="1148" y="507" font-size="14" text-anchor="start" fill="#0d47a1">X2-A+</text>
+<text x="1492" y="522" font-size="14" text-anchor="end" fill="#0d47a1">X2-A+</text>
+<path d="M1140,542 L1177,542 L1177,557 L1500,557" fill="none" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="1148" y="537" font-size="14" text-anchor="start" fill="#0d47a1">X2-A-</text>
+<text x="1492" y="552" font-size="14" text-anchor="end" fill="#0d47a1">X2-A-</text>
+<path d="M1140,572 L1190,572 L1190,587 L1500,587" fill="none" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="1148" y="567" font-size="14" text-anchor="start" fill="#0d47a1">X2-B+</text>
+<text x="1492" y="582" font-size="14" text-anchor="end" fill="#0d47a1">X2-B+</text>
+<path d="M1140,602 L1203,602 L1203,617 L1500,617" fill="none" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="1148" y="597" font-size="14" text-anchor="start" fill="#0d47a1">X2-B-</text>
+<text x="1492" y="612" font-size="14" text-anchor="end" fill="#0d47a1">X2-B-</text>
+<path d="M400,512 L528,512 L528,812 L900,812" fill="none" stroke="#6a1b9a" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="408" y="507" font-size="14" text-anchor="start" fill="#0d47a1">S2+</text>
+<text x="892" y="807" font-size="14" text-anchor="end" fill="#0d47a1">S2+</text>
+<path d="M400,482 L541,482 L541,842 L900,842" fill="none" stroke="#6a1b9a" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="408" y="477" font-size="14" text-anchor="start" fill="#0d47a1">S2-</text>
+<text x="892" y="837" font-size="14" text-anchor="end" fill="#0d47a1">S2-</text>
+<path d="M400,572 L554,572 L554,872 L900,872" fill="none" stroke="#6a1b9a" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="408" y="567" font-size="14" text-anchor="start" fill="#0d47a1">D2+</text>
+<text x="892" y="867" font-size="14" text-anchor="end" fill="#0d47a1">D2+</text>
+<path d="M400,542 L567,542 L567,902 L900,902" fill="none" stroke="#6a1b9a" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="408" y="537" font-size="14" text-anchor="start" fill="#0d47a1">D2-</text>
+<text x="892" y="897" font-size="14" text-anchor="end" fill="#0d47a1">D2-</text>
+<path d="M1140,812 L1164,812 L1164,827 L1500,827" fill="none" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="1148" y="807" font-size="14" text-anchor="start" fill="#0d47a1">Y-A+</text>
+<text x="1492" y="822" font-size="14" text-anchor="end" fill="#0d47a1">Y-A+</text>
+<path d="M1140,842 L1177,842 L1177,857 L1500,857" fill="none" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="1148" y="837" font-size="14" text-anchor="start" fill="#0d47a1">Y-A-</text>
+<text x="1492" y="852" font-size="14" text-anchor="end" fill="#0d47a1">Y-A-</text>
+<path d="M1140,872 L1190,872 L1190,887 L1500,887" fill="none" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="1148" y="867" font-size="14" text-anchor="start" fill="#0d47a1">Y-B+</text>
+<text x="1492" y="882" font-size="14" text-anchor="end" fill="#0d47a1">Y-B+</text>
+<path d="M1140,902 L1203,902 L1203,917 L1500,917" fill="none" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="1148" y="897" font-size="14" text-anchor="start" fill="#0d47a1">Y-B-</text>
+<text x="1492" y="912" font-size="14" text-anchor="end" fill="#0d47a1">Y-B-</text>
+<path d="M400,632 L580,632 L580,1112 L900,1112" fill="none" stroke="#6a1b9a" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="408" y="627" font-size="14" text-anchor="start" fill="#0d47a1">S3+</text>
+<text x="892" y="1107" font-size="14" text-anchor="end" fill="#0d47a1">S3+</text>
+<path d="M400,602 L593,602 L593,1142 L900,1142" fill="none" stroke="#6a1b9a" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="408" y="597" font-size="14" text-anchor="start" fill="#0d47a1">S3-</text>
+<text x="892" y="1137" font-size="14" text-anchor="end" fill="#0d47a1">S3-</text>
+<path d="M400,692 L424,692 L424,1172 L900,1172" fill="none" stroke="#6a1b9a" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="408" y="687" font-size="14" text-anchor="start" fill="#0d47a1">D3+</text>
+<text x="892" y="1167" font-size="14" text-anchor="end" fill="#0d47a1">D3+</text>
+<path d="M400,662 L437,662 L437,1202 L900,1202" fill="none" stroke="#6a1b9a" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="408" y="657" font-size="14" text-anchor="start" fill="#0d47a1">D3-</text>
+<text x="892" y="1197" font-size="14" text-anchor="end" fill="#0d47a1">D3-</text>
+<path d="M1140,1112 L1164,1112 L1164,1127 L1500,1127" fill="none" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="1148" y="1107" font-size="14" text-anchor="start" fill="#0d47a1">Z-A+</text>
+<text x="1492" y="1122" font-size="14" text-anchor="end" fill="#0d47a1">Z-A+</text>
+<path d="M1140,1142 L1177,1142 L1177,1157 L1500,1157" fill="none" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="1148" y="1137" font-size="14" text-anchor="start" fill="#0d47a1">Z-A-</text>
+<text x="1492" y="1152" font-size="14" text-anchor="end" fill="#0d47a1">Z-A-</text>
+<path d="M1140,1172 L1190,1172 L1190,1187 L1500,1187" fill="none" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="1148" y="1167" font-size="14" text-anchor="start" fill="#0d47a1">Z-B+</text>
+<text x="1492" y="1182" font-size="14" text-anchor="end" fill="#0d47a1">Z-B+</text>
+<path d="M1140,1202 L1203,1202 L1203,1217 L1500,1217" fill="none" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="1148" y="1197" font-size="14" text-anchor="start" fill="#0d47a1">Z-B-</text>
+<text x="1492" y="1212" font-size="14" text-anchor="end" fill="#0d47a1">Z-B-</text>
+<path d="M1140,332 L1216,332 L1216,377 L1900,377" fill="none" stroke="#1565c0" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="1148" y="327" font-size="14" text-anchor="start" fill="#0d47a1">+70</text>
+<text x="1892" y="372" font-size="14" text-anchor="end" fill="#0d47a1">+70</text>
+<path d="M1140,362 L1229,362 L1229,467 L1900,467" fill="none" stroke="#5c8fd6" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="1148" y="357" font-size="14" text-anchor="start" fill="#0d47a1">0V70</text>
+<text x="1892" y="462" font-size="14" text-anchor="end" fill="#0d47a1">0V70</text>
+<path d="M1140,632 L1216,632 L1216,407 L1900,407" fill="none" stroke="#1565c0" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="1148" y="627" font-size="14" text-anchor="start" fill="#0d47a1">+70</text>
+<text x="1892" y="402" font-size="14" text-anchor="end" fill="#0d47a1">+70</text>
+<path d="M1140,662 L1229,662 L1229,497 L1900,497" fill="none" stroke="#5c8fd6" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="1148" y="657" font-size="14" text-anchor="start" fill="#0d47a1">0V70</text>
+<text x="1892" y="492" font-size="14" text-anchor="end" fill="#0d47a1">0V70</text>
+<path d="M1140,932 L1216,932 L1216,437 L1900,437" fill="none" stroke="#1565c0" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="1148" y="927" font-size="14" text-anchor="start" fill="#0d47a1">+70</text>
+<text x="1892" y="432" font-size="14" text-anchor="end" fill="#0d47a1">+70</text>
+<path d="M1140,962 L1229,962 L1229,527 L1900,527" fill="none" stroke="#5c8fd6" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="1148" y="957" font-size="14" text-anchor="start" fill="#0d47a1">0V70</text>
+<text x="1892" y="522" font-size="14" text-anchor="end" fill="#0d47a1">0V70</text>
+<path d="M1140,1232 L1216,1232 L1216,1127 L1900,1127" fill="none" stroke="#1565c0" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="1148" y="1227" font-size="14" text-anchor="start" fill="#0d47a1">+48</text>
+<text x="1892" y="1122" font-size="14" text-anchor="end" fill="#0d47a1">+48</text>
+<path d="M1140,1262 L1229,1262 L1229,1157 L1900,1157" fill="none" stroke="#5c8fd6" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="1148" y="1257" font-size="14" text-anchor="start" fill="#0d47a1">0V48</text>
+<text x="1892" y="1152" font-size="14" text-anchor="end" fill="#0d47a1">0V48</text>
+<path d="M320,1262 L470,1262 L470,1122 L400,1122" fill="none" stroke="#1565c0" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="328" y="1257" font-size="14" text-anchor="start" fill="#0d47a1">+24</text>
+<text x="408" y="1117" font-size="14" text-anchor="start" fill="#0d47a1">+24</text>
+<path d="M400,1092 L520,1092 L520,332 L900,332" fill="none" stroke="#1565c0" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="408" y="1087" font-size="14" text-anchor="start" fill="#0d47a1">EN</text>
+<text x="892" y="327" font-size="14" text-anchor="end" fill="#0d47a1">EN</text>
+<path d="M900,362 L600,362 L600,1292 L320,1292" fill="none" stroke="#5c8fd6" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="892" y="357" font-size="14" text-anchor="end" fill="#0d47a1">0V</text>
+<text x="328" y="1287" font-size="14" text-anchor="start" fill="#0d47a1">0V</text>
+<path d="M400,1092 L534,1092 L534,632 L900,632" fill="none" stroke="#1565c0" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="408" y="1087" font-size="14" text-anchor="start" fill="#0d47a1">EN</text>
+<text x="892" y="627" font-size="14" text-anchor="end" fill="#0d47a1">EN</text>
+<path d="M900,662 L614,662 L614,1292 L320,1292" fill="none" stroke="#5c8fd6" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="892" y="657" font-size="14" text-anchor="end" fill="#0d47a1">0V</text>
+<text x="328" y="1287" font-size="14" text-anchor="start" fill="#0d47a1">0V</text>
+<path d="M400,1092 L548,1092 L548,932 L900,932" fill="none" stroke="#1565c0" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="408" y="1087" font-size="14" text-anchor="start" fill="#0d47a1">EN</text>
+<text x="892" y="927" font-size="14" text-anchor="end" fill="#0d47a1">EN</text>
+<path d="M900,962 L628,962 L628,1292 L320,1292" fill="none" stroke="#5c8fd6" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="892" y="957" font-size="14" text-anchor="end" fill="#0d47a1">0V</text>
+<text x="328" y="1287" font-size="14" text-anchor="start" fill="#0d47a1">0V</text>
+<path d="M400,1092 L562,1092 L562,1232 L900,1232" fill="none" stroke="#1565c0" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="408" y="1087" font-size="14" text-anchor="start" fill="#0d47a1">EN</text>
+<text x="892" y="1227" font-size="14" text-anchor="end" fill="#0d47a1">EN</text>
+<path d="M900,1262 L642,1262 L642,1292 L320,1292" fill="none" stroke="#5c8fd6" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="892" y="1257" font-size="14" text-anchor="end" fill="#0d47a1">0V</text>
+<text x="328" y="1287" font-size="14" text-anchor="start" fill="#0d47a1">0V</text>
+<rect x="2150" y="150" width="1200" height="129" fill="#fff" stroke="#111"/><text x="2160" y="174" font-size="17" font-weight="bold">NOTES</text><text x="2160" y="196" font-size="14">1. Driver DIP / software settings: 1000 steps per rev (X1, X2, Y), 1600 (Z), control signal level 5 V on PUL/DIR, 24 V on ENA.</text><text x="2160" y="215" font-size="14">2. X1 and X2 are separate joints on one axis (LinuxCNC gantry kinematics): each has its own home sensor for squaring.</text><text x="2160" y="234" font-size="14">3. Peak current: CL86T to 6.0 A (34HS59), CL57T to 4.2 A (23HS45).</text><text x="2160" y="253" font-size="14">4. Motor encoders plug straight into the driver ENC port with the maker&#x27;s extension cable (chain-rated, 5 m).</text><text x="2160" y="272" font-size="14">5. Step/dir: shielded twisted pairs, shield to the 7I96S GND at the card end only.</text>
+</svg>

@@ -1,0 +1,47 @@
+Part,Name,Maker part,Vendor,Qty,Unit USD,Ext USD,Qty basis,Alternates,Stock
+Q0,"Main disconnect 40 A, 3 pole (2 used), door-interlocked lockable handle",ABB OT40F3 + OHB45J6 handle + OXP6X290 shaft,panel,1,quote,,electrical netlist,Equivalent ratings only (UL listed),check at order
+F1,"VFD branch fuses Class J 25 A time-delay, 2 pole holder (check the WJ200 manual table for -022SF)",Bussmann LPJ-25SP in JM60030-2CR,panel,1,quote,,electrical netlist,Equivalent ratings only (UL listed),check at order
+F2,"Driver supplies fuses Class CC 10 A time-delay, 2 pole",Bussmann LP-CC-10 in CHCC2D,panel,1,quote,,electrical netlist,Equivalent ratings only (UL listed),check at order
+F3,"Control supplies fuses Class CC 3 A, 2 pole",Bussmann KTK-R-3 in CHCC2D,panel,1,quote,,electrical netlist,Equivalent ratings only (UL listed),check at order
+KM1,"Driver power contactor 9 A, 24 V DC coil (opened by the safety relay)",Siemens 3RT2016-1BB41,panel,1,quote,,electrical netlist,Equivalent ratings only (UL listed),check at order
+U1,"Spindle inverter 2.2 kW 1-ph 240 V in, 0-400 Hz out, safe stop GS1/GS2",Hitachi WJ200-022SF,panel,1,quote,,electrical netlist,Equivalent ratings only (UL listed),check at order
+PS1,"24 V DC 120 W supply (I/O, safety, sensors, pump)",Mean Well SDR-120-24,panel,1,quote,,electrical netlist,Equivalent ratings only (UL listed),check at order
+PS2,"5 V DC 15 W supply (7I96S logic, P4)",Mean Well HDR-15-5,panel,1,quote,,electrical netlist,Equivalent ratings only (UL listed),check at order
+PS3,"70 V DC 1000 VA linear supply (3 x CL86T), 240 V primary",Antek PS-10N70R5 (or equal),panel,1,quote,,electrical netlist,Equivalent ratings only (UL listed),check at order
+PS4,48 V DC 240 W supply (CL57T Z),Mean Well SDR-240-48,panel,1,quote,,electrical netlist,Equivalent ratings only (UL listed),check at order
+A1,"Ethernet motion/I-O card: 5 step/dir, 11 inputs, 6 SSR outputs, spindle analog",Mesa 7I96S,panel,1,quote,,electrical netlist,Equivalent ratings only (UL listed),check at order
+K10,"Safety relay, dual channel E-stop, 3 NO + Y32 status, 24 V DC",Pilz PNOZ s4 24VDC 3n/o 1n/c (750104),panel,1,quote,,electrical netlist,Equivalent ratings only (UL listed),check at order
+K2,"Interface relay: spindle coolant pump, 24 V DC coil, with diode",Finder 38.51.7.024.0050 + 093.01 module,panel,1,quote,,electrical netlist,Equivalent ratings only (UL listed),check at order
+K3,"Interface relay: downdraft remote start, 24 V DC coil",Finder 38.51.7.024.0050,panel,1,quote,,electrical netlist,Equivalent ratings only (UL listed),check at order
+X1,"Terminal strip: +24 V / 0 V distribution, field I/O",Phoenix UT 2.5 x30 + bridges FBS,panel,1,quote,,electrical netlist,Equivalent ratings only (UL listed),check at order
+XT,Interface terminals to the DDT-38 starter,Phoenix UT 4 x4 + PE,panel,1,quote,,electrical netlist,Equivalent ratings only (UL listed),check at order
+PE,PE bar,Phoenix PE bar 12 way,panel,1,quote,,electrical netlist,Equivalent ratings only (UL listed),check at order
+S1,"E-stop, panel door, 2 NC, mushroom 40 mm twist release",Siemens 3SU1150-1HB20-1CH0,door,1,quote,,electrical netlist,Equivalent ratings only (UL listed),check at order
+S2,"E-stop, gantry pendant, 2 NC","Siemens 3SU1851-0NB00-2AA2 (1-hole enclosure, 2 NC)",gantry,1,quote,,electrical netlist,Equivalent ratings only (UL listed),check at order
+S3,"RESET push button, blue, 1 NO",Siemens 3SU1000-0AB50-0AA0 + 3SU1400-1AA10-1BA0,door,1,quote,,electrical netlist,Equivalent ratings only (UL listed),check at order
+B1,"X1 home, inductive 8 mm PNP NO, 24 V, M12",Omron E2E-X2ME1-Z 2M (PNP: E2E-X2MF1),gantry,1,quote,,electrical netlist,Equivalent ratings only (UL listed),check at order
+B2,"X2 home (squaring), inductive PNP NO",Omron E2E-X2MF1,gantry,1,quote,,electrical netlist,Equivalent ratings only (UL listed),check at order
+B3,"Y home, inductive PNP NO",Omron E2E-X2MF1,gantry,1,quote,,electrical netlist,Equivalent ratings only (UL listed),check at order
+B4,"Z home, inductive PNP NO",Omron E2E-X2MF1,gantry,1,quote,,electrical netlist,Equivalent ratings only (UL listed),check at order
+B5,"Spindle coolant flow switch, NO, closes above 0.5 L/min",Gems FS-380 class (verify flow),gantry,1,quote,,electrical netlist,Equivalent ratings only (UL listed),check at order
+B6,"Tool length setter, NO contact","Tool setter with NO contact, 24 V rated",table,1,quote,,electrical netlist,Equivalent ratings only (UL listed),check at order
+M7,Spindle coolant pump 24 V DC,"24 V DC brushless pump, 6-10 L/min (TOPSFLO TL-B10 class)",gantry,1,quote,,electrical netlist,Equivalent ratings only (UL listed),check at order
+W20,"Interconnect cable to the DDT-38 starter, 4 x 18 AWG + PE, shielded",Lapp ÖLFLEX CLASSIC 110 CY 5G1.0 (or equal),field,1,quote,,electrical netlist,Equivalent ratings only (UL listed),check at order
+WIRE-10-BK,"MTW / TEW 10 AWG BK, stranded, 600 V",10 AWG MTW BK,panel,10 m,quote,,6 wires in the wire list x ~1 m avg + 20 %,,check at order
+WIRE-10-GN/YE,"MTW / TEW 10 AWG GN/YE, stranded, 600 V",10 AWG MTW GN/YE,panel,10 m,quote,,2 wires in the wire list x ~1 m avg + 20 %,,check at order
+WIRE-14-BK,"MTW / TEW 14 AWG BK, stranded, 600 V",14 AWG MTW BK,panel,13 m,quote,,11 wires in the wire list x ~1 m avg + 20 %,,check at order
+WIRE-14-BU,"MTW / TEW 14 AWG BU, stranded, 600 V",14 AWG MTW BU,panel,10 m,quote,,3 wires in the wire list x ~1 m avg + 20 %,,check at order
+WIRE-14-GN/YE,"MTW / TEW 14 AWG GN/YE, stranded, 600 V",14 AWG MTW GN/YE,panel,10 m,quote,,4 wires in the wire list x ~1 m avg + 20 %,,check at order
+WIRE-14-WH/BU,"MTW / TEW 14 AWG WH/BU, stranded, 600 V",14 AWG MTW WH/BU,panel,10 m,quote,,3 wires in the wire list x ~1 m avg + 20 %,,check at order
+WIRE-16-BK,"MTW / TEW 16 AWG BK, stranded, 600 V",16 AWG MTW BK,panel,26 m,quote,,22 wires in the wire list x ~1 m avg + 20 %,,check at order
+WIRE-16-BU,"MTW / TEW 16 AWG BU, stranded, 600 V",16 AWG MTW BU,panel,10 m,quote,,2 wires in the wire list x ~1 m avg + 20 %,,check at order
+WIRE-16-WH/BU,"MTW / TEW 16 AWG WH/BU, stranded, 600 V",16 AWG MTW WH/BU,panel,10 m,quote,,2 wires in the wire list x ~1 m avg + 20 %,,check at order
+WIRE-18-BU,"MTW / TEW 18 AWG BU, stranded, 600 V",18 AWG MTW BU,panel,24 m,quote,,20 wires in the wire list x ~1 m avg + 20 %,,check at order
+WIRE-18-OG,"MTW / TEW 18 AWG OG, stranded, 600 V",18 AWG MTW OG,panel,10 m,quote,,4 wires in the wire list x ~1 m avg + 20 %,,check at order
+WIRE-18-WH/BU,"MTW / TEW 18 AWG WH/BU, stranded, 600 V",18 AWG MTW WH/BU,panel,10 m,quote,,4 wires in the wire list x ~1 m avg + 20 %,,check at order
+WIRE-20-BU,"MTW / TEW 20 AWG BU, stranded, 600 V",20 AWG MTW BU,panel,13 m,quote,,11 wires in the wire list x ~1 m avg + 20 %,,check at order
+WIRE-20-VT,"MTW / TEW 20 AWG VT, stranded, 600 V",20 AWG MTW VT,panel,10 m,quote,,3 wires in the wire list x ~1 m avg + 20 %,,check at order
+WIRE-20-WH/BU,"MTW / TEW 20 AWG WH/BU, stranded, 600 V",20 AWG MTW WH/BU,panel,10 m,quote,,8 wires in the wire list x ~1 m avg + 20 %,,check at order
+WIRE-22-BU,"MTW / TEW 22 AWG BU, stranded, 600 V",22 AWG MTW BU,panel,16 m,quote,,13 wires in the wire list x ~1 m avg + 20 %,,check at order
+WIRE-22-VT,"MTW / TEW 22 AWG VT, stranded, 600 V",22 AWG MTW VT,panel,19 m,quote,,16 wires in the wire list x ~1 m avg + 20 %,,check at order
+WIRE-22-WH/BU,"MTW / TEW 22 AWG WH/BU, stranded, 600 V",22 AWG MTW WH/BU,panel,10 m,quote,,4 wires in the wire list x ~1 m avg + 20 %,,check at order

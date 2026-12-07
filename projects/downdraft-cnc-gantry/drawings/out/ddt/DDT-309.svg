@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3456" height="2304" viewBox="0 0 3456 2304" font-family="Helvetica,Arial,sans-serif">
+<rect width="100%" height="100%" fill="#fff"/>
+<defs><pattern id="hA" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#546e7a" stroke-width="1"/></pattern><pattern id="hB" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(135)"><line x1="0" y1="0" x2="0" y2="8" stroke="#546e7a" stroke-width="1"/></pattern><pattern id="hC" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" stroke="#546e7a" stroke-width="0.9"/></pattern><pattern id="hS" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="14" stroke="#546e7a" stroke-width="0.8"/><line x1="4" y1="0" x2="4" y2="14" stroke="#546e7a" stroke-width="0.8"/></pattern></defs>
+<rect x="24" y="24" width="3408" height="2256" fill="none" stroke="#111" stroke-width="3"/>
+<text x="237.0" y="18" font-size="14" text-anchor="middle">8</text><text x="237.0" y="2298" font-size="14" text-anchor="middle">8</text>
+<text x="663.0" y="18" font-size="14" text-anchor="middle">7</text><text x="663.0" y="2298" font-size="14" text-anchor="middle">7</text>
+<text x="1089.0" y="18" font-size="14" text-anchor="middle">6</text><text x="1089.0" y="2298" font-size="14" text-anchor="middle">6</text>
+<text x="1515.0" y="18" font-size="14" text-anchor="middle">5</text><text x="1515.0" y="2298" font-size="14" text-anchor="middle">5</text>
+<text x="1941.0" y="18" font-size="14" text-anchor="middle">4</text><text x="1941.0" y="2298" font-size="14" text-anchor="middle">4</text>
+<text x="2367.0" y="18" font-size="14" text-anchor="middle">3</text><text x="2367.0" y="2298" font-size="14" text-anchor="middle">3</text>
+<text x="2793.0" y="18" font-size="14" text-anchor="middle">2</text><text x="2793.0" y="2298" font-size="14" text-anchor="middle">2</text>
+<text x="3219.0" y="18" font-size="14" text-anchor="middle">1</text><text x="3219.0" y="2298" font-size="14" text-anchor="middle">1</text>
+<text x="12" y="212.0" font-size="14" text-anchor="middle">F</text><text x="3444" y="212.0" font-size="14" text-anchor="middle">F</text>
+<text x="12" y="588.0" font-size="14" text-anchor="middle">E</text><text x="3444" y="588.0" font-size="14" text-anchor="middle">E</text>
+<text x="12" y="964.0" font-size="14" text-anchor="middle">D</text><text x="3444" y="964.0" font-size="14" text-anchor="middle">D</text>
+<text x="12" y="1340.0" font-size="14" text-anchor="middle">C</text><text x="3444" y="1340.0" font-size="14" text-anchor="middle">C</text>
+<text x="12" y="1716.0" font-size="14" text-anchor="middle">B</text><text x="3444" y="1716.0" font-size="14" text-anchor="middle">B</text>
+<text x="12" y="2092.0" font-size="14" text-anchor="middle">A</text><text x="3444" y="2092.0" font-size="14" text-anchor="middle">A</text>
+<g><rect x="2312" y="1850" width="1120" height="430" fill="#fff" stroke="#111" stroke-width="2"/>
+<text x="2324" y="1884" font-size="26" font-weight="bold">PERFORATED TOP PLATE</text>
+<text x="2324" y="1910" font-size="16">DDT-38 downdraft table · built in house · rev A</text>
+<line x1="2312" y1="1922" x2="3432" y2="1922" stroke="#111"/>
+<rect x="2312.0" y="1922" width="560.0" height="50" fill="none" stroke="#90a4ae" stroke-width="0.8"/><text x="2318.0" y="1938" font-size="14" fill="#555">DRAWING NO.</text>
+<text x="2318.0" y="1962" font-size="18" font-weight="bold">DDT-309</text>
+<rect x="2872.0" y="1922" width="280.0" height="50" fill="none" stroke="#90a4ae" stroke-width="0.8"/><text x="2878.0" y="1938" font-size="14" fill="#555">REV</text>
+<text x="2878.0" y="1962" font-size="18" font-weight="bold">A</text>
+<rect x="3152.0" y="1922" width="280.0" height="50" fill="none" stroke="#90a4ae" stroke-width="0.8"/><text x="3158.0" y="1938" font-size="14" fill="#555">SCALE</text>
+<text x="3158.0" y="1962" font-size="18" font-weight="normal">AS SHOWN</text>
+<rect x="2312.0" y="1972" width="1120.0" height="50" fill="none" stroke="#90a4ae" stroke-width="0.8"/><text x="2318.0" y="1988" font-size="14" fill="#555">MATERIAL</text>
+<text x="2318.0" y="2012" font-size="18" font-weight="normal">Aluminium 5052-H32 perforated, 3/16 in [4.76], 1/2 in holes on 11/16 in 60° staggered centres, 48 % open</text>
+<rect x="2312.0" y="2022" width="1120.0" height="50" fill="none" stroke="#90a4ae" stroke-width="0.8"/><text x="2318.0" y="2038" font-size="14" fill="#555">FINISH</text>
+<text x="2318.0" y="2062" font-size="18" font-weight="normal">Mill finish, deburr both faces</text>
+<rect x="2312.0" y="2072" width="280.0" height="50" fill="none" stroke="#90a4ae" stroke-width="0.8"/><text x="2318.0" y="2088" font-size="14" fill="#555">MASS (CALC.)</text>
+<text x="2318.0" y="2112" font-size="18" font-weight="normal">3.97 kg [8.75 lb]</text>
+<rect x="2592.0" y="2072" width="280.0" height="50" fill="none" stroke="#90a4ae" stroke-width="0.8"/><text x="2598.0" y="2088" font-size="14" fill="#555">QTY PER MACHINE</text>
+<text x="2598.0" y="2112" font-size="18" font-weight="normal">4</text>
+<rect x="2872.0" y="2072" width="280.0" height="50" fill="none" stroke="#90a4ae" stroke-width="0.8"/><text x="2878.0" y="2088" font-size="14" fill="#555">UNITS</text>
+<text x="2878.0" y="2112" font-size="18" font-weight="normal">mm [in]</text>
+<rect x="3152.0" y="2072" width="280.0" height="50" fill="none" stroke="#90a4ae" stroke-width="0.8"/><text x="3158.0" y="2088" font-size="14" fill="#555">SHEET</text>
+<text x="3158.0" y="2112" font-size="18" font-weight="normal">ARCH D · 1 of 1</text>
+<rect x="2312.0" y="2122" width="560.0" height="50" fill="none" stroke="#90a4ae" stroke-width="0.8"/><text x="2318.0" y="2138" font-size="14" fill="#555">DRAWN</text>
+<text x="2318.0" y="2162" font-size="18" font-weight="normal">NERO Design Studios</text>
+<rect x="2872.0" y="2122" width="280.0" height="50" fill="none" stroke="#90a4ae" stroke-width="0.8"/><text x="2878.0" y="2138" font-size="14" fill="#555">DATE</text>
+<text x="2878.0" y="2162" font-size="18" font-weight="normal">2026-12-07</text>
+<rect x="3152.0" y="2122" width="280.0" height="50" fill="none" stroke="#90a4ae" stroke-width="0.8"/><text x="3158.0" y="2138" font-size="14" fill="#555">STATUS</text>
+<text x="3158.0" y="2162" font-size="18" font-weight="normal">FOR REVIEW</text>
+<text x="2324" y="2192" font-size="14">UNLESS NOTED: ISO 2768-mK · LINEAR X.X ±0.1 [±.004] · X.XX ±0.05 [±.002] · HOLE POS. ±0.1 · ANGLES ±0.5° · THIRD-ANGLE PROJECTION · BREAK</text>
+<text x="2324" y="2210" font-size="14">EDGES 0.5 [.02] · ASME Y14.5</text>
+<text x="2324" y="2228" font-size="14" fill="#333">Noitavonne Manufacturing | NERO Design Studios CAD (Prototype / Mechanical / CAD / Industrial Design) | Noitavonne on-prem engineering</text>
+<text x="2324" y="2246" font-size="14" fill="#333">system. Nero and Anatomy are built by Noitavonne.</text>
+</g>
+<text x="80" y="90" font-size="20" font-weight="bold">TOP  (scale 1:4)</text>
+<polygon points="647.83,1167.91 1212.17,1167.91 1212.17,222.09 647.83,222.09" stroke="#111" stroke-width="2" fill="#f4f6f8" fill-opacity="1.0" stroke-linejoin="round"/>
+<g stroke="#b00020" fill="#b00020" stroke-width="0.9"><line x1="647.8" y1="1170.9" x2="647.8" y2="1253.9" stroke-width="0.7"/><line x1="1212.2" y1="1170.9" x2="1212.2" y2="1253.9" stroke-width="0.7"/><line x1="647.8" y1="1247.9" x2="1212.2" y2="1247.9"/><path d="M647.8,1247.9 L658.8,1251.4 L658.8,1244.4 z" stroke="none"/><path d="M1212.2,1247.9 L1201.2,1244.4 L1201.2,1251.4 z" stroke="none"/><text transform="translate(930.0,1247.9) rotate(0.0)" y="-6" font-size="14" text-anchor="middle" stroke="none">597.2 [23.514]</text></g>
+<g stroke="#b00020" fill="#b00020" stroke-width="0.9"><line x1="644.8" y1="1167.9" x2="571.8" y2="1167.9" stroke-width="0.7"/><line x1="644.8" y1="222.1" x2="571.8" y2="222.1" stroke-width="0.7"/><line x1="577.8" y1="1167.9" x2="577.8" y2="222.1"/><path d="M577.8,1167.9 L581.3,1156.9 L574.3,1156.9 z" stroke="none"/><path d="M577.8,222.1 L574.3,233.1 L581.3,233.1 z" stroke="none"/><text transform="translate(577.8,695.0) rotate(-270.0)" y="-6" font-size="14" text-anchor="middle" stroke="none">1001.0 [39.409]</text></g>
+<g stroke="#111" stroke-width="1.2"><path d="M724.5,1167.9 L740.5,1167.9 L732.5,1179.9 z" fill="#111"/><line x1="732.5" y1="1167.9" x2="732.5" y2="1207.9"/><rect x="717.5" y="1207.9" width="30" height="30" fill="#fff"/><text x="732.5" y="1228.9" font-size="18" font-weight="bold" text-anchor="middle" stroke="none">C</text></g>
+<g stroke="#111" stroke-width="1.2"><path d="M639.8,884.2 L655.8,884.2 L647.8,872.2 z" fill="#111"/><line x1="647.8" y1="884.2" x2="607.8" y2="884.2"/><rect x="592.8" y="854.2" width="30" height="30" fill="#fff"/><text x="607.8" y="875.2" font-size="18" font-weight="bold" text-anchor="middle" stroke="none">B</text></g>
+<text x="80" y="1340" font-size="20" font-weight="bold">FRONT EDGE  (scale 1:4)</text>
+<polygon points="647.83,1460.00 1212.17,1460.00 1212.17,1455.50 647.83,1455.50" stroke="#111" stroke-width="2" fill="#f4f6f8" fill-opacity="1.0" stroke-linejoin="round"/>
+<g stroke="#111" stroke-width="1.2"><path d="M978.4,1460.0 L994.4,1460.0 L986.4,1472.0 z" fill="#111"/><line x1="986.4" y1="1460.0" x2="986.4" y2="1500.0"/><rect x="971.4" y="1500.0" width="30" height="30" fill="#fff"/><text x="986.4" y="1521.0" font-size="18" font-weight="bold" text-anchor="middle" stroke="none">A</text></g>
+<g stroke="#b00020" fill="#b00020" stroke-width="0.9"><line x1="1215.2" y1="1460.0" x2="1268.2" y2="1460.0" stroke-width="0.7"/><line x1="1215.2" y1="1455.5" x2="1268.2" y2="1455.5" stroke-width="0.7"/><line x1="1262.2" y1="1460.0" x2="1262.2" y2="1455.5"/><path d="M1262.2,1460.0 L1265.7,1449.0 L1258.7,1449.0 z" stroke="none"/><path d="M1262.2,1455.5 L1258.7,1466.5 L1265.7,1466.5 z" stroke="none"/><text transform="translate(1262.2,1457.7) rotate(-270.0)" y="-6" font-size="14" text-anchor="middle" stroke="none">4.76 [.188]</text></g>
+<text x="1880" y="1320" font-size="18" font-weight="bold">ISOMETRIC (reference)</text>
+<path d="M1910.0,1614.6 L1910.0,1613.6 L1910.0,1612.6 M2111.8,1713.9 L2111.8,1712.9 L2111.8,1711.9 M1910.0,1614.6 L2010.9,1664.3 L2111.8,1713.9 M1910.0,1612.6 L2010.9,1662.3 L2111.8,1711.9 M2450.0,1547.4 L2450.0,1546.4 L2450.0,1545.4 M2111.8,1713.9 L2280.9,1630.7 L2450.0,1547.4 M2111.8,1711.9 L2280.9,1628.7 L2450.0,1545.4 M2450.0,1545.4 L2349.1,1495.7 L2248.2,1446.1 M2248.2,1446.1 L2079.1,1529.3 L1910.0,1612.6" fill="none" stroke="#263238" stroke-width="1.1" stroke-linejoin="round"/>
+<rect x="80" y="1700" width="1780" height="186" fill="#fff" stroke="#111"/><text x="90" y="1724" font-size="17" font-weight="bold">NOTES</text><text x="90" y="1746" font-size="14">1. Material: Aluminium 5052-H32 perforated, 3/16 in [4.76], 1/2 in holes on 11/16 in 60° staggered centres, 48 % open.</text><text x="90" y="1765" font-size="14">2. Process: Buy perforated sheet 48 x 96 in, shear / saw to size on the 24R (keep a solid margin ≥ 6 [.25] where the pattern allows).</text><text x="90" y="1784" font-size="14">3. Finish: Mill finish, deburr both faces.</text><text x="90" y="1803" font-size="14">4. Perforation pattern: holes Ø12.7 [.500] on 17.46 [.6875] staggered centres (60°), open area 48 %, margins as delivered.</text><text x="90" y="1822" font-size="14">5. Plates are interchangeable; any plate fits any of the 4 bays.</text><text x="90" y="1841" font-size="14">6. General tolerances ISO 2768-mK unless a tolerance or fit is stated. Hole positions ±0.1 [.004] to the datums A (bottom face), B (low-X edge), C (low-Y edge).</text><text x="90" y="1860" font-size="14">7. Tapped holes: thread class 6H, countersink 90° x thread major diameter. Counterbores flat-bottomed. Deburr all edges 0.2-0.4.</text><text x="90" y="1879" font-size="14">8. Surface finish Ra 3.2 µm [125 µin] machined faces, Ra 1.6 [63] on faces called out as rail / block / bearing seats.</text>
+</svg>

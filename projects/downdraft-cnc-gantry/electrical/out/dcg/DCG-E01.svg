@@ -1,0 +1,328 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3456" height="2304" viewBox="0 0 3456 2304" font-family="Helvetica,Arial,sans-serif">
+<rect width="100%" height="100%" fill="#fff"/>
+<defs><pattern id="hA" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#546e7a" stroke-width="1"/></pattern><pattern id="hB" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(135)"><line x1="0" y1="0" x2="0" y2="8" stroke="#546e7a" stroke-width="1"/></pattern><pattern id="hC" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" stroke="#546e7a" stroke-width="0.9"/></pattern><pattern id="hS" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="14" stroke="#546e7a" stroke-width="0.8"/><line x1="4" y1="0" x2="4" y2="14" stroke="#546e7a" stroke-width="0.8"/></pattern></defs>
+<rect x="24" y="24" width="3408" height="2256" fill="none" stroke="#111" stroke-width="3"/>
+<text x="237.0" y="18" font-size="14" text-anchor="middle">8</text><text x="237.0" y="2298" font-size="14" text-anchor="middle">8</text>
+<text x="663.0" y="18" font-size="14" text-anchor="middle">7</text><text x="663.0" y="2298" font-size="14" text-anchor="middle">7</text>
+<text x="1089.0" y="18" font-size="14" text-anchor="middle">6</text><text x="1089.0" y="2298" font-size="14" text-anchor="middle">6</text>
+<text x="1515.0" y="18" font-size="14" text-anchor="middle">5</text><text x="1515.0" y="2298" font-size="14" text-anchor="middle">5</text>
+<text x="1941.0" y="18" font-size="14" text-anchor="middle">4</text><text x="1941.0" y="2298" font-size="14" text-anchor="middle">4</text>
+<text x="2367.0" y="18" font-size="14" text-anchor="middle">3</text><text x="2367.0" y="2298" font-size="14" text-anchor="middle">3</text>
+<text x="2793.0" y="18" font-size="14" text-anchor="middle">2</text><text x="2793.0" y="2298" font-size="14" text-anchor="middle">2</text>
+<text x="3219.0" y="18" font-size="14" text-anchor="middle">1</text><text x="3219.0" y="2298" font-size="14" text-anchor="middle">1</text>
+<text x="12" y="212.0" font-size="14" text-anchor="middle">F</text><text x="3444" y="212.0" font-size="14" text-anchor="middle">F</text>
+<text x="12" y="588.0" font-size="14" text-anchor="middle">E</text><text x="3444" y="588.0" font-size="14" text-anchor="middle">E</text>
+<text x="12" y="964.0" font-size="14" text-anchor="middle">D</text><text x="3444" y="964.0" font-size="14" text-anchor="middle">D</text>
+<text x="12" y="1340.0" font-size="14" text-anchor="middle">C</text><text x="3444" y="1340.0" font-size="14" text-anchor="middle">C</text>
+<text x="12" y="1716.0" font-size="14" text-anchor="middle">B</text><text x="3444" y="1716.0" font-size="14" text-anchor="middle">B</text>
+<text x="12" y="2092.0" font-size="14" text-anchor="middle">A</text><text x="3444" y="2092.0" font-size="14" text-anchor="middle">A</text>
+<g><rect x="2312" y="1850" width="1120" height="430" fill="#fff" stroke="#111" stroke-width="2"/>
+<text x="2324" y="1884" font-size="26" font-weight="bold">SCHEMATIC - POWER DISTRIBUTION</text>
+<text x="2324" y="1910" font-size="16">DCG-38 CNC router gantry for the DDT-38 table · rev A</text>
+<line x1="2312" y1="1922" x2="3432" y2="1922" stroke="#111"/>
+<rect x="2312.0" y="1922" width="560.0" height="50" fill="none" stroke="#90a4ae" stroke-width="0.8"/><text x="2318.0" y="1938" font-size="14" fill="#555">DRAWING NO.</text>
+<text x="2318.0" y="1962" font-size="18" font-weight="bold">DCG-E01</text>
+<rect x="2872.0" y="1922" width="280.0" height="50" fill="none" stroke="#90a4ae" stroke-width="0.8"/><text x="2878.0" y="1938" font-size="14" fill="#555">REV</text>
+<text x="2878.0" y="1962" font-size="18" font-weight="bold">A</text>
+<rect x="3152.0" y="1922" width="280.0" height="50" fill="none" stroke="#90a4ae" stroke-width="0.8"/><text x="3158.0" y="1938" font-size="14" fill="#555">SCALE</text>
+<text x="3158.0" y="1962" font-size="18" font-weight="normal">NONE</text>
+<rect x="2312.0" y="1972" width="1120.0" height="50" fill="none" stroke="#90a4ae" stroke-width="0.8"/><text x="2318.0" y="1988" font-size="14" fill="#555">MATERIAL</text>
+<text x="2318.0" y="2012" font-size="18" font-weight="normal">-</text>
+<rect x="2312.0" y="2022" width="1120.0" height="50" fill="none" stroke="#90a4ae" stroke-width="0.8"/><text x="2318.0" y="2038" font-size="14" fill="#555">FINISH</text>
+<text x="2318.0" y="2062" font-size="18" font-weight="normal">-</text>
+<rect x="2312.0" y="2072" width="280.0" height="50" fill="none" stroke="#90a4ae" stroke-width="0.8"/><text x="2318.0" y="2088" font-size="14" fill="#555">MASS (CALC.)</text>
+<text x="2318.0" y="2112" font-size="18" font-weight="normal">-</text>
+<rect x="2592.0" y="2072" width="280.0" height="50" fill="none" stroke="#90a4ae" stroke-width="0.8"/><text x="2598.0" y="2088" font-size="14" fill="#555">QTY PER MACHINE</text>
+<text x="2598.0" y="2112" font-size="18" font-weight="normal">1</text>
+<rect x="2872.0" y="2072" width="280.0" height="50" fill="none" stroke="#90a4ae" stroke-width="0.8"/><text x="2878.0" y="2088" font-size="14" fill="#555">UNITS</text>
+<text x="2878.0" y="2112" font-size="18" font-weight="normal">mm [in]</text>
+<rect x="3152.0" y="2072" width="280.0" height="50" fill="none" stroke="#90a4ae" stroke-width="0.8"/><text x="3158.0" y="2088" font-size="14" fill="#555">SHEET</text>
+<text x="3158.0" y="2112" font-size="18" font-weight="normal">ARCH D · 1 of 1</text>
+<rect x="2312.0" y="2122" width="560.0" height="50" fill="none" stroke="#90a4ae" stroke-width="0.8"/><text x="2318.0" y="2138" font-size="14" fill="#555">DRAWN</text>
+<text x="2318.0" y="2162" font-size="18" font-weight="normal">NERO Design Studios</text>
+<rect x="2872.0" y="2122" width="280.0" height="50" fill="none" stroke="#90a4ae" stroke-width="0.8"/><text x="2878.0" y="2138" font-size="14" fill="#555">DATE</text>
+<text x="2878.0" y="2162" font-size="18" font-weight="normal">2026-12-07</text>
+<rect x="3152.0" y="2122" width="280.0" height="50" fill="none" stroke="#90a4ae" stroke-width="0.8"/><text x="3158.0" y="2138" font-size="14" fill="#555">STATUS</text>
+<text x="3158.0" y="2162" font-size="18" font-weight="normal">FOR REVIEW</text>
+<text x="2324" y="2192" font-size="14">UNLESS NOTED: WIRING TO NFPA 79 / UL 508A · WIRE NUMBERS = NODE NUMBERS · COLOURS PER LEGEND · THIRD-ANGLE PROJECTION · BREAK EDGES 0.5</text>
+<text x="2324" y="2210" font-size="14">[.02] · ASME Y14.5</text>
+<text x="2324" y="2228" font-size="14" fill="#333">Noitavonne Manufacturing | NERO Design Studios CAD (Prototype / Mechanical / CAD / Industrial Design) | Noitavonne on-prem engineering</text>
+<text x="2324" y="2246" font-size="14" fill="#333">system. Nero and Anatomy are built by Noitavonne.</text>
+</g>
+<text x="80" y="120" font-size="20" text-anchor="start" fill="#111" font-weight="bold">POWER  240 V 1-ph 60 Hz, 30 A branch circuit (VFD 2.2 kW + supplies)</text>
+<rect x="80" y="150" width="210" height="173" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<text x="88" y="172" font-size="17" font-weight="bold">SUP</text>
+<text x="88" y="192" font-size="14" fill="#607d8b">Supply 240 V 1-ph 60 Hz, 30</text>
+<text x="88" y="208" font-size="14" fill="#607d8b">cord or hard-wired</text>
+<circle cx="290" cy="227" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="281" y="232" font-size="14" text-anchor="end">L1</text>
+<circle cx="290" cy="257" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="281" y="262" font-size="14" text-anchor="end">L2</text>
+<circle cx="290" cy="287" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="281" y="292" font-size="14" text-anchor="end">PE</text>
+<rect x="400" y="150" width="180" height="128" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<text x="408" y="172" font-size="17" font-weight="bold">Q0</text>
+<text x="408" y="192" font-size="14" fill="#607d8b">Main disconnect</text>
+<circle cx="400" cy="212" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="409" y="217" font-size="14" text-anchor="start">1</text>
+<circle cx="400" cy="242" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="409" y="247" font-size="14" text-anchor="start">3</text>
+<circle cx="580" cy="212" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="571" y="217" font-size="14" text-anchor="end">2</text>
+<circle cx="580" cy="242" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="571" y="247" font-size="14" text-anchor="end">4</text>
+<rect x="760" y="150" width="180" height="128" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<text x="768" y="172" font-size="17" font-weight="bold">F1</text>
+<text x="768" y="192" font-size="14" fill="#607d8b">VFD fuses 25 A J</text>
+<circle cx="760" cy="212" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="769" y="217" font-size="14" text-anchor="start">1</text>
+<circle cx="760" cy="242" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="769" y="247" font-size="14" text-anchor="start">3</text>
+<circle cx="940" cy="212" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="931" y="217" font-size="14" text-anchor="end">2</text>
+<circle cx="940" cy="242" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="931" y="247" font-size="14" text-anchor="end">4</text>
+<rect x="1120" y="150" width="230" height="188" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<text x="1128" y="172" font-size="17" font-weight="bold">U1</text>
+<text x="1128" y="192" font-size="14" fill="#607d8b">Spindle VFD WJ200-022SF</text>
+<circle cx="1120" cy="212" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="1129" y="217" font-size="14" text-anchor="start">L1</text>
+<circle cx="1120" cy="242" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="1129" y="247" font-size="14" text-anchor="start">N</text>
+<circle cx="1120" cy="272" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="1129" y="277" font-size="14" text-anchor="start">PE</text>
+<circle cx="1350" cy="212" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="1341" y="217" font-size="14" text-anchor="end">U/T1</text>
+<circle cx="1350" cy="242" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="1341" y="247" font-size="14" text-anchor="end">V/T2</text>
+<circle cx="1350" cy="272" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="1341" y="277" font-size="14" text-anchor="end">W/T3</text>
+<circle cx="1350" cy="302" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="1341" y="307" font-size="14" text-anchor="end">PE2</text>
+<rect x="1600" y="150" width="200" height="203" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<text x="1608" y="172" font-size="17" font-weight="bold">M2</text>
+<text x="1608" y="192" font-size="14" fill="#607d8b">Spindle 2.2 kW 400 Hz</text>
+<text x="1608" y="208" font-size="14" fill="#607d8b">shielded 4c 14 AWG</text>
+<circle cx="1600" cy="227" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="1609" y="232" font-size="14" text-anchor="start">U</text>
+<circle cx="1600" cy="257" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="1609" y="262" font-size="14" text-anchor="start">V</text>
+<circle cx="1600" cy="287" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="1609" y="292" font-size="14" text-anchor="start">W</text>
+<circle cx="1600" cy="317" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="1609" y="322" font-size="14" text-anchor="start">PE</text>
+<rect x="760" y="420" width="180" height="128" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<text x="768" y="442" font-size="17" font-weight="bold">F2</text>
+<text x="768" y="462" font-size="14" fill="#607d8b">Driver supply fuses 10 </text>
+<circle cx="760" cy="482" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="769" y="487" font-size="14" text-anchor="start">1</text>
+<circle cx="760" cy="512" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="769" y="517" font-size="14" text-anchor="start">3</text>
+<circle cx="940" cy="482" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="931" y="487" font-size="14" text-anchor="end">2</text>
+<circle cx="940" cy="512" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="931" y="517" font-size="14" text-anchor="end">4</text>
+<rect x="1120" y="420" width="200" height="128" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<text x="1128" y="442" font-size="17" font-weight="bold">KM1</text>
+<text x="1128" y="462" font-size="14" fill="#607d8b">Driver power contactor</text>
+<circle cx="1120" cy="482" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="1129" y="487" font-size="14" text-anchor="start">1/L1</text>
+<circle cx="1120" cy="512" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="1129" y="517" font-size="14" text-anchor="start">3/L2</text>
+<circle cx="1320" cy="482" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="1311" y="487" font-size="14" text-anchor="end">2/T1</text>
+<circle cx="1320" cy="512" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="1311" y="517" font-size="14" text-anchor="end">4/T2</text>
+<rect x="1600" y="420" width="220" height="158" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<text x="1608" y="442" font-size="17" font-weight="bold">PS3</text>
+<text x="1608" y="462" font-size="14" fill="#607d8b">70 V DC linear (CL86T x3)</text>
+<circle cx="1600" cy="482" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="1609" y="487" font-size="14" text-anchor="start">P1</text>
+<circle cx="1600" cy="512" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="1609" y="517" font-size="14" text-anchor="start">P2</text>
+<circle cx="1600" cy="542" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="1609" y="547" font-size="14" text-anchor="start">PE</text>
+<circle cx="1820" cy="482" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="1811" y="487" font-size="14" text-anchor="end">+70</text>
+<circle cx="1820" cy="512" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="1811" y="517" font-size="14" text-anchor="end">0V</text>
+<rect x="1600" y="640" width="220" height="158" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<text x="1608" y="662" font-size="17" font-weight="bold">PS4</text>
+<text x="1608" y="682" font-size="14" fill="#607d8b">48 V DC (CL57T)</text>
+<circle cx="1600" cy="702" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="1609" y="707" font-size="14" text-anchor="start">L</text>
+<circle cx="1600" cy="732" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="1609" y="737" font-size="14" text-anchor="start">N</text>
+<circle cx="1600" cy="762" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="1609" y="767" font-size="14" text-anchor="start">PE</text>
+<circle cx="1820" cy="702" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="1811" y="707" font-size="14" text-anchor="end">+48</text>
+<circle cx="1820" cy="732" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="1811" y="737" font-size="14" text-anchor="end">-V</text>
+<rect x="760" y="860" width="180" height="128" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<text x="768" y="882" font-size="17" font-weight="bold">F3</text>
+<text x="768" y="902" font-size="14" fill="#607d8b">Control supply fuses 3 </text>
+<circle cx="760" cy="922" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="769" y="927" font-size="14" text-anchor="start">1</text>
+<circle cx="760" cy="952" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="769" y="957" font-size="14" text-anchor="start">3</text>
+<circle cx="940" cy="922" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="931" y="927" font-size="14" text-anchor="end">2</text>
+<circle cx="940" cy="952" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="931" y="957" font-size="14" text-anchor="end">4</text>
+<rect x="1120" y="860" width="200" height="158" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<text x="1128" y="882" font-size="17" font-weight="bold">PS1</text>
+<text x="1128" y="902" font-size="14" fill="#607d8b">24 V DC 120 W</text>
+<circle cx="1120" cy="922" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="1129" y="927" font-size="14" text-anchor="start">L</text>
+<circle cx="1120" cy="952" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="1129" y="957" font-size="14" text-anchor="start">N</text>
+<circle cx="1120" cy="982" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="1129" y="987" font-size="14" text-anchor="start">PE</text>
+<circle cx="1320" cy="922" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="1311" y="927" font-size="14" text-anchor="end">+V</text>
+<circle cx="1320" cy="952" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="1311" y="957" font-size="14" text-anchor="end">-V</text>
+<rect x="1120" y="1080" width="200" height="128" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<text x="1128" y="1102" font-size="17" font-weight="bold">PS2</text>
+<text x="1128" y="1122" font-size="14" fill="#607d8b">5 V DC 15 W</text>
+<circle cx="1120" cy="1142" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="1129" y="1147" font-size="14" text-anchor="start">L</text>
+<circle cx="1120" cy="1172" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="1129" y="1177" font-size="14" text-anchor="start">N</text>
+<circle cx="1320" cy="1142" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="1311" y="1147" font-size="14" text-anchor="end">+V</text>
+<circle cx="1320" cy="1172" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="1311" y="1177" font-size="14" text-anchor="end">-V</text>
+<rect x="1600" y="860" width="240" height="143" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<text x="1608" y="882" font-size="17" font-weight="bold">X1P</text>
+<text x="1608" y="902" font-size="14" fill="#607d8b">X1 +24 / 0 V distribution</text>
+<text x="1608" y="918" font-size="14" fill="#607d8b">bridged: +24.1-.10, 0V.1-.10</text>
+<circle cx="1600" cy="937" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="1609" y="942" font-size="14" text-anchor="start">+24.1</text>
+<circle cx="1600" cy="967" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="1609" y="972" font-size="14" text-anchor="start">0V.1</text>
+<rect x="1600" y="1080" width="220" height="128" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<text x="1608" y="1102" font-size="17" font-weight="bold">A1P</text>
+<text x="1608" y="1122" font-size="14" fill="#607d8b">7I96S P4 logic power</text>
+<circle cx="1600" cy="1142" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="1609" y="1147" font-size="14" text-anchor="start">+5V</text>
+<circle cx="1600" cy="1172" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="1609" y="1177" font-size="14" text-anchor="start">GND</text>
+<rect x="80" y="600" width="200" height="248" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<text x="88" y="622" font-size="17" font-weight="bold">PE</text>
+<text x="88" y="642" font-size="14" fill="#607d8b">PE bar</text>
+<circle cx="280" cy="662" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="271" y="667" font-size="14" text-anchor="end">PE1</text>
+<circle cx="280" cy="692" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="271" y="697" font-size="14" text-anchor="end">PE2</text>
+<circle cx="280" cy="722" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="271" y="727" font-size="14" text-anchor="end">PE3</text>
+<circle cx="280" cy="752" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="271" y="757" font-size="14" text-anchor="end">PE4</text>
+<circle cx="280" cy="782" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="271" y="787" font-size="14" text-anchor="end">PE5</text>
+<circle cx="280" cy="812" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="271" y="817" font-size="14" text-anchor="end">PE6</text>
+<path d="M290,227 L314,227 L314,212 L400,212" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="298" y="222" font-size="14" text-anchor="start" fill="#0d47a1">L1</text>
+<text x="392" y="207" font-size="14" text-anchor="end" fill="#0d47a1">L1</text>
+<path d="M290,257 L327,257 L327,242 L400,242" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="298" y="252" font-size="14" text-anchor="start" fill="#0d47a1">L2</text>
+<text x="392" y="237" font-size="14" text-anchor="end" fill="#0d47a1">L2</text>
+<path d="M580,212 L604,212 L604,212 L760,212" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="588" y="207" font-size="14" text-anchor="start" fill="#0d47a1">1L1</text>
+<text x="752" y="207" font-size="14" text-anchor="end" fill="#0d47a1">1L1</text>
+<path d="M580,242 L617,242 L617,242 L760,242" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="588" y="237" font-size="14" text-anchor="start" fill="#0d47a1">1L2</text>
+<text x="752" y="237" font-size="14" text-anchor="end" fill="#0d47a1">1L2</text>
+<path d="M580,212 L680,212 L680,482 L760,482" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="588" y="207" font-size="14" text-anchor="start" fill="#0d47a1">1L1</text>
+<text x="752" y="477" font-size="14" text-anchor="end" fill="#0d47a1">1L1</text>
+<path d="M580,242 L695,242 L695,512 L760,512" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="588" y="237" font-size="14" text-anchor="start" fill="#0d47a1">1L2</text>
+<text x="752" y="507" font-size="14" text-anchor="end" fill="#0d47a1">1L2</text>
+<path d="M580,212 L710,212 L710,922 L760,922" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="588" y="207" font-size="14" text-anchor="start" fill="#0d47a1">1L1</text>
+<text x="752" y="917" font-size="14" text-anchor="end" fill="#0d47a1">1L1</text>
+<path d="M580,242 L725,242 L725,952 L760,952" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="588" y="237" font-size="14" text-anchor="start" fill="#0d47a1">1L2</text>
+<text x="752" y="947" font-size="14" text-anchor="end" fill="#0d47a1">1L2</text>
+<path d="M940,212 L964,212 L964,212 L1120,212" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="948" y="207" font-size="14" text-anchor="start" fill="#0d47a1">2L1</text>
+<text x="1112" y="207" font-size="14" text-anchor="end" fill="#0d47a1">2L1</text>
+<path d="M940,242 L977,242 L977,242 L1120,242" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="948" y="237" font-size="14" text-anchor="start" fill="#0d47a1">2L2</text>
+<text x="1112" y="237" font-size="14" text-anchor="end" fill="#0d47a1">2L2</text>
+<path d="M1350,212 L1374,212 L1374,227 L1600,227" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="1358" y="207" font-size="14" text-anchor="start" fill="#0d47a1">SP-U</text>
+<text x="1592" y="222" font-size="14" text-anchor="end" fill="#0d47a1">SP-U</text>
+<path d="M1350,242 L1387,242 L1387,257 L1600,257" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="1358" y="237" font-size="14" text-anchor="start" fill="#0d47a1">SP-V</text>
+<text x="1592" y="252" font-size="14" text-anchor="end" fill="#0d47a1">SP-V</text>
+<path d="M1350,272 L1400,272 L1400,287 L1600,287" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="1358" y="267" font-size="14" text-anchor="start" fill="#0d47a1">SP-W</text>
+<text x="1592" y="282" font-size="14" text-anchor="end" fill="#0d47a1">SP-W</text>
+<path d="M1350,302 L1413,302 L1413,317 L1600,317" fill="none" stroke="#2e7d32" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="1358" y="297" font-size="14" text-anchor="start" fill="#0d47a1">PE</text>
+<text x="1592" y="312" font-size="14" text-anchor="end" fill="#0d47a1">PE</text>
+<path d="M940,482 L964,482 L964,482 L1120,482" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="948" y="477" font-size="14" text-anchor="start" fill="#0d47a1">3L1</text>
+<text x="1112" y="477" font-size="14" text-anchor="end" fill="#0d47a1">3L1</text>
+<path d="M940,512 L977,512 L977,512 L1120,512" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="948" y="507" font-size="14" text-anchor="start" fill="#0d47a1">3L2</text>
+<text x="1112" y="507" font-size="14" text-anchor="end" fill="#0d47a1">3L2</text>
+<path d="M1320,482 L1344,482 L1344,482 L1600,482" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="1328" y="477" font-size="14" text-anchor="start" fill="#0d47a1">4L1</text>
+<text x="1592" y="477" font-size="14" text-anchor="end" fill="#0d47a1">4L1</text>
+<path d="M1320,512 L1357,512 L1357,512 L1600,512" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="1328" y="507" font-size="14" text-anchor="start" fill="#0d47a1">4L2</text>
+<text x="1592" y="507" font-size="14" text-anchor="end" fill="#0d47a1">4L2</text>
+<path d="M1320,482 L1400,482 L1400,702 L1600,702" fill="none" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="1328" y="477" font-size="14" text-anchor="start" fill="#0d47a1">4L1</text>
+<text x="1592" y="697" font-size="14" text-anchor="end" fill="#0d47a1">4L1</text>
+<path d="M1320,512 L1415,512 L1415,732 L1600,732" fill="none" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="1328" y="507" font-size="14" text-anchor="start" fill="#0d47a1">4L2</text>
+<text x="1592" y="727" font-size="14" text-anchor="end" fill="#0d47a1">4L2</text>
+<path d="M940,922 L964,922 L964,922 L1120,922" fill="none" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="948" y="917" font-size="14" text-anchor="start" fill="#0d47a1">5L1</text>
+<text x="1112" y="917" font-size="14" text-anchor="end" fill="#0d47a1">5L1</text>
+<path d="M940,952 L977,952 L977,952 L1120,952" fill="none" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="948" y="947" font-size="14" text-anchor="start" fill="#0d47a1">5L2</text>
+<text x="1112" y="947" font-size="14" text-anchor="end" fill="#0d47a1">5L2</text>
+<path d="M940,922 L1040,922 L1040,1142 L1120,1142" fill="none" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="948" y="917" font-size="14" text-anchor="start" fill="#0d47a1">5L1</text>
+<text x="1112" y="1137" font-size="14" text-anchor="end" fill="#0d47a1">5L1</text>
+<path d="M940,952 L1055,952 L1055,1172 L1120,1172" fill="none" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="948" y="947" font-size="14" text-anchor="start" fill="#0d47a1">5L2</text>
+<text x="1112" y="1167" font-size="14" text-anchor="end" fill="#0d47a1">5L2</text>
+<path d="M1320,922 L1344,922 L1344,937 L1600,937" fill="none" stroke="#1565c0" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="1328" y="917" font-size="14" text-anchor="start" fill="#0d47a1">+24</text>
+<text x="1592" y="932" font-size="14" text-anchor="end" fill="#0d47a1">+24</text>
+<path d="M1320,952 L1357,952 L1357,967 L1600,967" fill="none" stroke="#5c8fd6" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="1328" y="947" font-size="14" text-anchor="start" fill="#0d47a1">0V</text>
+<text x="1592" y="962" font-size="14" text-anchor="end" fill="#0d47a1">0V</text>
+<path d="M1320,1142 L1344,1142 L1344,1142 L1600,1142" fill="none" stroke="#1565c0" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="1328" y="1137" font-size="14" text-anchor="start" fill="#0d47a1">+5</text>
+<text x="1592" y="1137" font-size="14" text-anchor="end" fill="#0d47a1">+5</text>
+<path d="M1320,1172 L1357,1172 L1357,1172 L1600,1172" fill="none" stroke="#5c8fd6" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="1328" y="1167" font-size="14" text-anchor="start" fill="#0d47a1">GND5</text>
+<text x="1592" y="1167" font-size="14" text-anchor="end" fill="#0d47a1">GND5</text>
+<path d="M290,287 L330,287 L330,662 L280,662" fill="none" stroke="#2e7d32" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="298" y="282" font-size="14" text-anchor="start" fill="#0d47a1">PE</text>
+<text x="288" y="657" font-size="14" text-anchor="start" fill="#0d47a1">PE</text>
+<path d="M280,692 L355,692 L355,272 L1120,272" fill="none" stroke="#2e7d32" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="288" y="687" font-size="14" text-anchor="start" fill="#0d47a1">PE</text>
+<text x="1112" y="267" font-size="14" text-anchor="end" fill="#0d47a1">PE</text>
+<path d="M280,722 L370,722 L370,542 L1600,542" fill="none" stroke="#2e7d32" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="288" y="717" font-size="14" text-anchor="start" fill="#0d47a1">PE</text>
+<text x="1592" y="537" font-size="14" text-anchor="end" fill="#0d47a1">PE</text>
+<path d="M280,752 L385,752 L385,762 L1600,762" fill="none" stroke="#2e7d32" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="288" y="747" font-size="14" text-anchor="start" fill="#0d47a1">PE</text>
+<text x="1592" y="757" font-size="14" text-anchor="end" fill="#0d47a1">PE</text>
+<path d="M280,782 L400,782 L400,982 L1120,982" fill="none" stroke="#2e7d32" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="288" y="777" font-size="14" text-anchor="start" fill="#0d47a1">PE</text>
+<text x="1112" y="977" font-size="14" text-anchor="end" fill="#0d47a1">PE</text>
+<rect x="80" y="1300" width="1600" height="129" fill="#fff" stroke="#111"/><text x="90" y="1324" font-size="17" font-weight="bold">NOTES</text><text x="90" y="1346" font-size="14">1. Branch: 30 A 2-pole breaker at the shop panel, 10 AWG to Q0. SCCR of the panel: 5 kA (label on the door).</text><text x="90" y="1365" font-size="14">2. F1 sizing must match the inverter maker&#x27;s table for WJ200-022SF single-phase input; confirm before ordering fuses.</text><text x="90" y="1384" font-size="14">3. KM1 is switched only by the safety relay K10 (DCG-E03): E-stop removes the motor-driver supplies; the VFD is stopped by its own safe-stop inputs GS1/GS2.</text><text x="90" y="1403" font-size="14">4. PS2 feeds the 7I96S on P4 with 5 V only (the card&#x27;s manual: no other voltage on P4).</text><text x="90" y="1422" font-size="14">5. Spindle and motor cables: shielded, shield bonded 360° at the enclosure gland and at the motor.</text>
+<text x="1750" y="1291" font-size="19" font-weight="bold">WIRE COLOURS (NFPA 79)</text><rect x="1750" y="1300" width="670" height="26" fill="#eceff1" stroke="#111"/><text x="1755" y="1319" font-size="13" font-weight="bold">COLOUR</text><text x="1865" y="1319" font-size="13" font-weight="bold">USE</text><rect x="1750" y="1326" width="670" height="26" fill="#fff" stroke="#b0bec5" stroke-width="0.6"/><text x="1755" y="1345" font-size="13">BK</text><text x="1865" y="1345" font-size="13">AC power</text><rect x="1750" y="1352" width="670" height="26" fill="#fafafa" stroke="#b0bec5" stroke-width="0.6"/><text x="1755" y="1371" font-size="13">RD</text><text x="1865" y="1371" font-size="13">AC control (120 V)</text><rect x="1750" y="1378" width="670" height="26" fill="#fff" stroke="#b0bec5" stroke-width="0.6"/><text x="1755" y="1397" font-size="13">BU</text><text x="1865" y="1397" font-size="13">DC control +</text><rect x="1750" y="1404" width="670" height="26" fill="#fafafa" stroke="#b0bec5" stroke-width="0.6"/><text x="1755" y="1423" font-size="13">WH/BU</text><text x="1865" y="1423" font-size="13">DC common (0 V)</text><rect x="1750" y="1430" width="670" height="26" fill="#fff" stroke="#b0bec5" stroke-width="0.6"/><text x="1755" y="1449" font-size="13">OG</text><text x="1865" y="1449" font-size="13">Powered from the other panel (stays live with this disconnect off)</text><rect x="1750" y="1456" width="670" height="26" fill="#fafafa" stroke="#b0bec5" stroke-width="0.6"/><text x="1755" y="1475" font-size="13">GN/YE</text><text x="1865" y="1475" font-size="13">Protective earth</text><rect x="1750" y="1482" width="670" height="26" fill="#fff" stroke="#b0bec5" stroke-width="0.6"/><text x="1755" y="1501" font-size="13">VT</text><text x="1865" y="1501" font-size="13">Signal pair (step/dir, analog)</text>
+</svg>

@@ -1,0 +1,19 @@
+tag,description,maker_part,footprint_w_mm,footprint_h_mm,location
+Q0,"Supply disconnect (by the installer, lockable, within sight)","Fused safety switch 30 A 600 V, Class J 20 A fuses",0,0,wall
+Q1,"Motor starter protector 11-16 A, set 12.5 A (motor FLA 11.9 A)",Siemens 3RV2021-4AA10 + aux 3RV2901-1E,45,97,panel
+K1,"Contactor 17 A AC-3, 120 V AC coil + aux block 1NO+1NC",Siemens 3RT2025-1AK60 + 3RH2911-1HA11,45,85,panel
+FU1,Transformer primary fuse 1 A Class CC (2 pole holder),Bussmann KTK-R-1 in CHCC2D,36,81,panel
+T1,Control transformer 150 VA 480/120 V,Hammond PH150MQMJ,92,97,panel
+FU3,Control fuse 2 A Class CC,Bussmann KTK-R-2 in CHCC1D,18,81,panel
+XT,Interface terminals to the DCG-38 gantry (4 pts) + PE,Phoenix UT 4 x4 + UT 4-PE,30,60,panel
+X1,"Field terminals (light, lamp, buttons)",Phoenix UT 4 x8,60,60,panel
+S1,"STOP push button, red, 1NC (enclosure door)",Siemens 3SU1000-0AB20-0AA0 + 3SU1400-1AA10-1CA0,0,0,door
+S2,"START push button, green, 1NO (enclosure door)",Siemens 3SU1000-0AB40-0AA0 + 3SU1400-1AA10-1BA0,0,0,door
+H1,"RUN pilot lamp, green, 120 V AC LED",Siemens 3SU1001-6AA40-0AA0 + 3SU1401-1BG60-1AA0,0,0,door
+S3,"Light switch, 2-position selector, 1NO",Siemens 3SU1000-2BF60-0AA0 + 3SU1400-1AA10-1BA0,0,0,door
+E1,Hood light 120 V 40 W (DDT-B09),Lithonia FEM L48 (DDT-B09),0,0,hood
+M1,"Blower motor 10 HP 460 V 3-ph, FLA 11.9 A (DDT-B04)",WEG 01036ET3E215T-W22,0,0,blower box
+DIN1,"DIN rail 35 x 7.5, 280 long",,280,35,panel
+DUCT1,Wire duct 25 x 50,Panduit G1X2LG6,280,25,panel
+DUCT2,Wire duct 25 x 50,Panduit G1X2LG6,280,25,panel
+W20,"Interconnect cable table XT to gantry XT, 4 x 18 AWG + PE, shielded, oil-resistant",Lapp ÖLFLEX CLASSIC 110 CY 5G1.0 (or equal),0,0,field

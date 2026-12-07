@@ -1,0 +1,9 @@
+Material,Area m²,Area ft²,Order
+Plate ASTM A36 1/4 in [6.35],0.13,1.4,1 sheets 4 x 8 ft (area + 25 % nest loss)
+"Mild steel ASTM A1011 CS type B, HRPO 14 ga [1.90]",13.81,148.7,6 sheets 4 x 8 ft (area + 25 % nest loss)
+"Mild steel ASTM A1011 CS type B, HRPO 10 ga [3.42]",2.27,24.4,1 sheets 4 x 8 ft (area + 25 % nest loss)
+"Mild steel ASTM A1011 CS type B, HRPO 12 ga [2.66]",1.9,20.4,1 sheets 4 x 8 ft (area + 25 % nest loss)
+"Mild steel ASTM A1011 CS type B, HRPO 11 ga [3.04]",3.04,32.8,2 sheets 4 x 8 ft (area + 25 % nest loss)
+"Aluminium 5052-H32 perforated, 3/16 in [4.76], 1/2 in holes on 11/16 in 60° staggered centres, 48 % open",2.43,26.2,2 sheets 4 x 8 ft (area + 25 % nest loss)
+"Mild steel ASTM A1011 CS type B, HRPO 14 ga [1.90], lined inside DDT-511",0.97,10.4,1 sheets 4 x 8 ft (area + 25 % nest loss)
+Plate ASTM A36 1/2 in [12.7],0.2,2.1,1 sheets 4 x 8 ft (area + 25 % nest loss)

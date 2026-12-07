@@ -1,0 +1,332 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3456" height="2304" viewBox="0 0 3456 2304" font-family="Helvetica,Arial,sans-serif">
+<rect width="100%" height="100%" fill="#fff"/>
+<defs><pattern id="hA" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#546e7a" stroke-width="1"/></pattern><pattern id="hB" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(135)"><line x1="0" y1="0" x2="0" y2="8" stroke="#546e7a" stroke-width="1"/></pattern><pattern id="hC" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" stroke="#546e7a" stroke-width="0.9"/></pattern><pattern id="hS" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="14" stroke="#546e7a" stroke-width="0.8"/><line x1="4" y1="0" x2="4" y2="14" stroke="#546e7a" stroke-width="0.8"/></pattern></defs>
+<rect x="24" y="24" width="3408" height="2256" fill="none" stroke="#111" stroke-width="3"/>
+<text x="237.0" y="18" font-size="14" text-anchor="middle">8</text><text x="237.0" y="2298" font-size="14" text-anchor="middle">8</text>
+<text x="663.0" y="18" font-size="14" text-anchor="middle">7</text><text x="663.0" y="2298" font-size="14" text-anchor="middle">7</text>
+<text x="1089.0" y="18" font-size="14" text-anchor="middle">6</text><text x="1089.0" y="2298" font-size="14" text-anchor="middle">6</text>
+<text x="1515.0" y="18" font-size="14" text-anchor="middle">5</text><text x="1515.0" y="2298" font-size="14" text-anchor="middle">5</text>
+<text x="1941.0" y="18" font-size="14" text-anchor="middle">4</text><text x="1941.0" y="2298" font-size="14" text-anchor="middle">4</text>
+<text x="2367.0" y="18" font-size="14" text-anchor="middle">3</text><text x="2367.0" y="2298" font-size="14" text-anchor="middle">3</text>
+<text x="2793.0" y="18" font-size="14" text-anchor="middle">2</text><text x="2793.0" y="2298" font-size="14" text-anchor="middle">2</text>
+<text x="3219.0" y="18" font-size="14" text-anchor="middle">1</text><text x="3219.0" y="2298" font-size="14" text-anchor="middle">1</text>
+<text x="12" y="212.0" font-size="14" text-anchor="middle">F</text><text x="3444" y="212.0" font-size="14" text-anchor="middle">F</text>
+<text x="12" y="588.0" font-size="14" text-anchor="middle">E</text><text x="3444" y="588.0" font-size="14" text-anchor="middle">E</text>
+<text x="12" y="964.0" font-size="14" text-anchor="middle">D</text><text x="3444" y="964.0" font-size="14" text-anchor="middle">D</text>
+<text x="12" y="1340.0" font-size="14" text-anchor="middle">C</text><text x="3444" y="1340.0" font-size="14" text-anchor="middle">C</text>
+<text x="12" y="1716.0" font-size="14" text-anchor="middle">B</text><text x="3444" y="1716.0" font-size="14" text-anchor="middle">B</text>
+<text x="12" y="2092.0" font-size="14" text-anchor="middle">A</text><text x="3444" y="2092.0" font-size="14" text-anchor="middle">A</text>
+<g><rect x="2312" y="1850" width="1120" height="430" fill="#fff" stroke="#111" stroke-width="2"/>
+<text x="2324" y="1884" font-size="26" font-weight="bold">SCHEMATIC - POWER AND 120 V CONTROL</text>
+<text x="2324" y="1910" font-size="16">DDT-38 downdraft table · built in house · rev A</text>
+<line x1="2312" y1="1922" x2="3432" y2="1922" stroke="#111"/>
+<rect x="2312.0" y="1922" width="560.0" height="50" fill="none" stroke="#90a4ae" stroke-width="0.8"/><text x="2318.0" y="1938" font-size="14" fill="#555">DRAWING NO.</text>
+<text x="2318.0" y="1962" font-size="18" font-weight="bold">DDT-E01</text>
+<rect x="2872.0" y="1922" width="280.0" height="50" fill="none" stroke="#90a4ae" stroke-width="0.8"/><text x="2878.0" y="1938" font-size="14" fill="#555">REV</text>
+<text x="2878.0" y="1962" font-size="18" font-weight="bold">A</text>
+<rect x="3152.0" y="1922" width="280.0" height="50" fill="none" stroke="#90a4ae" stroke-width="0.8"/><text x="3158.0" y="1938" font-size="14" fill="#555">SCALE</text>
+<text x="3158.0" y="1962" font-size="18" font-weight="normal">NONE</text>
+<rect x="2312.0" y="1972" width="1120.0" height="50" fill="none" stroke="#90a4ae" stroke-width="0.8"/><text x="2318.0" y="1988" font-size="14" fill="#555">MATERIAL</text>
+<text x="2318.0" y="2012" font-size="18" font-weight="normal">-</text>
+<rect x="2312.0" y="2022" width="1120.0" height="50" fill="none" stroke="#90a4ae" stroke-width="0.8"/><text x="2318.0" y="2038" font-size="14" fill="#555">FINISH</text>
+<text x="2318.0" y="2062" font-size="18" font-weight="normal">-</text>
+<rect x="2312.0" y="2072" width="280.0" height="50" fill="none" stroke="#90a4ae" stroke-width="0.8"/><text x="2318.0" y="2088" font-size="14" fill="#555">MASS (CALC.)</text>
+<text x="2318.0" y="2112" font-size="18" font-weight="normal">-</text>
+<rect x="2592.0" y="2072" width="280.0" height="50" fill="none" stroke="#90a4ae" stroke-width="0.8"/><text x="2598.0" y="2088" font-size="14" fill="#555">QTY PER MACHINE</text>
+<text x="2598.0" y="2112" font-size="18" font-weight="normal">1</text>
+<rect x="2872.0" y="2072" width="280.0" height="50" fill="none" stroke="#90a4ae" stroke-width="0.8"/><text x="2878.0" y="2088" font-size="14" fill="#555">UNITS</text>
+<text x="2878.0" y="2112" font-size="18" font-weight="normal">mm [in]</text>
+<rect x="3152.0" y="2072" width="280.0" height="50" fill="none" stroke="#90a4ae" stroke-width="0.8"/><text x="3158.0" y="2088" font-size="14" fill="#555">SHEET</text>
+<text x="3158.0" y="2112" font-size="18" font-weight="normal">ARCH D · 1 of 1</text>
+<rect x="2312.0" y="2122" width="560.0" height="50" fill="none" stroke="#90a4ae" stroke-width="0.8"/><text x="2318.0" y="2138" font-size="14" fill="#555">DRAWN</text>
+<text x="2318.0" y="2162" font-size="18" font-weight="normal">NERO Design Studios</text>
+<rect x="2872.0" y="2122" width="280.0" height="50" fill="none" stroke="#90a4ae" stroke-width="0.8"/><text x="2878.0" y="2138" font-size="14" fill="#555">DATE</text>
+<text x="2878.0" y="2162" font-size="18" font-weight="normal">2026-12-07</text>
+<rect x="3152.0" y="2122" width="280.0" height="50" fill="none" stroke="#90a4ae" stroke-width="0.8"/><text x="3158.0" y="2138" font-size="14" fill="#555">STATUS</text>
+<text x="3158.0" y="2162" font-size="18" font-weight="normal">FOR REVIEW</text>
+<text x="2324" y="2192" font-size="14">UNLESS NOTED: WIRING TO NFPA 79 / UL 508A · WIRE NUMBERS = NODE NUMBERS · COLOURS PER LEGEND · THIRD-ANGLE PROJECTION · BREAK EDGES 0.5</text>
+<text x="2324" y="2210" font-size="14">[.02] · ASME Y14.5</text>
+<text x="2324" y="2228" font-size="14" fill="#333">Noitavonne Manufacturing | NERO Design Studios CAD (Prototype / Mechanical / CAD / Industrial Design) | Noitavonne on-prem engineering</text>
+<text x="2324" y="2246" font-size="14" fill="#333">system. Nero and Anatomy are built by Noitavonne.</text>
+</g>
+<text x="90" y="120" font-size="20" text-anchor="start" fill="#111" font-weight="bold">POWER  460 V 3-ph 60 Hz, 11.8 A max (nameplate)</text>
+<text x="1500" y="120" font-size="20" text-anchor="start" fill="#111" font-weight="bold">CONTROL  120 V AC from T1 (X2 grounded)</text>
+<rect x="90" y="160" width="200" height="203" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<text x="98" y="182" font-size="17" font-weight="bold">SUP</text>
+<text x="98" y="202" font-size="14" fill="#607d8b">Supply 460 V 3-ph 60 Hz fr</text>
+<text x="98" y="218" font-size="14" fill="#607d8b">Q0 by installer: 20 A Clas</text>
+<circle cx="290" cy="237" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="281" y="242" font-size="14" text-anchor="end">L1</text>
+<circle cx="290" cy="267" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="281" y="272" font-size="14" text-anchor="end">L2</text>
+<circle cx="290" cy="297" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="281" y="302" font-size="14" text-anchor="end">L3</text>
+<circle cx="290" cy="327" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="281" y="332" font-size="14" text-anchor="end">PE</text>
+<rect x="420" y="160" width="200" height="173" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<text x="428" y="182" font-size="17" font-weight="bold">Q1</text>
+<text x="428" y="202" font-size="14" fill="#607d8b">Motor starter protector</text>
+<text x="428" y="218" font-size="14" fill="#607d8b">set 12.5 A</text>
+<circle cx="420" cy="237" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="429" y="242" font-size="14" text-anchor="start">1</text>
+<circle cx="420" cy="267" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="429" y="272" font-size="14" text-anchor="start">3</text>
+<circle cx="420" cy="297" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="429" y="302" font-size="14" text-anchor="start">5</text>
+<circle cx="620" cy="237" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="611" y="242" font-size="14" text-anchor="end">2</text>
+<circle cx="620" cy="267" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="611" y="272" font-size="14" text-anchor="end">4</text>
+<circle cx="620" cy="297" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="611" y="302" font-size="14" text-anchor="end">6</text>
+<rect x="760" y="160" width="200" height="158" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<text x="768" y="182" font-size="17" font-weight="bold">K1</text>
+<text x="768" y="202" font-size="14" fill="#607d8b">Contactor (main poles)</text>
+<circle cx="760" cy="222" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="769" y="227" font-size="14" text-anchor="start">1/L1</text>
+<circle cx="760" cy="252" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="769" y="257" font-size="14" text-anchor="start">3/L2</text>
+<circle cx="760" cy="282" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="769" y="287" font-size="14" text-anchor="start">5/L3</text>
+<circle cx="960" cy="222" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="951" y="227" font-size="14" text-anchor="end">2/T1</text>
+<circle cx="960" cy="252" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="951" y="257" font-size="14" text-anchor="end">4/T2</text>
+<circle cx="960" cy="282" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="951" y="287" font-size="14" text-anchor="end">6/T3</text>
+<rect x="1100" y="160" width="210" height="203" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<text x="1108" y="182" font-size="17" font-weight="bold">M1</text>
+<text x="1108" y="202" font-size="14" fill="#607d8b">Blower motor 10 HP 460 V</text>
+<text x="1108" y="218" font-size="14" fill="#607d8b">FLA 11.9 A, 3505 rpm</text>
+<circle cx="1100" cy="237" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="1109" y="242" font-size="14" text-anchor="start">U1</text>
+<circle cx="1100" cy="267" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="1109" y="272" font-size="14" text-anchor="start">V1</text>
+<circle cx="1100" cy="297" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="1109" y="302" font-size="14" text-anchor="start">W1</text>
+<circle cx="1100" cy="327" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="1109" y="332" font-size="14" text-anchor="start">PE</text>
+<rect x="420" y="470" width="200" height="128" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<text x="428" y="492" font-size="17" font-weight="bold">FU1</text>
+<text x="428" y="512" font-size="14" fill="#607d8b">Primary fuses 1 A CC</text>
+<circle cx="420" cy="532" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="429" y="537" font-size="14" text-anchor="start">1</text>
+<circle cx="420" cy="562" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="429" y="567" font-size="14" text-anchor="start">3</text>
+<circle cx="620" cy="532" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="611" y="537" font-size="14" text-anchor="end">2</text>
+<circle cx="620" cy="562" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="611" y="567" font-size="14" text-anchor="end">4</text>
+<rect x="760" y="470" width="200" height="143" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<text x="768" y="492" font-size="17" font-weight="bold">T1</text>
+<text x="768" y="512" font-size="14" fill="#607d8b">Control transformer 150 VA</text>
+<text x="768" y="528" font-size="14" fill="#607d8b">480 V: link H2-H3</text>
+<circle cx="760" cy="547" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="769" y="552" font-size="14" text-anchor="start">H1</text>
+<circle cx="760" cy="577" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="769" y="582" font-size="14" text-anchor="start">H4</text>
+<circle cx="960" cy="547" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="951" y="552" font-size="14" text-anchor="end">X1</text>
+<circle cx="960" cy="577" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="951" y="582" font-size="14" text-anchor="end">X2</text>
+<rect x="1100" y="470" width="180" height="98" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<text x="1108" y="492" font-size="17" font-weight="bold">FU3</text>
+<text x="1108" y="512" font-size="14" fill="#607d8b">Control fuse 2 A CC</text>
+<circle cx="1100" cy="532" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="1109" y="537" font-size="14" text-anchor="start">1</text>
+<circle cx="1280" cy="532" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="1271" y="537" font-size="14" text-anchor="end">2</text>
+<rect x="90" y="470" width="200" height="158" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<text x="98" y="492" font-size="17" font-weight="bold">PE</text>
+<text x="98" y="512" font-size="14" fill="#607d8b">PE bar in the enclosure</text>
+<circle cx="290" cy="532" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="281" y="537" font-size="14" text-anchor="end">PE1</text>
+<circle cx="290" cy="562" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="281" y="567" font-size="14" text-anchor="end">PE2</text>
+<circle cx="290" cy="592" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="281" y="597" font-size="14" text-anchor="end">PE3</text>
+<rect x="1500" y="160" width="160" height="98" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<text x="1508" y="182" font-size="17" font-weight="bold">FU3B</text>
+<text x="1508" y="202" font-size="14" fill="#607d8b">(FU3 out = 101)</text>
+<circle cx="1660" cy="222" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="1651" y="227" font-size="14" text-anchor="end">101</text>
+<rect x="1780" y="140" width="160" height="98" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<text x="1788" y="162" font-size="17" font-weight="bold">S1</text>
+<text x="1788" y="182" font-size="14" fill="#607d8b">STOP, red, NC</text>
+<circle cx="1780" cy="202" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="1789" y="207" font-size="14" text-anchor="start">11</text>
+<circle cx="1940" cy="202" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="1931" y="207" font-size="14" text-anchor="end">12</text>
+<rect x="2060" y="140" width="160" height="98" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<text x="2068" y="162" font-size="17" font-weight="bold">S2</text>
+<text x="2068" y="182" font-size="14" fill="#607d8b">START, green, NO</text>
+<circle cx="2060" cy="202" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="2069" y="207" font-size="14" text-anchor="start">13</text>
+<circle cx="2220" cy="202" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="2211" y="207" font-size="14" text-anchor="end">14</text>
+<rect x="2060" y="260" width="160" height="98" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<text x="2068" y="282" font-size="17" font-weight="bold">K1A</text>
+<text x="2068" y="302" font-size="14" fill="#607d8b">K1 seal-in</text>
+<circle cx="2060" cy="322" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="2069" y="327" font-size="14" text-anchor="start">13</text>
+<circle cx="2220" cy="322" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="2211" y="327" font-size="14" text-anchor="end">14</text>
+<rect x="2060" y="380" width="200" height="98" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<text x="2068" y="402" font-size="17" font-weight="bold">XTR</text>
+<text x="2068" y="422" font-size="14" fill="#607d8b">Remote start (gantry K3)</text>
+<circle cx="2060" cy="442" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="2069" y="447" font-size="14" text-anchor="start">XT:3</text>
+<circle cx="2260" cy="442" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="2251" y="447" font-size="14" text-anchor="end">XT:4</text>
+<rect x="2380" y="140" width="150" height="98" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<text x="2388" y="162" font-size="17" font-weight="bold">K1C</text>
+<text x="2388" y="182" font-size="14" fill="#607d8b">K1 coil 120 V</text>
+<circle cx="2380" cy="202" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="2389" y="207" font-size="14" text-anchor="start">A1</text>
+<circle cx="2530" cy="202" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="2521" y="207" font-size="14" text-anchor="end">A2</text>
+<rect x="2380" y="260" width="150" height="98" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<text x="2388" y="282" font-size="17" font-weight="bold">H1</text>
+<text x="2388" y="302" font-size="14" fill="#607d8b">RUN lamp green</text>
+<circle cx="2380" cy="322" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="2389" y="327" font-size="14" text-anchor="start">X1</text>
+<circle cx="2530" cy="322" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="2521" y="327" font-size="14" text-anchor="end">X2</text>
+<rect x="1780" y="500" width="160" height="98" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<text x="1788" y="522" font-size="17" font-weight="bold">S3</text>
+<text x="1788" y="542" font-size="14" fill="#607d8b">Light switch</text>
+<circle cx="1780" cy="562" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="1789" y="567" font-size="14" text-anchor="start">13</text>
+<circle cx="1940" cy="562" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="1931" y="567" font-size="14" text-anchor="end">14</text>
+<rect x="2380" y="500" width="150" height="98" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<text x="2388" y="522" font-size="17" font-weight="bold">E1</text>
+<text x="2388" y="542" font-size="14" fill="#607d8b">Hood light 40 W</text>
+<circle cx="2380" cy="562" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="2389" y="567" font-size="14" text-anchor="start">L</text>
+<circle cx="2530" cy="562" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="2521" y="567" font-size="14" text-anchor="end">N</text>
+<rect x="1780" y="640" width="200" height="98" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<text x="1788" y="662" font-size="17" font-weight="bold">K1B</text>
+<text x="1788" y="682" font-size="14" fill="#607d8b">K1 aux 23-24 (aux block)</text>
+<circle cx="1780" cy="702" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="1789" y="707" font-size="14" text-anchor="start">23</text>
+<circle cx="1980" cy="702" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="1971" y="707" font-size="14" text-anchor="end">24</text>
+<rect x="2380" y="640" width="240" height="98" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<text x="2388" y="662" font-size="17" font-weight="bold">XTI</text>
+<text x="2388" y="682" font-size="14" fill="#607d8b">To gantry: downdraft running</text>
+<circle cx="2380" cy="702" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="2389" y="707" font-size="14" text-anchor="start">XT:1</text>
+<circle cx="2620" cy="702" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="2611" y="707" font-size="14" text-anchor="end">XT:2</text>
+<rect x="2700" y="160" width="150" height="188" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<text x="2708" y="182" font-size="17" font-weight="bold">N</text>
+<text x="2708" y="202" font-size="14" fill="#607d8b">Control common (0)</text>
+<circle cx="2700" cy="222" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="2709" y="227" font-size="14" text-anchor="start">N1</text>
+<circle cx="2700" cy="252" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="2709" y="257" font-size="14" text-anchor="start">N2</text>
+<circle cx="2700" cy="282" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="2709" y="287" font-size="14" text-anchor="start">N3</text>
+<circle cx="2700" cy="312" r="4.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+<text x="2709" y="317" font-size="14" text-anchor="start">N4</text>
+<path d="M290,237 L314,237 L314,237 L420,237" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="298" y="232" font-size="14" text-anchor="start" fill="#0d47a1">L1</text>
+<text x="412" y="232" font-size="14" text-anchor="end" fill="#0d47a1">L1</text>
+<path d="M290,267 L327,267 L327,267 L420,267" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="298" y="262" font-size="14" text-anchor="start" fill="#0d47a1">L2</text>
+<text x="412" y="262" font-size="14" text-anchor="end" fill="#0d47a1">L2</text>
+<path d="M290,297 L340,297 L340,297 L420,297" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="298" y="292" font-size="14" text-anchor="start" fill="#0d47a1">L3</text>
+<text x="412" y="292" font-size="14" text-anchor="end" fill="#0d47a1">L3</text>
+<path d="M620,237 L644,237 L644,222 L760,222" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="628" y="232" font-size="14" text-anchor="start" fill="#0d47a1">1L1</text>
+<text x="752" y="217" font-size="14" text-anchor="end" fill="#0d47a1">1L1</text>
+<path d="M620,267 L657,267 L657,252 L760,252" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="628" y="262" font-size="14" text-anchor="start" fill="#0d47a1">1L2</text>
+<text x="752" y="247" font-size="14" text-anchor="end" fill="#0d47a1">1L2</text>
+<path d="M620,297 L670,297 L670,282 L760,282" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="628" y="292" font-size="14" text-anchor="start" fill="#0d47a1">1L3</text>
+<text x="752" y="277" font-size="14" text-anchor="end" fill="#0d47a1">1L3</text>
+<path d="M960,222 L984,222 L984,237 L1100,237" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="968" y="217" font-size="14" text-anchor="start" fill="#0d47a1">T1</text>
+<text x="1092" y="232" font-size="14" text-anchor="end" fill="#0d47a1">T1</text>
+<path d="M960,252 L997,252 L997,267 L1100,267" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="968" y="247" font-size="14" text-anchor="start" fill="#0d47a1">T2</text>
+<text x="1092" y="262" font-size="14" text-anchor="end" fill="#0d47a1">T2</text>
+<path d="M960,282 L1010,282 L1010,297 L1100,297" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="968" y="277" font-size="14" text-anchor="start" fill="#0d47a1">T3</text>
+<text x="1092" y="292" font-size="14" text-anchor="end" fill="#0d47a1">T3</text>
+<path d="M290,327 L330,327 L330,532 L290,532" fill="none" stroke="#2e7d32" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="298" y="322" font-size="14" text-anchor="start" fill="#0d47a1">PE</text>
+<text x="298" y="527" font-size="14" text-anchor="start" fill="#0d47a1">PE</text>
+<path d="M290,562 L345,562 L345,327 L1100,327" fill="none" stroke="#2e7d32" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="298" y="557" font-size="14" text-anchor="start" fill="#0d47a1">PE</text>
+<text x="1092" y="322" font-size="14" text-anchor="end" fill="#0d47a1">PE</text>
+<path d="M620,237 L650,237 L650,532 L420,532" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="628" y="232" font-size="14" text-anchor="start" fill="#0d47a1">1L1</text>
+<text x="412" y="527" font-size="14" text-anchor="end" fill="#0d47a1">1L1</text>
+<path d="M620,267 L665,267 L665,562 L420,562" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="628" y="262" font-size="14" text-anchor="start" fill="#0d47a1">1L2</text>
+<text x="412" y="557" font-size="14" text-anchor="end" fill="#0d47a1">1L2</text>
+<path d="M620,532 L644,532 L644,547 L760,547" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="628" y="527" font-size="14" text-anchor="start" fill="#0d47a1">H1</text>
+<text x="752" y="542" font-size="14" text-anchor="end" fill="#0d47a1">H1</text>
+<path d="M620,562 L657,562 L657,577 L760,577" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="628" y="557" font-size="14" text-anchor="start" fill="#0d47a1">H4</text>
+<text x="752" y="572" font-size="14" text-anchor="end" fill="#0d47a1">H4</text>
+<path d="M960,547 L984,547 L984,532 L1100,532" fill="none" stroke="#c62828" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="968" y="542" font-size="14" text-anchor="start" fill="#0d47a1">100</text>
+<text x="1092" y="527" font-size="14" text-anchor="end" fill="#0d47a1">100</text>
+<path d="M960,577 L990,577 L990,592 L290,592" fill="none" stroke="#2e7d32" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="968" y="572" font-size="14" text-anchor="start" fill="#0d47a1">0</text>
+<text x="298" y="587" font-size="14" text-anchor="start" fill="#0d47a1">0</text>
+<path d="M1660,222 L1684,222 L1684,202 L1780,202" fill="none" stroke="#c62828" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="1668" y="217" font-size="14" text-anchor="start" fill="#0d47a1">101</text>
+<text x="1772" y="197" font-size="14" text-anchor="end" fill="#0d47a1">101</text>
+<path d="M1940,202 L1964,202 L1964,202 L2060,202" fill="none" stroke="#c62828" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="1948" y="197" font-size="14" text-anchor="start" fill="#0d47a1">102</text>
+<text x="2052" y="197" font-size="14" text-anchor="end" fill="#0d47a1">102</text>
+<path d="M2060,202 L2040,202 L2040,322 L2060,322" fill="none" stroke="#c62828" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="2052" y="197" font-size="14" text-anchor="end" fill="#0d47a1">102</text>
+<text x="2052" y="317" font-size="14" text-anchor="end" fill="#0d47a1">102</text>
+<path d="M2060,322 L2025,322 L2025,442 L2060,442" fill="none" stroke="#c62828" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="2052" y="317" font-size="14" text-anchor="end" fill="#0d47a1">102</text>
+<text x="2052" y="437" font-size="14" text-anchor="end" fill="#0d47a1">102</text>
+<path d="M2220,202 L2244,202 L2244,202 L2380,202" fill="none" stroke="#c62828" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="2228" y="197" font-size="14" text-anchor="start" fill="#0d47a1">103</text>
+<text x="2372" y="197" font-size="14" text-anchor="end" fill="#0d47a1">103</text>
+<path d="M2220,322 L2245,322 L2245,202 L2220,202" fill="none" stroke="#c62828" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="2228" y="317" font-size="14" text-anchor="start" fill="#0d47a1">103</text>
+<text x="2228" y="197" font-size="14" text-anchor="start" fill="#0d47a1">103</text>
+<path d="M2260,442 L2295,442 L2295,322 L2220,322" fill="none" stroke="#c62828" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="2268" y="437" font-size="14" text-anchor="start" fill="#0d47a1">103</text>
+<text x="2228" y="317" font-size="14" text-anchor="start" fill="#0d47a1">103</text>
+<path d="M2380,202 L2360,202 L2360,322 L2380,322" fill="none" stroke="#c62828" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="2372" y="197" font-size="14" text-anchor="end" fill="#0d47a1">103</text>
+<text x="2372" y="317" font-size="14" text-anchor="end" fill="#0d47a1">103</text>
+<path d="M2530,202 L2554,202 L2554,222 L2700,222" fill="none" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="2538" y="197" font-size="14" text-anchor="start" fill="#0d47a1">0</text>
+<text x="2692" y="217" font-size="14" text-anchor="end" fill="#0d47a1">0</text>
+<path d="M2530,322 L2554,322 L2554,252 L2700,252" fill="none" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="2538" y="317" font-size="14" text-anchor="start" fill="#0d47a1">0</text>
+<text x="2692" y="247" font-size="14" text-anchor="end" fill="#0d47a1">0</text>
+<path d="M1660,222 L1700,222 L1700,562 L1780,562" fill="none" stroke="#c62828" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="1668" y="217" font-size="14" text-anchor="start" fill="#0d47a1">101</text>
+<text x="1772" y="557" font-size="14" text-anchor="end" fill="#0d47a1">101</text>
+<path d="M1940,562 L1964,562 L1964,562 L2380,562" fill="none" stroke="#c62828" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="1948" y="557" font-size="14" text-anchor="start" fill="#0d47a1">104</text>
+<text x="2372" y="557" font-size="14" text-anchor="end" fill="#0d47a1">104</text>
+<path d="M2530,562 L2554,562 L2554,282 L2700,282" fill="none" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="2538" y="557" font-size="14" text-anchor="start" fill="#0d47a1">0</text>
+<text x="2692" y="277" font-size="14" text-anchor="end" fill="#0d47a1">0</text>
+<path d="M2380,702 L2100,702 L2100,702 L1780,702" fill="none" stroke="#ef6c00" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="2372" y="697" font-size="14" text-anchor="end" fill="#0d47a1">201</text>
+<text x="1772" y="697" font-size="14" text-anchor="end" fill="#0d47a1">201</text>
+<path d="M1980,702 L2120,702 L2120,702 L2620,702" fill="none" stroke="#ef6c00" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="1988" y="697" font-size="14" text-anchor="start" fill="#0d47a1">202</text>
+<text x="2628" y="697" font-size="14" text-anchor="start" fill="#0d47a1">202</text>
+<rect x="90" y="900" width="1300" height="167" fill="#fff" stroke="#111"/><text x="100" y="924" font-size="17" font-weight="bold">NOTES</text><text x="100" y="946" font-size="14">1. Branch protection: Q1 (3RV2021-4AA10, Type E self-protected starter with the 3RV2928-1K line-side terminal when used without upstream fuses at 480 V) or the installer&#x27;s 20 A Class J</text><text x="118" y="965" font-size="14">fused disconnect Q0.</text><text x="100" y="984" font-size="14">2. Set Q1 to 12.5 A (motor FLA 11.9 A x 1.05). Check the motor nameplate FLA before setting.</text><text x="100" y="1003" font-size="14">3. Motor rotation: blower wheel must turn as the arrow on the inlet cone (backward-curved). Swap two leads at T1/T2 if wrong; never run the wheel backwards (airflow drops about 50 %).</text><text x="100" y="1022" font-size="14">4. Control transformer: 480 V primary (link H2-H3 per the Hammond label), X2 bonded to PE.</text><text x="100" y="1041" font-size="14">5. XT:1/XT:2 is a dry contact for the gantry (downdraft running). XT:3/XT:4 lets the gantry start the blower (K3 in the gantry panel). The STOP button always wins.</text><text x="100" y="1060" font-size="14">6. Wires XT:1..4 are orange: they stay live from the gantry panel with this starter switched off.</text>
+<text x="1500" y="891" font-size="19" font-weight="bold">WIRE COLOURS (NFPA 79)</text><rect x="1500" y="900" width="670" height="26" fill="#eceff1" stroke="#111"/><text x="1505" y="919" font-size="13" font-weight="bold">COLOUR</text><text x="1615" y="919" font-size="13" font-weight="bold">USE</text><rect x="1500" y="926" width="670" height="26" fill="#fff" stroke="#b0bec5" stroke-width="0.6"/><text x="1505" y="945" font-size="13">BK</text><text x="1615" y="945" font-size="13">AC power</text><rect x="1500" y="952" width="670" height="26" fill="#fafafa" stroke="#b0bec5" stroke-width="0.6"/><text x="1505" y="971" font-size="13">RD</text><text x="1615" y="971" font-size="13">AC control (120 V)</text><rect x="1500" y="978" width="670" height="26" fill="#fff" stroke="#b0bec5" stroke-width="0.6"/><text x="1505" y="997" font-size="13">BU</text><text x="1615" y="997" font-size="13">DC control +</text><rect x="1500" y="1004" width="670" height="26" fill="#fafafa" stroke="#b0bec5" stroke-width="0.6"/><text x="1505" y="1023" font-size="13">WH/BU</text><text x="1615" y="1023" font-size="13">DC common (0 V)</text><rect x="1500" y="1030" width="670" height="26" fill="#fff" stroke="#b0bec5" stroke-width="0.6"/><text x="1505" y="1049" font-size="13">OG</text><text x="1615" y="1049" font-size="13">Powered from the other panel (stays live with this disconnect off)</text><rect x="1500" y="1056" width="670" height="26" fill="#fafafa" stroke="#b0bec5" stroke-width="0.6"/><text x="1505" y="1075" font-size="13">GN/YE</text><text x="1615" y="1075" font-size="13">Protective earth</text><rect x="1500" y="1082" width="670" height="26" fill="#fff" stroke="#b0bec5" stroke-width="0.6"/><text x="1505" y="1101" font-size="13">VT</text><text x="1615" y="1101" font-size="13">Signal pair (step/dir, analog)</text>
+</svg>
