@@ -7,12 +7,12 @@
  },
  "dcg-38": {
   "files": {
-   "frame.glb": 3833856,
+   "frame.glb": 3968320,
    "gantry.glb": 431428,
    "carriage.glb": 457720,
    "head.glb": 274288,
    "tool.glb": 42088
   },
-  "total_bytes": 5039380
+  "total_bytes": 5173844
  }
 }

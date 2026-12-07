@@ -348,8 +348,88 @@ add(BUY("DCG-B11", "Closed-loop stepper NEMA 23, 3.0 N·m, 8 mm shaft (Z)", "Ste
         group="gantry.z", place=[pl((ZP_X0 - 20.0, YC_Y0 + YC_W / 2, YC_Z0 - 120.0 + ZP_H + 52.0), Y, X)]))
 add(BUY("DCG-B12", "Ball screw SFU1605 C7, 330 long, BK12/BF12 ends + DSG16H nut housing", "SFU1605-330 kit (BK12/BF12)", _screw, vendor="ball-screw kit supplier",
         unit_usd=85, qty=1, group="gantry.z", place=[pl((ZP_X0 - 25.0, YC_Y0 + YC_W / 2, YC_Z0 - 120.0 + 50.0), Y, X)]))
+# control enclosure hangs on the table's right end panel, door facing +X (operator walks round the right end)
+ENC_W, ENC_H, ENC_D = 406.0, 508.0, 203.0
+ENC_X0 = P.TOP_L + 10.0                              # 10 mm stand-offs off the end panel
+ENC_Y0 = (P.CAB_Y0 + P.CAB_Y1) / 2 - ENC_W / 2
+ENC_Z0 = 266.0
+DOOR_X = ENC_X0 + ENC_D
 add(BUY("DCG-B13", "Control enclosure 20 x 16 x 8 in NEMA 12 with back panel (see ELE sheets)", "nVent Hoffman CSD20168 + CP2016", _encl, vendor="nVent Hoffman", unit_usd=420,
-        qty=1, group="gantry.elec", place=[pl((P.TOP_L + 115.0, (P.CAB_Y0 + P.CAB_Y1) / 2, 560.0), Y, NX)]))
+        qty=1, group="gantry.elec", place=[pl((ENC_X0 + ENC_D / 2, ENC_Y0 + ENC_W / 2, ENC_Z0 + ENC_H / 2), Z, Y)]))
+
+
+def _c(shape, label, rgb):
+    shape.label = label
+    shape.color = bd.Color(*rgb)
+    return shape
+
+
+def _cyl(r, h, x, y, z=0.0):
+    return bd.Cylinder(r, h, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN)).moved(bd.Location((x, y, z)))
+
+
+def _mushroom(x, y, z0, name, collar=True):
+    out = [_c(_cyl(20.0, 22.0, x, y, z0), name + "_body", (0.55, 0.57, 0.6))]
+    if collar:
+        out.append(_c(_cyl(30.0, 3.0, x, y, z0), name + "_collar", (0.98, 0.8, 0.1)))
+    head = bd.Sphere(22.0).moved(bd.Location((x, y, z0 + 22.0))) & bd.Box(60, 60, 14, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN)).moved(bd.Location((x, y, z0 + 22.0)))
+    out.append(_c(head, name, (0.8, 0.08, 0.08)))
+    return out
+
+
+def _door_devices():
+    """door operator devices, local frame: x across the door, y up, z out of the door face (origin lower-left of the door face)."""
+    kids = [_c(_cyl(30.0, 8.0, 320.0, 400.0), "main_power_switch", (0.2, 0.2, 0.2)),
+            _c(bd.Box(110.0, 26.0, 28.0, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN)).moved(bd.Location((320.0, 400.0, 8.0))),
+               "main_power_switch_handle", (0.75, 0.08, 0.08)),
+            _c(bd.Box(110.0, 70.0, 1.0, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN)).moved(bd.Location((320.0, 400.0, 0.0))),
+               "main_power_switch_label", (0.98, 0.8, 0.1))]
+    kids += _mushroom(110.0, 400.0, 0.0, "estop")
+    kids += [_c(_cyl(18.0, 18.0, 110.0, 290.0), "reset", (0.1, 0.35, 0.8)),
+             _c(_cyl(11.0, 16.0, 200.0, 290.0), "run_lamp", (0.2, 0.75, 0.3))]
+    return bd.Compound(children=kids)
+
+
+def _pendant():
+    """hand pendant (cycle start, feed hold, second E-stop), local frame: x across, y up, z out of the face; hangs on a hook plate."""
+    body = bd.Box(100.0, 220.0, 50.0, align=(bd.Align.CENTER, bd.Align.MIN, bd.Align.MAX))
+    body = body.fillet(8.0, body.edges().filter_by(bd.Axis.Y))
+    kids = [_c(body, "pendant", (0.92, 0.75, 0.1)),
+            _c(bd.Box(60.0, 40.0, 4.0, align=(bd.Align.CENTER, bd.Align.MIN, bd.Align.MAX)).moved(bd.Location((0.0, 230.0, -60.0))), "pendant_hook", (0.3, 0.3, 0.32))]
+    kids += _mushroom(0.0, 165.0, 0.0, "base_estop")
+    kids += [_c(_cyl(14.0, 12.0, -22.0, 80.0), "cycle_start", (0.15, 0.7, 0.25)),
+             _c(_cyl(14.0, 12.0, 22.0, 80.0), "feed_hold", (0.95, 0.55, 0.1))]
+    return bd.Compound(children=kids)
+
+
+MON_W, MON_H, MON_D = 512.0, 312.0, 48.0
+POLE_X, POLE_Y = ENC_X0 + ENC_D / 2, ENC_Y0 + 60.0
+MON_CX, MON_CY, MON_CZ = POLE_X + 230.0, -60.0, 1330.0
+
+
+def _console():
+    """operator console: 21.5 in touch monitor on a pole + arm from the enclosure top, controller PC on the VESA plate behind.
+    World-frame geometry (placed with the identity), monitor facing the operator at the front (-Y)."""
+    top = ENC_Z0 + ENC_H
+    pole = _c(_cyl(20.0, MON_CZ - top + 60.0, POLE_X, POLE_Y, top), "console_pole", (0.25, 0.26, 0.28))
+    arm_len = POLE_Y - (MON_CY + MON_D + 40.0)
+    arm = _c(bd.Box(40.0, arm_len, 40.0, align=(bd.Align.CENTER, bd.Align.MAX, bd.Align.CENTER)).moved(bd.Location((POLE_X, POLE_Y, MON_CZ + 40.0))), "console_arm", (0.25, 0.26, 0.28))
+    arm2 = _c(bd.Box(MON_CX - POLE_X + 20.0, 40.0, 40.0, align=(bd.Align.MIN, bd.Align.CENTER, bd.Align.CENTER)).moved(bd.Location((POLE_X - 20.0, MON_CY + MON_D + 40.0, MON_CZ + 40.0))), "console_arm_2", (0.25, 0.26, 0.28))
+    pc = _c(bd.Box(190.0, 40.0, 150.0, align=(bd.Align.CENTER, bd.Align.MIN, bd.Align.CENTER)).moved(bd.Location((MON_CX, MON_CY + MON_D, MON_CZ))), "controller_pc", (0.12, 0.12, 0.13))
+    mon = bd.Box(MON_W, MON_D, MON_H, align=(bd.Align.CENTER, bd.Align.MIN, bd.Align.CENTER)).moved(bd.Location((MON_CX, MON_CY, MON_CZ)))
+    mon = mon.fillet(6.0, mon.edges().filter_by(bd.Axis.Y))
+    screen = bd.Box(476.0, 1.0, 268.0, align=(bd.Align.CENTER, bd.Align.MAX, bd.Align.CENTER)).moved(bd.Location((MON_CX, MON_CY, MON_CZ + 6.0)))
+    return bd.Compound(children=[pole, arm, arm2, pc, _c(mon, "operator_console", (0.1, 0.1, 0.11)), _c(screen, "console_screen", (0.05, 0.12, 0.2))])
+
+
+add(BUY("DCG-B14", "Operator console: 21.5 in capacitive touch monitor (VESA 100) on pole + arm, fanless controller PC (Nero Machine Logic, 2 x Ethernet)",
+        "Touch monitor 21.5 in IP65 front (Hope Industrial / Elo 2202L class) + fanless PC i5, 16 GB, 2 x Intel NIC (OnLogic / Advantech class)", _console,
+        vendor="industrial PC supplier", unit_usd=1450, qty=1, group="gantry.elec", place=[pl((0.0, 0.0, 0.0), X, Y)]))
+add(BUY("DCG-B15", "Enclosure door operator devices: main switch handle (Q0), E-stop S1, RESET S3, RUN lamp", "ABB OHB45J6 + Siemens 3SU1150-1HB20 / 3SU1000-0AB50 / 3SU1001-6AA40",
+        _door_devices, vendor="ABB / Siemens", unit_usd=0, qty=1, group="gantry.elec", place=[pl((DOOR_X, ENC_Y0, ENC_Z0), Y, Z)],
+        notes=["Priced inside the electrical BOM (Q0, S1, S3); this line places them on the door."]))
+add(BUY("DCG-B16", "Hand pendant: cycle start, feed hold, E-stop S2 (2 NC) on 3 m coiled cable, hook plate", "Siemens 3SU1803-0AA00 class 3-hole pendant + devices; hangs on the enclosure front side",
+        _pendant, vendor="Siemens", unit_usd=180, qty=1, group="gantry.elec", place=[pl((ENC_X0 + ENC_D / 2, ENC_Y0 - 52.0, ENC_Z0 + 220.0), X, Z)]))
 
 
 def all_parts():
