@@ -181,6 +181,7 @@ export class MachineController {
   // the operator has oiled the machine (or the console says it was done)
   oiled() { if (!this.lube) return; this.lube.due = null; this.lube.run_s = 0; this.emit('event', { severity: 'info', code: 'LUBE_DONE', message: 'Ways oiled' }); }
   lubeDue(why) { if (this.lube?.kind === 'manual oiler') { this.lube.due = why; this.emit('state'); } }
+  get atcBusy() { return this._atcBusy && this.mode === 'RUN'; } // the ATC carousel is out only while a run is changing a tool
   homeAll() {
     if (this.needPower('homing')) return;
     if (this.mode === 'ESTOP') return this.alarm('NOT_READY', 'Reset the E-stop before homing', undefined, 'warning');
@@ -365,6 +366,7 @@ export class MachineController {
       else this.stock.sweep(a, b, this.toolRadius(mv.tool), this.tools[mv.tool]?.kind === 'ball');
     }
     if (this.stock?.plate && mv && this.torch.on && mv.type === 'feed') this.stock.cuts.push([s.pos.X, s.pos.Y]);
+    this._atcBusy = !!(this.atc && mv && mv.toolchange !== undefined && this.mode === 'RUN'); // the carousel is out while it swaps a tool
     this.cursor = s.i; this.pos = s.pos; this.speed = s.speed * (mv?.fovOff ? 1 : this.feedOverride) * this.holdRamp;
     if (mv) {
       this.curLine = mv.line; this.curUnit = mv.unit;

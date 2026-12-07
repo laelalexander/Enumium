@@ -121,9 +121,14 @@ async function loadMachineScene(id) {
   try { sc.station = buildStation(THREE, { m, rig, fn: S.functions.machines?.[id] ?? {}, cv, root, consoleBoxes, named }); } catch (e) { console.warn('operator station', e); }
   // parts that roll or slide out (the 1100MX coolant tank): click to pull out / push in
   sc.slides = {}; for (const [name, g] of Object.entries(groups)) { const sl = g.def.slide; if (!sl || !sc.station) continue;
-    sc.slides[name] = { g, sl, pos: sl.default === 'open' ? sl.open_mm : sl.closed_mm, to: sl.default === 'open' ? sl.open_mm : sl.closed_mm };
+    sc.slides[name] = { g, sl, pos: sl.default === 'open' ? sl.open_mm : sl.closed_mm, to: sl.default === 'open' ? sl.open_mm : sl.closed_mm, auto: name === 'atc' };
+    if (name === 'atc') continue; // the tool changer moves itself during a tool change
     const tip = `${g.def.name.replace(/_/g, ' ')}: click to roll it out or push it back in`;
     g.holder.traverse((x) => { x.userData.action = 'slide:' + name; x.userData.tip = tip; }); sc.station.clickables.push(g.holder); }
+  // a rotary table (4th axis): its chuck turns about the axis the model gives, by the controller's A position
+  for (const g of Object.values(groups)) { const ro = g.def.rotary; if (!ro) continue; let node = null; g.holder.traverse((x) => { if (!node && x.name === ro.node) node = x; });
+    if (!node) continue; root.updateMatrixWorld(true); const piv = new THREE.Group(); piv.name = 'rotary_pivot'; g.holder.add(piv); piv.position.copy(g.holder.worldToLocal(root.localToWorld(cv(...ro.origin_mm))));
+    piv.updateMatrixWorld(true); piv.attach(node); const d = cv(...ro.direction).sub(cv(0, 0, 0)).normalize(); sc.rotary = { piv, axis: d, sign: ro.sign ?? 1, letter: ro.axis_letter ?? 'A' }; }
   if (m.family === 'plasma') {
     const glow = new THREE.PointLight(0x7fc8ff, 0, 0.6); const spark = new THREE.Mesh(new THREE.SphereGeometry(0.006, 12, 8), new THREE.MeshBasicMaterial({ color: 0xcfe9ff }));
     spark.visible = false; root.add(glow); root.add(spark); sc.arc = { glow, spark };
@@ -158,7 +163,8 @@ function applyPose(id, dt) {
   const set = (name, x, y, z) => { const g = G[name]; if (g) g.holder.position.copy(g.base).add(cv(x, y, z)); };
   const L = c.tools[c.tool]?.length ?? 0; const rpm = c.spindle?.rpm ?? 0;
   if (m.family === 'mill') {
-    set('table', -(p.X - mid(A.X)), -(p.Y - mid(A.Y)), 0); set('saddle', 0, -(p.Y - mid(A.Y)), 0); set('head', 0, 0, p.Z - A.Z.max_mm + (rig.head_z_fix ?? 0));
+    set('table', -(p.X - mid(A.X)), -(p.Y - mid(A.Y)), 0); set('rotary', -(p.X - mid(A.X)), -(p.Y - mid(A.Y)), 0);
+    if (sc.rotary) sc.rotary.piv.quaternion.setFromAxisAngle(sc.rotary.axis, sc.rotary.sign * (p[sc.rotary.letter] ?? 0) * Math.PI / 180); set('saddle', 0, -(p.Y - mid(A.Y)), 0); set('head', 0, 0, p.Z - A.Z.max_mm + (rig.head_z_fix ?? 0));
     const t = G.tool; if (t) { t.holder.position.copy(cv(rig.spindle_axis[0], rig.spindle_axis[1], rig.tool_z_at_home + p.Z - A.Z.max_mm)); t.holder.scale.set(1, Math.max(L, 1) / 60, 1); t.holder.visible = c.tool > 0; t.holder.rotation.y -= rpm / 60 * 2 * Math.PI * dt * 0.15; }
   } else if (m.family === 'router') {
     const dx = p.X - mid(A.X), dy = p.Y - mid(A.Y), dz = p.Z - A.Z.max_mm;
@@ -731,7 +737,7 @@ function renderAlarms() {
 // ---------------------------------------------------------------- live panel
 // Start-up list on the machine view: what this machine needs before it can run this job, in order
 function slideStep(id, dt) { // ease each sliding part toward where the operator put it (about 0.6 m/s, like a hand pull)
-  for (const sd of Object.values(S.scenes[id]?.slides ?? {})) { if (sd.pos === sd.to && sd.g._done) continue;
+  const busy = !!S.ctl[id]?.atcBusy; for (const sd of Object.values(S.scenes[id]?.slides ?? {})) { if (sd.auto) sd.to = busy ? sd.sl.open_mm : sd.sl.closed_mm; if (sd.pos === sd.to && sd.g._done) continue;
     const d = sd.to - sd.pos; sd.pos += Math.sign(d) * Math.min(Math.abs(d), 600 * dt); const ax = sd.sl.axis === 'x' ? 0 : sd.sl.axis === 'z' ? 2 : 1; const v = [0, 0, 0]; v[ax] = (sd.sl.sign ?? 1) * sd.pos;
     sd.g.holder.position.copy(sd.g.base).add(cv(...v)); sd.g._done = sd.pos === sd.to; }
 }

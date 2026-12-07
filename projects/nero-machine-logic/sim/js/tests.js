@@ -414,6 +414,8 @@ M2`, lathe));
     const A = m440.axes.find((x) => x.name === 'A'); expect(A?.kind === 'rotary', 'no rotary A axis');
     const d = ctlFor(m440, fn); d.load('G20 G90 G54\nG0 A90\nG91 G0 A-30\nM2', { name: 'rotary' }); expect(d.cycleStart(), 'rotary program did not start'); runToEnd(d);
     expect(Math.abs((d.pos.A ?? 0) - 60) < 1e-6, `A ended at ${d.pos.A} (G20 must not scale degrees)`);
+    const e = ctlFor(m440, fn); e.load('G21 G90 G54\nT1 M6\nT2 M6\nM2', { name: 'atc busy' }); expect(e.cycleStart(), 'atc program did not start'); let busy = false;
+    for (let n = 0; n < 4000 && e.mode !== 'IDLE'; n++) { if (e.atcBusy) busy = true; if (e.mode === 'HOLD' && e.prompt) e.cycleStart(); e.step(0.1); } expect(busy, 'carousel never moved out for a tool change'); expect(!e.atcBusy, 'carousel left out after the program');
     return `A at ${d.pos.A} deg, ${stops} hand change`;
   }); }
 
