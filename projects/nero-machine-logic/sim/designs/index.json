@@ -1,0 +1,51 @@
+{
+ "note": "Example designs from NERO Design Studios projects (robot arm, Down Home spice line). Open one with Open design.",
+ "designs": [
+  {
+   "file": "robot-arm-base-top-plate.step",
+   "name": "Robot arm base top plate",
+   "note": "tube on a plate: two setups on a mill",
+   "expect": {
+    "kind": "prismatic",
+    "setups": 2,
+    "holes": 14
+   }
+  },
+  {
+   "file": "robot-arm-shaft-01.step",
+   "name": "Robot arm shaft SHAFT-01",
+   "note": "turned part: lathe",
+   "expect": {
+    "kind": "turned",
+    "dia": 12,
+    "length": 120
+   }
+  },
+  {
+   "file": "P1-412-203.step",
+   "name": "Spice line P1-412-203",
+   "note": "machined block: two setups",
+   "expect": {
+    "kind": "prismatic",
+    "setups": 2
+   }
+  },
+  {
+   "file": "P1-401-107.step",
+   "name": "Spice line column backing plate P1-401-107",
+   "note": "10 mm plate with holes: plasma or router",
+   "expect": {
+    "holes": 5
+   }
+  },
+  {
+   "file": "P1-401-107_backing_mm.dxf",
+   "name": "Column backing plate (cut file)",
+   "note": "flat DXF: plasma or router",
+   "expect": {
+    "kind": "sheet",
+    "holes": 5
+   }
+  }
+ ]
+}

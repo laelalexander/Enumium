@@ -1,0 +1,61 @@
+{
+ "machine_id": "tm-440",
+ "units": "mm",
+ "table_top_z": 1017.3000000000001,
+ "groups": [
+  {
+   "name": "frame",
+   "file": "frame.glb",
+   "axis": null
+  },
+  {
+   "name": "saddle",
+   "file": "saddle.glb",
+   "axis": "Y",
+   "sign": -1,
+   "zero": "mid"
+  },
+  {
+   "name": "table",
+   "file": "table.glb",
+   "axis": "X",
+   "sign": -1,
+   "zero": "mid",
+   "rides_on": "saddle"
+  },
+  {
+   "name": "head",
+   "file": "head.glb",
+   "axis": "Z",
+   "sign": 1,
+   "zero": "max"
+  },
+  {
+   "name": "tool",
+   "file": "tool.glb",
+   "axis": "Z",
+   "sign": 1,
+   "zero": "max",
+   "at_nose": 1372.3000000000002,
+   "spins": true
+  }
+ ],
+ "tool_z_at_home": 1372.3000000000002,
+ "spindle_axis": [
+  0,
+  0
+ ],
+ "bbox_mm": [
+  [
+   -390.0,
+   -813.7,
+   -60.0
+  ],
+  [
+   993.2,
+   730.0,
+   1919.1
+  ]
+ ],
+ "grade": "CONCEPT (published envelope; castings and covers styled until measured)"
+}

@@ -1,0 +1,86 @@
+{
+ "programs": [
+  {
+   "machine": "tm-1100mx",
+   "file": "tm-1100mx_demo-bracket.ngc",
+   "name": "1100MX - 6061 plate 180 x 120 x 20 mm on parallels",
+   "demo": true,
+   "stock": {
+    "min": [
+     -90,
+     -60,
+     10
+    ],
+    "max": [
+     90,
+     60,
+     30
+    ],
+    "material": "6061-T6"
+   }
+  },
+  {
+   "machine": "tm-1300pl",
+   "file": "tm-1300pl_demo-gusset.ngc",
+   "name": "1300PL - 6 mm mild steel gusset (dry run, no cutter fitted)",
+   "demo": true,
+   "stock": {
+    "min": [
+     -20,
+     -20,
+     -6
+    ],
+    "max": [
+     280,
+     280,
+     0
+    ],
+    "material": "A36 6 mm"
+   }
+  },
+  {
+   "machine": "tm-24r",
+   "file": "tm-24r_demo-sign.ngc",
+   "name": "24R router - 19 mm MDF sign blank 600 x 400",
+   "demo": true,
+   "stock": {
+    "min": [
+     -320,
+     -220,
+     0
+    ],
+    "max": [
+     320,
+     220,
+     19
+    ],
+    "material": "MDF"
+   }
+  },
+  {
+   "machine": "tm-440",
+   "file": "tm-440_demo-pocket.ngc",
+   "name": "440M - 6061 block 100 x 60 x 25 mm",
+   "demo": true,
+   "stock": {
+    "min": [
+     -50,
+     -30,
+     0
+    ],
+    "max": [
+     50,
+     30,
+     25
+    ],
+    "material": "6061-T6"
+   }
+  },
+  {
+   "machine": "tm-8l",
+   "file": "tm-8l_demo-shaft.ngc",
+   "name": "8L lathe - 6061 bar 25.4 mm dia",
+   "demo": true
+  }
+ ]
+}

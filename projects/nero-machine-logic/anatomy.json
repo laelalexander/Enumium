@@ -1,0 +1,9 @@
+{
+ "apps": [
+  {"name": "Nero Machine Logic", "kind": "simulator",
+   "description": "Our in-house machine control and CAM for the shop's Tormach machines: operator console, CAM job builder, part routing across the machines, running on the digital twins (real machines via the LinuxCNC real-time core)",
+   "cwd": "sim", "run": ["python -m http.server 8810 --bind 127.0.0.1"], "url": "http://127.0.0.1:8810/", "web": "sim/index.html", "startup_ms": 2000}
+ ],
+ "tests": {"cwd": "sim", "run": "node run-tests.js", "results": "sim/results/latest.json"},
+ "tags": ["sim", "software", "machine-control", "cam"]
+}

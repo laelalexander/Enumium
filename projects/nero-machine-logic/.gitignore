@@ -1,0 +1,4 @@
+# Manufacturer (Tormach) CAD and anything built from it: stays off GitHub (hub upload is fine)
+_vendor-cad/
+sim/models-vendor/
+sim/results/

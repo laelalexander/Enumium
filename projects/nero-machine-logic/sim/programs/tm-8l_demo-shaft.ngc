@@ -1,0 +1,44 @@
+(NERO ShopCtl demo - 8L lathe - 6061 bar 25.4 mm dia)
+(Work zero: G54 Z0 on the finished face, X on centreline; diameter mode)
+G7 G18 G21 G90 G95 G40
+T0101 (turning tool)
+G96 S180 D3000 M3
+M8
+G0 X28 Z2
+G1 Z0.2 F0.15
+G1 X-0.5
+G0 Z2
+G0 X24
+G1 Z-40 F0.2
+G0 X26 Z2
+G0 X22
+G1 Z-30 F0.2
+G0 X24 Z2
+G0 X20
+G1 Z-30 F0.15
+G1 X22 Z-31
+G0 X26 Z2
+(finish profile with chamfer and radius)
+G0 X16
+G1 Z0 F0.1
+G1 X19.8 Z-1.9
+G1 Z-28
+G2 X23.8 Z-30 R2
+G1 Z-40
+G0 X28
+G0 Z5
+G97 S800
+T0303 (threading tool)
+G0 X22 Z3
+(M20 x 1.5 OD thread, 22 mm long)
+G76 P1.5 Z-22 I-1 J0.15 K0.92 R1.5 Q29.5 H2
+G0 X28 Z5
+T0202 (parting tool)
+G97 S900 M3
+G0 X28 Z-37
+G1 X1 F0.05
+G0 X28
+M9
+M5
+G0 Z20
+M30
