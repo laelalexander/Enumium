@@ -79,15 +79,15 @@
     "assumed": true
    },
    "coolant": {
-    "flood": null,
+    "flood": "M8",
     "mist": null,
-    "note": "No coolant system on the order: M7/M8 are accepted and logged only.",
+    "note": "Flood coolant from the rolling tank (pump fitted, user 2026-12-07). M8 runs the pump through the Coolant Pump Power outlet; M9 stops it.",
     "tank": {
      "pn": "37530",
      "name": "Coolant tank (rolls into the stand under the chip-tray drain)",
-     "check": "Roll the tank fully in under the drain. Empty the chip tub and strainer, and skim tramp oil if there is any.",
+     "check": "Roll the tank fully in under the drain. Check the level on the sight gauge, empty the chip tub and strainer, skim tramp oil, and check the pump cord is in the Coolant Pump Power outlet.",
      "refs": "UM10586 13.12 Stand p303/304, 13.13 Coolant Tank p307, maintenance 11.2",
-     "pump": "TO CONFIRM: the order lists no coolant kit, so the pump (PN 33128) is not assumed"
+     "pump": "1/8 HP (100 W) coolant pump PN 33128 (fitted, user 2026-12-07)"
     }
    },
    "dust": null,

@@ -308,19 +308,26 @@ M2`, lathe));
   });
   T('Cutting fluid is chosen per material, cut and machine', () => {
     const got = (id, mat, kind) => { const m = by[id]; return m ? fluidFor(m, mat, kind, FN(id)).mode : 'n/a'; };
-    const want = [['tm-1100mx', 'Aluminium 6061-T6', 'tap', 'hand'], ['tm-1100mx', 'Aluminium 6061-T6', 'drill', 'hand'], ['tm-8l', 'Aluminium 6061-T6', 'turn', 'flood'],
+    const want = [['tm-1100mx', 'Aluminium 6061-T6', 'tap', 'flood'], ['tm-1100mx', 'Aluminium 6061-T6', 'drill', 'flood'], ['tm-8l', 'Aluminium 6061-T6', 'turn', 'flood'],
       ['tm-24r', 'MDF / plywood', 'mill', 'dry'], ['tm-1300pl', 'Mild steel 1018/A36', 'cut', 'dry'], ['tm-1100mx', 'Acetal (Delrin)', 'mill', 'dry']];
     for (const [id, mat, k, mode] of want) { const g = got(id, mat, k); if (g !== 'n/a') expect(g === mode, `${id} ${mat} ${k}: ${g}, expected ${mode}`); }
     return want.map((w) => `${w[0]} ${w[2]} ${w[3]}`).join(', ');
   });
   if (mill) T('Hand-applied fluid: spindle stops, the operator is told what to put on, then Cycle start resumes', () => {
-    const c = ctlFor(mill); const j = demoJob(mill); j.fluids = 'auto'; setupWcs(mill, c.wcsTable, j); c.activeWcs = j.wcs; c.setStock({ min: j.stock.min.slice(), max: j.stock.max.slice() });
-    const b = buildProgram(j, mill, c.tools, FN(mill.id)); const L = b.text.split('\n');
+    // a mill without a coolant system (the 1100MX with its pump unplugged): fluid goes on by hand
+    const dm = { ...mill, coolant: { flood: false, mist: false } }; const dfn = { ...FN(mill.id), coolant: { flood: null, mist: null } };
+    const c = ctlFor(dm); const j = demoJob(dm); j.fluids = 'auto'; setupWcs(dm, c.wcsTable, j); c.activeWcs = j.wcs; c.setStock({ min: j.stock.min.slice(), max: j.stock.max.slice() });
+    const b = buildProgram(j, dm, c.tools, dfn); const L = b.text.split('\n');
     const k = L.findIndex((l) => /\(MSG, FLUID:/.test(l)); expect(k > 0, 'no fluid message in the program');
     expect(L.slice(Math.max(0, k - 3), k).some((l) => /\bM5\b/.test(l)) && /\bM0\b/.test(L[k + 1]), 'the spindle must stop and M0 follow the fluid message');
     c.load(b.text, { name: j.title }); let seen = null; expect(c.cycleStart(), 'program did not start');
     for (let n = 0; n < 2e5 && c.mode !== 'IDLE'; n++) { if (c.mode === 'HOLD' && c.prompt) { if (c.prompt.fluid && !seen) { seen = c.prompt.message; expect(c.spindle.rpm === 0 || c.spindle.dir === 'OFF', 'spindle still turning at the fluid stop'); } c.cycleStart(); } if (c.mode === 'ALARM' || c.mode === 'ESTOP') break; c.step(0.25); }
     expect(seen, `no fluid stop while running (ended ${c.mode}: ${c.alarms.slice(-2).map((a) => a.message).join('; ')})`); expect(c.mode === 'IDLE', `ended ${c.mode}`); return seen;
+  });
+  if (mill) T('Flood coolant on the 1100MX: the program turns the pump on with M8 for metal and off with M9', () => {
+    const j = demoJob(mill); j.fluids = 'auto'; const b = buildProgram(j, mill, ctlFor(mill).tools, FN(mill.id));
+    expect(/\bM8\b/.test(b.text), 'no M8 in the program'); expect(/\bM9\b/.test(b.text), 'no M9 in the program'); expect(!/\(MSG, FLUID:/.test(b.text), 'still asks for hand fluid');
+    return `${(b.text.match(/\bM8\b/g) ?? []).length} x M8`;
   });
   { const lm = machines.find((m) => FN(m.id).lubrication?.kind === 'manual oiler'); if (lm) T(`Way oil on the ${lm.model}: asked at power-on and again after ${FN(lm.id).lubrication.interval_h} h of running`, () => {
     const c = ctlFor(lm); c.lubeDue('power-on'); c.load(lm.family === 'lathe' ? 'G18 G0 X10 Z5\nG1 Z0 F100\nM30' : 'G0 X1 Y1\nG1 X2 F300\nM30', { name: 'oil test' });
