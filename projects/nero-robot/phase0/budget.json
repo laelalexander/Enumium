@@ -1,0 +1,370 @@
+{
+  "bottom_up_mass": {
+    "hands incl. 12 finger motors": 1.8,
+    "battery 13S4P P45B + BMS + case": 4.4,
+    "compute (T5000 module, carrier, cooling)": 1.2,
+    "sensors (stereo heads, IMU, foot F/T)": 0.8,
+    "wiring, power distribution, connectors": 1.5,
+    "structure (7075 links, pelvis, chest frame, feet)": 12.0,
+    "cosmetic shells": 4.0,
+    "body actuators (30)": 26.81
+  },
+  "bottom_up_total_kg": 52.51,
+  "targets": {
+    "height_m": 1.7,
+    "mass_limit_kg": 60.0,
+    "payload_reach_kg": 3.0,
+    "payload_close_kg": 5.0,
+    "margin": 1.25,
+    "impact_factor": 2.0
+  },
+  "segments": [
+    {
+      "name": "head (cameras, neck pitch actuator)",
+      "mass": 3.0,
+      "length": 0.23,
+      "com": 0.4,
+      "qty": 1
+    },
+    {
+      "name": "torso (frame, compute, battery, waist pitch, shoulders' first axis)",
+      "mass": 17.0,
+      "length": 0.36,
+      "com": 0.45,
+      "qty": 1
+    },
+    {
+      "name": "pelvis (waist yaw, hip yaw actuators)",
+      "mass": 5.0,
+      "length": 0.12,
+      "com": 0.5,
+      "qty": 1
+    },
+    {
+      "name": "upper arm (shoulder roll/yaw, elbow actuators)",
+      "mass": 2.6,
+      "length": 0.3,
+      "com": 0.4,
+      "qty": 2
+    },
+    {
+      "name": "forearm (forearm roll, wrist actuators)",
+      "mass": 1.6,
+      "length": 0.26,
+      "com": 0.42,
+      "qty": 2
+    },
+    {
+      "name": "hand (6 finger motors)",
+      "mass": 0.9,
+      "length": 0.18,
+      "com": 0.4,
+      "qty": 2
+    },
+    {
+      "name": "thigh (hip roll/pitch, knee actuators)",
+      "mass": 6.0,
+      "length": 0.42,
+      "com": 0.38,
+      "qty": 2
+    },
+    {
+      "name": "shank (2 ankle actuators + linkage)",
+      "mass": 3.5,
+      "length": 0.42,
+      "com": 0.35,
+      "qty": 2
+    },
+    {
+      "name": "foot (sole, F/T sensing)",
+      "mass": 1.2,
+      "length": 0.075,
+      "com": 0.5,
+      "qty": 2
+    }
+  ],
+  "segment_mass_total_kg": 56.6,
+  "family": {
+    "NA-S": {
+      "name": "NA-S",
+      "motor": "RI60",
+      "gear": [
+        14,
+        100
+      ],
+      "peak": 36,
+      "cont": 10,
+      "mom": 70,
+      "max_speed": 5.3,
+      "rated_speed": 3.34,
+      "mass": 0.477,
+      "od": 78,
+      "model": "RI60 + CSG-14-100"
+    },
+    "NA-M": {
+      "name": "NA-M",
+      "motor": "RI60",
+      "gear": [
+        20,
+        100
+      ],
+      "peak": 107,
+      "cont": 39.9,
+      "mom": 191,
+      "max_speed": 5.3,
+      "rated_speed": 3.34,
+      "mass": 0.752,
+      "od": 88,
+      "model": "RI60 + CSG-20-100"
+    },
+    "NA-L": {
+      "name": "NA-L",
+      "motor": "RI80",
+      "gear": [
+        25,
+        50
+      ],
+      "peak": 127,
+      "cont": 50.8,
+      "mom": 242,
+      "max_speed": 6.2,
+      "rated_speed": 5.09,
+      "mass": 1.325,
+      "od": 103,
+      "model": "RI80 + CSG-25-50"
+    },
+    "NA-XL": {
+      "name": "NA-XL",
+      "motor": "RI100",
+      "gear": [
+        32,
+        50
+      ],
+      "peak": 173.2,
+      "cont": 61.6,
+      "mom": 497,
+      "max_speed": 10.05,
+      "rated_speed": 5.92,
+      "mass": 2.136,
+      "od": 128,
+      "model": "RI100 + CSG-32-50"
+    }
+  },
+  "joints": [
+    {
+      "joint": "shoulder pitch",
+      "qty": 2,
+      "req_peak_Nm": 61.4,
+      "req_cont_Nm": 30.7,
+      "req_speed_rad_s": 3.0,
+      "actuator": "NA-M",
+      "act_peak_Nm": 107,
+      "act_cont_Nm": 39.9,
+      "act_max_speed_rad_s": 5.3,
+      "peak_margin": 1.74,
+      "basis": "arm horizontal, 3 kg at grip, 8 rad/s^2"
+    },
+    {
+      "joint": "shoulder roll",
+      "qty": 2,
+      "req_peak_Nm": 61.4,
+      "req_cont_Nm": 30.7,
+      "req_speed_rad_s": 3.0,
+      "actuator": "NA-M",
+      "act_peak_Nm": 107,
+      "act_cont_Nm": 39.9,
+      "act_max_speed_rad_s": 5.3,
+      "peak_margin": 1.74,
+      "basis": "same as shoulder pitch (arm abducted 90 deg)"
+    },
+    {
+      "joint": "shoulder yaw",
+      "qty": 2,
+      "req_peak_Nm": 15.3,
+      "req_cont_Nm": 7.7,
+      "req_speed_rad_s": 3.0,
+      "actuator": "NA-S",
+      "act_peak_Nm": 36,
+      "act_cont_Nm": 10,
+      "act_max_speed_rad_s": 5.3,
+      "peak_margin": 2.35,
+      "basis": "rotates loaded forearm about upper-arm axis"
+    },
+    {
+      "joint": "elbow",
+      "qty": 2,
+      "req_peak_Nm": 30.7,
+      "req_cont_Nm": 15.3,
+      "req_speed_rad_s": 3.0,
+      "actuator": "NA-M",
+      "act_peak_Nm": 107,
+      "act_cont_Nm": 39.9,
+      "act_max_speed_rad_s": 5.3,
+      "peak_margin": 3.49,
+      "basis": "forearm horizontal, 5 kg close-in"
+    },
+    {
+      "joint": "forearm roll",
+      "qty": 2,
+      "req_peak_Nm": 4.5,
+      "req_cont_Nm": 2.2,
+      "req_speed_rad_s": 4.0,
+      "actuator": "NA-S",
+      "act_peak_Nm": 36,
+      "act_cont_Nm": 10,
+      "act_max_speed_rad_s": 5.3,
+      "peak_margin": 8.03,
+      "basis": "wrist pronation with loaded hand"
+    },
+    {
+      "joint": "wrist pitch",
+      "qty": 2,
+      "req_peak_Nm": 4.5,
+      "req_cont_Nm": 2.2,
+      "req_speed_rad_s": 4.0,
+      "actuator": "NA-S",
+      "act_peak_Nm": 36,
+      "act_cont_Nm": 10,
+      "act_max_speed_rad_s": 5.3,
+      "peak_margin": 8.03,
+      "basis": "hand horizontal, 3 kg at grip"
+    },
+    {
+      "joint": "wrist yaw",
+      "qty": 2,
+      "req_peak_Nm": 4.5,
+      "req_cont_Nm": 2.2,
+      "req_speed_rad_s": 4.0,
+      "actuator": "NA-S",
+      "act_peak_Nm": 36,
+      "act_cont_Nm": 10,
+      "act_max_speed_rad_s": 5.3,
+      "peak_margin": 8.03,
+      "basis": "as wrist pitch"
+    },
+    {
+      "joint": "neck pitch",
+      "qty": 1,
+      "req_peak_Nm": 3.8,
+      "req_cont_Nm": 2.3,
+      "req_speed_rad_s": 3.0,
+      "actuator": "NA-S",
+      "act_peak_Nm": 36,
+      "act_cont_Nm": 10,
+      "act_max_speed_rad_s": 5.3,
+      "peak_margin": 9.41,
+      "basis": "head 3 kg, COM 80 mm off pivot, +30% accel"
+    },
+    {
+      "joint": "neck yaw",
+      "qty": 1,
+      "req_peak_Nm": 1.9,
+      "req_cont_Nm": 1.1,
+      "req_speed_rad_s": 4.0,
+      "actuator": "NA-S",
+      "act_peak_Nm": 36,
+      "act_cont_Nm": 10,
+      "act_max_speed_rad_s": 5.3,
+      "peak_margin": 18.82,
+      "basis": "head inertia only"
+    },
+    {
+      "joint": "waist pitch",
+      "qty": 1,
+      "req_peak_Nm": 94.2,
+      "req_cont_Nm": 37.7,
+      "req_speed_rad_s": 2.0,
+      "actuator": "NA-M",
+      "act_peak_Nm": 107,
+      "act_cont_Nm": 39.9,
+      "act_max_speed_rad_s": 5.3,
+      "peak_margin": 1.14,
+      "basis": "36.2 kg upper body leaned 45 deg, COM 250 mm, +20% accel"
+    },
+    {
+      "joint": "waist yaw",
+      "qty": 1,
+      "req_peak_Nm": 22.5,
+      "req_cont_Nm": 9.0,
+      "req_speed_rad_s": 2.0,
+      "actuator": "NA-S",
+      "act_peak_Nm": 36,
+      "act_cont_Nm": 10,
+      "act_max_speed_rad_s": 5.3,
+      "peak_margin": 1.6,
+      "basis": "gait yaw reaction ~0.3 Nm/kg"
+    },
+    {
+      "joint": "hip yaw",
+      "qty": 2,
+      "req_peak_Nm": 18.8,
+      "req_cont_Nm": 7.5,
+      "req_speed_rad_s": 3.0,
+      "actuator": "NA-S",
+      "act_peak_Nm": 36,
+      "act_cont_Nm": 10,
+      "act_max_speed_rad_s": 5.3,
+      "peak_margin": 1.92,
+      "basis": "turning in stance ~0.25 Nm/kg"
+    },
+    {
+      "joint": "hip roll",
+      "qty": 2,
+      "req_peak_Nm": 67.5,
+      "req_cont_Nm": 30.4,
+      "req_speed_rad_s": 3.0,
+      "actuator": "NA-M",
+      "act_peak_Nm": 107,
+      "act_cont_Nm": 39.9,
+      "act_max_speed_rad_s": 5.3,
+      "peak_margin": 1.59,
+      "basis": "single support, 49.3 kg at 90 mm; gait 0.9 Nm/kg"
+    },
+    {
+      "joint": "hip pitch",
+      "qty": 2,
+      "req_peak_Nm": 112.5,
+      "req_cont_Nm": 27.0,
+      "req_speed_rad_s": 6.0,
+      "actuator": "NA-XL",
+      "act_peak_Nm": 173.2,
+      "act_cont_Nm": 61.6,
+      "act_max_speed_rad_s": 10.05,
+      "peak_margin": 1.54,
+      "basis": "stumble recovery 1.5 Nm/kg; stairs"
+    },
+    {
+      "joint": "knee",
+      "qty": 2,
+      "req_peak_Nm": 144.4,
+      "req_cont_Nm": 33.8,
+      "req_speed_rad_s": 7.0,
+      "actuator": "NA-XL",
+      "act_peak_Nm": 173.2,
+      "act_cont_Nm": 61.6,
+      "act_max_speed_rad_s": 10.05,
+      "peak_margin": 1.2,
+      "basis": "stairs 116 Nm, squat 60 Nm, crouched gait 60 Nm"
+    },
+    {
+      "joint": "ankle actuator (x2 per leg)",
+      "qty": 4,
+      "req_peak_Nm": 70.5,
+      "req_cont_Nm": 21.1,
+      "req_speed_rad_s": 6.0,
+      "actuator": "NA-L",
+      "act_peak_Nm": 127,
+      "act_cont_Nm": 50.8,
+      "act_max_speed_rad_s": 6.2,
+      "peak_margin": 1.8,
+      "basis": "ankle pitch 132 Nm (body on toe line 180 mm), roll 37 Nm, split over 2 linked actuators, crank ratio 1.2:1"
+    }
+  ],
+  "actuator_counts": {
+    "NA-M": 9,
+    "NA-S": 13,
+    "NA-XL": 4,
+    "NA-L": 4
+  },
+  "body_actuator_mass_kg": 26.81
+}

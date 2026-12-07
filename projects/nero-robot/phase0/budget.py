@@ -1,0 +1,316 @@
+"""Nero Robot - Phase 0 mass, joint-torque and actuator budget.
+
+Run:  python budget.py        (writes the tables next to this file)
+
+Everything is SI. Each requirement says where it comes from: a static
+pose calculation on the robot's own segment table, or human gait
+moments scaled to robot mass (Winter, Biomechanics and Motor Control of
+Human Movement, 4th ed., ch. 5 normal-cadence gait, normalised Nm/kg).
+"""
+from __future__ import annotations
+
+import csv
+import json
+import math
+from dataclasses import dataclass, asdict
+from pathlib import Path
+
+G = 9.81
+HERE = Path(__file__).resolve().parent
+
+# ---------------------------------------------------------------- targets
+HEIGHT = 1.70           # m, standing, top of head
+MASS_LIMIT = 60.0       # kg, all-up incl. battery, without payload
+PAYLOAD_REACH = 3.0     # kg per hand at full horizontal reach
+PAYLOAD_CLOSE = 5.0     # kg per hand, elbow at 90 deg
+MARGIN = 1.25           # design factor on every computed requirement
+LEG_MIN = 1.15         # legs must clear MARGIN by a further 15%
+IMPACT = 2.0            # momentary (fall / stumble) factor over peak
+
+# --------------------------------------------------------- segment table
+# length = proximal joint to distal joint, com = fraction of length
+# from the proximal joint. Masses are the robot's allocations (structure,
+# actuators that ride on the segment, shells, wiring), not human values.
+@dataclass
+class Seg:
+    name: str
+    mass: float
+    length: float
+    com: float
+    qty: int = 1
+
+SEGMENTS = [
+    Seg("head (cameras, neck pitch actuator)", 3.0, 0.23, 0.40),
+    Seg("torso (frame, compute, battery, waist pitch, shoulders' first axis)", 17.0, 0.36, 0.45),
+    Seg("pelvis (waist yaw, hip yaw actuators)", 5.0, 0.12, 0.50),
+    Seg("upper arm (shoulder roll/yaw, elbow actuators)", 2.6, 0.30, 0.40, 2),
+    Seg("forearm (forearm roll, wrist actuators)", 1.6, 0.26, 0.42, 2),
+    Seg("hand (6 finger motors)", 0.9, 0.18, 0.40, 2),
+    Seg("thigh (hip roll/pitch, knee actuators)", 6.0, 0.42, 0.38, 2),
+    Seg("shank (2 ankle actuators + linkage)", 3.5, 0.42, 0.35, 2),
+    Seg("foot (sole, F/T sensing)", 1.2, 0.075, 0.50, 2),
+]
+SEG = {s.name.split(" (")[0]: s for s in SEGMENTS}
+
+def total_mass() -> float:
+    return sum(s.mass * s.qty for s in SEGMENTS)
+
+L_UA, L_FA, L_H = SEG["upper arm"].length, SEG["forearm"].length, SEG["hand"].length
+L_TH, L_SH = SEG["thigh"].length, SEG["shank"].length
+GRIP = 0.08             # wrist axis to grip centre, m
+TOE_LEVER = 0.18        # ankle axis to toe line, m
+HIP_HALF = 0.09         # hip joint to body centreline, m
+ANKLE_LEVER = 1.2       # ankle crank / actuator crank ratio of the push-rod linkage
+
+# --------------------------------------------------------- requirement cases
+@dataclass
+class Req:
+    joint: str
+    qty: int
+    peak: float     # Nm, repeated peak incl. margin
+    cont: float     # Nm, RMS / continuous incl. margin
+    speed: float    # rad/s, max joint speed needed
+    basis: str
+    min_margin: float = 1.0   # extra over MARGIN for impact-prone joints
+
+def arm_cases() -> list[Req]:
+    ua, fa, h = SEG["upper arm"], SEG["forearm"], SEG["hand"]
+    # shoulder pitch: arm straight out, 3 kg at the grip
+    m_sh = (ua.mass * ua.com * L_UA + fa.mass * (L_UA + fa.com * L_FA)
+            + h.mass * (L_UA + L_FA + h.com * L_H)
+            + PAYLOAD_REACH * (L_UA + L_FA + GRIP)) * G
+    i_sh = (ua.mass * (ua.com * L_UA) ** 2 + fa.mass * (L_UA + fa.com * L_FA) ** 2
+            + (h.mass + PAYLOAD_REACH) * (L_UA + L_FA + GRIP) ** 2)
+    alpha = 8.0  # rad/s^2, brisk arm motion
+    sh_peak = (m_sh + i_sh * alpha) * MARGIN
+    # elbow: forearm horizontal, 5 kg close-in
+    m_el = (fa.mass * fa.com * L_FA + h.mass * (L_FA + h.com * L_H)
+            + PAYLOAD_CLOSE * (L_FA + GRIP)) * G
+    el_peak = m_el * 1.15 * MARGIN
+    # wrist pitch/yaw: hand horizontal with 3 kg
+    m_wr = (h.mass * h.com * L_H + PAYLOAD_REACH * GRIP) * G
+    wr_peak = m_wr * 1.2 * MARGIN
+    return [
+        Req("shoulder pitch", 2, sh_peak, 0.5 * sh_peak, 3.0,
+            f"arm horizontal, {PAYLOAD_REACH:.0f} kg at grip, {alpha:.0f} rad/s^2"),
+        Req("shoulder roll", 2, sh_peak, 0.5 * sh_peak, 3.0, "same as shoulder pitch (arm abducted 90 deg)"),
+        Req("shoulder yaw", 2, 0.5 * el_peak, 0.25 * el_peak, 3.0, "rotates loaded forearm about upper-arm axis"),
+        Req("elbow", 2, el_peak, 0.5 * el_peak, 3.0, f"forearm horizontal, {PAYLOAD_CLOSE:.0f} kg close-in"),
+        Req("forearm roll", 2, wr_peak, 0.5 * wr_peak, 4.0, "wrist pronation with loaded hand"),
+        Req("wrist pitch", 2, wr_peak, 0.5 * wr_peak, 4.0, f"hand horizontal, {PAYLOAD_REACH:.0f} kg at grip"),
+        Req("wrist yaw", 2, wr_peak, 0.5 * wr_peak, 4.0, "as wrist pitch"),
+    ]
+
+def trunk_cases() -> list[Req]:
+    head = SEG["head"]
+    m_up = (SEG["torso"].mass + head.mass + 2 * (SEG["upper arm"].mass
+            + SEG["forearm"].mass + SEG["hand"].mass) + 2 * PAYLOAD_REACH)
+    com_h = 0.25  # m, waist pitch axis to upper-body COM
+    waist_pitch = m_up * G * com_h * math.sin(math.radians(45)) * 1.2 * MARGIN
+    neck = head.mass * G * 0.08 * 1.3 * MARGIN
+    waist_yaw = 0.30 * MASS_LIMIT * MARGIN  # gait yaw reaction, ~0.3 Nm/kg
+    return [
+        Req("neck pitch", 1, neck, 0.6 * neck, 3.0, "head 3 kg, COM 80 mm off pivot, +30% accel"),
+        Req("neck yaw", 1, 0.5 * neck, 0.3 * neck, 4.0, "head inertia only"),
+        Req("waist pitch", 1, waist_pitch, 0.4 * waist_pitch, 2.0,
+            f"{m_up:.1f} kg upper body leaned 45 deg, COM {com_h*1000:.0f} mm, +20% accel"),
+        Req("waist yaw", 1, waist_yaw, 0.4 * waist_yaw, 2.0, "gait yaw reaction ~0.3 Nm/kg"),
+    ]
+
+def leg_cases() -> list[Req]:
+    m = MASS_LIMIT
+    sh, ft, th = SEG["shank"], SEG["foot"], SEG["thigh"]
+    # stairs, 180 mm step up, single support: knee flex 60 deg, shank lean 25 deg
+    a, b = math.radians(25), math.radians(35)
+    m_above_knee = m - sh.mass - ft.mass
+    knee_stairs = m_above_knee * G * L_SH * math.sin(a) * 1.2
+    # deep squat, both legs, knee 100 deg, shank lean 35 deg
+    knee_squat = (m - 2 * (sh.mass + ft.mass)) / 2 * G * L_SH * math.sin(math.radians(35))
+    knee_walk = 1.0 * m            # crouched robot gait ~1.0 Nm/kg (human 0.6)
+    knee = max(knee_stairs, knee_squat, knee_walk) * MARGIN
+    knee_cont = 0.45 * knee_walk * MARGIN   # RMS over level walking
+    # hip pitch: stumble recovery 1.5 Nm/kg; stairs static
+    x_hip = L_SH * math.sin(a) - L_TH * math.sin(b)
+    hip_stairs = (m - sh.mass - ft.mass - th.mass) * G * abs(x_hip)
+    hip_pitch = max(1.5 * m, hip_stairs) * MARGIN
+    hip_pitch_cont = 0.45 * 0.8 * m * MARGIN  # gait hip 0.8 Nm/kg, RMS
+    # hip roll: single support, mass above hip carried off the stance hip
+    m_above_hip = m - (th.mass + sh.mass + ft.mass)
+    hip_roll = max(m_above_hip * G * HIP_HALF * 1.2, 0.9 * m) * MARGIN
+    hip_yaw = 0.25 * m * MARGIN
+    # ankle pitch: whole robot on the toe line of one foot
+    ankle_pitch = max(m * G * TOE_LEVER, 1.5 * m) * MARGIN
+    ankle_roll = m * G * 0.05 * MARGIN   # COP at sole edge, 50 mm
+    # two shank actuators drive the ankle through a parallel linkage:
+    # pitch = both together, roll = differential. Each carries half the
+    # pitch moment plus half the roll moment through a 1:1 crank.
+    per_ankle_act = (0.5 * ankle_pitch + 0.5 * ankle_roll) / ANKLE_LEVER
+    per_ankle_cont = 0.45 * 0.5 * 1.5 * m * MARGIN / ANKLE_LEVER
+    return [
+        Req("hip yaw", 2, hip_yaw, 0.4 * hip_yaw, 3.0, "turning in stance ~0.25 Nm/kg", LEG_MIN),
+        Req("hip roll", 2, hip_roll, 0.45 * hip_roll, 3.0,
+            f"single support, {m_above_hip:.1f} kg at {HIP_HALF*1000:.0f} mm; gait 0.9 Nm/kg", LEG_MIN),
+        Req("hip pitch", 2, hip_pitch, hip_pitch_cont, 6.0, "stumble recovery 1.5 Nm/kg; stairs", LEG_MIN),
+        Req("knee", 2, knee, knee_cont, 7.0,
+            f"stairs {knee_stairs:.0f} Nm, squat {knee_squat:.0f} Nm, crouched gait {knee_walk:.0f} Nm", LEG_MIN),
+        Req("ankle actuator (x2 per leg)", 4, per_ankle_act, per_ankle_cont, 5.0 * ANKLE_LEVER,
+            f"ankle pitch {ankle_pitch:.0f} Nm (body on toe line {TOE_LEVER*1000:.0f} mm), "
+            f"roll {ankle_roll:.0f} Nm, split over 2 linked actuators, crank ratio {ANKLE_LEVER}:1", LEG_MIN),
+    ]
+
+# bottom-up mass check (everything that is not a body actuator), kg
+BOTTOM_UP = {
+    "hands incl. 12 finger motors": 1.8,
+    "battery 13S4P P45B + BMS + case": 4.4,
+    "compute (T5000 module, carrier, cooling)": 1.2,
+    "sensors (stereo heads, IMU, foot F/T)": 0.8,
+    "wiring, power distribution, connectors": 1.5,
+    "structure (7075 links, pelvis, chest frame, feet)": 12.0,
+    "cosmetic shells": 4.0,
+}
+
+# ---------------------------------------------------------------- parts
+# Market specs, read 2026-12-07.
+# Motors: CubeMars RI frameless (cubemars.com product pages), 48 V.
+MOTORS = {
+    "RI60":  dict(peak=1.63, rated=0.57, rated_rpm=3190, noload_rpm=5064, mass=0.156, od=60, bore=30, price=98.90),
+    "RI80":  dict(peak=4.10, rated=1.45, rated_rpm=2430, noload_rpm=2960, mass=0.411, od=85, bore=40.5, price=132.90),
+    "RI100": dict(peak=4.95, rated=1.76, rated_rpm=2825, noload_rpm=5040, mass=0.500, od=104, bore=45, price=148.90),
+}
+# Strain wave gears: Harmonic Drive CSG-2A component sets (harmonicdrive.net
+# CSG-2A rating table). max_in = grease max input speed from CSF/CSG catalog.
+GEARS = {
+    (14, 100): dict(rated=10, rep=36, mom=70, max_in=8500, mass=0.09, od=50),
+    (17, 100): dict(rated=31, rep=70, mom=143, max_in=7300, mass=0.15, od=60),
+    (20, 50):  dict(rated=33, rep=73, mom=127, max_in=6500, mass=0.28, od=70),
+    (20, 100): dict(rated=52, rep=107, mom=191, max_in=6500, mass=0.28, od=70),
+    (25, 50):  dict(rated=51, rep=127, mom=242, max_in=5600, mass=0.42, od=85),
+    (25, 100): dict(rated=87, rep=204, mom=369, max_in=5600, mass=0.42, od=85),
+    (32, 50):  dict(rated=99, rep=281, mom=497, max_in=4800, mass=0.89, od=110),
+    (32, 100): dict(rated=178, rep=433, mom=841, max_in=4800, mass=0.89, od=110),
+}
+MAX_TYPES = 4       # actuator part numbers allowed in the family
+EFF = 0.70          # strain-wave efficiency, conservative at low temp/speed
+OTHER_MASS = 0.12   # output crossed-roller bearing, encoders, driver board, kg
+HOUSING_FACTOR = 0.45  # machined 7075 housing + flanges as share of motor+gear
+
+@dataclass
+class Act:
+    name: str
+    motor: str
+    gear: tuple
+    peak: float
+    cont: float
+    mom: float
+    max_speed: float
+    rated_speed: float
+    mass: float
+    od: float
+
+def build_act(motor: str, gear: tuple, name: str = "") -> Act:
+    mo, ge = MOTORS[motor], GEARS[gear]
+    n = gear[1]
+    peak = min(mo["peak"] * n * EFF, ge["rep"])
+    cont = min(mo["rated"] * n * EFF, ge["rated"])
+    max_rpm = min(mo["noload_rpm"], ge["max_in"]) / n
+    rated_rpm = mo["rated_rpm"] / n
+    mass = (mo["mass"] + ge["mass"]) * (1 + HOUSING_FACTOR) + OTHER_MASS
+    od = max(mo["od"], ge["od"]) + 18
+    return Act(name or f"{motor}+CSG-{gear[0]}-{n}", motor, gear, peak, cont, ge["mom"],
+               max_rpm * 2 * math.pi / 60, rated_rpm * 2 * math.pi / 60, mass, od)
+
+CANDIDATES = {f"{m}+CSG-{g[0]}-{g[1]}": build_act(m, g) for m in MOTORS for g in GEARS}
+FAMILY: dict[str, Act] = {}
+SIZE_NAMES = ["NA-S", "NA-M", "NA-L", "NA-XL"]
+
+def fits(a: Act, r: Req) -> list[str]:
+    bad = []
+    if a.peak < r.peak * r.min_margin: bad.append(f"peak {a.peak:.0f}<{r.peak:.0f}")
+    if a.cont < r.cont: bad.append(f"cont {a.cont:.0f}<{r.cont:.0f}")
+    if a.max_speed < r.speed: bad.append(f"speed {a.max_speed:.1f}<{r.speed:.1f}")
+    if a.mom < r.peak * IMPACT: bad.append(f"impact {a.mom:.0f}<{r.peak*IMPACT:.0f}")
+    return bad
+
+def pick(r: Req, fam=None) -> str:
+    fam = FAMILY if fam is None else fam
+    ok = [a for a in fam.values() if not fits(a, r)]
+    return min(ok, key=lambda a: a.mass).name if ok else "NONE"
+
+def optimise_family(reqs: list[Req], max_types: int = 3) -> dict[str, Act]:
+    """Choose the set of at most max_types actuators that covers every
+    joint at the lowest total actuator mass (fewer part numbers = fewer
+    housings, fixtures and CAM programs to keep)."""
+    from itertools import combinations
+    best = None
+    names = list(CANDIDATES)
+    for k in range(1, max_types + 1):
+        for combo in combinations(names, k):
+            fam = {n: CANDIDATES[n] for n in combo}
+            total, ok = 0.0, True
+            for r in reqs:
+                c = pick(r, fam)
+                if c == "NONE":
+                    ok = False; break
+                total += fam[c].mass * r.qty
+            if ok and (best is None or total < best[0] - 1e-9):
+                best = (total, combo)
+    assert best, "no family covers all joints"
+    acts = sorted((CANDIDATES[n] for n in best[1]), key=lambda a: a.peak)
+    fam = {}
+    for nm, a in zip(SIZE_NAMES, acts):
+        a = Act(**{**asdict(a), "name": nm}); a.model = f"{a.motor} + CSG-{a.gear[0]}-{a.gear[1]}"
+        fam[nm] = a
+    return fam
+
+def main() -> dict:
+    reqs = arm_cases() + trunk_cases() + leg_cases()
+    FAMILY.clear(); FAMILY.update(optimise_family(reqs, MAX_TYPES))
+    rows = []
+    for r in reqs:
+        choice = pick(r)
+        a = FAMILY.get(choice)
+        rows.append(dict(joint=r.joint, qty=r.qty, req_peak_Nm=round(r.peak, 1),
+                         req_cont_Nm=round(r.cont, 1), req_speed_rad_s=r.speed,
+                         actuator=choice,
+                         act_peak_Nm=round(a.peak, 1) if a else None,
+                         act_cont_Nm=round(a.cont, 1) if a else None,
+                         act_max_speed_rad_s=round(a.max_speed, 2) if a else None,
+                         peak_margin=round(a.peak / r.peak, 2) if a else None,
+                         basis=r.basis))
+    counts: dict[str, int] = {}
+    for row in rows:
+        counts[row["actuator"]] = counts.get(row["actuator"], 0) + row["qty"]
+    act_mass = sum(FAMILY[k].mass * q for k, q in counts.items() if k in FAMILY)
+    bottom_up = dict(BOTTOM_UP)
+    bottom_up["body actuators (30)"] = round(act_mass, 2)
+    out = dict(
+        bottom_up_mass=bottom_up,
+        bottom_up_total_kg=round(sum(bottom_up.values()), 2),
+        targets=dict(height_m=HEIGHT, mass_limit_kg=MASS_LIMIT, payload_reach_kg=PAYLOAD_REACH,
+                     payload_close_kg=PAYLOAD_CLOSE, margin=MARGIN, impact_factor=IMPACT),
+        segments=[asdict(s) for s in SEGMENTS],
+        segment_mass_total_kg=round(total_mass(), 2),
+        family={k: {**asdict(v), "model": v.model, "peak": round(v.peak, 1), "cont": round(v.cont, 1),
+                    "max_speed": round(v.max_speed, 2), "rated_speed": round(v.rated_speed, 2),
+                    "mass": round(v.mass, 3)} for k, v in FAMILY.items()},
+        joints=rows,
+        actuator_counts=counts,
+        body_actuator_mass_kg=round(act_mass, 2),
+    )
+    (HERE / "budget.json").write_text(json.dumps(out, indent=2))
+    with open(HERE / "joint_budget.csv", "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
+        w.writeheader(); w.writerows(rows)
+    return out
+
+if __name__ == "__main__":
+    o = main()
+    print(f"segment mass {o['segment_mass_total_kg']} kg (limit {MASS_LIMIT})")
+    for k, v in o["family"].items():
+        print(f"{k:6s} {v['model']:20s} peak {v['peak']:6.1f} cont {v['cont']:6.1f} mom {v['mom']:4d} "
+              f"vmax {v['max_speed']:5.2f} rad/s  mass {v['mass']:.2f} kg  OD {v['od']:.0f}")
+    for r in o["joints"]:
+        print(f"{r['joint']:28s} x{r['qty']} need {r['req_peak_Nm']:6.1f}/{r['req_cont_Nm']:5.1f} Nm "
+              f"{r['req_speed_rad_s']:.1f} rad/s -> {r['actuator']:8s} margin {r['peak_margin']}")
+    print("bottom-up", o["bottom_up_total_kg"], "kg")
+    print("counts", o["actuator_counts"], "actuator mass", o["body_actuator_mass_kg"], "kg")
