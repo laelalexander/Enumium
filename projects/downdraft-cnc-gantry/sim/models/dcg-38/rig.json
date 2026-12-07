@@ -1,5 +1,6 @@
 {
  "machine_id": "dcg-38",
+ "pose": "generic",
  "units": "mm",
  "gltf": "glTF 2.0 binary, metres, Y-up (standard); multiply by 1000 for the mm frame below (Z-up)",
  "table_top_z": 944.0,
@@ -30,7 +31,8 @@
    "file": "head.glb",
    "axis": "Z",
    "sign": 1,
-   "zero": "min",
+   "zero": "pos",
+   "model_pos_mm": 0.0,
    "rides_on": "carriage"
   },
   {
@@ -38,7 +40,8 @@
    "file": "tool.glb",
    "axis": "Z",
    "sign": 1,
-   "zero": "min",
+   "zero": "pos",
+   "model_pos_mm": 0.0,
    "at_nose": 929.0,
    "spins": true,
    "rides_on": "carriage"

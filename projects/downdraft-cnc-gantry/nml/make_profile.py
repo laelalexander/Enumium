@@ -81,14 +81,14 @@ functions = {
 }
 
 rig = {
-    "machine_id": "dcg-38", "units": "mm", "gltf": "glTF 2.0 binary, metres, Y-up (standard); multiply by 1000 for the mm frame below (Z-up)",
+    "machine_id": "dcg-38", "pose": "generic", "units": "mm", "gltf": "glTF 2.0 binary, metres, Y-up (standard); multiply by 1000 for the mm frame below (Z-up)",
     "table_top_z": P.CNC_BED_Z,
     "groups": [
         {"name": "frame", "file": "frame.glb", "axis": None},
         {"name": "gantry", "file": "gantry.glb", "axis": "X", "sign": 1, "zero": "pos", "model_pos_mm": round(X_MODEL, 1)},
         {"name": "carriage", "file": "carriage.glb", "axis": "Y", "sign": 1, "zero": "mid", "rides_on": "gantry"},
-        {"name": "head", "file": "head.glb", "axis": "Z", "sign": 1, "zero": "min", "rides_on": "carriage"},
-        {"name": "tool", "file": "tool.glb", "axis": "Z", "sign": 1, "zero": "min", "at_nose": round(NOSE_Z, 1), "spins": True, "rides_on": "carriage"},
+        {"name": "head", "file": "head.glb", "axis": "Z", "sign": 1, "zero": "pos", "model_pos_mm": 0.0, "rides_on": "carriage"},
+        {"name": "tool", "file": "tool.glb", "axis": "Z", "sign": 1, "zero": "pos", "model_pos_mm": 0.0, "at_nose": round(NOSE_Z, 1), "spins": True, "rides_on": "carriage"},
     ],
     "tool_z_at_home": round(NOSE_Z + P.Z_TRAVEL, 1),
     "spindle_axis": [round((sp.min.X + sp.max.X) / 2, 1), round((sp.min.Y + sp.max.Y) / 2, 1)],
