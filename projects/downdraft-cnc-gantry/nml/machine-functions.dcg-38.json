@@ -1,0 +1,96 @@
+{
+ "spindle": {
+  "at_speed_pct": 95,
+  "at_speed_timeout_s": 8,
+  "belt_change": false,
+  "fault_inputs": [
+   "vfd_ok",
+   "spindle_coolant_flow",
+   "downdraft_running"
+  ],
+  "warm_up": "6000 rpm 2 min, 12000 rpm 2 min, 18000 rpm 1 min (bearing warm-up)",
+  "assumed": true
+ },
+ "coolant": null,
+ "dust": {
+  "fitted": true,
+  "units": [
+   "DDT-38 downdraft table"
+  ],
+  "auto_with_spindle": true,
+  "off_delay_s": 30,
+  "outputs": {
+   "start_pulse": "OUT3"
+  },
+  "feedback": "IN6",
+  "note": "The table's STOP button always wins; the gantry can only start it.",
+  "assumed": false
+ },
+ "atc": {
+  "fitted": false
+ },
+ "tool_setter": {
+  "fitted": true,
+  "input": "IN7"
+ },
+ "probe": {
+  "fitted": false,
+  "input": "IN10 (spare)"
+ },
+ "safety": {
+  "chain": [
+   "estop (PNOZ s4, 2 channel)",
+   "drives (alarm chain IN8)",
+   "vfd (IN5, safe stop GS1/GS2)",
+   "downdraft (IN6)",
+   "spindle coolant (IN9)"
+  ],
+  "enclosure_interlock": false,
+  "assumed": false,
+  "drawing": "DCG-E03"
+ },
+ "calibration": {
+  "backlash_mm": {
+   "X": 0.0,
+   "Y": 0.0,
+   "Z": 0.0
+  },
+  "screw_comp": null,
+  "squareness_um_per_100mm": {
+   "XY": 0
+  },
+  "gantry_square": "X1/X2 home offsets from a 3-4-5 or diagonal check",
+  "ets_height_mm": null,
+  "assumed": true
+ },
+ "lubrication": {
+  "kind": "grease",
+  "oil": "lithium NLGI 2 (HIWIN G05 class) for rails and blocks; rack and pinion: dry PTFE spray",
+  "schedule": [
+   {
+    "what": "linear rail blocks (12)",
+    "every_days": 90,
+    "amount": "0.3 cm3 per block"
+   },
+   {
+    "what": "racks and pinions",
+    "every_days": 30,
+    "amount": "wipe clean, light PTFE spray"
+   },
+   {
+    "what": "Z ball screw",
+    "every_days": 90,
+    "amount": "a few pumps at the nut"
+   }
+  ],
+  "how": "Grease blocks through their nipples every 3 months; keep the racks clean and dry-lubed (dust from the bed).",
+  "assumed": true
+ },
+ "services": {
+  "air": null,
+  "water": "spindle coolant loop: 10 L tank, 24 V pump, flow switch",
+  "power_switch": "Q0 on the gantry enclosure + table starter",
+  "warm_up": "spindle warm-up cycle, then start the downdraft",
+  "assumed": true
+ }
+}

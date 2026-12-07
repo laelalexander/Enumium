@@ -1,0 +1,137 @@
+[
+ [
+  "DCG-001-1",
+  "DCG-001",
+  "General arrangement, sheet 1"
+ ],
+ [
+  "DCG-001-2",
+  "DCG-001",
+  "General arrangement, sheet 2"
+ ],
+ [
+  "DCG-002",
+  "DCG-002",
+  "Section B-B X carriage and pinion"
+ ],
+ [
+  "DCG-003",
+  "DCG-003",
+  "Section C-C Z axis and spindle"
+ ],
+ [
+  "DCG-100F",
+  "DCG-100F",
+  "Front beam bracket weldment"
+ ],
+ [
+  "DCG-102",
+  "DCG-102",
+  "Front beam bracket, upright plate"
+ ],
+ [
+  "DCG-103",
+  "DCG-103",
+  "Front beam bracket, seat plate"
+ ],
+ [
+  "DCG-104",
+  "DCG-104",
+  "Front beam bracket, gusset"
+ ],
+ [
+  "DCG-105",
+  "DCG-105",
+  "Rear beam post"
+ ],
+ [
+  "DCG-106",
+  "DCG-106",
+  "Beam end stop with bumper"
+ ],
+ [
+  "DCG-201",
+  "DCG-201",
+  "X carriage plate"
+ ],
+ [
+  "DCG-202",
+  "DCG-202",
+  "Gantry upright"
+ ],
+ [
+  "DCG-203",
+  "DCG-203",
+  "Pinion shaft (X and Y drives)"
+ ],
+ [
+  "DCG-204",
+  "DCG-204",
+  "Pinion shaft bearing housing"
+ ],
+ [
+  "DCG-205",
+  "DCG-205",
+  "Drive motor plate (NEMA 34, slotted for belt tension)"
+ ],
+ [
+  "DCG-206",
+  "DCG-206",
+  "Motor plate stand-off"
+ ],
+ [
+  "DCG-207",
+  "DCG-207",
+  "Home switch flag"
+ ],
+ [
+  "DCG-208",
+  "DCG-208",
+  "Home switch bracket (M12 sensor)"
+ ],
+ [
+  "DCG-401",
+  "DCG-401",
+  "Y carriage plate"
+ ],
+ [
+  "DCG-402",
+  "DCG-402",
+  "Z plate"
+ ],
+ [
+  "DCG-403",
+  "DCG-403",
+  "Y drive bracket (over the bridge)"
+ ],
+ [
+  "DCG-404",
+  "DCG-404",
+  "Z motor mount (NEMA 23)"
+ ],
+ [
+  "DCG-405",
+  "DCG-405",
+  "Z nut bracket"
+ ],
+ [
+  "DCG-406",
+  "DCG-406",
+  "Z rail riser bar"
+ ],
+ [
+  "DCG-407",
+  "DCG-407",
+  "Spindle clamp \u00d880"
+ ],
+ [
+  "DCG-501",
+  "DCG-501",
+  "Control enclosure mounting bracket"
+ ],
+ [
+  "DCG-502",
+  "DCG-502",
+  "X cable-chain tray"
+ ]
+]

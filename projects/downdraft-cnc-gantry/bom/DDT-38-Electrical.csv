@@ -1,0 +1,21 @@
+Part,Name,Maker part,Vendor,Qty,Unit USD,Ext USD,Qty basis,Alternates,Stock
+Q0,"Supply disconnect (by the installer, lockable, within sight)","Fused safety switch 30 A 600 V, Class J 20 A fuses",wall,1,quote,,electrical netlist,Equivalent ratings only (UL listed),check at order
+Q1,"Motor starter protector 11-16 A, set 12.5 A (motor FLA 11.9 A)",Siemens 3RV2021-4AA10 + aux 3RV2901-1E,panel,1,quote,,electrical netlist,Equivalent ratings only (UL listed),check at order
+K1,"Contactor 17 A AC-3, 120 V AC coil + aux block 1NO+1NC",Siemens 3RT2025-1AK60 + 3RH2911-1HA11,panel,1,quote,,electrical netlist,Equivalent ratings only (UL listed),check at order
+FU1,Transformer primary fuse 1 A Class CC (2 pole holder),Bussmann KTK-R-1 in CHCC2D,panel,1,quote,,electrical netlist,Equivalent ratings only (UL listed),check at order
+T1,Control transformer 150 VA 480/120 V,Hammond PH150MQMJ,panel,1,quote,,electrical netlist,Equivalent ratings only (UL listed),check at order
+FU3,Control fuse 2 A Class CC,Bussmann KTK-R-2 in CHCC1D,panel,1,quote,,electrical netlist,Equivalent ratings only (UL listed),check at order
+XT,Interface terminals to the DCG-38 gantry (4 pts) + PE,Phoenix UT 4 x4 + UT 4-PE,panel,1,quote,,electrical netlist,Equivalent ratings only (UL listed),check at order
+X1,"Field terminals (light, lamp, buttons)",Phoenix UT 4 x8,panel,1,quote,,electrical netlist,Equivalent ratings only (UL listed),check at order
+S1,"STOP push button, red, 1NC (enclosure door)",Siemens 3SU1000-0AB20-0AA0 + 3SU1400-1AA10-1CA0,door,1,quote,,electrical netlist,Equivalent ratings only (UL listed),check at order
+S2,"START push button, green, 1NO (enclosure door)",Siemens 3SU1000-0AB40-0AA0 + 3SU1400-1AA10-1BA0,door,1,quote,,electrical netlist,Equivalent ratings only (UL listed),check at order
+H1,"RUN pilot lamp, green, 120 V AC LED",Siemens 3SU1001-6AA40-0AA0 + 3SU1401-1BG60-1AA0,door,1,quote,,electrical netlist,Equivalent ratings only (UL listed),check at order
+S3,"Light switch, 2-position selector, 1NO",Siemens 3SU1000-2BF60-0AA0 + 3SU1400-1AA10-1BA0,door,1,quote,,electrical netlist,Equivalent ratings only (UL listed),check at order
+W20,"Interconnect cable table XT to gantry XT, 4 x 18 AWG + PE, shielded, oil-resistant",Lapp ÖLFLEX CLASSIC 110 CY 5G1.0 (or equal),field,1,quote,,electrical netlist,Equivalent ratings only (UL listed),check at order
+WIRE-12-BK,"MTW / TEW 12 AWG BK, stranded, 600 V",12 AWG MTW BK,panel,11 m,quote,,9 wires in the wire list x ~1 m avg + 20 %,,check at order
+WIRE-12-GN/YE,"MTW / TEW 12 AWG GN/YE, stranded, 600 V",12 AWG MTW GN/YE,panel,10 m,quote,,2 wires in the wire list x ~1 m avg + 20 %,,check at order
+WIRE-14-BK,"MTW / TEW 14 AWG BK, stranded, 600 V",14 AWG MTW BK,panel,10 m,quote,,4 wires in the wire list x ~1 m avg + 20 %,,check at order
+WIRE-16-GN/YE,"MTW / TEW 16 AWG GN/YE, stranded, 600 V",16 AWG MTW GN/YE,panel,10 m,quote,,1 wires in the wire list x ~1 m avg + 20 %,,check at order
+WIRE-16-RD,"MTW / TEW 16 AWG RD, stranded, 600 V",16 AWG MTW RD,panel,13 m,quote,,11 wires in the wire list x ~1 m avg + 20 %,,check at order
+WIRE-16-WH,"MTW / TEW 16 AWG WH, stranded, 600 V",16 AWG MTW WH,panel,10 m,quote,,3 wires in the wire list x ~1 m avg + 20 %,,check at order
+WIRE-18-OG,"MTW / TEW 18 AWG OG, stranded, 600 V",18 AWG MTW OG,panel,10 m,quote,,2 wires in the wire list x ~1 m avg + 20 %,,check at order

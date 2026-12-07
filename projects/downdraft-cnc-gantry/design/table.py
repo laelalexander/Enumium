@@ -369,13 +369,13 @@ add(PR("DDT-505", "Motor support channel", ("chan", 76.2, 35.8, 4.32), CH_L,
        material="Channel ASTM A36 C3 x 4.1 [76.2 x 35.8 x 4.32]", qty=2, finish=FIN_PC, group="table.blower",
        notes=["Bolts to the front and rear corner-post clips (M8); carries the motor plate on 4 rubber isolators (DDT-B13)."],
        place=[pl((BBX0 + P.BLOWER_W / 2 + sx * 190.0, CY0 + T14 + 1.0, CH_Z), Y, Z) for sx in (-1, 1)]))
-MPL = 380.0
+MPL = 440.0                      # spans the two channels at x ±190 (isolators on the channel webs)
 _ak, _aj = 215.9, 184.15
 add(MP("DDT-506", "Motor plate (215TC C-face, shaft down)", (MPL, MPL), 12.7,
        holes=[dict(x=MPL / 2, y=MPL / 2, kind="thru", d=_ak + 0.6, use="C-face pilot AK 8.500 in, clearance +0.6")] +
              [dict(x=MPL / 2 + _aj / 2 * math.cos(math.radians(45 + 90 * k)), y=MPL / 2 + _aj / 2 * math.sin(math.radians(45 + 90 * k)), kind="thru", d=13.5,
                    use="1/2-13 x 1-1/4 hex cap screw gr 5 into the C-face") for k in range(4)] +
-             [dict(x=MPL / 2 + sx * 190.0 * 0 + sx * 150.0, y=MPL / 2 + sy * 150.0, kind="thru", d=10.5, use="M10 isolator stud") for sx in (-1, 1) for sy in (-1, 1)],
+             [dict(x=MPL / 2 + sx * 190.0, y=MPL / 2 + sy * 150.0, kind="thru", d=10.5, use="M10 isolator stud") for sx in (-1, 1) for sy in (-1, 1)],
        material="Plate ASTM A36 1/2 in [12.7]", qty=1, finish=FIN_PC, process="Plasma cut on the 1300PL, bore the pilot on the 1100MX (circular interpolate), drill the 8 holes",
        group="table.blower", place=[pl((BBX0 + P.BLOWER_W / 2 - MPL / 2, (CY0 + CY1) / 2 - MPL / 2, CH_Z + 76.2 + 25.0), X, Y)],
        notes=["Pilot bore true to the bolt circle within Ø0.1 [.004]: keeps the overhung wheel concentric with the inlet cone."]))

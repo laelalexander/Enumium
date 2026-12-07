@@ -1,0 +1,33 @@
+line,wire_no,from,to,size,colour,function,sheet
+1,L1,SUP:L1,Q1:1,12 AWG [3.3 mm²],BK,Incoming supply,DDT-E01
+2,L2,SUP:L2,Q1:3,12 AWG [3.3 mm²],BK,Incoming supply,DDT-E01
+3,L3,SUP:L3,Q1:5,12 AWG [3.3 mm²],BK,Incoming supply,DDT-E01
+4,1L1,Q1:2,K1:1/L1,12 AWG [3.3 mm²],BK,Starter protector to contactor,DDT-E01
+5,1L2,Q1:4,K1:3/L2,12 AWG [3.3 mm²],BK,Starter protector to contactor,DDT-E01
+6,1L3,Q1:6,K1:5/L3,12 AWG [3.3 mm²],BK,Starter protector to contactor,DDT-E01
+7,T1,K1:2/T1,M1:U1,12 AWG [3.3 mm²],BK,Motor leads (12 AWG 4c + PE SOOW in LFMC),DDT-E01
+8,T2,K1:4/T2,M1:V1,12 AWG [3.3 mm²],BK,Motor leads (12 AWG 4c + PE SOOW in LFMC),DDT-E01
+9,T3,K1:6/T3,M1:W1,12 AWG [3.3 mm²],BK,Motor leads (12 AWG 4c + PE SOOW in LFMC),DDT-E01
+10,PE,SUP:PE,PE:PE1,12 AWG [3.3 mm²],GN/YE,Supply earth to PE bar,DDT-E01
+11,PE,PE:PE2,M1:PE,12 AWG [3.3 mm²],GN/YE,Motor earth,DDT-E01
+12,1L1,Q1:2,FU1:1,14 AWG [2.1 mm²],BK,Transformer primary tap,DDT-E01
+13,1L2,Q1:4,FU1:3,14 AWG [2.1 mm²],BK,Transformer primary tap,DDT-E01
+14,H1,FU1:2,T1:H1,14 AWG [2.1 mm²],BK,Transformer primary,DDT-E01
+15,H4,FU1:4,T1:H4,14 AWG [2.1 mm²],BK,Transformer primary,DDT-E01
+16,100,T1:X1,FU3:1,16 AWG [1.3 mm²],RD,"120 V control, before fuse",DDT-E01
+17,0,T1:X2,PE:PE3,16 AWG [1.3 mm²],GN/YE,X2 grounded (NFPA 79 7.2.4),DDT-E01
+18,101,FU3B:101,S1:11,16 AWG [1.3 mm²],RD,Control after FU3,DDT-E01
+19,102,S1:12,S2:13,16 AWG [1.3 mm²],RD,Stop circuit,DDT-E01
+20,102,S2:13,K1A:13,16 AWG [1.3 mm²],RD,Seal-in (parallel to START),DDT-E01
+21,102,K1A:13,XTR:XT:3,16 AWG [1.3 mm²],RD,Remote start from the gantry (parallel to START),DDT-E01
+22,103,S2:14,K1C:A1,16 AWG [1.3 mm²],RD,Contactor coil,DDT-E01
+23,103,K1A:14,S2:14,16 AWG [1.3 mm²],RD,Seal-in return,DDT-E01
+24,103,XTR:XT:4,K1A:14,16 AWG [1.3 mm²],RD,Remote start return,DDT-E01
+25,103,K1C:A1,H1:X1,16 AWG [1.3 mm²],RD,RUN lamp,DDT-E01
+26,0,K1C:A2,N:N1,16 AWG [1.3 mm²],WH,Coil common,DDT-E01
+27,0,H1:X2,N:N2,16 AWG [1.3 mm²],WH,Lamp common,DDT-E01
+28,101,FU3B:101,S3:13,16 AWG [1.3 mm²],RD,Light circuit,DDT-E01
+29,104,S3:14,E1:L,16 AWG [1.3 mm²],RD,Hood light (16 AWG SJOOW to the hood),DDT-E01
+30,0,E1:N,N:N3,16 AWG [1.3 mm²],WH,Light common,DDT-E01
+31,201,XTI:XT:1,K1B:23,18 AWG [0.82 mm²],OG,"Gantry +24 V DC in, dry contact (powered from the gantry panel)",DDT-E01
+32,202,K1B:24,XTI:XT:2,18 AWG [0.82 mm²],OG,Downdraft running to gantry IN6,DDT-E01

@@ -1,0 +1,43 @@
+tag,description,maker_part,footprint_w_mm,footprint_h_mm,location
+Q0,"Main disconnect 40 A, 3 pole (2 used), door-interlocked lockable handle",ABB OT40F3 + OHB45J6 handle + OXP6X290 shaft,45,90,panel
+F1,"VFD branch fuses Class J 25 A time-delay, 2 pole holder (check the WJ200 manual table for -022SF)",Bussmann LPJ-25SP in JM60030-2CR,55,110,panel
+F2,"Driver supplies fuses Class CC 10 A time-delay, 2 pole",Bussmann LP-CC-10 in CHCC2D,36,81,panel
+F3,"Control supplies fuses Class CC 3 A, 2 pole",Bussmann KTK-R-3 in CHCC2D,36,81,panel
+KM1,"Driver power contactor 9 A, 24 V DC coil (opened by the safety relay)",Siemens 3RT2016-1BB41,45,70,panel
+U1,"Spindle inverter 2.2 kW 1-ph 240 V in, 0-400 Hz out, safe stop GS1/GS2",Hitachi WJ200-022SF,140,128,panel
+PS1,"24 V DC 120 W supply (I/O, safety, sensors, pump)",Mean Well SDR-120-24,40,125,panel
+PS2,"5 V DC 15 W supply (7I96S logic, P4)",Mean Well HDR-15-5,18,90,panel
+PS3,"70 V DC 1000 VA linear supply (3 x CL86T), 240 V primary",Antek PS-10N70R5 (or equal),220,160,panel
+PS4,48 V DC 240 W supply (CL57T Z),Mean Well SDR-240-48,63,125,panel
+A1,"Ethernet motion/I-O card: 5 step/dir, 11 inputs, 6 SSR outputs, spindle analog",Mesa 7I96S,100,160,panel
+U2,Closed-loop driver X1 (front pinion),StepperOnline CL86T-V41,52,151,panel
+U3,Closed-loop driver X2 (rear pinion),StepperOnline CL86T-V41,52,151,panel
+U4,Closed-loop driver Y,StepperOnline CL86T-V41,52,151,panel
+U5,Closed-loop driver Z,StepperOnline CL57T-V41,40,118,panel
+K10,"Safety relay, dual channel E-stop, 3 NO + Y32 status, 24 V DC",Pilz PNOZ s4 24VDC 3n/o 1n/c (750104),23,100,panel
+K2,"Interface relay: spindle coolant pump, 24 V DC coil, with diode",Finder 38.51.7.024.0050 + 093.01 module,7,90,panel
+K3,"Interface relay: downdraft remote start, 24 V DC coil",Finder 38.51.7.024.0050,7,90,panel
+X1,"Terminal strip: +24 V / 0 V distribution, field I/O",Phoenix UT 2.5 x30 + bridges FBS,160,50,panel
+XT,Interface terminals to the DDT-38 starter,Phoenix UT 4 x4 + PE,30,50,panel
+PE,PE bar,Phoenix PE bar 12 way,120,20,panel
+S1,"E-stop, panel door, 2 NC, mushroom 40 mm twist release",Siemens 3SU1150-1HB20-1CH0,0,0,door
+S2,"E-stop, gantry pendant, 2 NC","Siemens 3SU1851-0NB00-2AA2 (1-hole enclosure, 2 NC)",0,0,gantry
+S3,"RESET push button, blue, 1 NO",Siemens 3SU1000-0AB50-0AA0 + 3SU1400-1AA10-1BA0,0,0,door
+B1,"X1 home, inductive 8 mm PNP NO, 24 V, M12",Omron E2E-X2ME1-Z 2M (PNP: E2E-X2MF1),0,0,gantry
+B2,"X2 home (squaring), inductive PNP NO",Omron E2E-X2MF1,0,0,gantry
+B3,"Y home, inductive PNP NO",Omron E2E-X2MF1,0,0,gantry
+B4,"Z home, inductive PNP NO",Omron E2E-X2MF1,0,0,gantry
+B5,"Spindle coolant flow switch, NO, closes above 0.5 L/min",Gems FS-380 class (verify flow),0,0,gantry
+B6,"Tool length setter, NO contact","Tool setter with NO contact, 24 V rated",0,0,table
+M2,Spindle 2.2 kW 220 V 400 Hz (DCG-B10),GDZ-80-2.2 class,0,0,gantry
+M3,X1 motor NEMA 34 closed loop,34HS59-6004D-E1000,0,0,gantry
+M4,X2 motor NEMA 34 closed loop,34HS59-6004D-E1000,0,0,gantry
+M5,Y motor NEMA 34 closed loop,34HS59-6004D-E1000,0,0,gantry
+M6,Z motor NEMA 23 closed loop,23HS45-4204D-E1000,0,0,gantry
+M7,Spindle coolant pump 24 V DC,"24 V DC brushless pump, 6-10 L/min (TOPSFLO TL-B10 class)",0,0,gantry
+DIN1,DIN rail,,470,35,panel
+DIN2,DIN rail,,470,35,panel
+DUCT1,Wire duct 25 x 60,Panduit G1X2.5LG6,470,25,panel
+DUCT2,Wire duct 25 x 60,Panduit G1X2.5LG6,470,25,panel
+DUCT3,Wire duct 25 x 60,Panduit G1X2.5LG6,470,25,panel
+W20,"Interconnect cable to the DDT-38 starter, 4 x 18 AWG + PE, shielded",Lapp ÖLFLEX CLASSIC 110 CY 5G1.0 (or equal),0,0,field

@@ -1,0 +1,37 @@
+[
+ [
+  "DCG-E01",
+  "DCG-E01",
+  "Schematic power distribution"
+ ],
+ [
+  "DCG-E02",
+  "DCG-E02",
+  "Schematic motion"
+ ],
+ [
+  "DCG-E03",
+  "DCG-E03",
+  "Schematic safety, I/O, spindle, interlock"
+ ],
+ [
+  "DCG-E04",
+  "DCG-E04",
+  "Panel layout"
+ ],
+ [
+  "DCG-E05-1",
+  "DCG-E05",
+  "WIRE LIST - GANTRY 1"
+ ],
+ [
+  "DCG-E05-2",
+  "DCG-E05",
+  "WIRE LIST - GANTRY 2"
+ ],
+ [
+  "DCG-E05-3",
+  "DCG-E05",
+  "WIRE LIST - GANTRY 3"
+ ]
+]

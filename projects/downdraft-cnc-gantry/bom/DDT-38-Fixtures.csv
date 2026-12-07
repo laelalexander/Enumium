@@ -1,0 +1,7 @@
+Part,Name,Kind,Qty,Material,Stock,Mass ea kg,Mass tot kg,Route / process,Finish,Drawing,Status
+F03-1,Strongback channel,PR,3,Channel ASTM A36 C4 x 5.4,cut 1390 mm,8.77,26.3,"Saw cut on the AF50 (square or as noted), drill on the 1100MX or mag drill, deburr",Paint,F03-1,ENGINEERED
+F03-2,Clamp bar,PR,4,Flat bar ASTM A36 2 x 1/2 in,cut 916 mm,4.61,18.42,"Saw cut on the AF50 (square or as noted), drill on the 1100MX or mag drill, deburr",Paint,F03-2,ENGINEERED
+F04-1,Corner square,MP,2,Steel ASTM A36 plate 1/2 in,blank 226 x 226 x 12.7 mm,2.2,4.4,"Plasma on the 1300PL, mill the two inside locating faces square within 0.05 on the 1100MX",Black oxide,F04-1,ENGINEERED
+F04-2,Cross-member stop block,MP,4,Steel ASTM A36 flat 1 x 2 in,blank 86 x 57 x 25.0 mm,0.75,3.0,"Machine on the 1100MX (or 24R for aluminium plates over 457 mm), deburr",Black oxide,F04-2,ENGINEERED
+F03-B1,Copper backing / chill bar 25 x 6 x 300 (under the spider welds),C110 copper bar (McMaster 8964K or equal),McMaster-Carr,,,,,,,,
+F04-B1,"Welding table clamp, 5/8 in system",Strong Hand / Siegmund 16 mm system clamp (or equal),Strong Hand Tools,,,,,,,,

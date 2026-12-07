@@ -10,8 +10,9 @@
    "frame.glb": 3833840,
    "gantry.glb": 431428,
    "carriage.glb": 457720,
-   "head.glb": 274288
+   "head.glb": 274288,
+   "tool.glb": 42088
   },
-  "total_bytes": 4997276
+  "total_bytes": 5039364
  }
 }

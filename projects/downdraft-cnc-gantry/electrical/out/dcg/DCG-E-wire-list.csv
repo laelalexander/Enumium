@@ -1,0 +1,139 @@
+line,wire_no,from,to,size,colour,function,sheet
+1,L1,SUP:L1,Q0:1,10 AWG [5.3 mm²],BK,Incoming supply,DCG-E01
+2,L2,SUP:L2,Q0:3,10 AWG [5.3 mm²],BK,Incoming supply,DCG-E01
+3,1L1,Q0:2,F1:1,10 AWG [5.3 mm²],BK,Main bus to VFD fuses,DCG-E01
+4,1L2,Q0:4,F1:3,10 AWG [5.3 mm²],BK,Main bus to VFD fuses,DCG-E01
+5,1L1,Q0:2,F2:1,14 AWG [2.1 mm²],BK,Main bus to driver supply fuses,DCG-E01
+6,1L2,Q0:4,F2:3,14 AWG [2.1 mm²],BK,Main bus to driver supply fuses,DCG-E01
+7,1L1,Q0:2,F3:1,14 AWG [2.1 mm²],BK,Main bus to control fuses,DCG-E01
+8,1L2,Q0:4,F3:3,14 AWG [2.1 mm²],BK,Main bus to control fuses,DCG-E01
+9,2L1,F1:2,U1:L1,10 AWG [5.3 mm²],BK,VFD input,DCG-E01
+10,2L2,F1:4,U1:N,10 AWG [5.3 mm²],BK,VFD input (second hot on the N terminal),DCG-E01
+11,SP-U,U1:U/T1,M2:U,14 AWG [2.1 mm²],BK,"Spindle cable, shielded 4c, shield to PE both ends (360° glands)",DCG-E01
+12,SP-V,U1:V/T2,M2:V,14 AWG [2.1 mm²],BK,"Spindle cable, shielded 4c, shield to PE both ends (360° glands)",DCG-E01
+13,SP-W,U1:W/T3,M2:W,14 AWG [2.1 mm²],BK,"Spindle cable, shielded 4c, shield to PE both ends (360° glands)",DCG-E01
+14,PE,U1:PE2,M2:PE,14 AWG [2.1 mm²],GN/YE,Spindle earth,DCG-E01
+15,3L1,F2:2,KM1:1/L1,14 AWG [2.1 mm²],BK,To driver contactor,DCG-E01
+16,3L2,F2:4,KM1:3/L2,14 AWG [2.1 mm²],BK,To driver contactor,DCG-E01
+17,4L1,KM1:2/T1,PS3:P1,14 AWG [2.1 mm²],BK,70 V supply primary,DCG-E01
+18,4L2,KM1:4/T2,PS3:P2,14 AWG [2.1 mm²],BK,70 V supply primary,DCG-E01
+19,4L1,KM1:2/T1,PS4:L,16 AWG [1.3 mm²],BK,48 V supply,DCG-E01
+20,4L2,KM1:4/T2,PS4:N,16 AWG [1.3 mm²],BK,48 V supply,DCG-E01
+21,5L1,F3:2,PS1:L,16 AWG [1.3 mm²],BK,24 V supply,DCG-E01
+22,5L2,F3:4,PS1:N,16 AWG [1.3 mm²],BK,24 V supply,DCG-E01
+23,5L1,F3:2,PS2:L,16 AWG [1.3 mm²],BK,5 V supply,DCG-E01
+24,5L2,F3:4,PS2:N,16 AWG [1.3 mm²],BK,5 V supply,DCG-E01
+25,+24,PS1:+V,X1P:+24.1,16 AWG [1.3 mm²],BU,24 V DC to distribution,DCG-E01
+26,0V,PS1:-V,X1P:0V.1,16 AWG [1.3 mm²],WH/BU,0 V to distribution,DCG-E01
+27,+5,PS2:+V,A1P:+5V,18 AWG [0.82 mm²],BU,"7I96S logic +5 V (P4 only, never more than 5 V)",DCG-E01
+28,GND5,PS2:-V,A1P:GND,18 AWG [0.82 mm²],WH/BU,7I96S logic ground,DCG-E01
+29,PE,SUP:PE,PE:PE1,10 AWG [5.3 mm²],GN/YE,Supply earth,DCG-E01
+30,PE,PE:PE2,U1:PE,10 AWG [5.3 mm²],GN/YE,VFD earth,DCG-E01
+31,PE,PE:PE3,PS3:PE,14 AWG [2.1 mm²],GN/YE,70 V supply earth,DCG-E01
+32,PE,PE:PE4,PS4:PE,14 AWG [2.1 mm²],GN/YE,48 V supply earth,DCG-E01
+33,PE,PE:PE5,PS1:PE,14 AWG [2.1 mm²],GN/YE,24 V supply earth,DCG-E01
+34,S0+,A1:3 STEP0+,U2:PUL+,22 AWG [0.33 mm²],VT,"X1 step + (twisted pair, shielded)",DCG-E02
+35,S0-,A1:2 STEP0-,U2:PUL-,22 AWG [0.33 mm²],VT,X1 step -,DCG-E02
+36,D0+,A1:5 DIR0+,U2:DIR+,22 AWG [0.33 mm²],VT,X1 dir +,DCG-E02
+37,D0-,A1:4 DIR0-,U2:DIR-,22 AWG [0.33 mm²],VT,X1 dir -,DCG-E02
+38,X1-A+,U2:A+,M3:A+,16 AWG [1.3 mm²],BK,"X1 motor phase A+ (4c 16 AWG shielded, chain-rated)",DCG-E02
+39,X1-A-,U2:A-,M3:A-,16 AWG [1.3 mm²],BK,"X1 motor phase A- (4c 16 AWG shielded, chain-rated)",DCG-E02
+40,X1-B+,U2:B+,M3:B+,16 AWG [1.3 mm²],BK,"X1 motor phase B+ (4c 16 AWG shielded, chain-rated)",DCG-E02
+41,X1-B-,U2:B-,M3:B-,16 AWG [1.3 mm²],BK,"X1 motor phase B- (4c 16 AWG shielded, chain-rated)",DCG-E02
+42,S1+,A1:9 STEP1+,U3:PUL+,22 AWG [0.33 mm²],VT,"X2 step + (twisted pair, shielded)",DCG-E02
+43,S1-,A1:8 STEP1-,U3:PUL-,22 AWG [0.33 mm²],VT,X2 step -,DCG-E02
+44,D1+,A1:11 DIR1+,U3:DIR+,22 AWG [0.33 mm²],VT,X2 dir +,DCG-E02
+45,D1-,A1:10 DIR1-,U3:DIR-,22 AWG [0.33 mm²],VT,X2 dir -,DCG-E02
+46,X2-A+,U3:A+,M4:A+,16 AWG [1.3 mm²],BK,"X2 motor phase A+ (4c 16 AWG shielded, chain-rated)",DCG-E02
+47,X2-A-,U3:A-,M4:A-,16 AWG [1.3 mm²],BK,"X2 motor phase A- (4c 16 AWG shielded, chain-rated)",DCG-E02
+48,X2-B+,U3:B+,M4:B+,16 AWG [1.3 mm²],BK,"X2 motor phase B+ (4c 16 AWG shielded, chain-rated)",DCG-E02
+49,X2-B-,U3:B-,M4:B-,16 AWG [1.3 mm²],BK,"X2 motor phase B- (4c 16 AWG shielded, chain-rated)",DCG-E02
+50,S2+,A1:15 STEP2+,U4:PUL+,22 AWG [0.33 mm²],VT,"Y step + (twisted pair, shielded)",DCG-E02
+51,S2-,A1:14 STEP2-,U4:PUL-,22 AWG [0.33 mm²],VT,Y step -,DCG-E02
+52,D2+,A1:17 DIR2+,U4:DIR+,22 AWG [0.33 mm²],VT,Y dir +,DCG-E02
+53,D2-,A1:16 DIR2-,U4:DIR-,22 AWG [0.33 mm²],VT,Y dir -,DCG-E02
+54,Y-A+,U4:A+,M5:A+,16 AWG [1.3 mm²],BK,"Y motor phase A+ (4c 16 AWG shielded, chain-rated)",DCG-E02
+55,Y-A-,U4:A-,M5:A-,16 AWG [1.3 mm²],BK,"Y motor phase A- (4c 16 AWG shielded, chain-rated)",DCG-E02
+56,Y-B+,U4:B+,M5:B+,16 AWG [1.3 mm²],BK,"Y motor phase B+ (4c 16 AWG shielded, chain-rated)",DCG-E02
+57,Y-B-,U4:B-,M5:B-,16 AWG [1.3 mm²],BK,"Y motor phase B- (4c 16 AWG shielded, chain-rated)",DCG-E02
+58,S3+,A1:21 STEP3+,U5:PUL+,22 AWG [0.33 mm²],VT,"Z step + (twisted pair, shielded)",DCG-E02
+59,S3-,A1:20 STEP3-,U5:PUL-,22 AWG [0.33 mm²],VT,Z step -,DCG-E02
+60,D3+,A1:23 DIR3+,U5:DIR+,22 AWG [0.33 mm²],VT,Z dir +,DCG-E02
+61,D3-,A1:22 DIR3-,U5:DIR-,22 AWG [0.33 mm²],VT,Z dir -,DCG-E02
+62,Z-A+,U5:A+,M6:A+,16 AWG [1.3 mm²],BK,"Z motor phase A+ (4c 16 AWG shielded, chain-rated)",DCG-E02
+63,Z-A-,U5:A-,M6:A-,16 AWG [1.3 mm²],BK,"Z motor phase A- (4c 16 AWG shielded, chain-rated)",DCG-E02
+64,Z-B+,U5:B+,M6:B+,16 AWG [1.3 mm²],BK,"Z motor phase B+ (4c 16 AWG shielded, chain-rated)",DCG-E02
+65,Z-B-,U5:B-,M6:B-,16 AWG [1.3 mm²],BK,"Z motor phase B- (4c 16 AWG shielded, chain-rated)",DCG-E02
+66,+70,U2:+Vdc,PS3:+70.1,14 AWG [2.1 mm²],BU,U2 power,DCG-E02
+67,0V70,U2:GND,PS3:0V.1,14 AWG [2.1 mm²],WH/BU,U2 power return,DCG-E02
+68,+70,U3:+Vdc,PS3:+70.2,14 AWG [2.1 mm²],BU,U3 power,DCG-E02
+69,0V70,U3:GND,PS3:0V.2,14 AWG [2.1 mm²],WH/BU,U3 power return,DCG-E02
+70,+70,U4:+Vdc,PS3:+70.3,14 AWG [2.1 mm²],BU,U4 power,DCG-E02
+71,0V70,U4:GND,PS3:0V.3,14 AWG [2.1 mm²],WH/BU,U4 power return,DCG-E02
+72,+48,U5:+Vdc,PS4:+48,16 AWG [1.3 mm²],BU,U5 power,DCG-E02
+73,0V48,U5:GND,PS4:-V,16 AWG [1.3 mm²],WH/BU,U5 power return,DCG-E02
+74,+24,X1E:+24.3,A1O:18 OUT2+,18 AWG [0.82 mm²],BU,Enable supply,DCG-E02
+75,EN,A1O:17 OUT2-,U2:ENA+,20 AWG [0.52 mm²],BU,U2 enable (driver set to 24 V signal level),DCG-E02
+76,0V,U2:ENA-,X1E:0V.3,20 AWG [0.52 mm²],WH/BU,U2 enable return,DCG-E02
+77,EN,A1O:17 OUT2-,U3:ENA+,20 AWG [0.52 mm²],BU,U3 enable (driver set to 24 V signal level),DCG-E02
+78,0V,U3:ENA-,X1E:0V.3,20 AWG [0.52 mm²],WH/BU,U3 enable return,DCG-E02
+79,EN,A1O:17 OUT2-,U4:ENA+,20 AWG [0.52 mm²],BU,U4 enable (driver set to 24 V signal level),DCG-E02
+80,0V,U4:ENA-,X1E:0V.3,20 AWG [0.52 mm²],WH/BU,U4 enable return,DCG-E02
+81,EN,A1O:17 OUT2-,U5:ENA+,20 AWG [0.52 mm²],BU,U5 enable (driver set to 24 V signal level),DCG-E02
+82,0V,U5:ENA-,X1E:0V.3,20 AWG [0.52 mm²],WH/BU,U5 enable return,DCG-E02
+83,+24,X1:+24.5,B1:BN +,22 AWG [0.33 mm²],BU,"B1 supply (3-wire M12 cable, chain-rated)",DCG-E03
+84,0V,X1:0V.5,B1:BU -,22 AWG [0.33 mm²],WH/BU,B1 0 V,DCG-E03
+85,I0,B1:BK out,A1:1 IN0,22 AWG [0.33 mm²],BU,X1 home to 7I96S IN0,DCG-E03
+86,+24,X1:+24.5,B2:BN +,22 AWG [0.33 mm²],BU,"B2 supply (3-wire M12 cable, chain-rated)",DCG-E03
+87,0V,X1:0V.5,B2:BU -,22 AWG [0.33 mm²],WH/BU,B2 0 V,DCG-E03
+88,I1,B2:BK out,A1:2 IN1,22 AWG [0.33 mm²],BU,X2 home to 7I96S IN1,DCG-E03
+89,+24,X1:+24.6,B3:BN +,22 AWG [0.33 mm²],BU,"B3 supply (3-wire M12 cable, chain-rated)",DCG-E03
+90,0V,X1:0V.6,B3:BU -,22 AWG [0.33 mm²],WH/BU,B3 0 V,DCG-E03
+91,I2,B3:BK out,A1:3 IN2,22 AWG [0.33 mm²],BU,Y home to 7I96S IN2,DCG-E03
+92,+24,X1:+24.6,B4:BN +,22 AWG [0.33 mm²],BU,"B4 supply (3-wire M12 cable, chain-rated)",DCG-E03
+93,0V,X1:0V.6,B4:BU -,22 AWG [0.33 mm²],WH/BU,B4 0 V,DCG-E03
+94,I3,B4:BK out,A1:4 IN3,22 AWG [0.33 mm²],BU,Z home to 7I96S IN3,DCG-E03
+95,+24,X1:+24.7,K10:A1,18 AWG [0.82 mm²],BU,Safety relay supply,DCG-E03
+96,0V,X1:0V.7,K10:A2,18 AWG [0.82 mm²],WH/BU,Safety relay 0 V,DCG-E03
+97,ES1,K10:S11,S1:11,18 AWG [0.82 mm²],BU,E-stop channel 1 out,DCG-E03
+98,ES2,S1:12,S2:11,18 AWG [0.82 mm²],BU,Channel 1 series (pendant cable 4c),DCG-E03
+99,ES3,S2:12,K10:S12,18 AWG [0.82 mm²],BU,Channel 1 return,DCG-E03
+100,ES4,K10:S21,S1:21,18 AWG [0.82 mm²],BU,E-stop channel 2 out,DCG-E03
+101,ES5,S1:22,S2:21,18 AWG [0.82 mm²],BU,Channel 2 series,DCG-E03
+102,ES6,S2:22,K10:S22,18 AWG [0.82 mm²],BU,Channel 2 return,DCG-E03
+103,RS1,K10:S33,S3:13,18 AWG [0.82 mm²],BU,Monitored reset (falling edge),DCG-E03
+104,RS2,S3:14,K10:S34,18 AWG [0.82 mm²],BU,Reset return,DCG-E03
+105,+24,X1:+24.8,K10:13,18 AWG [0.82 mm²],BU,Safety output 1 supply,DCG-E03
+106,KM,K10:14,KM1:A1,18 AWG [0.82 mm²],BU,KM1 coil (drops the driver supplies on E-stop),DCG-E03
+107,0V,KM1:A2,X1:0V.8,18 AWG [0.82 mm²],WH/BU,KM1 coil return,DCG-E03
+108,P24,U1:P24,K10:23,18 AWG [0.82 mm²],BU,VFD internal 24 V to safety output 2,DCG-E03
+109,GS1,K10:24,U1:GS1,18 AWG [0.82 mm²],BU,VFD safe stop input 1 (STO),DCG-E03
+110,P24,U1:P24,K10:33,18 AWG [0.82 mm²],BU,VFD internal 24 V to safety output 3,DCG-E03
+111,GS2,K10:34,U1:GS2,18 AWG [0.82 mm²],BU,VFD safe stop input 2 (STO),DCG-E03
+112,I4,K10:Y32,A1:5 IN4,18 AWG [0.82 mm²],BU,Safety chain OK to IN4,DCG-E03
+113,FW,A1:14 OUT0+,U1:1 FW,20 AWG [0.52 mm²],BU,"Spindle run (OUT0 SSR across FW-L, sink logic)",DCG-E03
+114,L,A1:13 OUT0-,U1:L,20 AWG [0.52 mm²],WH/BU,VFD input common,DCG-E03
+115,AN+,U1:H,A1S:24 SPINDLE+,20 AWG [0.52 mm²],VT,VFD +10 V reference to the isolated analog,DCG-E03
+116,AN,A1S:23 SPINDLE OUT,U1:O,20 AWG [0.52 mm²],VT,Speed command 0-10 V (shielded pair),DCG-E03
+117,AN-,U1:L (AN),A1S:22 SPINDLE-,20 AWG [0.52 mm²],VT,Analog common,DCG-E03
+118,+24,X1:+24.9,U1:AL0,20 AWG [0.52 mm²],BU,VFD fault contact supply,DCG-E03
+119,I5,U1:AL1,A1:6 IN5,20 AWG [0.52 mm²],BU,"VFD OK (contact closed = OK, set C036) to IN5",DCG-E03
+120,0V,A1:12 IN COM,X1:0V.9,20 AWG [0.52 mm²],WH/BU,Input common to 0 V (PNP sensors),DCG-E03
+121,+24,X1:+24.10,B5:1,22 AWG [0.33 mm²],BU,Flow switch supply,DCG-E03
+122,I9,B5:2,A1:10 IN9,22 AWG [0.33 mm²],BU,Coolant flowing to IN9 (spindle start inhibited without flow),DCG-E03
+123,+24,X1:+24.10,B6:1,22 AWG [0.33 mm²],BU,Tool setter supply,DCG-E03
+124,I7,B6:2,A1:8 IN7,22 AWG [0.33 mm²],BU,Tool setter to IN7,DCG-E03
+125,+24,X1:+24.6,A1:16 OUT1+,20 AWG [0.52 mm²],BU,OUT1 supply,DCG-E03
+126,PMP,A1:15 OUT1-,K2:A1,20 AWG [0.52 mm²],BU,Pump relay coil,DCG-E03
+127,0V,K2:A2,X1:0V.10,20 AWG [0.52 mm²],WH/BU,Pump relay return,DCG-E03
+128,+24,X1:+24.6,K2:11,18 AWG [0.82 mm²],BU,Pump supply,DCG-E03
+129,PM+,K2:14,M7:+,18 AWG [0.82 mm²],BU,Pump +24 V,DCG-E03
+130,0V,M7:-,X1:0V.10,18 AWG [0.82 mm²],WH/BU,Pump return,DCG-E03
+131,+24,X1:+24.8,A1:20 OUT3+,20 AWG [0.52 mm²],BU,OUT3 supply,DCG-E03
+132,DDR,A1:19 OUT3-,K3:A1,20 AWG [0.52 mm²],BU,Downdraft start relay coil (pulse 0.5 s from the M-code),DCG-E03
+133,0V,K3:A2,X1:0V.9,20 AWG [0.52 mm²],WH/BU,Start relay return,DCG-E03
+134,+24,X1:+24.9,XT:XT:1,18 AWG [0.82 mm²],OG,+24 V to the table's K1 aux contact (W20),DCG-E03
+135,I6,XT:XT:2,A1:7 IN6,18 AWG [0.82 mm²],OG,Downdraft running to IN6 (spindle interlock),DCG-E03
+136,102,K3:14,XT:XT:3,18 AWG [0.82 mm²],OG,"Remote start, dry contact to the table's START circuit (120 V AC, table side)",DCG-E03
+137,103,K3:11,XT:XT:4,18 AWG [0.82 mm²],OG,Remote start return,DCG-E03
+138,I8,CHN:U2..U5 ALM in series,A1:9 IN8,22 AWG [0.33 mm²],BU,"Drivers OK (series alarm outputs, conducting = OK) to IN8",DCG-E03

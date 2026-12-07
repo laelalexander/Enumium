@@ -30,6 +30,10 @@ RIVNUT = {"M5": 7.1, "M6": 9.1, "M8": 11.1}   # steel flat-head rivet nut hole, 
 
 def hole_d(h):
     k = h.get("kind", "thru")
+    if k == "cbore" and "d" not in h and "thread" in h:      # fill from ISO 273 / ISO 4762 tables
+        h["d"] = CLR[h["thread"]]
+        h.setdefault("cb", CB[h["thread"]][0])
+        h.setdefault("cbd", CB[h["thread"]][1])
     if k == "tap":
         return TAP[h["thread"]]
     if k == "rivnut":
@@ -72,6 +76,16 @@ class Part:
         self.place = list(place)
         self.group = group
         self.rho = mass_density
+        if mass_density == 7.85e-6 and isinstance(material, str):          # density from the material name
+            ml = material.lower()
+            if "alumin" in ml:
+                self.rho = 2.70e-6
+            elif "copper" in ml or "c110" in ml:
+                self.rho = 8.94e-6
+            elif "uhmw" in ml or "hdpe" in ml:
+                self.rho = 0.95e-6
+            elif "mdf" in ml:
+                self.rho = 0.75e-6
         self.status = status
         self.sheet = sheet
         self._solid = None
@@ -216,13 +230,13 @@ class SM(Part):
         for e in self.fl:
             x0, x1, y0, y1, _, _ = self._flange_box(e, self.fl[e])
             if e == "S":
-                rects.append(sbox(max(xs, m(x0, 0)[0]), 0, min(xe, m(x1, 0)[0]), ys + 0.01))
+                rects.append(sbox(max(xs, m(x0, 0)[0]), 0, min(xe, m(x1, 0)[0]), max(ys, dy0) + 0.01))
             if e == "N":
-                rects.append(sbox(max(xs, m(x0, 0)[0]), ye - 0.01, min(xe, m(x1, 0)[0]), FW))
+                rects.append(sbox(max(xs, m(x0, 0)[0]), min(ye, m(0, self.W)[1]) - 0.01, min(xe, m(x1, 0)[0]), FW))
             if e == "W":
-                rects.append(sbox(0, max(ys, m(0, y0)[1]), xs + 0.01, min(ye, m(0, y1)[1])))
+                rects.append(sbox(0, max(ys, m(0, y0)[1]), max(xs, dx0) + 0.01, min(ye, m(0, y1)[1])))
             if e == "E":
-                rects.append(sbox(xe - 0.01, max(ys, m(0, y0)[1]), FL, min(ye, m(0, y1)[1])))
+                rects.append(sbox(min(xe, m(self.L, 0)[0]) - 0.01, max(ys, m(0, y0)[1]), FL, min(ye, m(0, y1)[1])))
         poly = unary_union(rects).simplify(0.02)
         out = [(round(x, 3), round(y, 3)) for x, y in list(poly.exterior.coords)[:-1]]
         holes = []

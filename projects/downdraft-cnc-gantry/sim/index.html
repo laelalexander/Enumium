@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DDT-38 downdraft table + DCG-38 router gantry - twin</title>
+<style>
+  :root { --ink:#1d2327; --mut:#5f6b73; --bg:#e9edf0; --card:#fff; --acc:#0d47a1; --ok:#2e7d32; --bad:#b00020; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; height:100%; font: 14px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--ink); background:var(--bg); }
+  #view { position:fixed; inset:0; }
+  #top { position:fixed; left:12px; top:12px; right:12px; display:flex; gap:8px; align-items:center; pointer-events:none; }
+  #top > * { pointer-events:auto; }
+  .pill { background:var(--card); border-radius:10px; padding:8px 12px; box-shadow:0 1px 4px rgba(0,0,0,.15); }
+  h1 { font-size:15px; margin:0; }
+  select, button { font:inherit; padding:5px 10px; border-radius:8px; border:1px solid #b0bec5; background:#fff; cursor:pointer; }
+  button.on { background:var(--acc); color:#fff; border-color:var(--acc); }
+  #side { position:fixed; right:12px; top:64px; width:330px; max-height:calc(100% - 76px); overflow:auto; display:flex; flex-direction:column; gap:10px; }
+  .card { background:var(--card); border-radius:12px; padding:12px 14px; box-shadow:0 1px 4px rgba(0,0,0,.15); }
+  .card h2 { font-size:13px; margin:0 0 8px; text-transform:uppercase; letter-spacing:.04em; color:var(--mut); }
+  .row { display:flex; justify-content:space-between; gap:8px; margin:2px 0; }
+  .row b { font-weight:600; }
+  input[type=range] { width:100%; }
+  #part .pn { font-size:18px; font-weight:700; }
+  #part .k { color:var(--mut); }
+  #loader { position:fixed; inset:0; background:#20262b; color:#eceff1; display:flex; align-items:center; justify-content:center; z-index:10; }
+  #loader .box { width:min(520px, 90vw); }
+  #loader h2 { margin:0 0 6px; font-size:20px; }
+  #loader .step { display:flex; justify-content:space-between; margin:6px 0 2px; font-size:13px; color:#b0bec5; }
+  .bar { height:8px; background:#37474f; border-radius:4px; overflow:hidden; }
+  .bar > div { height:100%; width:0; background:#64b5f6; transition:width .15s; }
+  #err { color:#ff8a80; margin-top:14px; white-space:pre-wrap; }
+  .hint { color:var(--mut); font-size:12px; }
+  .warn { color:var(--bad); font-weight:600; }
+  .good { color:var(--ok); font-weight:600; }
+</style>
+</head>
+<body>
+<div id="view"></div>
+<div id="loader"><div class="box">
+  <h2>Loading the twin</h2>
+  <div id="steps"></div>
+  <div id="err"></div>
+</div></div>
+<div id="top">
+  <div class="pill"><h1>DDT-38 downdraft table <span id="withg">+ DCG-38 router gantry</span></h1></div>
+  <div class="pill">
+    <select id="machine"><option value="dcg">Table + gantry</option><option value="ddt">Table only</option></select>
+    <button id="blower">Blower OFF</button>
+    <button id="demo">Run demo path</button>
+    <button id="home">Home</button>
+  </div>
+</div>
+<div id="side">
+  <div class="card" id="statecard">
+    <h2>Machine state</h2>
+    <div class="row"><span>Downdraft</span><b id="s_dd" class="warn">off</b></div>
+    <div class="row"><span>Spindle permitted</span><b id="s_sp" class="warn">no (downdraft off)</b></div>
+    <div class="row"><span>Position X / Y / Z</span><b id="s_pos">-</b></div>
+  </div>
+  <div class="card" id="jog">
+    <h2>Jog (mm)</h2>
+    <div>X <span id="vx"></span><input id="jx" type="range" step="1"></div>
+    <div>Y <span id="vy"></span><input id="jy" type="range" step="1"></div>
+    <div>Z <span id="vz"></span><input id="jz" type="range" step="1"></div>
+    <div class="hint">Z soft limit keeps the collet nut 5 mm above the slat bed.</div>
+  </div>
+  <div class="card">
+    <h2>Downdraft (design)</h2>
+    <div id="air"></div>
+  </div>
+  <div class="card" id="part">
+    <h2>Part</h2>
+    <div class="hint">Click any part of the machine to see what it is, its drawing and how it is made.</div>
+  </div>
+</div>
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+const $ = (id) => document.getElementById(id);
+const steps = $('steps');
+function stepUI(label) {
+  const d = document.createElement('div');
+  d.innerHTML = `<div class="step"><span>${label}</span><span class="pct">0 %</span></div><div class="bar"><div></div></div>`;
+  steps.appendChild(d);
+  return (f) => { d.querySelector('.bar > div').style.width = (f * 100).toFixed(0) + '%'; d.querySelector('.pct').textContent = (f * 100).toFixed(0) + ' %'; };
+}
+function fail(msg) { $('err').textContent = 'Could not load: ' + msg + '\nThe page loads its files from ./models and ./data next to index.html.'; }
+
+async function fetchProgress(url, onp, expected) {
+  const r = await fetch(url);
+  if (!r.ok) throw new Error(`${url}: HTTP ${r.status}`);
+  const total = +r.headers.get('content-length') || expected || 0;
+  const rd = r.body ? r.body.getReader() : null;
+  if (!rd) { const b = await r.arrayBuffer(); onp(1); return b; }
+  const chunks = []; let got = 0;
+  for (;;) { const { done, value } = await rd.read(); if (done) break; chunks.push(value); got += value.length; if (total) onp(Math.min(1, got / total)); }
+  onp(1);
+  const buf = new Uint8Array(got); let o = 0; for (const c of chunks) { buf.set(c, o); o += c.length; }
+  return buf.buffer;
+}
+
+// ---------------------------------------------------------------- scene
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(2, devicePixelRatio));
+renderer.setSize(innerWidth, innerHeight);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+$('view').appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0xe4e8eb);
+const cam = new THREE.PerspectiveCamera(35, innerWidth / innerHeight, 0.05, 100);
+cam.position.set(4.6, 3.2, 4.2);
+const ctl = new OrbitControls(cam, renderer.domElement);
+ctl.target.set(1.2, 0.8, -0.5);
+ctl.update();
+scene.add(new THREE.HemisphereLight(0xffffff, 0x8a8f94, 1.6));
+const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.position.set(3, 6, 4); scene.add(sun);
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(20, 20), new THREE.MeshStandardMaterial({ color: 0xcfd5d9, roughness: 1 }));
+floor.rotation.x = -Math.PI / 2; scene.add(floor);
+const grid = new THREE.GridHelper(20, 40, 0xb0b8be, 0xc7cdd1); grid.position.y = 0.001; scene.add(grid);
+addEventListener('resize', () => { cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
+
+// model mm (x, y, z) Z-up  ->  glTF / three metres (x, z, -y) Y-up
+const M = (v) => v / 1000;
+
+const loader = new GLTFLoader();
+const groups = {};
+let parts = {}, meta = {};
+async function load() {
+  try {
+    const pData = stepUI('Part data');
+    const pj = JSON.parse(new TextDecoder().decode(await fetchProgress('./data/parts.json', pData)));
+    parts = pj.parts; meta = pj.meta;
+    const man = JSON.parse(new TextDecoder().decode(await fetchProgress('./models/manifest.json', () => {})));
+    const want = [['ddt-38', 'table.glb', 'table'], ['dcg-38', 'frame.glb', 'frame'], ['dcg-38', 'gantry.glb', 'gantry'], ['dcg-38', 'carriage.glb', 'carriage'], ['dcg-38', 'head.glb', 'head'], ['dcg-38', 'tool.glb', 'tool']];
+    for (const [mid, f, name] of want) {
+      const exp = man[mid] && man[mid].files ? man[mid].files[f] : 0;
+      const up = stepUI(`3D model: ${mid} ${f}`);
+      const buf = await fetchProgress(`./models/${mid}/${f}`, up, exp);
+      const g = await new Promise((res, rej) => loader.parse(buf, './', res, rej));
+      g.scene.traverse((o) => { if (o.isMesh) { o.material.side = THREE.DoubleSide; o.userData.pn = pnOf(o); } });
+      groups[name] = g.scene;
+    }
+    build();
+    $('loader').style.display = 'none';
+  } catch (e) { fail(e.message || String(e)); console.error(e); }
+}
+function pnOf(o) { for (let p = o; p; p = p.parent) if (p.name && /^(DDT|DCG)-/.test(p.name)) return p.name.replace(/_\d+$/, ''); return null; }
+
+// ---------------------------------------------------------------- rig
+const rig = { x: 0, y: 0, z: 0 };
+let G; // gantry meta
+function build() {
+  G = meta.gantry;
+  const gRoot = new THREE.Group(), cRoot = new THREE.Group(), hRoot = new THREE.Group();
+  scene.add(groups.table, groups.frame, gRoot);
+  gRoot.add(groups.gantry, cRoot); cRoot.add(groups.carriage, hRoot); hRoot.add(groups.head, groups.tool);
+  Object.assign(rig, { gRoot, cRoot, hRoot });
+  const jx = $('jx'), jy = $('jy'), jz = $('jz');
+  jx.min = 0; jx.max = G.x_travel; jy.min = 0; jy.max = G.y_travel; jz.min = 20; jz.max = G.z_travel;
+  setPos(G.x_model, G.y_travel / 2, G.z_travel);
+  for (const [el, k] of [[jx, 'x'], [jy, 'y'], [jz, 'z']]) el.oninput = () => { const p = { x: +jx.value, y: +jy.value, z: +jz.value }; setPos(p.x, p.y, p.z); };
+  setMachine('dcg');
+  airCard();
+  animate();
+}
+function setPos(x, y, z) {
+  rig.x = x; rig.y = y; rig.z = z;
+  rig.gRoot.position.x = M(x - G.x_model);                 // model sits at x_model along X
+  rig.cRoot.position.z = -M(y - G.y_travel / 2);           // modelled at mid Y (model +Y = three -Z)
+  rig.hRoot.position.y = M(z);                             // modelled at Z min
+  $('jx').value = x; $('jy').value = y; $('jz').value = z;
+  $('vx').textContent = x.toFixed(1); $('vy').textContent = y.toFixed(1); $('vz').textContent = z.toFixed(1);
+  $('s_pos').textContent = `${x.toFixed(1)} / ${y.toFixed(1)} / ${z.toFixed(1)}`;
+}
+function setMachine(m) {
+  const g = m === 'dcg';
+  groups.table.visible = !g; groups.frame.visible = g; rig.gRoot.visible = g;
+  $('jog').style.display = g ? '' : 'none'; $('withg').style.display = g ? '' : 'none';
+  $('demo').style.display = g ? '' : 'none'; $('home').style.display = g ? '' : 'none';
+  $('machine').value = m;
+}
+$('machine').onchange = (e) => setMachine(e.target.value);
+
+// ---------------------------------------------------------------- downdraft
+let blower = false;
+const flow = new THREE.Group(); scene.add(flow);
+function makeFlow() {
+  const [x0, x1, y0, y1, wz] = meta.grille;
+  const geo = new THREE.BufferGeometry(); const n = 900; const pos = new Float32Array(n * 3);
+  for (let i = 0; i < n; i++) { pos[i * 3] = M(x0 + Math.random() * (x1 - x0)); pos[i * 3 + 1] = M(wz + Math.random() * 300); pos[i * 3 + 2] = -M(y0 + Math.random() * (y1 - y0)); }
+  geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  const pts = new THREE.Points(geo, new THREE.PointsMaterial({ color: 0x4fc3f7, size: 0.012 }));
+  flow.add(pts); flow.userData = { pts, wz };
+}
+$('blower').onclick = () => {
+  blower = !blower; $('blower').textContent = blower ? 'Blower ON' : 'Blower OFF'; $('blower').classList.toggle('on', blower);
+  if (blower && !flow.children.length) makeFlow();
+  flow.visible = blower;
+  $('s_dd').textContent = blower ? 'running' : 'off'; $('s_dd').className = blower ? 'good' : 'warn';
+  $('s_sp').textContent = blower ? 'yes' : 'no (downdraft off)'; $('s_sp').className = blower ? 'good' : 'warn';
+};
+function airCard() {
+  const a = meta.airflow;
+  $('air').innerHTML = [['Airflow', `${a.cfm} cfm`], ['Face velocity over the grille', `${a.face_fpm} fpm`], ['Air-to-media', `${a.air_to_media} : 1`],
+    ['Static pressure clean / change filters', `${a.sp_clean_in} / ${a.sp_dirty_in} in w.c.`], ['Motor load at change-out', `${a.bhp_dirty} bhp of 10 HP`]]
+    .map(([k, v]) => `<div class="row"><span>${k}</span><b>${v}</b></div>`).join('') +
+    '<div class="hint">Change the cartridges when the gauge reads the change-out pressure. The spindle only runs with the downdraft running.</div>';
+}
+
+// ---------------------------------------------------------------- demo path (rectangle pocket outline at the bed)
+let demo = null;
+$('demo').onclick = () => {
+  if (!blower) { $('s_sp').textContent = 'start the blower first'; return; }
+  const pts = [[300, 200, 60], [300, 200, 20], [1500, 200, 20], [1500, 650, 20], [300, 650, 20], [300, 200, 20], [300, 200, 60]];
+  demo = { pts, i: 0, t: 0 };
+};
+$('home').onclick = () => { demo = { pts: [[rig.x, rig.y, G.z_travel], [0, G.y_travel, G.z_travel]], i: 0, t: 0 }; };
+
+// ---------------------------------------------------------------- click a part
+const ray = new THREE.Raycaster(); const ptr = new THREE.Vector2(); let hi = null;
+renderer.domElement.addEventListener('pointerup', (e) => {
+  if (e.button !== 0) return;
+  ptr.set(e.clientX / innerWidth * 2 - 1, -e.clientY / innerHeight * 2 + 1);
+  ray.setFromCamera(ptr, cam);
+  const vis = []; scene.traverse((o) => { if (o.isMesh && o.userData.pn && o.visible && visibleUp(o)) vis.push(o); });
+  const hit = ray.intersectObjects(vis, false)[0];
+  if (!hit) return;
+  if (hi) hi.material.emissive && hi.material.emissive.setHex(0);
+  hi = hit.object; hi.material = hi.material.clone(); hi.material.emissive = new THREE.Color(0x1565c0);
+  showPart(hit.object.userData.pn);
+});
+function visibleUp(o) { for (let p = o; p; p = p.parent) if (!p.visible) return false; return true; }
+function showPart(pn) {
+  const p = parts[pn]; if (!p) return;
+  const r = (k, v) => v ? `<div class="row"><span class="k">${k}</span><b>${esc(v)}</b></div>` : '';
+  $('part').innerHTML = `<h2>Part</h2><div class="pn">${pn}</div><div>${esc(p.name)}</div>` +
+    r('Kind', p.kind) + r('Qty', String(p.qty)) + r('Material', p.material) + r('Finish', p.finish) + r('Drawing', p.drawing) +
+    r('Maker part', p.maker_pn) + r('Vendor', p.vendor) + r('Mass each', p.mass_kg ? p.mass_kg + ' kg' : '') +
+    (p.process ? `<div class="hint" style="margin-top:6px">How it is made: ${esc(p.process)}</div>` : '') +
+    (p.notes || []).map((n) => `<div class="hint">${esc(n)}</div>`).join('');
+}
+function esc(s) { return String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+
+// ---------------------------------------------------------------- loop
+let last = performance.now();
+function animate() {
+  requestAnimationFrame(animate);
+  const now = performance.now(), dt = Math.min(0.05, (now - last) / 1000); last = now;
+  if (demo) {
+    const a = demo.i === 0 ? [rig.x, rig.y, rig.z] : demo.pts[demo.i - 1], b = demo.pts[demo.i];
+    if (demo.i === 0) { demo.a0 = demo.a0 || [rig.x, rig.y, rig.z]; }
+    const A = demo.i === 0 ? demo.a0 : a;
+    const L = Math.hypot(b[0] - A[0], b[1] - A[1], b[2] - A[2]) || 1;
+    demo.t += (6000 / 60) * dt / L;            // 6 m/min
+    const t = Math.min(1, demo.t);
+    setPos(A[0] + (b[0] - A[0]) * t, A[1] + (b[1] - A[1]) * t, A[2] + (b[2] - A[2]) * t);
+    if (t >= 1) { demo.i++; demo.t = 0; if (demo.i >= demo.pts.length) demo = null; }
+  }
+  if (flow.visible && flow.userData.pts) {
+    const p = flow.userData.pts.geometry.attributes.position;
+    for (let i = 0; i < p.count; i++) { let y = p.getY(i) - 1.2 * dt; if (y < M(flow.userData.wz)) y += M(300); p.setY(i, y); }
+    p.needsUpdate = true;
+  }
+  renderer.render(scene, cam);
+}
+load();
+</script>
+</body>
+</html>

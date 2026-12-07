@@ -1,0 +1,1231 @@
+{
+ "parts": {
+  "DDT-101": {
+   "name": "Base frame long rail",
+   "kind": "profile (made)",
+   "qty": 2,
+   "material": "HSS ASTM A500 grade B 2 x 2 x 11 ga [50.8 x 50.8 x 3.05]",
+   "finish": "(weldment DDT-100)",
+   "process": "Saw cut on the AF50 (square or as noted), drill on the 1100MX or mag drill, deburr",
+   "drawing": "DDT-100",
+   "notes": [],
+   "machine": "DDT-38",
+   "mass_kg": 13.8
+  },
+  "DDT-102": {
+   "name": "Base frame cross member",
+   "kind": "profile (made)",
+   "qty": 6,
+   "material": "HSS ASTM A500 grade B 2 x 2 x 11 ga",
+   "finish": "(weldment DDT-100)",
+   "process": "Saw cut on the AF50 (square or as noted), drill on the 1100MX or mag drill, deburr",
+   "drawing": "DDT-100",
+   "notes": [],
+   "machine": "DDT-38",
+   "mass_kg": 3.0
+  },
+  "DDT-103": {
+   "name": "Caster mounting plate",
+   "kind": "plate (made)",
+   "qty": 10,
+   "material": "Plate ASTM A36 1/4 in [6.35]",
+   "finish": "(weldment DDT-100)",
+   "process": "Plasma cut on the 1300PL, drill to size, deburr",
+   "drawing": "DDT-100",
+   "notes": [],
+   "machine": "DDT-38",
+   "mass_kg": 0.56
+  },
+  "DDT-104": {
+   "name": "Cabinet corner post",
+   "kind": "profile (made)",
+   "qty": 4,
+   "material": "Angle ASTM A36 2 x 2 x 3/16 [50.8 x 50.8 x 4.76]",
+   "finish": "(weldment DDT-100)",
+   "process": "Saw cut on the AF50 (square or as noted), drill on the 1100MX or mag drill, deburr",
+   "drawing": "DDT-100",
+   "notes": [],
+   "machine": "DDT-38",
+   "mass_kg": 2.02
+  },
+  "DDT-105": {
+   "name": "Cabinet mid post",
+   "kind": "profile (made)",
+   "qty": 2,
+   "material": "HSS ASTM A500 grade B 2 x 2 x 11 ga",
+   "finish": "(weldment DDT-100)",
+   "process": "Saw cut on the AF50 (square or as noted), drill on the 1100MX or mag drill, deburr",
+   "drawing": "DDT-100",
+   "notes": [],
+   "machine": "DDT-38",
+   "mass_kg": 2.57
+  },
+  "DDT-106": {
+   "name": "Tube-sheet mid beam",
+   "kind": "profile (made)",
+   "qty": 1,
+   "material": "HSS ASTM A500 grade B 2 x 2 x 11 ga",
+   "finish": "(weldment DDT-100)",
+   "process": "Saw cut on the AF50 (square or as noted), drill on the 1100MX or mag drill, deburr",
+   "drawing": "DDT-100",
+   "notes": [],
+   "machine": "DDT-38",
+   "mass_kg": 2.98
+  },
+  "DDT-107": {
+   "name": "Blower box corner post",
+   "kind": "profile (made)",
+   "qty": 2,
+   "material": "Angle ASTM A36 2 x 2 x 3/16",
+   "finish": "(weldment DDT-100)",
+   "process": "Saw cut on the AF50 (square or as noted), drill on the 1100MX or mag drill, deburr",
+   "drawing": "DDT-100",
+   "notes": [],
+   "machine": "DDT-38",
+   "mass_kg": 2.99
+  },
+  "DDT-201": {
+   "name": "Cabinet front panel (door opening)",
+   "kind": "sheet metal (made)",
+   "qty": 2,
+   "material": "Mild steel ASTM A1011 CS type B, HRPO 14 ga [1.90]",
+   "finish": "Powder coat RAL 7012 basalt grey (match the original), 60-80 µm, after all holes and rivnuts",
+   "process": "Plasma cut on the 1300PL (fine-cut consumables), deburr, brake form (vendor or bench brake), powder coat",
+   "drawing": "DDT-201",
+   "notes": [],
+   "machine": "DDT-38",
+   "mass_kg": 7.96
+  },
+  "DDT-202": {
+   "name": "Cabinet rear panel",
+   "kind": "sheet metal (made)",
+   "qty": 2,
+   "material": "Mild steel ASTM A1011 CS type B, HRPO 14 ga [1.90]",
+   "finish": "Powder coat RAL 7012 basalt grey (match the original), 60-80 µm, after all holes and rivnuts",
+   "process": "Plasma cut on the 1300PL (fine-cut consumables), deburr, brake form (vendor or bench brake), powder coat",
+   "drawing": "DDT-202",
+   "notes": [],
+   "machine": "DDT-38",
+   "mass_kg": 10.96
+  },
+  "DDT-203": {
+   "name": "Cabinet left end panel (plenum outlet)",
+   "kind": "sheet metal (made)",
+   "qty": 1,
+   "material": "Mild steel ASTM A1011 CS type B, HRPO 14 ga [1.90]",
+   "finish": "Powder coat RAL 7012 basalt grey (match the original), 60-80 µm, after all holes and rivnuts",
+   "process": "Plasma cut on the 1300PL (fine-cut consumables), deburr, brake form (vendor or bench brake), powder coat",
+   "drawing": "DDT-203",
+   "notes": [],
+   "machine": "DDT-38",
+   "mass_kg": 5.55
+  },
+  "DDT-204": {
+   "name": "Cabinet right end panel",
+   "kind": "sheet metal (made)",
+   "qty": 1,
+   "material": "Mild steel ASTM A1011 CS type B, HRPO 14 ga [1.90]",
+   "finish": "Powder coat RAL 7012 basalt grey (match the original), 60-80 µm, after all holes and rivnuts",
+   "process": "Plasma cut on the 1300PL (fine-cut consumables), deburr, brake form (vendor or bench brake), powder coat",
+   "drawing": "DDT-204",
+   "notes": [
+    "4 x M6 rivnuts carry the gantry control enclosure bracket DCG-503 (gantry option); leave them plugged when no gantry is fitted."
+   ],
+   "machine": "DDT-38",
+   "mass_kg": 6.67
+  },
+  "DDT-205": {
+   "name": "Filter bay door",
+   "kind": "sheet metal (made)",
+   "qty": 2,
+   "material": "Mild steel ASTM A1011 CS type B, HRPO 14 ga [1.90]",
+   "finish": "Powder coat RAL 7012 basalt grey (match the original), 60-80 µm, after all holes and rivnuts",
+   "process": "Plasma cut on the 1300PL (fine-cut consumables), deburr, brake form (vendor or bench brake), powder coat",
+   "drawing": "DDT-205",
+   "notes": [
+    "Door gasket: EPDM sponge 12 x 6 mm closed cell, PSA, continuous around the inside face 10 from the edge, joint at the bottom centre.",
+    "Hinges: 2 x lift-off steel hinge 50 x 40 leaf, M5 (Southco 97 series class); door must clear the cartridge when swung 100°."
+   ],
+   "machine": "DDT-38",
+   "mass_kg": 4.04
+  },
+  "DDT-206": {
+   "name": "Tube sheet (bay floor), with spider + flange locator welded",
+   "kind": "sheet metal (made)",
+   "qty": 2,
+   "material": "Mild steel ASTM A1011 CS type B, HRPO 10 ga [3.42]",
+   "finish": "Powder coat RAL 7012 both sides; plenum and bay faces included",
+   "process": "Plasma cut on the 1300PL, weld spider DDT-207 and locator bars DDT-208 (weld fixture F-03), powder coat",
+   "drawing": "DDT-206",
+   "notes": [
+    "Flatness 2.0 [.08] over the full sheet after welding: the cartridge flange gasket seals on it.",
+    "Seal the sheet to its ledges with 3 x 12 closed-cell neoprene PSA tape; no daylight between bay and plenum."
+   ],
+   "machine": "DDT-38",
+   "mass_kg": 22.8
+  },
+  "DDT-207": {
+   "name": "Cartridge spider bar (welded under the tube-sheet hole)",
+   "kind": "profile (made)",
+   "qty": 8,
+   "material": "Flat bar ASTM A36 1 x 1/4 [25.4 x 6.35]",
+   "finish": "(weldment DDT-206)",
+   "process": "Saw cut on the AF50 (square or as noted), drill on the 1100MX or mag drill, deburr",
+   "drawing": "DDT-206",
+   "notes": [
+    "2 per hole, half-lapped at the centre; M12 heavy hex nut DIN 934 cl 8 welded on top at the centre (tie-rod anchor)."
+   ],
+   "machine": "DDT-38",
+   "mass_kg": 0.31
+  },
+  "DDT-208": {
+   "name": "Cartridge flange locator bar",
+   "kind": "profile (made)",
+   "qty": 8,
+   "material": "Flat bar ASTM A36 1 x 1/8 [25.4 x 3.18]",
+   "finish": "(weldment DDT-206)",
+   "process": "Saw cut on the AF50 (square or as noted), drill on the 1100MX or mag drill, deburr",
+   "drawing": "DDT-206",
+   "notes": [
+    "4 per cartridge (2 at 418.4 long, 2 at 374.0 long), standing on edge, tack 25 @ 100 both sides; forms the 6 mm clearance box round the 362 x 406.4 flange."
+   ],
+   "machine": "DDT-38",
+   "mass_kg": 0.27
+  },
+  "DDT-209": {
+   "name": "Tube-sheet ledge angle, long",
+   "kind": "profile (made)",
+   "qty": 4,
+   "material": "Angle ASTM A36 1-1/2 x 1-1/2 x 1/8 [38.1 x 38.1 x 3.18]",
+   "finish": "Powder coat RAL 7012 basalt grey (match the original), 60-80 µm, after all holes and rivnuts",
+   "process": "Saw cut on the AF50 (square or as noted), drill on the 1100MX or mag drill, deburr",
+   "drawing": "DDT-209",
+   "notes": [],
+   "machine": "DDT-38",
+   "mass_kg": 2.15
+  },
+  "DDT-210": {
+   "name": "Tube-sheet ledge angle, end",
+   "kind": "profile (made)",
+   "qty": 2,
+   "material": "Angle ASTM A36 1-1/2 x 1-1/2 x 1/8",
+   "finish": "Powder coat RAL 7012 basalt grey (match the original), 60-80 µm, after all holes and rivnuts",
+   "process": "Saw cut on the AF50 (square or as noted), drill on the 1100MX or mag drill, deburr",
+   "drawing": "DDT-210",
+   "notes": [],
+   "machine": "DDT-38",
+   "mass_kg": 1.22
+  },
+  "DDT-211": {
+   "name": "Plenum floor",
+   "kind": "sheet metal (made)",
+   "qty": 2,
+   "material": "Mild steel ASTM A1011 CS type B, HRPO 12 ga [2.66]",
+   "finish": "Powder coat RAL 7012 both sides; plenum and bay faces included",
+   "process": "Plasma cut on the 1300PL (fine-cut consumables), deburr, brake form (vendor or bench brake), powder coat",
+   "drawing": "DDT-211",
+   "notes": [
+    "Bed on 3 x 12 neoprene PSA tape along the frame; the plenum runs under negative pressure (up to -7 in w.c.)."
+   ],
+   "machine": "DDT-38",
+   "mass_kg": 19.51
+  },
+  "DDT-212": {
+   "name": "Cartridge tie rod M12",
+   "kind": "profile (made)",
+   "qty": 4,
+   "material": "Threaded rod M12 class 8.8 zinc (DIN 976-1)",
+   "finish": "Zinc",
+   "process": "Saw cut, chamfer both ends 1 x 45°",
+   "drawing": "DDT-212",
+   "notes": [
+    "Screws into the spider nut 15 deep, Loctite 243; carries the clamp knob, a Ø60 x 3 washer and a Ø60 EPDM sealing washer on the cartridge end cap."
+   ],
+   "machine": "DDT-38",
+   "mass_kg": 0.42
+  },
+  "DDT-301": {
+   "name": "Top-box floor (drop opening over the bay)",
+   "kind": "sheet metal (made)",
+   "qty": 2,
+   "material": "Mild steel ASTM A1011 CS type B, HRPO 11 ga [3.04]",
+   "finish": "Powder coat RAL 7012 both sides; plenum and bay faces included",
+   "process": "Plasma cut on the 1300PL (fine-cut consumables), deburr, brake form (vendor or bench brake), powder coat",
+   "drawing": "DDT-301",
+   "notes": [
+    "Overhangs the cabinet 152 [6.0] front and 155 [6.1] back; carries the fascia and the hood.",
+    "Drop opening 1152 x 680: dirty air falls through into the filter bay; keep the edges deburred (sparks and grit)."
+   ],
+   "machine": "DDT-38",
+   "mass_kg": 12.63
+  },
+  "DDT-302": {
+   "name": "Front fascia (rim)",
+   "kind": "sheet metal (made)",
+   "qty": 2,
+   "material": "Mild steel ASTM A1011 CS type B, HRPO 11 ga [3.04]",
+   "finish": "Powder coat RAL 7012 basalt grey (match the original), 60-80 µm, after all holes and rivnuts",
+   "process": "Plasma cut on the 1300PL (fine-cut consumables), deburr, brake form (vendor or bench brake), powder coat",
+   "drawing": "DDT-302",
+   "notes": [
+    "Rim top flange is the front plate stop; the plate front ledge DDT-303 bolts behind it.",
+    "Holes for the gantry beam brackets are drilled in every table (plugged with black nylon plugs when no gantry is fitted)."
+   ],
+   "machine": "DDT-38",
+   "mass_kg": 5.04
+  },
+  "DDT-303": {
+   "name": "Plate ledge angle, front",
+   "kind": "profile (made)",
+   "qty": 1,
+   "material": "Angle ASTM A36 2 x 2 x 3/16 [50.8 x 50.8 x 4.76]",
+   "finish": "Powder coat RAL 7012 basalt grey (match the original), 60-80 µm, after all holes and rivnuts",
+   "process": "Saw cut on the AF50 (square or as noted), drill on the 1100MX or mag drill, deburr",
+   "drawing": "DDT-303",
+   "notes": [
+    "Top of the horizontal leg is the plate seat: 909.24 [35.797] from the floor. Bolt through the fascia / back wall, M6 x 16 + flange nut, 9 N·m."
+   ],
+   "machine": "DDT-38",
+   "mass_kg": 8.87
+  },
+  "DDT-304": {
+   "name": "Plate ledge angle, end",
+   "kind": "profile (made)",
+   "qty": 2,
+   "material": "Angle ASTM A36 2 x 2 x 3/16",
+   "finish": "Powder coat RAL 7012 basalt grey (match the original), 60-80 µm, after all holes and rivnuts",
+   "process": "Saw cut on the AF50 (square or as noted), drill on the 1100MX or mag drill, deburr",
+   "drawing": "DDT-304",
+   "notes": [],
+   "machine": "DDT-38",
+   "mass_kg": 3.82
+  },
+  "DDT-306": {
+   "name": "Plate joint support bar",
+   "kind": "profile (made)",
+   "qty": 3,
+   "material": "HSS ASTM A500 grade B 1 x 2 x 11 ga [25.4 x 50.8 x 3.05], on edge",
+   "finish": "Powder coat RAL 7012 basalt grey (match the original), 60-80 µm, after all holes and rivnuts",
+   "process": "Saw cut on the AF50 (square or as noted), drill on the 1100MX or mag drill, deburr",
+   "drawing": "DDT-306",
+   "notes": [
+    "Sits on the front and back ledge angles with M6 clip angles; top flush with the ledges (plate seat)."
+   ],
+   "machine": "DDT-38",
+   "mass_kg": 3.55
+  },
+  "DDT-307": {
+   "name": "Spark baffle tray",
+   "kind": "sheet metal (made)",
+   "qty": 4,
+   "material": "Mild steel ASTM A1011 CS type B, HRPO 14 ga [1.90]",
+   "finish": "Powder coat RAL 7012 both sides; plenum and bay faces included",
+   "process": "Plasma cut on the 1300PL (fine-cut consumables), deburr, brake form (vendor or bench brake), powder coat",
+   "drawing": "DDT-307",
+   "notes": [
+    "Weld the 4 corners (fillet 3 inside, ground) so it holds grit; 38 [1.5] air gap all round between tray and plate opening.",
+    "Lift out by the flanges after removing the plate above; empty weekly or when 1/3 full."
+   ],
+   "machine": "DDT-38",
+   "mass_kg": 9.0
+  },
+  "DDT-308": {
+   "name": "Baffle tray rail",
+   "kind": "profile (made)",
+   "qty": 8,
+   "material": "Angle ASTM A36 1 x 1 x 1/8",
+   "finish": "Powder coat RAL 7012 basalt grey (match the original), 60-80 µm, after all holes and rivnuts",
+   "process": "Saw cut on the AF50 (square or as noted), drill on the 1100MX or mag drill, deburr",
+   "drawing": "DDT-308",
+   "notes": [],
+   "machine": "DDT-38",
+   "mass_kg": 1.26
+  },
+  "DDT-309": {
+   "name": "Perforated top plate",
+   "kind": "plate (made)",
+   "qty": 4,
+   "material": "Aluminium 5052-H32 perforated, 3/16 in [4.76], 1/2 in holes on 11/16 in 60° staggered centres, 48 % open",
+   "finish": "Mill finish, deburr both faces",
+   "process": "Buy perforated sheet 48 x 96 in, shear / saw to size on the 24R (keep a solid margin ≥ 6 [.25] where the pattern allows)",
+   "drawing": "DDT-309",
+   "notes": [
+    "Perforation pattern: holes Ø12.7 [.500] on 17.46 [.6875] staggered centres (60°), open area 48 %, margins as delivered.",
+    "Plates are interchangeable; any plate fits any of the 4 bays."
+   ],
+   "machine": "DDT-38",
+   "mass_kg": 3.97
+  },
+  "DDT-401": {
+   "name": "Hood back wall panel",
+   "kind": "sheet metal (made)",
+   "qty": 4,
+   "material": "Mild steel ASTM A1011 CS type B, HRPO 14 ga [1.90]",
+   "finish": "Powder coat RAL 7012 basalt grey (match the original), 60-80 µm, after all holes and rivnuts",
+   "process": "Plasma cut on the 1300PL (fine-cut consumables), deburr, brake form (vendor or bench brake), powder coat",
+   "drawing": "DDT-401",
+   "notes": [
+    "Side flanges point out (to the back) and bolt panel to panel: the seams with bolt rows seen on the original."
+   ],
+   "machine": "DDT-38",
+   "mass_kg": 9.57
+  },
+  "DDT-402": {
+   "name": "End wall + wing (left hand; right hand is the mirror DDT-403)",
+   "kind": "sheet metal (made)",
+   "qty": 1,
+   "material": "Mild steel ASTM A1011 CS type B, HRPO 14 ga [1.90]",
+   "finish": "Powder coat RAL 7012 basalt grey (match the original), 60-80 µm, after all holes and rivnuts",
+   "process": "Plasma cut on the 1300PL (fine-cut consumables), deburr, brake form (vendor or bench brake), powder coat",
+   "drawing": "DDT-402",
+   "notes": [
+    "Sloped edge: push-on PVC edge trim (U 10 x 1-2 mm grip, black) full length.",
+    "DDT-403 right hand: same blank, mirrored; flange bends the other way."
+   ],
+   "machine": "DDT-38",
+   "mass_kg": 12.52
+  },
+  "DDT-403": {
+   "name": "End wall + wing (right hand)",
+   "kind": "sheet metal (made)",
+   "qty": 1,
+   "material": "Mild steel ASTM A1011 CS type B, HRPO 14 ga [1.90]",
+   "finish": "Powder coat RAL 7012 basalt grey (match the original), 60-80 µm, after all holes and rivnuts",
+   "process": "Plasma cut on the 1300PL (fine-cut consumables), deburr, brake form (vendor or bench brake), powder coat",
+   "drawing": "DDT-403",
+   "notes": [],
+   "machine": "DDT-38",
+   "mass_kg": 12.52
+  },
+  "DDT-404": {
+   "name": "Hood canopy",
+   "kind": "sheet metal (made)",
+   "qty": 2,
+   "material": "Mild steel ASTM A1011 CS type B, HRPO 14 ga [1.90]",
+   "finish": "Powder coat RAL 7012 basalt grey (match the original), 60-80 µm, after all holes and rivnuts",
+   "process": "Plasma cut on the 1300PL (fine-cut consumables), deburr, brake form (vendor or bench brake), powder coat",
+   "drawing": "DDT-404",
+   "notes": [
+    "2 x M6 rivnuts carry the light hanger DDT-405; the fixture is centred over the table on the joint of the two canopy halves."
+   ],
+   "machine": "DDT-38",
+   "mass_kg": 9.41
+  },
+  "DDT-405": {
+   "name": "Light hanger bracket",
+   "kind": "sheet metal (made)",
+   "qty": 2,
+   "material": "Mild steel ASTM A1011 CS type B, HRPO 12 ga [2.66]",
+   "finish": "Powder coat RAL 7012 basalt grey (match the original), 60-80 µm, after all holes and rivnuts",
+   "process": "Plasma cut on the 1300PL (fine-cut consumables), deburr, brake form (vendor or bench brake), powder coat",
+   "drawing": "DDT-405",
+   "notes": [],
+   "machine": "DDT-38",
+   "mass_kg": 0.24
+  },
+  "DDT-501": {
+   "name": "Blower box side panel (front / rear)",
+   "kind": "sheet metal (made)",
+   "qty": 2,
+   "material": "Mild steel ASTM A1011 CS type B, HRPO 14 ga [1.90], lined inside DDT-511",
+   "finish": "Powder coat RAL 7012 basalt grey (match the original), 60-80 µm, after all holes and rivnuts",
+   "process": "Plasma cut on the 1300PL (fine-cut consumables), deburr, brake form (vendor or bench brake), powder coat",
+   "drawing": "DDT-501",
+   "notes": [],
+   "machine": "DDT-38",
+   "mass_kg": 7.24
+  },
+  "DDT-502": {
+   "name": "Blower box outer end panel (after-filter opening)",
+   "kind": "sheet metal (made)",
+   "qty": 1,
+   "material": "Mild steel ASTM A1011 CS type B, HRPO 14 ga [1.90]",
+   "finish": "Powder coat RAL 7012 basalt grey (match the original), 60-80 µm, after all holes and rivnuts",
+   "process": "Plasma cut on the 1300PL (fine-cut consumables), deburr, brake form (vendor or bench brake), powder coat",
+   "drawing": "DDT-502",
+   "notes": [
+    "After-filter holding frame (24 x 24 in, bought) bolts inside on the 8 rivnuts; filter loads from outside, held by 4 spring clips."
+   ],
+   "machine": "DDT-38",
+   "mass_kg": 4.73
+  },
+  "DDT-503": {
+   "name": "Blower box top (removable for motor service)",
+   "kind": "sheet metal (made)",
+   "qty": 1,
+   "material": "Mild steel ASTM A1011 CS type B, HRPO 14 ga [1.90]",
+   "finish": "Powder coat RAL 7012 basalt grey (match the original), 60-80 µm, after all holes and rivnuts",
+   "process": "Plasma cut on the 1300PL (fine-cut consumables), deburr, brake form (vendor or bench brake), powder coat",
+   "drawing": "DDT-503",
+   "notes": [],
+   "machine": "DDT-38",
+   "mass_kg": 6.64
+  },
+  "DDT-504": {
+   "name": "Fan inlet deck",
+   "kind": "sheet metal (made)",
+   "qty": 1,
+   "material": "Mild steel ASTM A1011 CS type B, HRPO 10 ga [3.42]",
+   "finish": "Powder coat RAL 7012 both sides; plenum and bay faces included",
+   "process": "Plasma cut on the 1300PL (fine-cut consumables), deburr, brake form (vendor or bench brake), powder coat",
+   "drawing": "DDT-504",
+   "notes": [
+    "Separates the inlet chamber (below, fed from the plenum) from the fan chamber (above). Seal all round with 3 x 12 neoprene.",
+    "Inlet cone / wheel overlap and gap per the fan maker's certified drawing: check before drilling the 8 x Ø9 on Ø420 BC."
+   ],
+   "machine": "DDT-38",
+   "mass_kg": 8.43
+  },
+  "DDT-505": {
+   "name": "Motor support channel",
+   "kind": "profile (made)",
+   "qty": 2,
+   "material": "Channel ASTM A36 C3 x 4.1 [76.2 x 35.8 x 4.32]",
+   "finish": "Powder coat RAL 7012 basalt grey (match the original), 60-80 µm, after all holes and rivnuts",
+   "process": "Saw cut on the AF50 (square or as noted), drill on the 1100MX or mag drill, deburr",
+   "drawing": "DDT-505",
+   "notes": [
+    "Bolts to the front and rear corner-post clips (M8); carries the motor plate on 4 rubber isolators (DDT-B13)."
+   ],
+   "machine": "DDT-38",
+   "mass_kg": 3.55
+  },
+  "DDT-506": {
+   "name": "Motor plate (215TC C-face, shaft down)",
+   "kind": "plate (made)",
+   "qty": 1,
+   "material": "Plate ASTM A36 1/2 in [12.7]",
+   "finish": "Powder coat RAL 7012 basalt grey (match the original), 60-80 µm, after all holes and rivnuts",
+   "process": "Plasma cut on the 1300PL, bore the pilot on the 1100MX (circular interpolate), drill the 8 holes",
+   "drawing": "DDT-506",
+   "notes": [
+    "Pilot bore true to the bolt circle within Ø0.1 [.004]: keeps the overhung wheel concentric with the inlet cone."
+   ],
+   "machine": "DDT-38",
+   "mass_kg": 15.6
+  },
+  "DDT-110": {
+   "name": "Front overhang rail",
+   "kind": "profile (made)",
+   "qty": 1,
+   "material": "HSS ASTM A500 grade B 4 x 3 x 1/4 [101.6 x 76.2 x 6.35], 4 in vertical",
+   "finish": "Powder coat RAL 7012 basalt grey (match the original), 60-80 µm, after all holes and rivnuts",
+   "process": "Saw cut on the AF50 (square or as noted), drill on the 1100MX or mag drill, deburr",
+   "drawing": "DDT-110",
+   "notes": [
+    "Carries the fascia, the front of the top-box floor and the gantry front beam brackets. Bolts to the 3 front posts DDT-109 with 2 x M10 each.",
+    "Crush sleeves (Ø16 x 1.5 wall tube, cut to the inside height 88.9 [3.500]) at every through-bolt so the tube walls do not dish."
+   ],
+   "machine": "DDT-38",
+   "mass_kg": 40.27
+  },
+  "DDT-111": {
+   "name": "Rear overhang rail",
+   "kind": "profile (made)",
+   "qty": 1,
+   "material": "HSS ASTM A500 grade B 4 x 3 x 1/4, 4 in vertical",
+   "finish": "Powder coat RAL 7012 basalt grey (match the original), 60-80 µm, after all holes and rivnuts",
+   "process": "Saw cut on the AF50 (square or as noted), drill on the 1100MX or mag drill, deburr",
+   "drawing": "DDT-111",
+   "notes": [
+    "Carries the back of the top-box floor, the hood back wall and the gantry rear beam posts. Bolts to the 3 rear posts DDT-109.",
+    "Under each M10 tapped station weld a 50 x 50 x 10 nut plate inside the top wall (tap through both): 7 stations."
+   ],
+   "machine": "DDT-38",
+   "mass_kg": 40.38
+  },
+  "DDT-108": {
+   "name": "Overhang outrigger arm",
+   "kind": "profile (made)",
+   "qty": 6,
+   "material": "HSS ASTM A500 grade B 2 x 2 x 11 ga",
+   "finish": "(weldment DDT-100)",
+   "process": "Saw cut on the AF50 (square or as noted), drill on the 1100MX or mag drill, deburr",
+   "drawing": "DDT-100",
+   "notes": [
+    "Welded square to the long rail outer face, all round fillet 4; post DDT-109 welded on its outer end."
+   ],
+   "machine": "DDT-38",
+   "mass_kg": 0.62
+  },
+  "DDT-109": {
+   "name": "Overhang post",
+   "kind": "profile (made)",
+   "qty": 6,
+   "material": "HSS ASTM A500 grade B 2 x 2 x 11 ga, with 76 x 76 x 6.35 cap plate (2 x M10 to the rail)",
+   "finish": "(weldment DDT-100)",
+   "process": "Saw cut on the AF50 (square or as noted), drill on the 1100MX or mag drill, deburr",
+   "drawing": "DDT-100",
+   "notes": [],
+   "machine": "DDT-38",
+   "mass_kg": 2.12
+  },
+  "DDT-312": {
+   "name": "Plate ledge angle, back (notched for the rear beam posts)",
+   "kind": "profile (made)",
+   "qty": 1,
+   "material": "Angle ASTM A36 2 x 2 x 3/16",
+   "finish": "Powder coat RAL 7012 basalt grey (match the original), 60-80 µm, after all holes and rivnuts",
+   "process": "Saw cut on the AF50 (square or as noted), drill on the 1100MX or mag drill, deburr",
+   "drawing": "DDT-312",
+   "notes": [
+    "7 notches 30 x 28 [1.18 x 1.10] in the horizontal leg let the gantry rear beam posts through; plates still bear 22 [.87] on the ledge between them."
+   ],
+   "machine": "DDT-38",
+   "mass_kg": 8.65
+  },
+  "DDT-B01": {
+   "name": "Filter cartridge 12.75 OD x 8.38 ID x 16 in, open end with 14.25 x 16 in flange, closed end with centre hole, FR nanofibre MERV 15, ~180 ft²",
+   "kind": "bought",
+   "qty": 4,
+   "material": "-",
+   "finish": "",
+   "process": "",
+   "drawing": "BOUGHT",
+   "notes": [
+    "Stands flange-down on the tube sheet, open end into the plenum; held by tie rod DDT-212 + knob DDT-B02."
+   ],
+   "machine": "DDT-38",
+   "maker_pn": "S-3X8-16NF13 (OEM no.); replacement: Filter Professor / DAMN filters",
+   "vendor": "Filter Professor"
+  },
+  "DDT-B02": {
+   "name": "Star knob M12 female, Ø63, steel insert (cartridge hold-down)",
+   "kind": "bought",
+   "qty": 4,
+   "material": "-",
+   "finish": "",
+   "process": "",
+   "drawing": "BOUGHT",
+   "notes": [],
+   "machine": "DDT-38",
+   "maker_pn": "KIPP K0153.1612 / McMaster 6178K73 class",
+   "vendor": "McMaster-Carr"
+  },
+  "DDT-B03": {
+   "name": "Swivel caster 5 x 2 in, total-lock brake, polyurethane on cast iron, 1200 lb, 6-1/2 in overall height, 4 x 4-1/2 in plate",
+   "kind": "bought",
+   "qty": 10,
+   "material": "-",
+   "finish": "",
+   "process": "",
+   "drawing": "BOUGHT",
+   "notes": [],
+   "machine": "DDT-38",
+   "maker_pn": "Albion 16XS05201SB (confirm)",
+   "vendor": "Albion / Zoro"
+  },
+  "DDT-B04": {
+   "name": "Motor 10 HP 2-pole, 460 V 3-ph 60 Hz, 215TC C-face footless, TEFC, premium efficiency, FLA 11.9 A",
+   "kind": "bought",
+   "qty": 1,
+   "material": "-",
+   "finish": "",
+   "process": "",
+   "drawing": "BOUGHT",
+   "notes": [],
+   "machine": "DDT-38",
+   "maker_pn": "WEG 01036ET3E215TC-W22 (C-face footless variant; confirm suffix with the distributor)",
+   "vendor": "WEG distributor"
+  },
+  "DDT-B05": {
+   "name": "Plug fan wheel 13.5 in backward-curved, Arrangement 4, bushing to 1-3/8 in shaft, balanced G2.5 at 3505 rpm",
+   "kind": "bought",
+   "qty": 1,
+   "material": "-",
+   "finish": "",
+   "process": "",
+   "drawing": "BOUGHT",
+   "notes": [],
+   "machine": "DDT-38",
+   "maker_pn": "Twin City Fan BCPL-135 Arr. 4 (wheel + inlet cone)",
+   "vendor": "Twin City Fan rep"
+  },
+  "DDT-B06": {
+   "name": "Inlet cone for BCPL-135 (spun steel, 8 x M8 flange)",
+   "kind": "bought",
+   "qty": 1,
+   "material": "-",
+   "finish": "",
+   "process": "",
+   "drawing": "BOUGHT",
+   "notes": [],
+   "machine": "DDT-38",
+   "maker_pn": "Twin City Fan (with DDT-B05)",
+   "vendor": "Twin City Fan rep"
+  },
+  "DDT-B07": {
+   "name": "After-filter: rigid box 24 x 24 x 12 in MERV 14 + aluminium mesh 24 x 24 x 2 in spark pre-filter, in a 24 x 24 holding frame",
+   "kind": "bought",
+   "qty": 1,
+   "material": "-",
+   "finish": "",
+   "process": "",
+   "drawing": "BOUGHT",
+   "notes": [],
+   "machine": "DDT-38",
+   "maker_pn": "AAF VariCel VXL 24x24x12 MERV 14 / Camfil Durafil ES3 + holding frame type 8",
+   "vendor": "AAF / Camfil / Grainger"
+  },
+  "DDT-B08": {
+   "name": "Starter enclosure NEMA 12, 12 x 10 x 6 in, with combination starter (see ELE sheets)",
+   "kind": "bought",
+   "qty": 1,
+   "material": "-",
+   "finish": "",
+   "process": "",
+   "drawing": "BOUGHT",
+   "notes": [],
+   "machine": "DDT-38",
+   "maker_pn": "nVent Hoffman A-12106CHNF + parts list DDT-E",
+   "vendor": "nVent Hoffman"
+  },
+  "DDT-B09": {
+   "name": "LED vapour-tight 4 ft fixture 120 V 40 W IP65",
+   "kind": "bought",
+   "qty": 1,
+   "material": "-",
+   "finish": "",
+   "process": "",
+   "drawing": "BOUGHT",
+   "notes": [],
+   "machine": "DDT-38",
+   "maker_pn": "Lithonia FEM L48 4000LM LPAFL MD MVOLT 40K 80CRI (or equal)",
+   "vendor": "Lithonia / Grainger"
+  },
+  "DCG-101": {
+   "name": "X beam, aluminium T-slot 40 x 80, 8 mm slot, precision cut to 2456.2 [96.70], ends square ±0.1, both ends tapped M8 x 20 (core)",
+   "kind": "bought",
+   "qty": 2,
+   "material": "-",
+   "finish": "",
+   "process": "",
+   "drawing": "BOUGHT",
+   "notes": [
+    "Rail HGR20 sits in the top slot on M5 drop-in T-nuts at 60 pitch; rack on the side face on M6 T-nuts."
+   ],
+   "machine": "DCG-38",
+   "maker_pn": "Misumi HFS8-4080-2456-TPW-TPW (or 80/20 40-4080 cut + tap)",
+   "vendor": "Misumi"
+  },
+  "DCG-102": {
+   "name": "Front beam bracket, upright plate",
+   "kind": "plate (made)",
+   "qty": 7,
+   "material": "Steel ASTM A36 plate 1/2 in [12.0 ground]",
+   "finish": "Powder coat RAL 9005 black",
+   "process": "Plasma cut on the 1300PL, drill on the 1100MX in fixture F-02, weld to DCG-103/104 (weldment DCG-100F)",
+   "drawing": "DCG-100F",
+   "notes": [],
+   "machine": "DCG-38",
+   "mass_kg": 1.86
+  },
+  "DCG-103": {
+   "name": "Front beam bracket, seat plate",
+   "kind": "plate (made)",
+   "qty": 7,
+   "material": "Steel ASTM A36 plate 3/8 in [10]",
+   "finish": "Powder coat RAL 9005 black",
+   "process": "Machine on the 1100MX (or 24R for aluminium plates over 457 mm), deburr",
+   "drawing": "DCG-100F",
+   "notes": [
+    "Top face machined after welding: flat 0.05 [.002], height to the upright's hole row ±0.05 (fixture F-02). Shim stock under the beam for final height (survey F-01)."
+   ],
+   "machine": "DCG-38",
+   "mass_kg": 0.38
+  },
+  "DCG-104": {
+   "name": "Front beam bracket, gusset",
+   "kind": "plate (made)",
+   "qty": 7,
+   "material": "Steel ASTM A36 plate 5/16 in [8]",
+   "finish": "Powder coat RAL 9005 black",
+   "process": "Machine on the 1100MX (or 24R for aluminium plates over 457 mm), deburr",
+   "drawing": "DCG-100F",
+   "notes": [],
+   "machine": "DCG-38",
+   "mass_kg": 0.14
+  },
+  "DCG-105": {
+   "name": "Rear beam post",
+   "kind": "profile (made)",
+   "qty": 7,
+   "material": "Bar ASTM A36 1 x 2 in [25.4 x 50.8] cold finished",
+   "finish": "Powder coat RAL 9005 black",
+   "process": "Saw on the AF50, face both ends square on the 1100MX (length ±0.05), tap the bottom end M10 x 25, drill the top tab",
+   "drawing": "DCG-105",
+   "notes": [
+    "Bottom end tapped M10 x 1.5 x 25 deep: bolts up through the rear overhang rail station (from below, M10 x 40 SHCS) with the top-box floor clamped between.",
+    "A 50 x 60 x 10 top tab is welded on (DCG-105T) to carry the beam; final height by shim to the survey."
+   ],
+   "machine": "DCG-38",
+   "mass_kg": 1.45
+  },
+  "DCG-106": {
+   "name": "Beam end stop with bumper",
+   "kind": "plate (made)",
+   "qty": 4,
+   "material": "Aluminium 6061-T651 plate",
+   "finish": "Clear anodise type II, 10 µm (or bead blast + clear coat)",
+   "process": "Machine on the 1100MX (or 24R for aluminium plates over 457 mm), deburr",
+   "drawing": "DCG-106",
+   "notes": [
+    "Screws into the beam's end core thread (M8); bumper stops the carriage 30 [1.18] before the rail end."
+   ],
+   "machine": "DCG-38",
+   "mass_kg": 0.07
+  },
+  "DCG-201": {
+   "name": "X carriage plate",
+   "kind": "plate (made)",
+   "qty": 2,
+   "material": "Aluminium 6061-T651 plate 3/4 in [20 finished]",
+   "finish": "Clear anodise type II, 10 µm (or bead blast + clear coat)",
+   "process": "Saw on the AF50, face to 20.0 on the 1100MX, drill/tap/counterbore in fixture F-02; front and rear plates are the same part (rear turned 180°)",
+   "drawing": "DCG-201",
+   "notes": [
+    "Block mounting face flat 0.02 [.0008]; the 8 block counterbores true position Ø0.05 to datum A (bottom face) and B/C (edges).",
+    "Pinion housing spigot bore Ø30 H8 (+0.033/0) true position Ø0.03 to the block pattern: sets the pinion's mesh with the rack."
+   ],
+   "machine": "DCG-38",
+   "mass_kg": 2.04
+  },
+  "DCG-202": {
+   "name": "Gantry upright",
+   "kind": "plate (made)",
+   "qty": 2,
+   "material": "Aluminium 6061-T651 plate 3/4 in [20]",
+   "finish": "Clear anodise type II, 10 µm (or bead blast + clear coat)",
+   "process": "Machine on the 1100MX (or 24R for aluminium plates over 457 mm), deburr",
+   "drawing": "DCG-202",
+   "notes": [
+    "Bottom edge machined square to the faces 0.02; sits on the carriage plate and is held by 4 x M8 x 35 SHCS up through the plate into tapped holes in the edge (M8 x 25 deep)",
+    "Weight-relief pocket 10 deep on the outer face (fillet R6)."
+   ],
+   "machine": "DCG-38",
+   "mass_kg": 3.18
+  },
+  "DCG-203": {
+   "name": "Pinion shaft (X and Y drives)",
+   "kind": "profile (made)",
+   "qty": 2,
+   "material": "4140 pre-hard 28-32 HRC, Ø3/4 in bar",
+   "finish": "Black oxide",
+   "process": "Turn on the 8L between centres: Ø15 k6 bearing seats, Ø14 h7 pinion and pulley seats, 2 keyways 5 x 3 (mill on the 440), M6 end tap",
+   "drawing": "DCG-203",
+   "notes": [
+    "Ø15 k6 (+0.012/+0.001) seats for 6202-2RS (bore 15); Ø14 h7 (0/-0.018) for pinion (bore 14 H7, key 5) and pulley (bore 14, key 5).",
+    "Lengths from the pinion end: pinion 0-20, shoulder, bearing 1 at 38-49, spacer, bearing 2 at 89-100, pulley 112-140, M6 x 12 end tap for the retaining washer."
+   ],
+   "machine": "DCG-38",
+   "mass_kg": 0.29
+  },
+  "DCG-204": {
+   "name": "Pinion shaft bearing housing",
+   "kind": "plate (made)",
+   "qty": 2,
+   "material": "Aluminium 6061-T6511 bar 3 x 3 in",
+   "finish": "Clear anodise type II, 10 µm (or bead blast + clear coat)",
+   "process": "Saw on the AF50, mill square on the 1100MX, bore Ø35 H7 through in one set-up with the spigot Ø30 f7 x 6 (one op: concentric 0.01)",
+   "drawing": "DCG-204",
+   "notes": [
+    "Bore Ø35.000 H7 (+0.025/0) for 2 x 6202-2RS, spacer tube 15.2 ID x 19 OD x 40 between them; circlip groove DIN 472-35 at 2.0 from the top.",
+    "Spigot Ø30 f7 (-0.020/-0.041) x 6 long locates in the carriage plate's Ø30 H8 bore."
+   ],
+   "machine": "DCG-38",
+   "mass_kg": 0.61
+  },
+  "DCG-205": {
+   "name": "Drive motor plate (NEMA 34, slotted for belt tension)",
+   "kind": "plate (made)",
+   "qty": 2,
+   "material": "Aluminium 6061-T651 plate 1/2 in [12]",
+   "finish": "Clear anodise type II, 10 µm (or bead blast + clear coat)",
+   "process": "Machine on the 1100MX (or 24R for aluminium plates over 457 mm), deburr",
+   "drawing": "DCG-205",
+   "notes": [
+    "Motor screws M6 x 20 + washers in 4 slots (±6 [.24] belt take-up); 2 slots Ø9 x 24 bolt the plate to its stand-offs DCG-206 (M8).",
+    "Belt tension: 5M-425-15 belt, deflect 2.6 [.10] at mid-span under 15 N [3.4 lbf] (Gates method)."
+   ],
+   "machine": "DCG-38",
+   "mass_kg": 0.37
+  },
+  "DCG-206": {
+   "name": "Motor plate stand-off",
+   "kind": "profile (made)",
+   "qty": 4,
+   "material": "Aluminium 6061-T6511 Ø1 in bar",
+   "finish": "Clear anodise type II, 10 µm (or bead blast + clear coat)",
+   "process": "Saw, face to length ±0.05 on the 8L, tap M8 x 20 both ends",
+   "drawing": "DCG-206",
+   "notes": [],
+   "machine": "DCG-38",
+   "mass_kg": 0.13
+  },
+  "DCG-207": {
+   "name": "Home switch flag",
+   "kind": "plate (made)",
+   "qty": 3,
+   "material": "Steel 1/8 in [3] (inductive target)",
+   "finish": "Zinc",
+   "process": "Plasma cut on the 1300PL, drill",
+   "drawing": "DCG-207",
+   "notes": [],
+   "machine": "DCG-38",
+   "mass_kg": 0.03
+  },
+  "DCG-208": {
+   "name": "Home switch bracket (M12 sensor)",
+   "kind": "plate (made)",
+   "qty": 4,
+   "material": "Aluminium 6061 3/16 in [5]",
+   "finish": "Clear anodise type II, 10 µm (or bead blast + clear coat)",
+   "process": "Machine on the 1100MX (or 24R for aluminium plates over 457 mm), deburr",
+   "drawing": "DCG-208",
+   "notes": [],
+   "machine": "DCG-38",
+   "mass_kg": 0.02
+  },
+  "DCG-301": {
+   "name": "Bridge, aluminium T-slot 80 x 160, 8 mm slot, precision cut to 1058.0, ends square ±0.05, 4 core holes each end tapped M8 x 25",
+   "kind": "bought",
+   "qty": 1,
+   "material": "-",
+   "finish": "",
+   "process": "",
+   "drawing": "BOUGHT",
+   "notes": [],
+   "machine": "DCG-38",
+   "maker_pn": "Misumi HFS8-80160 (cut + 4 x end tap M8) / 80-20 40-80160",
+   "vendor": "Misumi"
+  },
+  "DCG-401": {
+   "name": "Y carriage plate",
+   "kind": "plate (made)",
+   "qty": 1,
+   "material": "Aluminium 6061-T651 plate 3/4 in [20]",
+   "finish": "Clear anodise type II, 10 µm (or bead blast + clear coat)",
+   "process": "Machine on the 1100MX (or 24R for aluminium plates over 457 mm), deburr",
+   "drawing": "DCG-401",
+   "notes": [
+    "Y block face (back) and Z block face (front) parallel 0.02; Z block pattern square to the Y block pattern within 0.02/100 (sets Z tram in Y)."
+   ],
+   "machine": "DCG-38",
+   "mass_kg": 3.33
+  },
+  "DCG-402": {
+   "name": "Z plate",
+   "kind": "plate (made)",
+   "qty": 1,
+   "material": "Aluminium 6061-T651 plate 3/4 in [20]",
+   "finish": "Clear anodise type II, 10 µm (or bead blast + clear coat)",
+   "process": "Machine on the 1100MX (or 24R for aluminium plates over 457 mm), deburr",
+   "drawing": "DCG-402",
+   "notes": [
+    "Rail faces (back) flat 0.02 over 420; spindle clamp holes square to the rails 0.02/100 (sets spindle tram in X)."
+   ],
+   "machine": "DCG-38",
+   "mass_kg": 3.62
+  },
+  "DCG-403": {
+   "name": "Y drive bracket (over the bridge)",
+   "kind": "plate (made)",
+   "qty": 1,
+   "material": "Aluminium 6061-T651 plate 5/8 in [15]",
+   "finish": "Clear anodise type II, 10 µm (or bead blast + clear coat)",
+   "process": "Machine on the 1100MX (or 24R for aluminium plates over 457 mm), deburr",
+   "drawing": "DCG-403",
+   "notes": [],
+   "machine": "DCG-38",
+   "mass_kg": 1.03
+  },
+  "DCG-404": {
+   "name": "Z motor mount (NEMA 23)",
+   "kind": "plate (made)",
+   "qty": 1,
+   "material": "Aluminium 6061-T651 plate 1/2 in [12]",
+   "finish": "Clear anodise type II, 10 µm (or bead blast + clear coat)",
+   "process": "Machine on the 1100MX (or 24R for aluminium plates over 457 mm), deburr",
+   "drawing": "DCG-404",
+   "notes": [],
+   "machine": "DCG-38",
+   "mass_kg": 0.17
+  },
+  "DCG-405": {
+   "name": "Z nut bracket",
+   "kind": "plate (made)",
+   "qty": 1,
+   "material": "Aluminium 6061-T651 plate 3/4 in [20]",
+   "finish": "Clear anodise type II, 10 µm (or bead blast + clear coat)",
+   "process": "Machine on the 1100MX (or 24R for aluminium plates over 457 mm), deburr",
+   "drawing": "DCG-405",
+   "notes": [
+    "Spacer thickness to suit the measured nut: screw axis 25.0 [.984] from the Z plate's rail face ±0.05."
+   ],
+   "machine": "DCG-38",
+   "mass_kg": 0.22
+  },
+  "DCG-406": {
+   "name": "Z rail riser bar",
+   "kind": "profile (made)",
+   "qty": 2,
+   "material": "Aluminium 6061-T6511 bar 7/8 x 3/4 in",
+   "finish": "Clear anodise type II, 10 µm (or bead blast + clear coat)",
+   "process": "Saw cut on the AF50 (square or as noted), drill on the 1100MX or mag drill, deburr",
+   "drawing": "DCG-406",
+   "notes": [],
+   "machine": "DCG-38",
+   "mass_kg": 0.49
+  },
+  "DCG-407": {
+   "name": "Spindle clamp Ø80",
+   "kind": "plate (made)",
+   "qty": 1,
+   "material": "Aluminium 6061-T6511 plate 2-1/2 in",
+   "finish": "Clear anodise type II, 10 µm (or bead blast + clear coat)",
+   "process": "Machine on the 1100MX (or 24R for aluminium plates over 457 mm), deburr",
+   "drawing": "DCG-407",
+   "notes": [
+    "Bore Ø80.000 H7 (+0.030/0) square to the back face 0.02/60; 4 mm slit to the bore, 2 x M8 x 70 clamp screws across the slit (cross-drilled, cbore), 20 N·m.",
+    "Back face: 4 x Ø9 cbore matching the Z plate's M8 pattern (70 x 60)."
+   ],
+   "machine": "DCG-38",
+   "mass_kg": 1.32
+  },
+  "DCG-501": {
+   "name": "Control enclosure mounting bracket",
+   "kind": "sheet metal (made)",
+   "qty": 1,
+   "material": "Mild steel 11 ga [3.04]",
+   "finish": "Powder coat RAL 9005 black",
+   "process": "Plasma cut on the 1300PL (fine-cut consumables), deburr, brake form (vendor or bench brake), powder coat",
+   "drawing": "DCG-501",
+   "notes": [
+    "Bolts to the table's right end panel on its 4 x M6 rivnuts; carries the 20 x 16 x 8 in enclosure on its 4 mounting feet (M8)."
+   ],
+   "machine": "DCG-38",
+   "mass_kg": 4.83
+  },
+  "DCG-502": {
+   "name": "X cable-chain tray",
+   "kind": "profile (made)",
+   "qty": 1,
+   "material": "Aluminium 6061-T6 angle 2 x 2 x 1/8",
+   "finish": "Clear anodise type II, 10 µm (or bead blast + clear coat)",
+   "process": "Saw cut on the AF50 (square or as noted), drill on the 1100MX or mag drill, deburr",
+   "drawing": "DCG-502",
+   "notes": [
+    "Bolts to the front beam's outer lower slot on M6 T-nuts; the X chain (igus E2 15 x 38 class) lies in it, fixed end at the right."
+   ],
+   "machine": "DCG-38",
+   "mass_kg": 1.1
+  },
+  "DCG-601": {
+   "name": "Slat bed: 40 x aluminium T-slot 30 x 30, 6 mm slot, 1000 long, at 60 pitch on 2 cross bars; 30 mm gaps = 50 % open, keeps the downdraft working",
+   "kind": "bought",
+   "qty": 1,
+   "material": "-",
+   "finish": "",
+   "process": "",
+   "drawing": "BOUGHT",
+   "notes": [],
+   "machine": "DCG-38",
+   "maker_pn": "Misumi HFS6-3030-1000 x 40 + 2 x HFS6-3030-2350 cross bars",
+   "vendor": "Misumi"
+  },
+  "DCG-B01": {
+   "name": "Linear rail HGR20, cut to 2452 [96.54], E = 20",
+   "kind": "bought",
+   "qty": 2,
+   "material": "-",
+   "finish": "",
+   "process": "",
+   "drawing": "BOUGHT",
+   "notes": [],
+   "machine": "DCG-38",
+   "maker_pn": "HIWIN HGR20R2452C",
+   "vendor": "HIWIN / Misumi"
+  },
+  "DCG-B02": {
+   "name": "Block HGH20CA, Z0 preload, C",
+   "kind": "bought",
+   "qty": 8,
+   "material": "-",
+   "finish": "",
+   "process": "",
+   "drawing": "BOUGHT",
+   "notes": [],
+   "machine": "DCG-38",
+   "maker_pn": "HIWIN HGH20CAZ0C",
+   "vendor": "HIWIN"
+  },
+  "DCG-B03": {
+   "name": "Linear rail HGR20, cut to 1000, E = 20 (Y, 2 per bridge)",
+   "kind": "bought",
+   "qty": 2,
+   "material": "-",
+   "finish": "",
+   "process": "",
+   "drawing": "BOUGHT",
+   "notes": [],
+   "machine": "DCG-38",
+   "maker_pn": "HIWIN HGR20R1000C",
+   "vendor": "HIWIN"
+  },
+  "DCG-B04": {
+   "name": "Linear rail HGR15, cut to 400 + 4 blocks HGH15CAZ0C",
+   "kind": "bought",
+   "qty": 2,
+   "material": "-",
+   "finish": "",
+   "process": "",
+   "drawing": "BOUGHT",
+   "notes": [],
+   "machine": "DCG-38",
+   "maker_pn": "HIWIN HGR15R400C + HGH15CAZ0C x 4",
+   "vendor": "HIWIN"
+  },
+  "DCG-B05": {
+   "name": "Rack m1.5 17 x 17 x 1000, straight, hardened + ground; 3 per X side (cut last), 1 for Y",
+   "kind": "bought",
+   "qty": 7,
+   "material": "-",
+   "finish": "",
+   "process": "",
+   "drawing": "BOUGHT",
+   "notes": [],
+   "machine": "DCG-38",
+   "maker_pn": "Misumi RGEAC1.5-17-1000 class",
+   "vendor": "Misumi / Atlanta"
+  },
+  "DCG-B06": {
+   "name": "Pinion m1.5 z20, bore 14 H7, key 5, face 17, hardened",
+   "kind": "bought",
+   "qty": 3,
+   "material": "-",
+   "finish": "",
+   "process": "",
+   "drawing": "BOUGHT",
+   "notes": [],
+   "machine": "DCG-38",
+   "maker_pn": "Misumi GEAKB1.5-20-17-B-14 class",
+   "vendor": "Misumi"
+  },
+  "DCG-B07": {
+   "name": "Closed-loop stepper NEMA 34, 12 N·m, 14 mm keyed shaft, encoder 1000 PPR",
+   "kind": "bought",
+   "qty": 3,
+   "material": "-",
+   "finish": "",
+   "process": "",
+   "drawing": "BOUGHT",
+   "notes": [],
+   "machine": "DCG-38",
+   "maker_pn": "StepperOnline 34HS59-6004D-E1000",
+   "vendor": "StepperOnline"
+  },
+  "DCG-B08": {
+   "name": "Closed-loop driver CL86T V4.1 (X1, X2, Y)",
+   "kind": "bought",
+   "qty": 3,
+   "material": "-",
+   "finish": "",
+   "process": "",
+   "drawing": "BOUGHT",
+   "notes": [],
+   "machine": "DCG-38",
+   "maker_pn": "StepperOnline CL86T-V41",
+   "vendor": "StepperOnline"
+  },
+  "DCG-B09": {
+   "name": "HTD 5M pulleys 18T + 54T (bore 14 keyed) + belt 5M-425-15",
+   "kind": "bought",
+   "qty": 3,
+   "material": "-",
+   "finish": "",
+   "process": "",
+   "drawing": "BOUGHT",
+   "notes": [],
+   "machine": "DCG-38",
+   "maker_pn": "Misumi HTPA18S5M150 / HTPA54S5M150 + HBN425S5M150 class",
+   "vendor": "Misumi"
+  },
+  "DCG-B10": {
+   "name": "Spindle 2.2 kW water-cooled, Ø80, ER20, 24,000 rpm, 220 V 400 Hz",
+   "kind": "bought",
+   "qty": 1,
+   "material": "-",
+   "finish": "",
+   "process": "",
+   "drawing": "BOUGHT",
+   "notes": [],
+   "machine": "DCG-38",
+   "maker_pn": "GDZ-80-2.2 class (verify drawing before boring the clamp)",
+   "vendor": "spindle supplier"
+  },
+  "DCG-B11": {
+   "name": "Closed-loop stepper NEMA 23, 3.0 N·m, 8 mm shaft (Z)",
+   "kind": "bought",
+   "qty": 1,
+   "material": "-",
+   "finish": "",
+   "process": "",
+   "drawing": "BOUGHT",
+   "notes": [],
+   "machine": "DCG-38",
+   "maker_pn": "StepperOnline 23HS45-4204D-E1000 + CL57T",
+   "vendor": "StepperOnline"
+  },
+  "DCG-B12": {
+   "name": "Ball screw SFU1605 C7, 330 long, BK12/BF12 ends + DSG16H nut housing",
+   "kind": "bought",
+   "qty": 1,
+   "material": "-",
+   "finish": "",
+   "process": "",
+   "drawing": "BOUGHT",
+   "notes": [],
+   "machine": "DCG-38",
+   "maker_pn": "SFU1605-330 kit (BK12/BF12)",
+   "vendor": "ball-screw kit supplier"
+  },
+  "DCG-B13": {
+   "name": "Control enclosure 20 x 16 x 8 in NEMA 12 with back panel (see ELE sheets)",
+   "kind": "bought",
+   "qty": 1,
+   "material": "-",
+   "finish": "",
+   "process": "",
+   "drawing": "BOUGHT",
+   "notes": [],
+   "machine": "DCG-38",
+   "maker_pn": "nVent Hoffman CSD20168 + CP2016",
+   "vendor": "nVent Hoffman"
+  }
+ },
+ "meta": {
+  "airflow": {
+   "cfm": 3500.0,
+   "face_fpm": 135,
+   "sp_clean_in": 3.4,
+   "sp_dirty_in": 6.8,
+   "air_to_media": 4.9,
+   "bhp_dirty": 6.0
+  },
+  "gantry": {
+   "x_travel": 2166,
+   "y_travel": 860.0,
+   "z_travel": 180.0,
+   "x_model": 451.1,
+   "nose_z": 929.0,
+   "bed_z": 944.0
+  },
+  "grille": [
+   33.0,
+   2431.0,
+   33.0,
+   1034.0,
+   914.0
+  ]
+ }
+}
