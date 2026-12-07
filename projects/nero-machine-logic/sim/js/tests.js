@@ -284,6 +284,7 @@ M2`, lathe));
     }
     expect(c.homed && c.mode === 'IDLE', `ended ${c.mode}`); expect(order.indexOf('estop') < order.indexOf('home'), 'homed before reset');
     if (fn.lubrication?.kind === 'manual oiler') expect(order.includes('oil'), 'way oil not asked at power on');
+    if (fn.coolant?.tank) expect(order.includes('drain'), 'coolant tank under the drain not checked');
     c.powerOff(); expect(c.mode === 'OFF' && !c.homed, 'power off did not drop the machine');
     return order.join(' > ');
   });

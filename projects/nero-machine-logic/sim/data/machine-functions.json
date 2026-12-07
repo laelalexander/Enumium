@@ -81,7 +81,14 @@
    "coolant": {
     "flood": null,
     "mist": null,
-    "note": "No coolant system on the order: M7/M8 are accepted and logged only."
+    "note": "No coolant system on the order: M7/M8 are accepted and logged only.",
+    "tank": {
+     "pn": "37530",
+     "name": "Coolant tank (rolls into the stand under the chip-tray drain)",
+     "check": "Roll the tank fully in under the drain. Empty the chip tub and strainer, and skim tramp oil if there is any.",
+     "refs": "UM10586 13.12 Stand p303/304, 13.13 Coolant Tank p307, maintenance 11.2",
+     "pump": "TO CONFIRM: the order lists no coolant kit, so the pump (PN 33128) is not assumed"
+    }
    },
    "dust": null,
    "atc": {
