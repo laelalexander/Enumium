@@ -3,7 +3,7 @@
   {
    "id": "tm-440",
    "make": "Tormach",
-   "model": "440M",
+   "model": "440MX",
    "family": "mill",
    "asset_tag": null,
    "serial": null,
@@ -232,7 +232,8 @@
      "title": "Tormach TD10886 440M certificate of inspection (1026A), supplied by the user",
      "url": "https://tormach.com/440m"
     }
-   ]
+   ],
+   "model_note": "User 2026-12-07: PCNC 440MX, 2024 model year (ordered as PCNC 440 Premium w/ATC). Tormach publishes no 440MX sheet; read the nameplate in the survey. Data below from the 440M sheet/certificate and PCNC 440 until then."
   },
   {
    "id": "tm-1100mx",
