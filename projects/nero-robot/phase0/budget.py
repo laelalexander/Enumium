@@ -283,6 +283,11 @@ def main() -> dict:
     act_mass = sum(FAMILY[k].mass * q for k, q in counts.items() if k in FAMILY)
     bottom_up = dict(BOTTOM_UP)
     bottom_up["body actuators (30)"] = round(act_mass, 2)
+    measured = HERE.parent / "phase1" / "out" / "family.json"
+    if measured.exists():   # Phase 1 CAD weights replace the Phase 0 allowance
+        fam = json.loads(measured.read_text())
+        act_mass = sum(fam[k]["total_kg"] * q for k, q in counts.items() if k in fam)
+        bottom_up["body actuators (30)"] = round(act_mass, 2)
     out = dict(
         bottom_up_mass=bottom_up,
         bottom_up_total_kg=round(sum(bottom_up.values()), 2),

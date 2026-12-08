@@ -1,0 +1,30 @@
+{
+  "NA-S": {
+    "total_kg": 0.81,
+    "custom_kg": 0.408,
+    "length": 86.0,
+    "od": 74.0,
+    "mount_od": 90.0
+  },
+  "NA-M": {
+    "total_kg": 1.053,
+    "custom_kg": 0.451,
+    "length": 96.0,
+    "od": 84.0,
+    "mount_od": 100.0
+  },
+  "NA-L": {
+    "total_kg": 1.714,
+    "custom_kg": 0.69,
+    "length": 110.5,
+    "od": 94.0,
+    "mount_od": 110.0
+  },
+  "NA-XL": {
+    "total_kg": 2.739,
+    "custom_kg": 1.107,
+    "length": 121.0,
+    "od": 124.0,
+    "mount_od": 140.0
+  }
+}

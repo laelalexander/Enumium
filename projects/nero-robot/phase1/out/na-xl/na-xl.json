@@ -1,13 +1,32 @@
 {
+  "spec": {
+    "name": "NA-XL",
+    "joints": "hip pitch, knee (x4)",
+    "motor": "RI100",
+    "gear": 32,
+    "ratio": 50,
+    "crb": "CRBS 1008",
+    "brg_front": "6803",
+    "brg_rear": "6805",
+    "rod_d": 4.0,
+    "wall": 2.5,
+    "mount_m": 5,
+    "out_m": 5,
+    "ring_m": 3.0,
+    "lip_t": 6.0,
+    "clamp_t": 3.0,
+    "mount_t": 6.0,
+    "genuine_hd": true
+  },
   "custom_parts": [
     {
       "part": "NA-XL-101_rear_housing",
       "material": "7075-T651",
-      "machine": "PCNC 440MX (turned blank 8L)",
-      "mass_g": 476.0,
+      "route": "AF50 saw > 8L turn blank > 440MX op1/op2 (4th axis for radial)",
+      "mass_g": 330.1,
       "envelope_mm": [
-        120.0,
-        120.0,
+        118.0,
+        118.0,
         52.0
       ],
       "valid": true
@@ -15,11 +34,11 @@
     {
       "part": "NA-XL-102_front_housing",
       "material": "7075-T651",
-      "machine": "PCNC 440MX (turned blank 8L)",
-      "mass_g": 402.0,
+      "route": "AF50 saw > 8L turn blank > 440MX op1/op2",
+      "mass_g": 205.4,
       "envelope_mm": [
-        140.0,
-        140.0,
+        130.5,
+        130.5,
         47.0
       ],
       "valid": true
@@ -27,8 +46,8 @@
     {
       "part": "NA-XL-103_output_flange",
       "material": "7075-T651",
-      "machine": "8L lathe + PCNC 440MX",
-      "mass_g": 202.4,
+      "route": "AF50 saw > 8L turn > 440MX holes",
+      "mass_g": 217.8,
       "envelope_mm": [
         105.0,
         105.0,
@@ -39,32 +58,32 @@
     {
       "part": "NA-XL-104_rotor_hub",
       "material": "7075-T6 bar",
-      "machine": "8L lathe + PCNC 440MX (key seat)",
-      "mass_g": 83.8,
+      "route": "8L turn (between centres) > 440MX key seat on 4th axis",
+      "mass_g": 92.0,
       "envelope_mm": [
         45.0,
         45.0,
-        64.0
+        66.0
       ],
       "valid": true
     },
     {
       "part": "NA-XL-105_rear_cover",
       "material": "6061-T6",
-      "machine": "PCNC 440MX",
-      "mass_g": 186.3,
+      "route": "8L turn > 440MX holes",
+      "mass_g": 132.0,
       "envelope_mm": [
-        120.0,
-        120.0,
-        14.0
+        115.0,
+        115.0,
+        13.0
       ],
       "valid": true
     },
     {
       "part": "NA-XL-106_rear_cap",
-      "material": "6061-T6 plate 3 mm",
-      "machine": "PCNC 440MX",
-      "mass_g": 39.9,
+      "material": "6061-T6 2 mm plate",
+      "route": "440MX in soft-jaw plate fixture",
+      "mass_g": 40.9,
       "envelope_mm": [
         99.8,
         99.8,
@@ -73,9 +92,9 @@
       "valid": true
     },
     {
-      "part": "NA-XL-107_outer_clamp_ring",
-      "material": "7075-T651 plate",
-      "machine": "PCNC 440MX",
+      "part": "NA-XL-107_clamp_ring",
+      "material": "7075-T651 3 mm plate",
+      "route": "440MX in plate fixture",
       "mass_g": 25.4,
       "envelope_mm": [
         124.0,
@@ -85,10 +104,10 @@
       "valid": true
     },
     {
-      "part": "NA-XL-108_fs_clamp_washer",
+      "part": "NA-XL-108_fs_clamp",
       "material": "7075-T651 plate",
-      "machine": "PCNC 440MX",
-      "mass_g": 55.9,
+      "route": "440MX in plate fixture",
+      "mass_g": 57.4,
       "envelope_mm": [
         105.0,
         105.0,
@@ -98,8 +117,8 @@
     },
     {
       "part": "NA-XL-109_encoder_rod",
-      "material": "Ti-6Al-4V rod 4 h6",
-      "machine": "8L lathe",
+      "material": "Ti-6Al-4V rod h6",
+      "route": "8L cut-off + face",
       "mass_g": 6.3,
       "envelope_mm": [
         4.0,
@@ -111,93 +130,109 @@
   ],
   "bought": [
     {
-      "pn": "RI100 KV105 (no Hall)",
-      "desc": "CubeMars frameless motor, stator + rotor",
-      "qty": 1,
-      "source": "cubemars.com"
+      "pn": "RI100 (no Hall)",
+      "desc": "CubeMars frameless motor",
+      "qty": 1
     },
     {
-      "pn": "CSG-32-50-2A-GR",
-      "desc": "Harmonic Drive component set (genuine)",
-      "qty": 1,
-      "source": "harmonicdrive.net, RFQ"
+      "pn": "CSG-32-50-2A-GR (genuine Harmonic Drive)",
+      "desc": "strain-wave component set",
+      "qty": 1
     },
     {
       "pn": "CRBS 1008 V UU T1",
-      "desc": "IKO slim crossed roller bearing 100x116x8",
-      "qty": 1,
-      "source": "IKO / Misumi"
+      "desc": "IKO slim crossed roller",
+      "qty": 1
     },
     {
       "pn": "6803-2RS",
-      "desc": "Deep-groove bearing 17x26x5",
-      "qty": 1,
-      "source": "SKF/NSK"
+      "desc": "deep-groove, sealed (gear/motor barrier)",
+      "qty": 1
     },
     {
       "pn": "6805-2RS",
-      "desc": "Deep-groove bearing 25x37x7",
-      "qty": 1,
-      "source": "SKF/NSK"
+      "desc": "deep-groove, sealed",
+      "qty": 1
     },
     {
-      "pn": "ISO 4762 M5x35 12.9",
-      "desc": "CS clamp screws, 9.0 Nm",
-      "qty": 16,
-      "source": "McMaster"
+      "pn": "ISO 4762 M5x36 12.9",
+      "desc": "CS clamp, 9.0 Nm",
+      "qty": 16
     },
     {
-      "pn": "ISO 4762 M8x20 12.9",
-      "desc": "FS boss screws, 44.4 Nm, Loctite 243",
-      "qty": 8,
-      "source": "McMaster"
+      "pn": "ISO 4762 M8 12.9",
+      "desc": "FS boss, 44.4 Nm, Loctite 243",
+      "qty": 8
     },
     {
-      "pn": "ISO 4762 M4x16 10.9",
-      "desc": "Rear cover screws",
-      "qty": 8,
-      "source": "McMaster"
+      "pn": "ISO 7380 M2.5x17 10.9",
+      "desc": "rear cover, 0.9 Nm",
+      "qty": 6
     },
     {
-      "pn": "ISO 7380 M3x8 10.9",
-      "desc": "Outer clamp ring screws",
-      "qty": 8,
-      "source": "McMaster"
+      "pn": "ISO 7380 M3.0x6 10.9",
+      "desc": "CRB clamp ring",
+      "qty": 8
     },
     {
-      "pn": "ISO 8734 5x12 m6",
-      "desc": "Dowel pins FS boss",
-      "qty": 4,
-      "source": "McMaster"
-    },
-    {
-      "pn": "DIN 6885 A 5x5x12",
+      "pn": "DIN 6885 A 5x5",
       "desc": "WG key",
-      "qty": 1,
-      "source": "McMaster"
+      "qty": 1
     },
     {
-      "pn": "DIN 471 14x1",
+      "pn": "DIN 471 14",
       "desc": "WG retaining ring",
-      "qty": 1,
-      "source": "McMaster"
+      "qty": 1
     },
     {
-      "pn": "Diametric magnet 6x2.5 N42SH",
-      "desc": "Output encoder magnet",
-      "qty": 1,
-      "source": "K&J"
+      "pn": "N42SH diametric magnets (rod + ring)",
+      "desc": "encoders",
+      "qty": 2
     },
     {
-      "pn": "Diametric ring magnet 24x10x2 N42SH",
-      "desc": "Motor encoder magnet",
-      "qty": 1,
-      "source": "K&J"
+      "pn": "NERO joint driver PCBA",
+      "desc": "Phase 6, RushPCB",
+      "qty": 1
     }
   ],
-  "custom_mass_kg": 1.478,
-  "bought_mass_kg": 1.694,
-  "total_mass_kg": 3.172,
-  "length_mm": 124.0,
-  "od_mm": 140.0
+  "custom_mass_kg": 1.107,
+  "bought_mass_kg": 1.632,
+  "total_mass_kg": 2.739,
+  "length_mm": 121.0,
+  "body_od_mm": 124.0,
+  "mount_od_mm": 140.0,
+  "layout": {
+    "crb_d": 100,
+    "crb_D": 116,
+    "crb_B": 8,
+    "p_rear": 6.0,
+    "z_fh0": 7.0,
+    "web_t": 8,
+    "z_web1": 24.0,
+    "head_bore": 110.5,
+    "z_boss": 43.0,
+    "z_fl0": 46.0,
+    "z_crb1": 54.0,
+    "z_fl1": 60.0,
+    "z_fh1": 54.0,
+    "od_fh": 124.0,
+    "od_mount": 140.0,
+    "pcd_mount": 132.0,
+    "pcd_ring": 120.0,
+    "wg_cav": 84.0,
+    "z_bulk1": -8.0,
+    "z_bulk0": -16.0,
+    "z_st1": -16.0,
+    "z_st0": -42.0,
+    "z_rh0": -46.0,
+    "od_rh_motor": 109.0,
+    "od_rh": 118.0,
+    "od_cs_zone": 112.4,
+    "rc_t": 13.0,
+    "z_rc0": -59.0,
+    "z_cap0": -61.0,
+    "pcd_cover": 109.0,
+    "od_rear_ring": 115.0,
+    "pcb_d": 100.0
+  }
 }

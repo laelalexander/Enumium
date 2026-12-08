@@ -25,9 +25,10 @@ def section_polys(shape):
             polys.append((pts, [[(v.X, v.Z) for v in iw.positions([i / 120 for i in range(121)])] for iw in f.inner_wires()]))
     return polys
 
+ARGS = []
 def main(modname, out):
     mod = importlib.import_module(modname)
-    parts, env, summary = mod.build()
+    parts, env, summary = mod.build(*ARGS)
     fig, ax = plt.subplots(figsize=(11, 8.5), dpi=150)
     pal = ["#8fa9c4", "#a9c48f", "#c4a98f", "#c48fa9", "#8fc4b8", "#b8b8b8", "#c4c08f", "#9f8fc4", "#666666"]
     for i, (name, part) in enumerate(parts.items()):
@@ -43,8 +44,8 @@ def main(modname, out):
     ax.axvline(0, color="r", lw=0.5, ls="-.")
     ax.set_xlabel("radius [mm]"); ax.set_ylabel("axial Z [mm] (output up)")
     ax.legend(loc="upper left", fontsize=7, bbox_to_anchor=(1.01, 1))
-    ax.set_title(f"{modname.upper().replace('_','-')} axial section - CAD check view", fontsize=11)
+    ax.set_title(f"{(ARGS[0] if ARGS else modname).upper()} axial section - CAD check view", fontsize=11)
     fig.tight_layout(); fig.savefig(out); print("wrote", out)
 
 if __name__ == "__main__":
-    main(sys.argv[1], sys.argv[2])
+    ARGS.extend(sys.argv[3:]); main(sys.argv[1], sys.argv[2])

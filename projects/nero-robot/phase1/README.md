@@ -1,55 +1,33 @@
-# Phase 1 - actuator family
+# Phase 1 - Nero actuator family (rev B, 2026-12-08)
 
-## NA-XL (hip pitch x2, knee x2) - layout rev A, 2026-12-07
+One parametric template, `actuator.py`, builds all four sizes. `drawings.py` makes the shop drawing set.
 
-`python na_xl.py` builds every custom part as STEP plus the assembly (bought parts as envelopes) into `out/na-xl/`.
-`python section_view.py na_xl out/na-xl/NA-XL-section-check.png` draws the true CAD axial section.
+    python actuator.py          # STEP + STL per part, assembly STEP, out/<size>/<size>.json, out/family.json
+    python drawings.py          # drawings/*.svg + drawings/NA-family-drawing-set.pdf (41 sheets)
+    python section_view.py actuator out/na-xl/NA-XL-section.png NA-XL   # CAD section check image
 
-**Stack (output up):** CubeMars RI100 KV105 frameless motor -> 7075 rotor hub on 6805 (rear) and 6803 (front, sealed: keeps
-gear grease out of the motor) -> key 5x5 into the CSG-32-50 wave generator -> flexspline boss bolted (8x M8, 44.4 Nm) to the
-output flange through a clamp ring that also holds the inner race of an IKO CRBS 1008 crossed roller -> outer race in the front
-housing nose. The circular spline is clamped between the two housings by 16x M5x35 12.9 at 9.0 Nm, inserted from the front through
-the open nose before the output sub-assembly goes in, so they stay serviceable. The actuator mounts by the front-housing flange
-(8x M5 on PCD 132), which is also the torque path from the circular spline.
+| Size | Motor + gear | Output bearing | Mass kg | Body OD x length mm | Qty | Joints |
+|---|---|---|---|---|---|---|
+| NA-S | RI60 + CSG-14-100 (compatible) | IKO CRBS 508 | 0.81 | 74 x 86 | 13 | shoulder yaw, forearm roll, wrists, neck, waist yaw, hip yaw |
+| NA-M | RI60 + CSG-20-100 (compatible) | IKO CRBS 608 | 1.05 | 84 x 96 | 9 | shoulder pitch/roll, elbow, waist pitch, hip roll |
+| NA-L | RI80 + CSG-25-50 (genuine HD) | IKO CRBS 708 | 1.71 | 94 x 111 | 4 | ankles (2 per leg, push rods) |
+| NA-XL | RI100 + CSG-32-50 (genuine HD) | IKO CRBS 1008 | 2.74 | 124 x 121 | 4 | hip pitch, knee |
 
-**Encoders:** a 4 mm Ti rod from the output flange runs through the hollow rotor hub to an on-axis magnet over the driver PCB
-(output angle, absolute); a ring magnet on the hub end gives motor angle to a second side-shaft sensor on the same PCB.
+**Architecture (all sizes):** frameless motor -> 7075 rotor hub on two sealed deep-groove bearings (the front one keeps
+gear grease out of the motor) -> keyed wave generator -> flexspline boss bolted to the output flange through a clamp ring
+that also holds the crossed-roller inner race -> outer race in the front-housing nose. The circular spline is clamped
+between the housings by 12.9 screws inserted from the front before the output sub-assembly goes in (serviceable).
+Output angle from a Ti rod through the hollow hub to a magnet over the driver PCB; motor angle from a ring magnet.
 
-| Part | Material | Machine | Mass g |
-|---|---|---|---|
-| NA-XL-101 rear housing | 7075-T651 | 8L blank, 440MX | 533 |
-| NA-XL-102 front housing | 7075-T651 | 8L blank, 440MX | 402 |
-| NA-XL-103 output flange | 7075-T651 | 8L, 440MX | 202 |
-| NA-XL-104 rotor hub | 7075-T6 bar | 8L, 440MX key seat | 84 |
-| NA-XL-105 rear cover | 6061-T6 | 440MX | 186 |
-| NA-XL-106 rear cap | 6061-T6 2 mm | 440MX | 40 |
-| NA-XL-107 outer clamp ring | 7075-T651 | 440MX | 25 |
-| NA-XL-108 FS clamp ring | 7075-T651 | 440MX | 56 |
-| NA-XL-109 encoder rod | Ti-6Al-4V 4 h6 | 8L | 6 |
+**Custom parts per size (9):** 101 rear housing, 102 front housing, 103 output flange, 104 rotor hub, 105 rear cover,
+106 rear cap, 107 CRB clamp ring, 108 FS clamp ring, 109 encoder rod. Route per part is on its drawing.
 
-Custom 1.46 kg + bought 1.69 kg = **3.16 kg**, 124 mm long, 124 mm body OD (140 mount flange).
-Phase 0 assumed 2.14 kg (housing = 45 % of motor+gear); this first layout is at 105 %. Rev B target <= 2.6 kg by FEA-driven
-pocketing of the housings and flange (they carry < 500 Nm on 7075).
+**Mass:** actuators total 37.8 kg against the Phase 0 allowance of 26.8 kg; robot bottom-up 63.5 kg vs 60 kg limit
+(`python ../phase0/budget.py` reads out/family.json).
 
-## Checks (rev A)
-| Check | Value | Limit | Result |
-|---|---|---|---|
-| CS clamp, 16x M5 12.9 @ 9.0 Nm | 901 Nm slip torque (HD CSG table) | > 497 Nm gear momentary | OK |
-| FS clamp, 8x M8 12.9 @ 44.4 Nm | 555 Nm (HD CSG table) | > 497 Nm | OK |
-| WG key 5x5x12 at 4.95 Nm motor peak | 11.8 MPa shear, 19.6 MPa bearing | 7075-T6 yield 503 MPa | OK |
-| CRBS 1008 static, knee in a two-sided yoke | P 0.75 kN (2.5 g landing, split) | C0 11.9 kN, S0 = 16 | OK |
-| CRBS 1008 tilting moment | not rated for cantilever loads | | Phase 2 rule: every NA-XL joint is a yoke with an idler bearing opposite |
+**Checks (XL, rev A numbers hold):** CS clamp 901 Nm and FS clamp 555 Nm slip torque (HD tables) > 497 Nm momentary;
+WG key 11.8 MPa shear; CRBS 1008 S0 = 16 with a two-sided yoke. Every leg joint must be a yoke (thin CRBS is not
+rated for cantilever moment).
 
-## Fits
-| Feature | Fit |
-|---|---|
-| CS pilot in both housings, dia 110 | H7 / h6 (CS is h6 per HD) |
-| Stator bore dia 104 | H7, stator bonded (Loctite 638) against the shoulder |
-| Rotor on hub dia 45 | h6, rotor bonded + shoulder |
-| CRB outer race dia 116 / inner race dia 100 | H7 / k5 per IKO slim series |
-| 6803 / 6805 seats | housing H7, shaft k5 |
-| WG bore dia 14 | H7 / g6 + key |
-
-## VERIFY before drawings are released
-CSG-32 cup length and boss face position (FS_BOSS_Z = 43), WG envelope, FS boss centre hole and dowel positions,
-RI100 stator inner diameter. These come from the vendor STEP (download pending the user's OK) and CubeMars drawings.
+**VERIFY before cutting metal:** gear cup length / boss face, WG envelope and bore, boss centre hole and dowels (vendor
+STEP download awaits the user's OK), motor stator ID (CubeMars drawings).

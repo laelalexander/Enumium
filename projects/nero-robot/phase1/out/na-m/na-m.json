@@ -1,0 +1,238 @@
+{
+  "spec": {
+    "name": "NA-M",
+    "joints": "shoulder pitch/roll, elbow, waist pitch, hip roll (x9)",
+    "motor": "RI60",
+    "gear": 20,
+    "ratio": 100,
+    "crb": "CRBS 608",
+    "brg_front": "6800",
+    "brg_rear": "6802",
+    "rod_d": 2.5,
+    "wall": 2.5,
+    "mount_m": 4,
+    "out_m": 4,
+    "ring_m": 2.5,
+    "lip_t": 5.0,
+    "clamp_t": 2.0,
+    "mount_t": 5.0,
+    "genuine_hd": false
+  },
+  "custom_parts": [
+    {
+      "part": "NA-M-101_rear_housing",
+      "material": "7075-T651",
+      "route": "AF50 saw > 8L turn blank > 440MX op1/op2 (4th axis for radial)",
+      "mass_g": 142.8,
+      "envelope_mm": [
+        78.0,
+        78.0,
+        47.0
+      ],
+      "valid": true
+    },
+    {
+      "part": "NA-M-102_front_housing",
+      "material": "7075-T651",
+      "route": "AF50 saw > 8L turn blank > 440MX op1/op2",
+      "mass_g": 81.1,
+      "envelope_mm": [
+        84.0,
+        84.0,
+        30.0
+      ],
+      "valid": true
+    },
+    {
+      "part": "NA-M-103_output_flange",
+      "material": "7075-T651",
+      "route": "AF50 saw > 8L turn > 440MX holes",
+      "mass_g": 83.3,
+      "envelope_mm": [
+        65.0,
+        65.0,
+        13.0
+      ],
+      "valid": true
+    },
+    {
+      "part": "NA-M-104_rotor_hub",
+      "material": "7075-T6 bar",
+      "route": "8L turn (between centres) > 440MX key seat on 4th axis",
+      "mass_g": 38.8,
+      "envelope_mm": [
+        30.0,
+        30.0,
+        54.0
+      ],
+      "valid": true
+    },
+    {
+      "part": "NA-M-105_rear_cover",
+      "material": "6061-T6",
+      "route": "8L turn > 440MX holes",
+      "mass_g": 59.4,
+      "envelope_mm": [
+        71.0,
+        71.0,
+        11.0
+      ],
+      "valid": true
+    },
+    {
+      "part": "NA-M-106_rear_cap",
+      "material": "6061-T6 2 mm plate",
+      "route": "440MX in soft-jaw plate fixture",
+      "mass_g": 11.9,
+      "envelope_mm": [
+        55.8,
+        55.8,
+        2.0
+      ],
+      "valid": true
+    },
+    {
+      "part": "NA-M-107_clamp_ring",
+      "material": "7075-T651 3 mm plate",
+      "route": "440MX in plate fixture",
+      "mass_g": 16.6,
+      "envelope_mm": [
+        84.0,
+        84.0,
+        3.0
+      ],
+      "valid": true
+    },
+    {
+      "part": "NA-M-108_fs_clamp",
+      "material": "7075-T651 plate",
+      "route": "440MX in plate fixture",
+      "mass_g": 15.1,
+      "envelope_mm": [
+        65.0,
+        65.0,
+        2.0
+      ],
+      "valid": true
+    },
+    {
+      "part": "NA-M-109_encoder_rod",
+      "material": "Ti-6Al-4V rod h6",
+      "route": "8L cut-off + face",
+      "mass_g": 1.9,
+      "envelope_mm": [
+        2.5,
+        2.5,
+        86.2
+      ],
+      "valid": true
+    }
+  ],
+  "bought": [
+    {
+      "pn": "RI60 (no Hall)",
+      "desc": "CubeMars frameless motor",
+      "qty": 1
+    },
+    {
+      "pn": "CSG-20-100-2A-GR (compatible CSG-size set)",
+      "desc": "strain-wave component set",
+      "qty": 1
+    },
+    {
+      "pn": "CRBS 608 V UU T1",
+      "desc": "IKO slim crossed roller",
+      "qty": 1
+    },
+    {
+      "pn": "6800-2RS",
+      "desc": "deep-groove, sealed (gear/motor barrier)",
+      "qty": 1
+    },
+    {
+      "pn": "6802-2RS",
+      "desc": "deep-groove, sealed",
+      "qty": 1
+    },
+    {
+      "pn": "ISO 4762 M3x28 12.9",
+      "desc": "CS clamp, 2.0 Nm",
+      "qty": 16
+    },
+    {
+      "pn": "ISO 4762 M5 12.9",
+      "desc": "FS boss, 10.8 Nm, Loctite 243",
+      "qty": 8
+    },
+    {
+      "pn": "ISO 7380 M2.5x15 10.9",
+      "desc": "rear cover, 0.9 Nm",
+      "qty": 6
+    },
+    {
+      "pn": "ISO 7380 M2.5x6 10.9",
+      "desc": "CRB clamp ring",
+      "qty": 8
+    },
+    {
+      "pn": "DIN 6885 A 3x3",
+      "desc": "WG key",
+      "qty": 1
+    },
+    {
+      "pn": "DIN 471 9",
+      "desc": "WG retaining ring",
+      "qty": 1
+    },
+    {
+      "pn": "N42SH diametric magnets (rod + ring)",
+      "desc": "encoders",
+      "qty": 2
+    },
+    {
+      "pn": "NERO joint driver PCBA",
+      "desc": "Phase 6, RushPCB",
+      "qty": 1
+    }
+  ],
+  "custom_mass_kg": 0.451,
+  "bought_mass_kg": 0.602,
+  "total_mass_kg": 1.053,
+  "length_mm": 96.0,
+  "body_od_mm": 84.0,
+  "mount_od_mm": 100.0,
+  "layout": {
+    "crb_d": 60,
+    "crb_D": 76,
+    "crb_B": 8,
+    "p_rear": 6.0,
+    "z_fh0": 7.0,
+    "web_t": 5,
+    "z_web1": 21.0,
+    "head_bore": 69.5,
+    "z_boss": 27.0,
+    "z_fl0": 29.0,
+    "z_crb1": 37.0,
+    "z_fl1": 42.0,
+    "z_fh1": 37.0,
+    "od_fh": 84.0,
+    "od_mount": 100.0,
+    "pcd_mount": 92.0,
+    "pcd_ring": 80.0,
+    "wg_cav": 56.0,
+    "z_bulk1": -6.0,
+    "z_bulk0": -14.0,
+    "z_st1": -14.0,
+    "z_st0": -37.0,
+    "z_rh0": -41.0,
+    "od_rh_motor": 65.0,
+    "od_rh": 78.0,
+    "od_cs_zone": 71.0,
+    "rc_t": 11.0,
+    "z_rc0": -52.0,
+    "z_cap0": -54.0,
+    "pcd_cover": 65.0,
+    "od_rear_ring": 71.0,
+    "pcb_d": 56.0
+  }
+}

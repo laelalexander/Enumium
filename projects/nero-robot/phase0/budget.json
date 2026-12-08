@@ -7,9 +7,9 @@
     "wiring, power distribution, connectors": 1.5,
     "structure (7075 links, pelvis, chest frame, feet)": 12.0,
     "cosmetic shells": 4.0,
-    "body actuators (30)": 26.81
+    "body actuators (30)": 37.82
   },
-  "bottom_up_total_kg": 52.51,
+  "bottom_up_total_kg": 63.52,
   "targets": {
     "height_m": 1.7,
     "mass_limit_kg": 60.0,
@@ -366,5 +366,5 @@
     "NA-XL": 4,
     "NA-L": 4
   },
-  "body_actuator_mass_kg": 26.81
+  "body_actuator_mass_kg": 37.82
 }
