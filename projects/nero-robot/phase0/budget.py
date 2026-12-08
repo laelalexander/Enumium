@@ -20,9 +20,10 @@ HERE = Path(__file__).resolve().parent
 
 # ---------------------------------------------------------------- targets
 HEIGHT = 1.70           # m, standing, top of head
-MASS_LIMIT = 60.0       # kg, all-up incl. battery, without payload
-PAYLOAD_REACH = 3.0     # kg per hand at full horizontal reach
-PAYLOAD_CLOSE = 5.0     # kg per hand, elbow at 90 deg
+MASS_LIMIT = 72.0       # kg, all-up incl. battery, without payload (rev C, user 2026-12-08: 20 kg payload class)
+PAYLOAD = 20.0          # kg carried two-handed close to the body (Apollo / Digit / H2 class)
+PAYLOAD_REACH = 5.0     # kg per hand at full horizontal reach
+PAYLOAD_CLOSE = PAYLOAD / 2  # kg per hand, elbow at 90 deg
 MARGIN = 1.25           # design factor on every computed requirement
 LEG_MIN = 1.15         # legs must clear MARGIN by a further 15%
 IMPACT = 2.0            # momentary (fall / stumble) factor over peak
@@ -40,15 +41,15 @@ class Seg:
     qty: int = 1
 
 SEGMENTS = [
-    Seg("head (cameras, neck pitch actuator)", 3.0, 0.23, 0.40),
-    Seg("torso (frame, compute, battery, waist pitch, shoulders' first axis)", 17.0, 0.36, 0.45),
-    Seg("pelvis (waist yaw, hip yaw actuators)", 5.0, 0.12, 0.50),
-    Seg("upper arm (shoulder roll/yaw, elbow actuators)", 2.6, 0.30, 0.40, 2),
-    Seg("forearm (forearm roll, wrist actuators)", 1.6, 0.26, 0.42, 2),
-    Seg("hand (6 finger motors)", 0.9, 0.18, 0.40, 2),
-    Seg("thigh (hip roll/pitch, knee actuators)", 6.0, 0.42, 0.38, 2),
-    Seg("shank (2 ankle actuators + linkage)", 3.5, 0.42, 0.35, 2),
-    Seg("foot (sole, F/T sensing)", 1.2, 0.075, 0.50, 2),
+    Seg("head (360 camera ring, neck pitch actuator)", 3.3, 0.23, 0.40),
+    Seg("torso (frame, compute, swap battery, waist pitch/roll, shoulders' first axis)", 23.0, 0.36, 0.45),
+    Seg("pelvis (waist yaw, hip yaw actuators)", 7.3, 0.12, 0.50),
+    Seg("upper arm (shoulder roll/yaw, elbow actuators)", 3.0, 0.30, 0.40, 2),
+    Seg("forearm (forearm roll, wrist, hand tendon actuators)", 2.2, 0.26, 0.42, 2),
+    Seg("hand (tendon-driven fingers, tactile, palm camera)", 0.7, 0.18, 0.40, 2),
+    Seg("thigh (hip roll/pitch, knee actuators)", 7.6, 0.42, 0.38, 2),
+    Seg("shank (2 ankle actuators + linkage)", 4.4, 0.42, 0.35, 2),
+    Seg("foot (sole, F/T sensing)", 1.3, 0.075, 0.50, 2),
 ]
 SEG = {s.name.split(" (")[0]: s for s in SEGMENTS}
 
@@ -104,21 +105,22 @@ def arm_cases() -> list[Req]:
 def trunk_cases() -> list[Req]:
     head = SEG["head"]
     m_up = (SEG["torso"].mass + head.mass + 2 * (SEG["upper arm"].mass
-            + SEG["forearm"].mass + SEG["hand"].mass) + 2 * PAYLOAD_REACH)
+            + SEG["forearm"].mass + SEG["hand"].mass) + PAYLOAD)
     com_h = 0.25  # m, waist pitch axis to upper-body COM
     waist_pitch = m_up * G * com_h * math.sin(math.radians(45)) * 1.2 * MARGIN
     neck = head.mass * G * 0.08 * 1.3 * MARGIN
-    waist_yaw = 0.30 * MASS_LIMIT * MARGIN  # gait yaw reaction, ~0.3 Nm/kg
+    waist_yaw = 0.30 * (MASS_LIMIT + PAYLOAD) * MARGIN  # gait yaw reaction, ~0.3 Nm/kg
     return [
         Req("neck pitch", 1, neck, 0.6 * neck, 3.0, "head 3 kg, COM 80 mm off pivot, +30% accel"),
         Req("neck yaw", 1, 0.5 * neck, 0.3 * neck, 4.0, "head inertia only"),
         Req("waist pitch", 1, waist_pitch, 0.4 * waist_pitch, 2.0,
             f"{m_up:.1f} kg upper body leaned 45 deg, COM {com_h*1000:.0f} mm, +20% accel"),
         Req("waist yaw", 1, waist_yaw, 0.4 * waist_yaw, 2.0, "gait yaw reaction ~0.3 Nm/kg"),
+        Req("waist roll", 1, 0.6 * waist_pitch, 0.25 * waist_pitch, 2.0, "side lean with the payload (3rd waist DOF, rev C)"),
     ]
 
 def leg_cases() -> list[Req]:
-    m = MASS_LIMIT
+    m = MASS_LIMIT + PAYLOAD          # legs carry the robot and the 20 kg box
     sh, ft, th = SEG["shank"], SEG["foot"], SEG["thigh"]
     # stairs, 180 mm step up, single support: knee flex 60 deg, shank lean 25 deg
     a, b = math.radians(25), math.radians(35)
@@ -160,16 +162,16 @@ def leg_cases() -> list[Req]:
 
 # bottom-up mass check (everything that is not a body actuator), kg
 BOTTOM_UP = {
-    "hands incl. 12 finger motors": 1.8,
-    "battery 13S4P P45B + BMS + case": 4.4,
-    "compute (T5000 module, carrier, cooling)": 1.2,
-    "sensors (stereo heads, IMU, foot F/T)": 0.8,
-    "wiring, power distribution, connectors": 1.5,
+    "hands: 2 x ~20 DOF tendon hands incl. forearm actuators, tactile, palm cameras": 2.6,
+    "battery 20S4P P45B (72 V, 1.30 kWh) + BMS + hot-swap case": 7.2,
+    "compute (T5000 module, carrier, cooling)": 1.3,
+    "sensors (360 camera ring, IMU, foot F/T, mic array, safety lidar)": 1.4,
+    "wiring, power distribution, connectors": 1.8,
+    "thermal (heat spreaders, torso fans and ducts)": 0.8,
     "structure (7075 links, pelvis, chest frame, feet)": 12.0,
-    "cosmetic shells": 4.0,
+    "shells, foam and textile covers": 5.0,
 }
-
-STRUCTURE_FLOOR = 7.5   # kg: below this the links cannot carry the leg cases (Phase 2 check)
+STRUCTURE_FLOOR = 9.0   # kg: below this the links cannot carry the leg cases (Phase 2 check)
 
 # ---------------------------------------------------------------- parts
 # Market specs, read 2026-12-07.
@@ -178,7 +180,14 @@ MOTORS = {
     "RI60":  dict(peak=1.63, rated=0.57, rated_rpm=3190, noload_rpm=5064, mass=0.156, od=60, bore=30, price=98.90),
     "RI80":  dict(peak=4.10, rated=1.45, rated_rpm=2430, noload_rpm=2960, mass=0.411, od=85, bore=40.5, price=132.90),
     "RI100": dict(peak=4.95, rated=1.76, rated_rpm=2825, noload_rpm=5040, mass=0.500, od=104, bore=45, price=148.90),
+    # RI115-PH KV40 (store.tmotor.com goods-1360, read 2026-12-08): 16 Nm peak, 5.5 Nm cont, 1108 g, 74 mm bore
+    "RI115": dict(peak=16.0, rated=5.5, rated_rpm=1430, noload_rpm=40 * 48, mass=1.108, od=115, bore=74, price=253.95),
 }
+# Rev C bus: 20S (72 V nominal), the Unitree H2 class (75.6 V max). Catalogue speeds are at 48 V and scale with voltage.
+BUS_V = 72.0
+for _m in MOTORS.values():
+    _m["noload_rpm"] *= BUS_V / 48.0
+    _m["rated_rpm"] *= BUS_V / 48.0
 # Strain wave gears: Harmonic Drive CSG-2A component sets (harmonicdrive.net
 # CSG-2A rating table). max_in = grease max input speed from CSF/CSG catalog.
 GEARS = {
@@ -190,8 +199,11 @@ GEARS = {
     (25, 100): dict(rated=87, rep=204, mom=369, max_in=5600, mass=0.42, od=85),
     (32, 50):  dict(rated=99, rep=281, mom=497, max_in=4800, mass=0.89, od=110),
     (32, 100): dict(rated=178, rep=433, mom=841, max_in=4800, mass=0.89, od=110),
+    # In-house cycloidal drive for the high-speed leg joints (rev C): discs cut from pre-hardened 4140 on the 1100MX,
+    # bought ground pins and bearings. DESIGN TARGETS, not catalogue values: proven on the Phase 1 dyno before use.
+    ("CY", 21): dict(rated=120, rep=320, mom=640, max_in=4000, mass=1.15, od=130, target=True),
 }
-MAX_TYPES = 4       # actuator part numbers allowed in the family
+MAX_TYPES = 5       # actuator part numbers allowed in the family
 EFF = 0.70          # strain-wave efficiency, conservative at low temp/speed
 OTHER_MASS = 0.12   # output crossed-roller bearing, encoders, driver board, kg
 HOUSING_FACTOR = 0.45  # machined 7075 housing + flanges as share of motor+gear
@@ -218,12 +230,17 @@ def build_act(motor: str, gear: tuple, name: str = "") -> Act:
     rated_rpm = mo["rated_rpm"] / n
     mass = (mo["mass"] + ge["mass"]) * (1 + HOUSING_FACTOR) + OTHER_MASS
     od = max(mo["od"], ge["od"]) + 18
-    return Act(name or f"{motor}+CSG-{gear[0]}-{n}", motor, gear, peak, cont, ge["mom"],
+    eff = 0.85 if gear[0] == "CY" else EFF
+    peak = min(mo["peak"] * n * eff, ge["rep"])
+    cont = min(mo["rated"] * n * eff, ge["rated"])
+    return Act(name or f"{motor}+{_gname(gear)}", motor, gear, peak, cont, ge["mom"],
                max_rpm * 2 * math.pi / 60, rated_rpm * 2 * math.pi / 60, mass, od)
 
-CANDIDATES = {f"{m}+CSG-{g[0]}-{g[1]}": build_act(m, g) for m in MOTORS for g in GEARS}
+def _gname(g):
+    return f"CY-{g[1]}" if g[0] == "CY" else f"CSG-{g[0]}-{g[1]}"
+CANDIDATES = {f"{m}+{_gname(g)}": build_act(m, g) for m in MOTORS for g in GEARS}
 FAMILY: dict[str, Act] = {}
-SIZE_NAMES = ["NA-S", "NA-M", "NA-L", "NA-XL"]
+SIZE_NAMES = ["NA-S", "NA-M", "NA-L", "NA-XL", "NA-XXL"]
 
 def fits(a: Act, r: Req) -> list[str]:
     bad = []
@@ -260,7 +277,7 @@ def optimise_family(reqs: list[Req], max_types: int = 3) -> dict[str, Act]:
     acts = sorted((CANDIDATES[n] for n in best[1]), key=lambda a: a.peak)
     fam = {}
     for nm, a in zip(SIZE_NAMES, acts):
-        a = Act(**{**asdict(a), "name": nm}); a.model = f"{a.motor} + CSG-{a.gear[0]}-{a.gear[1]}"
+        a = Act(**{**asdict(a), "name": nm}); a.model = f"{a.motor} + {_gname(a.gear)}"
         fam[nm] = a
     return fam
 
@@ -284,13 +301,15 @@ def main() -> dict:
         counts[row["actuator"]] = counts.get(row["actuator"], 0) + row["qty"]
     act_mass = sum(FAMILY[k].mass * q for k, q in counts.items() if k in FAMILY)
     bottom_up = dict(BOTTOM_UP)
-    bottom_up["body actuators (30)"] = round(act_mass, 2)
+    bottom_up["body actuators (31)"] = round(act_mass, 2)
     measured = HERE.parent / "phase1" / "out" / "family.json"
-    if measured.exists():   # Phase 1 CAD weights replace the Phase 0 allowance
+    REV_B_MODELS = {"NA-S": "RI60 + CSG-14-100", "NA-M": "RI60 + CSG-20-100", "NA-L": "RI80 + CSG-25-50", "NA-XL": "RI100 + CSG-32-50"}
+    same = all(REV_B_MODELS.get(k) == getattr(v, "model", None) for k, v in FAMILY.items() if k in REV_B_MODELS)
+    if measured.exists() and same:   # Phase 1 CAD weights replace the Phase 0 allowance (only for the same family)
         fam = json.loads(measured.read_text())
         act_mass = sum(fam[k]["total_kg"] * q for k, q in counts.items() if k in fam)
-        bottom_up["body actuators (30)"] = round(act_mass, 2)
-    # User decision 2026-12-08: hold 60 kg, structure absorbs the actuator overrun.
+        bottom_up["body actuators (31)"] = round(act_mass, 2)
+    # Structure gets what is left under the mass limit (user decisions 2026-12-08).
     k = "structure (7075 links, pelvis, chest frame, feet)"
     rest = sum(v for n, v in bottom_up.items() if n != k)
     bottom_up[k] = round(MASS_LIMIT - rest, 2)
