@@ -32,3 +32,15 @@ python fitcheck.py
 
 Open for the user: exposed hip roll housings vs a faired glute cover; hands are placeholder geometry until the
 ~20-DOF tendon hand is designed (Phase 4).
+
+## Real actuator CAD in the body (2026-12-08)
+
+`../phase1/actuator_revc.py` builds the rev C family on the rev B.1 template (all solids valid; CSG-17, RI50 and
+RI115 data marked VERIFY; NA-XXL uses a CSG-32 stage as its body until the CY-21 cycloid is drawn).
+`xray.py` renders the body see-through with those actuators at the joint centres, plus a labelled cut-away of
+NA-L; `label.py` adds the callouts. `layout.py` now takes body OD and length from that CAD.
+
+Finding: the real actuators are longer than the concept envelope (0.85 x OD). NA-XS 83 mm (was 58), NA-S 91 (63),
+NA-M 102 (84), NA-L / NA-XL 110.5 (84), NA-XXL 125 (122). The clearance check reports 26 pairs closer than 4 mm or
+overlapping (worst: waist pair 18.5 mm, forearm roll / wrist A 11.5 mm, neck 11.5 mm). Next: shorten the actuators
+(compact axial stack) so they fit the approved body, then re-run the clearance and fit checks.

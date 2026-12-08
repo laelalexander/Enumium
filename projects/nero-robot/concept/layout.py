@@ -25,10 +25,15 @@ UA, FA, HAND = 0.30, 0.26, 0.18
 NECK_Z = 1.475
 HEAD_C = 1.585
 
+# real actuator CAD (phase1/actuator_revc.py): body OD, front mount flange OD, overall length
+CAD = json.loads((HERE.parent / "phase1" / "out-revc" / "family_revc.json").read_text())
+
 def act(joint):
     n = JOINT_ACT[joint]
     f = FAM[n]
-    return dict(size=n, model=f["model"], od_mm=round(f["od"]), mass_kg=f["mass"], peak_Nm=f["peak"])
+    c = CAD[n]
+    return dict(size=n, model=f["model"], od_mm=round(c["od"]), len_mm=round(c["length"], 1), flange_od_mm=round(c["mount_od"]),
+                mass_kg=c["total_kg"], peak_Nm=f["peak"])
 
 def side(s):
     y = s
@@ -80,12 +85,12 @@ out = dict(
 )
 (HERE / "layout.json").write_text(json.dumps(out, indent=1))
 def check_clearance(js, pk, gap=0.004):
-    """Axis-aligned envelope check (cylinder length = 0.85 OD, as drawn): every pair must clear by gap."""
+    """Axis-aligned envelope check (real CAD body OD and length): every pair must clear by gap."""
     boxes = []
     for j in js:
         if "od_mm" not in j:
             continue
-        r = j["od_mm"] / 2000; L = j["od_mm"] / 1000 * 0.85
+        r = j["od_mm"] / 2000; L = j["len_mm"] / 1000
         h = [L / 2 if abs(a) > 0.9 else r for a in j["axis"]]
         boxes.append((j["name"], [c - e for c, e in zip(j["at"], h)], [c + e for c, e in zip(j["at"], h)]))
     for k in ("battery", "compute"):

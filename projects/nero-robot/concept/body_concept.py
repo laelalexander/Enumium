@@ -106,7 +106,7 @@ def _acts():
     for j in LAY["joints"]:
         if "od_mm" in j:
             od = j["od_mm"] / 1000
-            out.append((j["name"], Vector(j["at"]), Vector(j["axis"]).normalized(), od / 2, od * 0.85))
+            out.append((j["name"], Vector(j["at"]), Vector(j["axis"]).normalized(), od / 2, j["len_mm"] / 1000))
     for key in ("battery", "compute"):
         b = LAY["packaging"][key]
         out.append((key, Vector(b["centre"]), None, Vector(b["box_m"]) / 2, None))

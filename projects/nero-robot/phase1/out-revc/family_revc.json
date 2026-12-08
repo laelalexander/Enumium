@@ -1,0 +1,44 @@
+{
+  "NA-XS": {
+    "total_kg": 0.806,
+    "length": 83.0,
+    "od": 74.0,
+    "mount_od": 90.0,
+    "valid": true
+  },
+  "NA-S": {
+    "total_kg": 0.879,
+    "length": 91.0,
+    "od": 74.0,
+    "mount_od": 90.0,
+    "valid": true
+  },
+  "NA-M": {
+    "total_kg": 1.583,
+    "length": 102.0,
+    "od": 90.0,
+    "mount_od": 100.0,
+    "valid": true
+  },
+  "NA-L": {
+    "total_kg": 1.769,
+    "length": 110.5,
+    "od": 94.0,
+    "mount_od": 110.0,
+    "valid": true
+  },
+  "NA-XL": {
+    "total_kg": 1.769,
+    "length": 110.5,
+    "od": 94.0,
+    "mount_od": 110.0,
+    "valid": true
+  },
+  "NA-XXL": {
+    "total_kg": 3.713,
+    "length": 125.0,
+    "od": 124.0,
+    "mount_od": 140.0,
+    "valid": true
+  }
+}

@@ -75,7 +75,9 @@
    "size": "NA-S",
    "model": "RI60 + CSG-17-100",
    "od_mm": 74,
-   "mass_kg": 0.564,
+   "len_mm": 91.0,
+   "flange_od_mm": 90,
+   "mass_kg": 0.879,
    "peak_Nm": 70
   },
   {
@@ -92,8 +94,10 @@
    ],
    "size": "NA-L",
    "model": "RI80 + CSG-25-50",
-   "od_mm": 99,
-   "mass_kg": 1.325,
+   "od_mm": 94,
+   "len_mm": 110.5,
+   "flange_od_mm": 110,
+   "mass_kg": 1.769,
    "peak_Nm": 127
   },
   {
@@ -110,8 +114,10 @@
    ],
    "size": "NA-XXL",
    "model": "RI115 + CY-21",
-   "od_mm": 144,
-   "mass_kg": 3.394,
+   "od_mm": 124,
+   "len_mm": 125.0,
+   "flange_od_mm": 140,
+   "mass_kg": 3.713,
    "peak_Nm": 285.6
   },
   {
@@ -128,8 +134,10 @@
    ],
    "size": "NA-XXL",
    "model": "RI115 + CY-21",
-   "od_mm": 144,
-   "mass_kg": 3.394,
+   "od_mm": 124,
+   "len_mm": 125.0,
+   "flange_od_mm": 140,
+   "mass_kg": 3.713,
    "peak_Nm": 285.6
   },
   {
@@ -159,8 +167,10 @@
    ],
    "size": "NA-L",
    "model": "RI80 + CSG-25-50",
-   "od_mm": 99,
-   "mass_kg": 1.325,
+   "od_mm": 94,
+   "len_mm": 110.5,
+   "flange_od_mm": 110,
+   "mass_kg": 1.769,
    "peak_Nm": 127
   },
   {
@@ -177,8 +187,10 @@
    ],
    "size": "NA-L",
    "model": "RI80 + CSG-25-50",
-   "od_mm": 99,
-   "mass_kg": 1.325,
+   "od_mm": 94,
+   "len_mm": 110.5,
+   "flange_od_mm": 110,
+   "mass_kg": 1.769,
    "peak_Nm": 127
   },
   {
@@ -208,8 +220,10 @@
    ],
    "size": "NA-M",
    "model": "RI80 + CSG-20-100",
-   "od_mm": 99,
-   "mass_kg": 1.122,
+   "od_mm": 90,
+   "len_mm": 102.0,
+   "flange_od_mm": 100,
+   "mass_kg": 1.583,
    "peak_Nm": 107
   },
   {
@@ -226,8 +240,10 @@
    ],
    "size": "NA-M",
    "model": "RI80 + CSG-20-100",
-   "od_mm": 99,
-   "mass_kg": 1.122,
+   "od_mm": 90,
+   "len_mm": 102.0,
+   "flange_od_mm": 100,
+   "mass_kg": 1.583,
    "peak_Nm": 107
   },
   {
@@ -245,7 +261,9 @@
    "size": "NA-S",
    "model": "RI60 + CSG-17-100",
    "od_mm": 74,
-   "mass_kg": 0.564,
+   "len_mm": 91.0,
+   "flange_od_mm": 90,
+   "mass_kg": 0.879,
    "peak_Nm": 70
   },
   {
@@ -263,7 +281,9 @@
    "size": "NA-S",
    "model": "RI60 + CSG-17-100",
    "od_mm": 74,
-   "mass_kg": 0.564,
+   "len_mm": 91.0,
+   "flange_od_mm": 90,
+   "mass_kg": 0.879,
    "peak_Nm": 70
   },
   {
@@ -280,8 +300,10 @@
    ],
    "size": "NA-XS",
    "model": "RI50 + CSG-14-100",
-   "od_mm": 68,
-   "mass_kg": 0.513,
+   "od_mm": 74,
+   "len_mm": 83.0,
+   "flange_od_mm": 90,
+   "mass_kg": 0.806,
    "peak_Nm": 36
   },
   {
@@ -298,8 +320,10 @@
    ],
    "size": "NA-XS",
    "model": "RI50 + CSG-14-100",
-   "od_mm": 68,
-   "mass_kg": 0.513,
+   "od_mm": 74,
+   "len_mm": 83.0,
+   "flange_od_mm": 90,
+   "mass_kg": 0.806,
    "peak_Nm": 36
   },
   {
@@ -316,8 +340,10 @@
    ],
    "size": "NA-XS",
    "model": "RI50 + CSG-14-100",
-   "od_mm": 68,
-   "mass_kg": 0.513,
+   "od_mm": 74,
+   "len_mm": 83.0,
+   "flange_od_mm": 90,
+   "mass_kg": 0.806,
    "peak_Nm": 36
   },
   {
@@ -348,7 +374,9 @@
    "size": "NA-S",
    "model": "RI60 + CSG-17-100",
    "od_mm": 74,
-   "mass_kg": 0.564,
+   "len_mm": 91.0,
+   "flange_od_mm": 90,
+   "mass_kg": 0.879,
    "peak_Nm": 70
   },
   {
@@ -365,8 +393,10 @@
    ],
    "size": "NA-L",
    "model": "RI80 + CSG-25-50",
-   "od_mm": 99,
-   "mass_kg": 1.325,
+   "od_mm": 94,
+   "len_mm": 110.5,
+   "flange_od_mm": 110,
+   "mass_kg": 1.769,
    "peak_Nm": 127
   },
   {
@@ -383,8 +413,10 @@
    ],
    "size": "NA-XXL",
    "model": "RI115 + CY-21",
-   "od_mm": 144,
-   "mass_kg": 3.394,
+   "od_mm": 124,
+   "len_mm": 125.0,
+   "flange_od_mm": 140,
+   "mass_kg": 3.713,
    "peak_Nm": 285.6
   },
   {
@@ -401,8 +433,10 @@
    ],
    "size": "NA-XXL",
    "model": "RI115 + CY-21",
-   "od_mm": 144,
-   "mass_kg": 3.394,
+   "od_mm": 124,
+   "len_mm": 125.0,
+   "flange_od_mm": 140,
+   "mass_kg": 3.713,
    "peak_Nm": 285.6
   },
   {
@@ -432,8 +466,10 @@
    ],
    "size": "NA-L",
    "model": "RI80 + CSG-25-50",
-   "od_mm": 99,
-   "mass_kg": 1.325,
+   "od_mm": 94,
+   "len_mm": 110.5,
+   "flange_od_mm": 110,
+   "mass_kg": 1.769,
    "peak_Nm": 127
   },
   {
@@ -450,8 +486,10 @@
    ],
    "size": "NA-L",
    "model": "RI80 + CSG-25-50",
-   "od_mm": 99,
-   "mass_kg": 1.325,
+   "od_mm": 94,
+   "len_mm": 110.5,
+   "flange_od_mm": 110,
+   "mass_kg": 1.769,
    "peak_Nm": 127
   },
   {
@@ -481,8 +519,10 @@
    ],
    "size": "NA-M",
    "model": "RI80 + CSG-20-100",
-   "od_mm": 99,
-   "mass_kg": 1.122,
+   "od_mm": 90,
+   "len_mm": 102.0,
+   "flange_od_mm": 100,
+   "mass_kg": 1.583,
    "peak_Nm": 107
   },
   {
@@ -499,8 +539,10 @@
    ],
    "size": "NA-M",
    "model": "RI80 + CSG-20-100",
-   "od_mm": 99,
-   "mass_kg": 1.122,
+   "od_mm": 90,
+   "len_mm": 102.0,
+   "flange_od_mm": 100,
+   "mass_kg": 1.583,
    "peak_Nm": 107
   },
   {
@@ -518,7 +560,9 @@
    "size": "NA-S",
    "model": "RI60 + CSG-17-100",
    "od_mm": 74,
-   "mass_kg": 0.564,
+   "len_mm": 91.0,
+   "flange_od_mm": 90,
+   "mass_kg": 0.879,
    "peak_Nm": 70
   },
   {
@@ -536,7 +580,9 @@
    "size": "NA-S",
    "model": "RI60 + CSG-17-100",
    "od_mm": 74,
-   "mass_kg": 0.564,
+   "len_mm": 91.0,
+   "flange_od_mm": 90,
+   "mass_kg": 0.879,
    "peak_Nm": 70
   },
   {
@@ -553,8 +599,10 @@
    ],
    "size": "NA-XS",
    "model": "RI50 + CSG-14-100",
-   "od_mm": 68,
-   "mass_kg": 0.513,
+   "od_mm": 74,
+   "len_mm": 83.0,
+   "flange_od_mm": 90,
+   "mass_kg": 0.806,
    "peak_Nm": 36
   },
   {
@@ -571,8 +619,10 @@
    ],
    "size": "NA-XS",
    "model": "RI50 + CSG-14-100",
-   "od_mm": 68,
-   "mass_kg": 0.513,
+   "od_mm": 74,
+   "len_mm": 83.0,
+   "flange_od_mm": 90,
+   "mass_kg": 0.806,
    "peak_Nm": 36
   },
   {
@@ -589,8 +639,10 @@
    ],
    "size": "NA-XS",
    "model": "RI50 + CSG-14-100",
-   "od_mm": 68,
-   "mass_kg": 0.513,
+   "od_mm": 74,
+   "len_mm": 83.0,
+   "flange_od_mm": 90,
+   "mass_kg": 0.806,
    "peak_Nm": 36
   },
   {
@@ -621,7 +673,9 @@
    "size": "NA-S",
    "model": "RI60 + CSG-17-100",
    "od_mm": 74,
-   "mass_kg": 0.564,
+   "len_mm": 91.0,
+   "flange_od_mm": 90,
+   "mass_kg": 0.879,
    "peak_Nm": 70
   },
   {
@@ -638,8 +692,10 @@
    ],
    "size": "NA-XL",
    "model": "RI80 + CSG-25-100",
-   "od_mm": 99,
-   "mass_kg": 1.325,
+   "od_mm": 94,
+   "len_mm": 110.5,
+   "flange_od_mm": 110,
+   "mass_kg": 1.769,
    "peak_Nm": 204
   },
   {
@@ -656,8 +712,10 @@
    ],
    "size": "NA-XL",
    "model": "RI80 + CSG-25-100",
-   "od_mm": 99,
-   "mass_kg": 1.325,
+   "od_mm": 94,
+   "len_mm": 110.5,
+   "flange_od_mm": 110,
+   "mass_kg": 1.769,
    "peak_Nm": 204
   },
   {
@@ -674,8 +732,10 @@
    ],
    "size": "NA-XS",
    "model": "RI50 + CSG-14-100",
-   "od_mm": 68,
-   "mass_kg": 0.513,
+   "od_mm": 74,
+   "len_mm": 83.0,
+   "flange_od_mm": 90,
+   "mass_kg": 0.806,
    "peak_Nm": 36
   },
   {
@@ -692,8 +752,10 @@
    ],
    "size": "NA-XS",
    "model": "RI50 + CSG-14-100",
-   "od_mm": 68,
-   "mass_kg": 0.513,
+   "od_mm": 74,
+   "len_mm": 83.0,
+   "flange_od_mm": 90,
+   "mass_kg": 0.806,
    "peak_Nm": 36
   }
  ],

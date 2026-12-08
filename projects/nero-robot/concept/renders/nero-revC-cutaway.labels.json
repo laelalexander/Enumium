@@ -1,0 +1,62 @@
+[
+ {
+  "text": "Frameless BLDC motor RI80 - stator (windings)",
+  "x": 0.4306149482727051,
+  "y": 0.2384880781173706,
+  "depth": 0.4956073462963104
+ },
+ {
+  "text": "Rotor (magnets) on hollow rotor hub",
+  "x": 0.4310648739337921,
+  "y": 0.3119296431541443,
+  "depth": 0.4988420009613037
+ },
+ {
+  "text": "Wave generator (strain-wave input)",
+  "x": 0.5276957750320435,
+  "y": 0.39526402950286865,
+  "depth": 0.477544903755188
+ },
+ {
+  "text": "Circular spline (clamped in the housing)",
+  "x": 0.5443882942199707,
+  "y": 0.2676842212677002,
+  "depth": 0.468225359916687
+ },
+ {
+  "text": "Flexspline cup, CSG-25-50 (genuine Harmonic Drive)",
+  "x": 0.5843837857246399,
+  "y": 0.3277163505554199,
+  "depth": 0.4612531065940857
+ },
+ {
+  "text": "Crossed-roller output bearing CRBS 708",
+  "x": 0.6574975252151489,
+  "y": 0.2974594235420227,
+  "depth": 0.4438735842704773
+ },
+ {
+  "text": "Output flange, 7075",
+  "x": 0.6802967190742493,
+  "y": 0.3861740827560425,
+  "depth": 0.44223782420158386
+ },
+ {
+  "text": "Front / rear support bearings 6802, 6804",
+  "x": 0.4837600588798523,
+  "y": 0.39496713876724243,
+  "depth": 0.48865145444869995
+ },
+ {
+  "text": "Rear cover: output + motor encoders",
+  "x": 0.364883691072464,
+  "y": 0.31259387731552124,
+  "depth": 0.517399251461029
+ },
+ {
+  "text": "Housing, 7075 hard-anodised (made on the 440MX)",
+  "x": 0.5119761228561401,
+  "y": 0.20127999782562256,
+  "depth": 0.4732961058616638
+ }
+]
