@@ -1,0 +1,701 @@
+{
+ "rev": "C",
+ "height_m": 1.7,
+ "mass_kg": 72.0,
+ "payload_kg": 20,
+ "levels": {
+  "ankle": 0.085,
+  "knee": 0.495,
+  "hip": 0.895,
+  "waist": 1.01,
+  "shoulder": 1.405,
+  "neck": 1.475,
+  "head_centre": 1.585,
+  "top": 1.7
+ },
+ "lengths": {
+  "shank": 0.41,
+  "thigh": 0.4,
+  "upper_arm": 0.3,
+  "forearm": 0.26,
+  "hand": 0.18,
+  "hip_half": 0.09,
+  "shoulder_half": 0.19
+ },
+ "packaging": {
+  "battery": {
+   "what": "20S4P P45B hot-swap pack, 1.30 kWh, 72 V",
+   "box_m": [
+    0.125,
+    0.15,
+    0.2
+   ],
+   "centre": [
+    -0.04,
+    0,
+    1.245
+   ],
+   "note": "slides out of the back of the torso, dock latch; cells lie across (2 long x 5 deep x 9 high = 90 bays), 80 cells fitted + BMS; top stays under the shoulder pitch drives"
+  },
+  "compute": {
+   "what": "Jetson T5000 + carrier, ducted fan",
+   "box_m": [
+    0.055,
+    0.095,
+    0.11
+   ],
+   "centre": [
+    0.054,
+    0,
+    1.345
+   ]
+  },
+  "head": {
+   "what": "360 camera ring (6 cams), stereo pair, mic array, face display",
+   "centre": [
+    0.01,
+    0,
+    1.585
+   ]
+  }
+ },
+ "joints": [
+  {
+   "name": "hip yaw L",
+   "at": [
+    0,
+    0.09,
+    1.0030000000000001
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "size": "NA-S",
+   "model": "RI60 + CSG-17-100",
+   "od_mm": 74,
+   "mass_kg": 0.564,
+   "peak_Nm": 70
+  },
+  {
+   "name": "hip roll L",
+   "at": [
+    -0.119,
+    0.09,
+    0.895
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "size": "NA-L",
+   "model": "RI80 + CSG-25-50",
+   "od_mm": 99,
+   "mass_kg": 1.325,
+   "peak_Nm": 127
+  },
+  {
+   "name": "hip pitch L",
+   "at": [
+    0,
+    0.09,
+    0.895
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "size": "NA-XXL",
+   "model": "RI115 + CY-21",
+   "od_mm": 144,
+   "mass_kg": 3.394,
+   "peak_Nm": 285.6
+  },
+  {
+   "name": "knee L",
+   "at": [
+    -0.01,
+    0.09,
+    0.73
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "size": "NA-XXL",
+   "model": "RI115 + CY-21",
+   "od_mm": 144,
+   "mass_kg": 3.394,
+   "peak_Nm": 285.6
+  },
+  {
+   "name": "knee joint L (4-bar output)",
+   "at": [
+    0,
+    0.09,
+    0.495
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "name": "ankle actuator A L",
+   "at": [
+    -0.022,
+    0.09,
+    0.395
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "size": "NA-L",
+   "model": "RI80 + CSG-25-50",
+   "od_mm": 99,
+   "mass_kg": 1.325,
+   "peak_Nm": 127
+  },
+  {
+   "name": "ankle actuator B L",
+   "at": [
+    -0.022,
+    0.09,
+    0.29
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "size": "NA-L",
+   "model": "RI80 + CSG-25-50",
+   "od_mm": 99,
+   "mass_kg": 1.325,
+   "peak_Nm": 127
+  },
+  {
+   "name": "ankle L (passive, push rods)",
+   "at": [
+    0,
+    0.09,
+    0.085
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "name": "shoulder pitch L",
+   "at": [
+    0,
+    0.0935,
+    1.401
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "size": "NA-M",
+   "model": "RI80 + CSG-20-100",
+   "od_mm": 99,
+   "mass_kg": 1.122,
+   "peak_Nm": 107
+  },
+  {
+   "name": "shoulder roll L",
+   "at": [
+    0,
+    0.19,
+    1.405
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "size": "NA-M",
+   "model": "RI80 + CSG-20-100",
+   "od_mm": 99,
+   "mass_kg": 1.122,
+   "peak_Nm": 107
+  },
+  {
+   "name": "shoulder yaw L",
+   "at": [
+    0,
+    0.19,
+    1.2850000000000001
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "size": "NA-S",
+   "model": "RI60 + CSG-17-100",
+   "od_mm": 74,
+   "mass_kg": 0.564,
+   "peak_Nm": 70
+  },
+  {
+   "name": "elbow L",
+   "at": [
+    0,
+    0.19,
+    1.105
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "size": "NA-S",
+   "model": "RI60 + CSG-17-100",
+   "od_mm": 74,
+   "mass_kg": 0.564,
+   "peak_Nm": 70
+  },
+  {
+   "name": "forearm roll L",
+   "at": [
+    0,
+    0.19,
+    1.035
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "size": "NA-XS",
+   "model": "RI50 + CSG-14-100",
+   "od_mm": 68,
+   "mass_kg": 0.513,
+   "peak_Nm": 36
+  },
+  {
+   "name": "wrist actuator A L",
+   "at": [
+    0,
+    0.19,
+    0.968
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "size": "NA-XS",
+   "model": "RI50 + CSG-14-100",
+   "od_mm": 68,
+   "mass_kg": 0.513,
+   "peak_Nm": 36
+  },
+  {
+   "name": "wrist actuator B L",
+   "at": [
+    0,
+    0.19,
+    0.8955
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "size": "NA-XS",
+   "model": "RI50 + CSG-14-100",
+   "od_mm": 68,
+   "mass_kg": 0.513,
+   "peak_Nm": 36
+  },
+  {
+   "name": "wrist L (2-DOF, push rods)",
+   "at": [
+    0,
+    0.19,
+    0.845
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "name": "hip yaw R",
+   "at": [
+    0,
+    -0.09,
+    1.0030000000000001
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "size": "NA-S",
+   "model": "RI60 + CSG-17-100",
+   "od_mm": 74,
+   "mass_kg": 0.564,
+   "peak_Nm": 70
+  },
+  {
+   "name": "hip roll R",
+   "at": [
+    -0.119,
+    -0.09,
+    0.895
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "size": "NA-L",
+   "model": "RI80 + CSG-25-50",
+   "od_mm": 99,
+   "mass_kg": 1.325,
+   "peak_Nm": 127
+  },
+  {
+   "name": "hip pitch R",
+   "at": [
+    0,
+    -0.09,
+    0.895
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "size": "NA-XXL",
+   "model": "RI115 + CY-21",
+   "od_mm": 144,
+   "mass_kg": 3.394,
+   "peak_Nm": 285.6
+  },
+  {
+   "name": "knee R",
+   "at": [
+    -0.01,
+    -0.09,
+    0.73
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "size": "NA-XXL",
+   "model": "RI115 + CY-21",
+   "od_mm": 144,
+   "mass_kg": 3.394,
+   "peak_Nm": 285.6
+  },
+  {
+   "name": "knee joint R (4-bar output)",
+   "at": [
+    0,
+    -0.09,
+    0.495
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "name": "ankle actuator A R",
+   "at": [
+    -0.022,
+    -0.09,
+    0.395
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "size": "NA-L",
+   "model": "RI80 + CSG-25-50",
+   "od_mm": 99,
+   "mass_kg": 1.325,
+   "peak_Nm": 127
+  },
+  {
+   "name": "ankle actuator B R",
+   "at": [
+    -0.022,
+    -0.09,
+    0.29
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "size": "NA-L",
+   "model": "RI80 + CSG-25-50",
+   "od_mm": 99,
+   "mass_kg": 1.325,
+   "peak_Nm": 127
+  },
+  {
+   "name": "ankle R (passive, push rods)",
+   "at": [
+    0,
+    -0.09,
+    0.085
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "name": "shoulder pitch R",
+   "at": [
+    0,
+    -0.0935,
+    1.401
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "size": "NA-M",
+   "model": "RI80 + CSG-20-100",
+   "od_mm": 99,
+   "mass_kg": 1.122,
+   "peak_Nm": 107
+  },
+  {
+   "name": "shoulder roll R",
+   "at": [
+    0,
+    -0.19,
+    1.405
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "size": "NA-M",
+   "model": "RI80 + CSG-20-100",
+   "od_mm": 99,
+   "mass_kg": 1.122,
+   "peak_Nm": 107
+  },
+  {
+   "name": "shoulder yaw R",
+   "at": [
+    0,
+    -0.19,
+    1.2850000000000001
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "size": "NA-S",
+   "model": "RI60 + CSG-17-100",
+   "od_mm": 74,
+   "mass_kg": 0.564,
+   "peak_Nm": 70
+  },
+  {
+   "name": "elbow R",
+   "at": [
+    0,
+    -0.19,
+    1.105
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "size": "NA-S",
+   "model": "RI60 + CSG-17-100",
+   "od_mm": 74,
+   "mass_kg": 0.564,
+   "peak_Nm": 70
+  },
+  {
+   "name": "forearm roll R",
+   "at": [
+    0,
+    -0.19,
+    1.035
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "size": "NA-XS",
+   "model": "RI50 + CSG-14-100",
+   "od_mm": 68,
+   "mass_kg": 0.513,
+   "peak_Nm": 36
+  },
+  {
+   "name": "wrist actuator A R",
+   "at": [
+    0,
+    -0.19,
+    0.968
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "size": "NA-XS",
+   "model": "RI50 + CSG-14-100",
+   "od_mm": 68,
+   "mass_kg": 0.513,
+   "peak_Nm": 36
+  },
+  {
+   "name": "wrist actuator B R",
+   "at": [
+    0,
+    -0.19,
+    0.8955
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "size": "NA-XS",
+   "model": "RI50 + CSG-14-100",
+   "od_mm": 68,
+   "mass_kg": 0.513,
+   "peak_Nm": 36
+  },
+  {
+   "name": "wrist R (2-DOF, push rods)",
+   "at": [
+    0,
+    -0.19,
+    0.845
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "name": "waist yaw",
+   "at": [
+    0,
+    0,
+    1.003
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "size": "NA-S",
+   "model": "RI60 + CSG-17-100",
+   "od_mm": 74,
+   "mass_kg": 0.564,
+   "peak_Nm": 70
+  },
+  {
+   "name": "waist actuator A (roll+pitch)",
+   "at": [
+    0,
+    0.046,
+    1.089
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "size": "NA-XL",
+   "model": "RI80 + CSG-25-100",
+   "od_mm": 99,
+   "mass_kg": 1.325,
+   "peak_Nm": 204
+  },
+  {
+   "name": "waist actuator B (roll+pitch)",
+   "at": [
+    0,
+    -0.046,
+    1.089
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "size": "NA-XL",
+   "model": "RI80 + CSG-25-100",
+   "od_mm": 99,
+   "mass_kg": 1.325,
+   "peak_Nm": 204
+  },
+  {
+   "name": "neck yaw",
+   "at": [
+    -0.005,
+    0,
+    1.4700000000000002
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "size": "NA-XS",
+   "model": "RI50 + CSG-14-100",
+   "od_mm": 68,
+   "mass_kg": 0.513,
+   "peak_Nm": 36
+  },
+  {
+   "name": "neck pitch",
+   "at": [
+    -0.01,
+    0,
+    1.537
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "size": "NA-XS",
+   "model": "RI50 + CSG-14-100",
+   "od_mm": 68,
+   "mass_kg": 0.513,
+   "peak_Nm": 36
+  }
+ ],
+ "dof": 31
+}

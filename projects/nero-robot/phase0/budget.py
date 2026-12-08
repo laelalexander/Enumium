@@ -73,6 +73,7 @@ class Req:
     speed: float    # rad/s, max joint speed needed
     basis: str
     min_margin: float = 1.0   # extra over MARGIN for impact-prone joints
+    max_od: float = 999.0     # mm, envelope the limb can hold (rev C body layout)
 
 def arm_cases() -> list[Req]:
     ua, fa, h = SEG["upper arm"], SEG["forearm"], SEG["hand"]
@@ -116,7 +117,8 @@ def trunk_cases() -> list[Req]:
         Req("waist pitch", 1, waist_pitch, 0.4 * waist_pitch, 2.0,
             f"{m_up:.1f} kg upper body leaned 45 deg, COM {com_h*1000:.0f} mm, +20% accel"),
         Req("waist yaw", 1, waist_yaw, 0.4 * waist_yaw, 2.0, "gait yaw reaction ~0.3 Nm/kg"),
-        Req("waist roll", 1, 0.6 * waist_pitch, 0.25 * waist_pitch, 2.0, "side lean with the payload (3rd waist DOF, rev C)"),
+        Req("waist roll", 1, waist_pitch, 0.4 * waist_pitch, 2.0,
+            "parallel roll+pitch pair (layout C.1): 2nd drive of the pair, sized like the pitch drive"),
     ]
 
 def leg_cases() -> list[Req]:
@@ -177,6 +179,8 @@ STRUCTURE_FLOOR = 9.0   # kg: below this the links cannot carry the leg cases (P
 # Market specs, read 2026-12-07.
 # Motors: CubeMars RI frameless (cubemars.com product pages), 48 V.
 MOTORS = {
+    # RI50 KV100 (robotshop listing, read 2026-12-08): 54 OD, 22 bore, 24 high, 180.8 g, 0.58 / 1.67 Nm, KV 96
+    "RI50":  dict(peak=1.67, rated=0.58, rated_rpm=3020, noload_rpm=96 * 48, mass=0.181, od=54, bore=22, price=77.90),
     "RI60":  dict(peak=1.63, rated=0.57, rated_rpm=3190, noload_rpm=5064, mass=0.156, od=60, bore=30, price=98.90),
     "RI80":  dict(peak=4.10, rated=1.45, rated_rpm=2430, noload_rpm=2960, mass=0.411, od=85, bore=40.5, price=132.90),
     "RI100": dict(peak=4.95, rated=1.76, rated_rpm=2825, noload_rpm=5040, mass=0.500, od=104, bore=45, price=148.90),
@@ -203,7 +207,7 @@ GEARS = {
     # bought ground pins and bearings. DESIGN TARGETS, not catalogue values: proven on the Phase 1 dyno before use.
     ("CY", 21): dict(rated=120, rep=320, mom=640, max_in=4000, mass=1.15, od=130, target=True),
 }
-MAX_TYPES = 5       # actuator part numbers allowed in the family
+MAX_TYPES = 6       # actuator part numbers allowed in the family
 EFF = 0.70          # strain-wave efficiency, conservative at low temp/speed
 OTHER_MASS = 0.12   # output crossed-roller bearing, encoders, driver board, kg
 HOUSING_FACTOR = 0.45  # machined 7075 housing + flanges as share of motor+gear
@@ -229,7 +233,7 @@ def build_act(motor: str, gear: tuple, name: str = "") -> Act:
     max_rpm = min(mo["noload_rpm"], ge["max_in"]) / n
     rated_rpm = mo["rated_rpm"] / n
     mass = (mo["mass"] + ge["mass"]) * (1 + HOUSING_FACTOR) + OTHER_MASS
-    od = max(mo["od"], ge["od"]) + 18
+    od = max(mo["od"], ge["od"]) + 14     # rev B CAD: housing wall + bolt flange adds 14 mm (NA-S 74, NA-XL 124)
     eff = 0.85 if gear[0] == "CY" else EFF
     peak = min(mo["peak"] * n * eff, ge["rep"])
     cont = min(mo["rated"] * n * eff, ge["rated"])
@@ -240,7 +244,7 @@ def _gname(g):
     return f"CY-{g[1]}" if g[0] == "CY" else f"CSG-{g[0]}-{g[1]}"
 CANDIDATES = {f"{m}+{_gname(g)}": build_act(m, g) for m in MOTORS for g in GEARS}
 FAMILY: dict[str, Act] = {}
-SIZE_NAMES = ["NA-S", "NA-M", "NA-L", "NA-XL", "NA-XXL"]
+SIZE_NAMES = ["NA-XS", "NA-S", "NA-M", "NA-L", "NA-XL", "NA-XXL"]
 
 def fits(a: Act, r: Req) -> list[str]:
     bad = []
@@ -248,6 +252,7 @@ def fits(a: Act, r: Req) -> list[str]:
     if a.cont < r.cont: bad.append(f"cont {a.cont:.0f}<{r.cont:.0f}")
     if a.max_speed < r.speed: bad.append(f"speed {a.max_speed:.1f}<{r.speed:.1f}")
     if a.mom < r.peak * IMPACT: bad.append(f"impact {a.mom:.0f}<{r.peak*IMPACT:.0f}")
+    if a.od > r.max_od: bad.append(f"OD {a.od:.0f}>{r.max_od:.0f}")
     return bad
 
 def pick(r: Req, fam=None) -> str:
@@ -281,8 +286,15 @@ def optimise_family(reqs: list[Req], max_types: int = 3) -> dict[str, Act]:
         fam[nm] = a
     return fam
 
+# envelope each limb can hold at that joint, mm (rev C body layout, concept/fitcheck.py)
+MAX_OD = {"shoulder pitch": 100, "shoulder roll": 100, "shoulder yaw": 80, "elbow": 86, "forearm roll": 72,
+          "wrist pitch": 68, "wrist yaw": 68, "neck pitch": 68, "neck yaw": 72, "hip yaw": 92,
+          "ankle actuator (x2 per leg)": 100}
+
 def main() -> dict:
     reqs = arm_cases() + trunk_cases() + leg_cases()
+    for r in reqs:
+        r.max_od = MAX_OD.get(r.joint, r.max_od)
     FAMILY.clear(); FAMILY.update(optimise_family(reqs, MAX_TYPES))
     rows = []
     for r in reqs:
