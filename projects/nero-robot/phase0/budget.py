@@ -169,6 +169,8 @@ BOTTOM_UP = {
     "cosmetic shells": 4.0,
 }
 
+STRUCTURE_FLOOR = 7.5   # kg: below this the links cannot carry the leg cases (Phase 2 check)
+
 # ---------------------------------------------------------------- parts
 # Market specs, read 2026-12-07.
 # Motors: CubeMars RI frameless (cubemars.com product pages), 48 V.
@@ -288,6 +290,11 @@ def main() -> dict:
         fam = json.loads(measured.read_text())
         act_mass = sum(fam[k]["total_kg"] * q for k, q in counts.items() if k in fam)
         bottom_up["body actuators (30)"] = round(act_mass, 2)
+    # User decision 2026-12-08: hold 60 kg, structure absorbs the actuator overrun.
+    k = "structure (7075 links, pelvis, chest frame, feet)"
+    rest = sum(v for n, v in bottom_up.items() if n != k)
+    bottom_up[k] = round(MASS_LIMIT - rest, 2)
+    assert bottom_up[k] >= STRUCTURE_FLOOR, f"structure {bottom_up[k]} kg below floor {STRUCTURE_FLOOR}"
     out = dict(
         bottom_up_mass=bottom_up,
         bottom_up_total_kg=round(sum(bottom_up.values()), 2),
