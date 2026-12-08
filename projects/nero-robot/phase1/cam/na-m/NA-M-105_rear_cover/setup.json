@@ -1,0 +1,122 @@
+{
+ "part": "NA-M-105_rear_cover",
+ "material": "6061-T6",
+ "route": "8L turn > 440MX holes",
+ "programs": [
+  {
+   "file": "NA-M-105_rear_cover_OP10_8L.nc",
+   "machine": "8L lathe",
+   "setup": "OP10",
+   "workholding": "3-jaw, hard jaws on raw blank",
+   "end": "+Z",
+   "tools": [
+    {
+     "n": 1,
+     "desc": "OD turn/face RH, CCMT 32.51 (r0.4) 7075 polished, SCLCR 12 mm"
+    },
+    {
+     "n": 2,
+     "desc": "Boring bar 3/8 in, CCMT 21.51 (r0.4), min bore \u00d812, reach 4xD"
+    },
+    {
+     "n": 5,
+     "desc": "Face grooving W3 mm (\u00d8 range per setup sheet), ref. corner = inner"
+    },
+    {
+     "n": 6,
+     "desc": "Drill \u00d813 HSS-Co in tool-post drill holder on centre"
+    },
+    {
+     "n": 7,
+     "desc": "Centre drill #2 (\u00d85 x 60\u00b0)"
+    }
+   ],
+   "lines": 208
+  },
+  {
+   "file": "NA-M-105_rear_cover_OP20_8L.nc",
+   "machine": "8L lathe",
+   "setup": "OP20",
+   "workholding": "3-jaw soft jaws bored \u00d871.00",
+   "end": "-Z",
+   "tools": [
+    {
+     "n": 1,
+     "desc": "OD turn/face RH, CCMT 32.51 (r0.4) 7075 polished, SCLCR 12 mm"
+    },
+    {
+     "n": 2,
+     "desc": "Boring bar 3/8 in, CCMT 21.51 (r0.4), min bore \u00d812, reach 4xD"
+    },
+    {
+     "n": 5,
+     "desc": "Face grooving W3 mm (\u00d8 range per setup sheet), ref. corner = inner"
+    }
+   ],
+   "lines": 244
+  },
+  {
+   "file": "NA-M-105_rear_cover_B_440MX.nc",
+   "machine": "PCNC 440MX",
+   "setup": "B (-Z face up)",
+   "workholding": "4 in vise, soft jaws bored \u00d871.00",
+   "tools": [
+    {
+     "n": 1,
+     "key": "spot",
+     "desc": "Spot drill \u00d86 90\u00b0 carbide",
+     "dia": 6.0,
+     "stick": 8.0
+    },
+    {
+     "n": 2,
+     "key": "drill2.9",
+     "desc": "Drill \u00d82.9 carbide 140\u00b0",
+     "dia": 2.9,
+     "stick": 18.439999999999998
+    },
+    {
+     "n": 3,
+     "key": "em3",
+     "desc": "End mill \u00d83 3FL carbide (Al)",
+     "dia": 3.0,
+     "stick": 8.7
+    }
+   ],
+   "lines": 133
+  }
+ ],
+ "flags": [],
+ "stock": "6061-T6, \u00d83 in [76.2 mm] round bar, AF50 sawn blank 26.0 mm [1.024 in] long",
+ "lathe_check": {
+  "OP10": {
+   "gouge_mm2": 0.0,
+   "hits": [],
+   "gouge_at": null
+  },
+  "OP20": {
+   "gouge_mm2": 0.0,
+   "hits": [],
+   "gouge_at": null
+  },
+  "material_left": []
+ },
+ "classes": {
+  "bore": 45,
+  "face_groove": 18,
+  "turn": 9
+ },
+ "op_split": {
+  "e1": "+Z",
+  "z_split": -52.0,
+  "grip_d": 71.0,
+  "grip_len": 11.0
+ },
+ "mill_check": {
+  "gouges": [],
+  "thin_wall_under_point": [],
+  "uncut_mm3": 0,
+  "uncut": [],
+  "uncut_below_1mm3": 0
+ }
+}

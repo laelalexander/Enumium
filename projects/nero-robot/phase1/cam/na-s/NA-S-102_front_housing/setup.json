@@ -1,0 +1,148 @@
+{
+ "part": "NA-S-102_front_housing",
+ "material": "7075-T651",
+ "route": "AF50 saw > 8L turn blank > 440MX op1/op2",
+ "programs": [
+  {
+   "file": "NA-S-102_front_housing_OP10_8L.nc",
+   "machine": "8L lathe",
+   "setup": "OP10",
+   "workholding": "3-jaw, hard jaws on raw blank",
+   "end": "-Z",
+   "tools": [
+    {
+     "n": 1,
+     "desc": "OD turn/face RH, CCMT 32.51 (r0.4) 7075 polished, SCLCR 12 mm"
+    },
+    {
+     "n": 2,
+     "desc": "Boring bar 3/8 in, CCMT 21.51 (r0.4), min bore \u00d812, reach 4xD"
+    },
+    {
+     "n": 6,
+     "desc": "Drill \u00d813 HSS-Co in tool-post drill holder on centre"
+    },
+    {
+     "n": 7,
+     "desc": "Centre drill #2 (\u00d85 x 60\u00b0)"
+    }
+   ],
+   "lines": 203
+  },
+  {
+   "file": "NA-S-102_front_housing_OP20_8L.nc",
+   "machine": "8L lathe",
+   "setup": "OP20",
+   "workholding": "3-jaw soft jaws bored \u00d890.00",
+   "end": "+Z",
+   "tools": [
+    {
+     "n": 1,
+     "desc": "OD turn/face RH, CCMT 32.51 (r0.4) 7075 polished, SCLCR 12 mm"
+    },
+    {
+     "n": 2,
+     "desc": "Boring bar 3/8 in, CCMT 21.51 (r0.4), min bore \u00d812, reach 4xD"
+    },
+    {
+     "n": 3,
+     "desc": "OD grooving W3 mm, ref. corner = end side"
+    }
+   ],
+   "lines": 312
+  },
+  {
+   "file": "NA-S-102_front_housing_A_440MX.nc",
+   "machine": "PCNC 440MX",
+   "setup": "A (+Z face up)",
+   "workholding": "4 in vise, soft jaws bored \u00d884.96",
+   "tools": [
+    {
+     "n": 1,
+     "key": "spot",
+     "desc": "Spot drill \u00d86 90\u00b0 carbide",
+     "dia": 6.0,
+     "stick": 28.0
+    },
+    {
+     "n": 2,
+     "key": "drill3.5",
+     "desc": "Drill \u00d83.5 carbide 140\u00b0",
+     "dia": 3.5,
+     "stick": 28.700000000000003
+    },
+    {
+     "n": 3,
+     "key": "drill2.05",
+     "desc": "Drill \u00d82.05 carbide 140\u00b0",
+     "dia": 2.05,
+     "stick": 12.865
+    },
+    {
+     "n": 4,
+     "key": "drill4.5",
+     "desc": "Drill \u00d84.5 carbide 140\u00b0",
+     "dia": 4.5,
+     "stick": 33.300000000000004
+    },
+    {
+     "n": 5,
+     "key": "guide",
+     "desc": "Spring tap guide (hand tapping, spindle off)",
+     "dia": 6.0,
+     "stick": 20
+    }
+   ],
+   "lines": 141
+  },
+  {
+   "file": "NA-S-102_front_housing_B_440MX.nc",
+   "machine": "PCNC 440MX",
+   "setup": "B (-Z face up)",
+   "workholding": "4 in vise, soft jaws bored \u00d884.96",
+   "tools": [
+    {
+     "n": 1,
+     "key": "em10",
+     "desc": "End mill \u00d810 3FL carbide (Al)",
+     "dia": 10.0,
+     "stick": 13.0
+    }
+   ],
+   "lines": 116
+  }
+ ],
+ "flags": [],
+ "stock": "7075-T651, \u00d83.75 in [95.2 mm] round bar, AF50 sawn blank 27.0 mm [1.063 in] long",
+ "lathe_check": {
+  "OP10": {
+   "gouge_mm2": 0.0,
+   "hits": [],
+   "gouge_at": null
+  },
+  "OP20": {
+   "gouge_mm2": 0.0,
+   "hits": [],
+   "gouge_at": null
+  },
+  "material_left": []
+ },
+ "classes": {
+  "bore": 156,
+  "turn": 44,
+  "od_groove": 12
+ },
+ "op_split": {
+  "e1": "-Z",
+  "z_split": 9.0,
+  "grip_d": 90.0,
+  "grip_len": 5.0
+ },
+ "mill_check": {
+  "gouges": [],
+  "thin_wall_under_point": [],
+  "uncut_mm3": 0,
+  "uncut": [],
+  "uncut_below_1mm3": 0
+ }
+}

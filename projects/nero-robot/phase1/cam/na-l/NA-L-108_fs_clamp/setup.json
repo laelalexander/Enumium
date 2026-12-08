@@ -1,0 +1,48 @@
+{
+ "part": "NA-L-108_fs_clamp",
+ "material": "7075-T651 plate",
+ "route": "440MX in plate fixture",
+ "programs": [
+  {
+   "file": "NA-L-108_fs_clamp_A_440MX.nc",
+   "machine": "PCNC 440MX",
+   "setup": "A",
+   "workholding": "3.17 mm plate blank 92 sq on spoil plate FX-440-SPOIL, 4 x M5 SHCS + washer through \u00d85.5 corner holes at (\u00b140, \u00b140)",
+   "tools": [
+    {
+     "n": 1,
+     "key": "spot",
+     "desc": "Spot drill \u00d86 90\u00b0 carbide",
+     "dia": 6.0,
+     "stick": 8.0
+    },
+    {
+     "n": 2,
+     "key": "drill6.6",
+     "desc": "Drill \u00d86.6 carbide 140\u00b0",
+     "dia": 6.6,
+     "stick": 12.16
+    },
+    {
+     "n": 3,
+     "key": "em6",
+     "desc": "End mill \u00d86 3FL carbide (Al)",
+     "dia": 6.0,
+     "stick": 10.5
+    }
+   ],
+   "lines": 162
+  }
+ ],
+ "flags": [
+  "face plate 3.17 -> 2.50 mm (fly-cut both sides before setup A)"
+ ],
+ "stock": "7075-T651 plate, 3.17 mm [0.1250 in] plate, blank 92 x 92 mm with 4 x \u00d85.5 holes at (\u00b140, \u00b140) (AF50 / 24R)",
+ "check": {
+  "gouges": [],
+  "thin_wall_under_point": [],
+  "uncut_mm3": 0,
+  "uncut": [],
+  "uncut_below_1mm3": 0
+ }
+}

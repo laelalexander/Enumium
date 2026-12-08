@@ -1,0 +1,156 @@
+{
+ "part": "NA-XL-101_rear_housing",
+ "material": "7075-T651",
+ "route": "AF50 saw plate blank > 1100MX OP10 / OP20 mill-turn in a frame (part too big for the 8L) > 440MX if needed",
+ "programs": [
+  {
+   "file": "NA-XL-101_rear_housing_FRAME_1100MX.nc",
+   "machine": "1100MX",
+   "setup": "FRAME",
+   "workholding": "blank on two parallels clear of the hole lines, 2 strap clamps at the Y edge centres in the 1100MX table T-slots; holes drilled 3 mm past the bottom face",
+   "tools": [
+    {
+     "n": 1,
+     "key": "spot",
+     "desc": "Spot drill \u00d86 90\u00b0 carbide",
+     "dia": 6.0,
+     "stick": 10
+    },
+    {
+     "n": 2,
+     "key": "drill9",
+     "desc": "Drill \u00d89 carbide",
+     "dia": 9.0,
+     "stick": 67.15
+    },
+    {
+     "n": 3,
+     "key": "drill7.8",
+     "desc": "Drill \u00d87.8 carbide (dowel pre-drill)",
+     "dia": 7.8,
+     "stick": 67.15
+    },
+    {
+     "n": 4,
+     "key": "ream8",
+     "desc": "Reamer \u00d88 H7 carbide",
+     "dia": 8.0,
+     "stick": 67.15
+    }
+   ],
+   "lines": 71
+  },
+  {
+   "file": "NA-XL-101_rear_housing_OP10_1100MX.nc",
+   "machine": "1100MX",
+   "setup": "OP10 (+Z end up)",
+   "workholding": "framed plate 232x232: 4 x M8 SHCS at (104, 104) corners + 2 x \u00d88 dowels at (+-104, 0) into the 1100MX sub-plate FX-1100-SUB; OP20 = flip about X onto the same dowels",
+   "tools": [
+    {
+     "n": 1,
+     "key": "em10",
+     "desc": "End mill \u00d810 3FL carbide (Al)",
+     "dia": 10.0,
+     "stick": 19.0
+    },
+    {
+     "n": 2,
+     "key": "spot",
+     "desc": "Spot drill \u00d86 90\u00b0 carbide",
+     "dia": 6.0,
+     "stick": 14.0
+    },
+    {
+     "n": 3,
+     "key": "drill4.2",
+     "desc": "Drill \u00d84.2 carbide 140\u00b0",
+     "dia": 4.2,
+     "stick": 26.000000000000004
+    },
+    {
+     "n": 4,
+     "key": "tm5",
+     "desc": "Thread mill M5x0.8 single-profile, \u00d83.2",
+     "dia": 3.2,
+     "stick": 18.14
+    }
+   ],
+   "lines": 1525
+  },
+  {
+   "file": "NA-XL-101_rear_housing_OP20_1100MX.nc",
+   "machine": "1100MX",
+   "setup": "OP20 (-Z end up)",
+   "workholding": "framed plate 232x232: 4 x M8 SHCS at (104, 104) corners + 2 x \u00d88 dowels at (+-104, 0) into the 1100MX sub-plate FX-1100-SUB; OP20 = flip about X onto the same dowels",
+   "tools": [
+    {
+     "n": 1,
+     "key": "em10",
+     "desc": "End mill \u00d810 3FL carbide (Al)",
+     "dia": 10.0,
+     "stick": 49.0001
+    },
+    {
+     "n": 2,
+     "key": "tslot",
+     "desc": "T-slot cutter \u00d825 x 6, neck \u00d811 (undercuts)",
+     "dia": 25.0,
+     "stick": 49.0
+    },
+    {
+     "n": 3,
+     "key": "spot",
+     "desc": "Spot drill \u00d86 90\u00b0 carbide",
+     "dia": 6.0,
+     "stick": 8.0
+    },
+    {
+     "n": 4,
+     "key": "drill2.05",
+     "desc": "Drill \u00d82.05 carbide 140\u00b0",
+     "dia": 2.05,
+     "stick": 11.615
+    },
+    {
+     "n": 5,
+     "key": "guide",
+     "desc": "Spring tap guide (hand tapping, spindle off)",
+     "dia": 6.0,
+     "stick": 20
+    }
+   ],
+   "lines": 2417
+  }
+ ],
+ "flags": [
+  "\u00d8118.0 part needs a \u00d8174 blank, over the 8L 4 in [100 mm] swing over the cross slide: mill-turned on the 1100MX"
+ ],
+ "stock": "7075-T651, 2.25 in [57.15 mm] plate, blank 232 x 232 mm [9.13 x 9.13 in] (AF50)",
+ "lathe_check": {
+  "OP10": {
+   "gouge_mm2": 0.0,
+   "hits": [],
+   "gouge_at": null
+  },
+  "OP20": {
+   "gouge_mm2": 0.0,
+   "hits": [],
+   "gouge_at": null
+  },
+  "material_left": []
+ },
+ "op_split": {
+  "e1": "+Z",
+  "z_split": -2.0,
+  "mill_turn": true,
+  "blank": 232,
+  "plate_in": 2.25
+ },
+ "mill_check": {
+  "gouges": [],
+  "thin_wall_under_point": [],
+  "uncut_mm3": 0,
+  "uncut": [],
+  "uncut_below_1mm3": 0
+ }
+}

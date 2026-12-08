@@ -1,0 +1,3754 @@
+{
+ "NA-S": [
+  {
+   "part": "NA-S-101_rear_housing",
+   "material": "7075-T651",
+   "route": "AF50 saw > 8L turn blank > 440MX op1/op2 (4th axis for radial)",
+   "programs": [
+    {
+     "file": "NA-S-101_rear_housing_OP10_8L.nc",
+     "machine": "8L lathe",
+     "setup": "OP10",
+     "workholding": "3-jaw, hard jaws on raw blank",
+     "end": "-Z",
+     "tools": [
+      {
+       "n": 1,
+       "desc": "OD turn/face RH, CCMT 32.51 (r0.4) 7075 polished, SCLCR 12 mm"
+      },
+      {
+       "n": 2,
+       "desc": "Boring bar 3/8 in, CCMT 21.51 (r0.4), min bore \u00d812, reach 4xD"
+      },
+      {
+       "n": 6,
+       "desc": "Drill \u00d813 HSS-Co in tool-post drill holder on centre"
+      },
+      {
+       "n": 7,
+       "desc": "Centre drill #2 (\u00d85 x 60\u00b0)"
+      }
+     ],
+     "lines": 241
+    },
+    {
+     "file": "NA-S-101_rear_housing_OP20_8L.nc",
+     "machine": "8L lathe",
+     "setup": "OP20",
+     "workholding": "3-jaw soft jaws bored \u00d871.00",
+     "end": "+Z",
+     "tools": [
+      {
+       "n": 1,
+       "desc": "OD turn/face RH, CCMT 32.51 (r0.4) 7075 polished, SCLCR 12 mm"
+      },
+      {
+       "n": 2,
+       "desc": "Boring bar 3/8 in, CCMT 21.51 (r0.4), min bore \u00d812, reach 4xD"
+      },
+      {
+       "n": 6,
+       "desc": "Drill \u00d813 HSS-Co in tool-post drill holder on centre"
+      },
+      {
+       "n": 7,
+       "desc": "Centre drill #2 (\u00d85 x 60\u00b0)"
+      }
+     ],
+     "lines": 217
+    },
+    {
+     "file": "NA-S-101_rear_housing_A_440MX.nc",
+     "machine": "PCNC 440MX",
+     "setup": "A (+Z face up)",
+     "workholding": "4 in vise, soft jaws bored \u00d871.00",
+     "tools": [
+      {
+       "n": 1,
+       "key": "spot",
+       "desc": "Spot drill \u00d86 90\u00b0 carbide",
+       "dia": 6.0,
+       "stick": 11.0
+      },
+      {
+       "n": 2,
+       "key": "drill2.5",
+       "desc": "Drill \u00d82.5 carbide 140\u00b0",
+       "dia": 2.5,
+       "stick": 18.25
+      },
+      {
+       "n": 3,
+       "key": "guide",
+       "desc": "Spring tap guide (hand tapping, spindle off)",
+       "dia": 6.0,
+       "stick": 20
+      }
+     ],
+     "lines": 81
+    },
+    {
+     "file": "NA-S-101_rear_housing_B_440MX.nc",
+     "machine": "PCNC 440MX",
+     "setup": "B (-Z face up)",
+     "workholding": "4 in vise, soft jaws bored \u00d871.00",
+     "tools": [
+      {
+       "n": 1,
+       "key": "spot",
+       "desc": "Spot drill \u00d86 90\u00b0 carbide",
+       "dia": 6.0,
+       "stick": 8.0
+      },
+      {
+       "n": 2,
+       "key": "drill2.05",
+       "desc": "Drill \u00d82.05 carbide 140\u00b0",
+       "dia": 2.05,
+       "stick": 11.615
+      },
+      {
+       "n": 3,
+       "key": "guide",
+       "desc": "Spring tap guide (hand tapping, spindle off)",
+       "dia": 6.0,
+       "stick": 20
+      },
+      {
+       "n": 4,
+       "key": "emL2.5",
+       "desc": "End mill \u00d82.5 3FL long reach (Al)",
+       "dia": 2.5,
+       "stick": 42.0
+      }
+     ],
+     "lines": 138
+    }
+   ],
+   "flags": [
+    "OP10 annular pocket \u00d849.5-\u00d856.0 at 37.0 mm reach: milled on the 440MX (long-reach end mill), not face grooved"
+   ],
+   "stock": "7075-T651, \u00d83 in [76.2 mm] round bar, AF50 sawn blank 45.0 mm [1.772 in] long",
+   "lathe_check": {
+    "OP10": {
+     "gouge_mm2": 0.0,
+     "hits": [],
+     "gouge_at": null
+    },
+    "OP20": {
+     "gouge_mm2": 0.0,
+     "hits": [],
+     "gouge_at": null
+    },
+    "material_left": []
+   },
+   "classes": {
+    "bore": 133,
+    "turn": 38,
+    "face_groove": 8
+   },
+   "op_split": {
+    "e1": "-Z",
+    "z_split": -32.5,
+    "grip_d": 71.0,
+    "grip_len": 7.5
+   },
+   "mill_check": {
+    "gouges": [],
+    "thin_wall_under_point": [],
+    "uncut_mm3": 0,
+    "uncut": [],
+    "uncut_below_1mm3": 0
+   }
+  },
+  {
+   "part": "NA-S-102_front_housing",
+   "material": "7075-T651",
+   "route": "AF50 saw > 8L turn blank > 440MX op1/op2",
+   "programs": [
+    {
+     "file": "NA-S-102_front_housing_OP10_8L.nc",
+     "machine": "8L lathe",
+     "setup": "OP10",
+     "workholding": "3-jaw, hard jaws on raw blank",
+     "end": "-Z",
+     "tools": [
+      {
+       "n": 1,
+       "desc": "OD turn/face RH, CCMT 32.51 (r0.4) 7075 polished, SCLCR 12 mm"
+      },
+      {
+       "n": 2,
+       "desc": "Boring bar 3/8 in, CCMT 21.51 (r0.4), min bore \u00d812, reach 4xD"
+      },
+      {
+       "n": 6,
+       "desc": "Drill \u00d813 HSS-Co in tool-post drill holder on centre"
+      },
+      {
+       "n": 7,
+       "desc": "Centre drill #2 (\u00d85 x 60\u00b0)"
+      }
+     ],
+     "lines": 203
+    },
+    {
+     "file": "NA-S-102_front_housing_OP20_8L.nc",
+     "machine": "8L lathe",
+     "setup": "OP20",
+     "workholding": "3-jaw soft jaws bored \u00d890.00",
+     "end": "+Z",
+     "tools": [
+      {
+       "n": 1,
+       "desc": "OD turn/face RH, CCMT 32.51 (r0.4) 7075 polished, SCLCR 12 mm"
+      },
+      {
+       "n": 2,
+       "desc": "Boring bar 3/8 in, CCMT 21.51 (r0.4), min bore \u00d812, reach 4xD"
+      },
+      {
+       "n": 3,
+       "desc": "OD grooving W3 mm, ref. corner = end side"
+      }
+     ],
+     "lines": 312
+    },
+    {
+     "file": "NA-S-102_front_housing_A_440MX.nc",
+     "machine": "PCNC 440MX",
+     "setup": "A (+Z face up)",
+     "workholding": "4 in vise, soft jaws bored \u00d884.96",
+     "tools": [
+      {
+       "n": 1,
+       "key": "spot",
+       "desc": "Spot drill \u00d86 90\u00b0 carbide",
+       "dia": 6.0,
+       "stick": 28.0
+      },
+      {
+       "n": 2,
+       "key": "drill3.5",
+       "desc": "Drill \u00d83.5 carbide 140\u00b0",
+       "dia": 3.5,
+       "stick": 28.700000000000003
+      },
+      {
+       "n": 3,
+       "key": "drill2.05",
+       "desc": "Drill \u00d82.05 carbide 140\u00b0",
+       "dia": 2.05,
+       "stick": 12.865
+      },
+      {
+       "n": 4,
+       "key": "drill4.5",
+       "desc": "Drill \u00d84.5 carbide 140\u00b0",
+       "dia": 4.5,
+       "stick": 33.300000000000004
+      },
+      {
+       "n": 5,
+       "key": "guide",
+       "desc": "Spring tap guide (hand tapping, spindle off)",
+       "dia": 6.0,
+       "stick": 20
+      }
+     ],
+     "lines": 141
+    },
+    {
+     "file": "NA-S-102_front_housing_B_440MX.nc",
+     "machine": "PCNC 440MX",
+     "setup": "B (-Z face up)",
+     "workholding": "4 in vise, soft jaws bored \u00d884.96",
+     "tools": [
+      {
+       "n": 1,
+       "key": "em10",
+       "desc": "End mill \u00d810 3FL carbide (Al)",
+       "dia": 10.0,
+       "stick": 13.0
+      }
+     ],
+     "lines": 116
+    }
+   ],
+   "flags": [],
+   "stock": "7075-T651, \u00d83.75 in [95.2 mm] round bar, AF50 sawn blank 27.0 mm [1.063 in] long",
+   "lathe_check": {
+    "OP10": {
+     "gouge_mm2": 0.0,
+     "hits": [],
+     "gouge_at": null
+    },
+    "OP20": {
+     "gouge_mm2": 0.0,
+     "hits": [],
+     "gouge_at": null
+    },
+    "material_left": []
+   },
+   "classes": {
+    "bore": 156,
+    "turn": 44,
+    "od_groove": 12
+   },
+   "op_split": {
+    "e1": "-Z",
+    "z_split": 9.0,
+    "grip_d": 90.0,
+    "grip_len": 5.0
+   },
+   "mill_check": {
+    "gouges": [],
+    "thin_wall_under_point": [],
+    "uncut_mm3": 0,
+    "uncut": [],
+    "uncut_below_1mm3": 0
+   }
+  },
+  {
+   "part": "NA-S-103_output_flange",
+   "material": "7075-T651",
+   "route": "AF50 saw > 8L turn > 440MX holes",
+   "programs": [
+    {
+     "file": "NA-S-103_output_flange_OP10_8L.nc",
+     "machine": "8L lathe",
+     "setup": "OP10",
+     "workholding": "3-jaw, hard jaws on raw blank",
+     "end": "+Z",
+     "tools": [
+      {
+       "n": 1,
+       "desc": "OD turn/face RH, CCMT 32.51 (r0.4) 7075 polished, SCLCR 12 mm"
+      },
+      {
+       "n": 2,
+       "desc": "Boring bar 3/8 in, CCMT 21.51 (r0.4), min bore \u00d812, reach 4xD"
+      },
+      {
+       "n": 6,
+       "desc": "Drill \u00d813 HSS-Co in tool-post drill holder on centre"
+      },
+      {
+       "n": 7,
+       "desc": "Centre drill #2 (\u00d85 x 60\u00b0)"
+      }
+     ],
+     "lines": 104
+    },
+    {
+     "file": "NA-S-103_output_flange_OP20_8L.nc",
+     "machine": "8L lathe",
+     "setup": "OP20",
+     "workholding": "3-jaw soft jaws bored \u00d855.00",
+     "end": "-Z",
+     "tools": [
+      {
+       "n": 1,
+       "desc": "OD turn/face RH, CCMT 32.51 (r0.4) 7075 polished, SCLCR 12 mm"
+      },
+      {
+       "n": 5,
+       "desc": "Face grooving W3 mm (\u00d8 range per setup sheet), ref. corner = inner"
+      },
+      {
+       "n": 6,
+       "desc": "Drill \u00d82.05 HSS-Co in tool-post drill holder on centre"
+      },
+      {
+       "n": 9,
+       "desc": "Machine reamer \u00d82.5 H7 in tool-post drill holder"
+      }
+     ],
+     "lines": 172
+    },
+    {
+     "file": "NA-S-103_output_flange_A_440MX.nc",
+     "machine": "PCNC 440MX",
+     "setup": "A (+Z face up)",
+     "workholding": "4 in vise, soft jaws bored \u00d855.00",
+     "tools": [
+      {
+       "n": 1,
+       "key": "spot",
+       "desc": "Spot drill \u00d86 90\u00b0 carbide",
+       "dia": 6.0,
+       "stick": 8.0
+      },
+      {
+       "n": 2,
+       "key": "drill3.3",
+       "desc": "Drill \u00d83.3 carbide 140\u00b0",
+       "dia": 3.3,
+       "stick": 14.99
+      },
+      {
+       "n": 3,
+       "key": "drill3.8",
+       "desc": "Drill \u00d83.8 carbide 140\u00b0 (dowel pre-drill)",
+       "dia": 3.8,
+       "stick": 14.14
+      },
+      {
+       "n": 4,
+       "key": "ream4",
+       "desc": "Reamer \u00d84 H7 carbide",
+       "dia": 4.0,
+       "stick": 14.0
+      },
+      {
+       "n": 5,
+       "key": "tm4",
+       "desc": "Thread mill M4x0.7 single-profile, \u00d82.4",
+       "dia": 2.4,
+       "stick": 13.6
+      }
+     ],
+     "lines": 228
+    },
+    {
+     "file": "NA-S-103_output_flange_B_440MX.nc",
+     "machine": "PCNC 440MX",
+     "setup": "B (-Z face up)",
+     "workholding": "4 in vise, soft jaws bored \u00d855.00",
+     "tools": [
+      {
+       "n": 1,
+       "key": "spot",
+       "desc": "Spot drill \u00d86 90\u00b0 carbide",
+       "dia": 6.0,
+       "stick": 8.0
+      },
+      {
+       "n": 2,
+       "key": "drill3.3",
+       "desc": "Drill \u00d83.3 carbide 140\u00b0",
+       "dia": 3.3,
+       "stick": 17.48
+      },
+      {
+       "n": 3,
+       "key": "tm4",
+       "desc": "Thread mill M4x0.7 single-profile, \u00d82.4",
+       "dia": 2.4,
+       "stick": 14.6
+      }
+     ],
+     "lines": 170
+    }
+   ],
+   "flags": [
+    "OP20 grip band only 4.0 mm long: stepped soft jaws, light cuts"
+   ],
+   "stock": "7075-T651, \u00d82.25 in [57.1 mm] round bar, AF50 sawn blank 19.0 mm [0.748 in] long",
+   "lathe_check": {
+    "OP10": {
+     "gouge_mm2": 0.0,
+     "hits": [],
+     "gouge_at": null
+    },
+    "OP20": {
+     "gouge_mm2": 0.0,
+     "hits": [],
+     "gouge_at": null
+    },
+    "material_left": []
+   },
+   "classes": {
+    "bore": 14,
+    "face_groove": 5,
+    "turn": 7
+   },
+   "op_split": {
+    "e1": "+Z",
+    "z_split": 29.0,
+    "grip_d": 55.0,
+    "grip_len": 4.0
+   },
+   "mill_check": {
+    "gouges": [],
+    "thin_wall_under_point": [],
+    "uncut_mm3": 0,
+    "uncut": [],
+    "uncut_below_1mm3": 0.735
+   }
+  },
+  {
+   "part": "NA-S-104_rotor_hub",
+   "material": "7075-T6 bar",
+   "route": "8L turn (between centres) > 440MX key seat on 4th axis",
+   "programs": [
+    {
+     "file": "NA-S-104_rotor_hub_OP10_8L.nc",
+     "machine": "8L lathe",
+     "setup": "OP10",
+     "workholding": "3-jaw, hard jaws on raw blank",
+     "end": "-Z",
+     "tools": [
+      {
+       "n": 1,
+       "desc": "OD turn/face RH, CCMT 32.51 (r0.4) 7075 polished, SCLCR 12 mm"
+      },
+      {
+       "n": 2,
+       "desc": "Boring bar 3/8 in, CCMT 21.51 (r0.4), min bore \u00d812, reach 4xD"
+      },
+      {
+       "n": 5,
+       "desc": "Face grooving W3 mm (\u00d8 range per setup sheet), ref. corner = inner"
+      },
+      {
+       "n": 6,
+       "desc": "Drill \u00d83.3 HSS-Co in tool-post drill holder on centre"
+      },
+      {
+       "n": 9,
+       "desc": "Machine reamer \u00d83.5 H7 in tool-post drill holder"
+      }
+     ],
+     "lines": 287
+    },
+    {
+     "file": "NA-S-104_rotor_hub_OP20_8L.nc",
+     "machine": "8L lathe",
+     "setup": "OP20",
+     "workholding": "3-jaw soft jaws bored \u00d830.00",
+     "end": "+Z",
+     "tools": [
+      {
+       "n": 1,
+       "desc": "OD turn/face RH, CCMT 32.51 (r0.4) 7075 polished, SCLCR 12 mm"
+      }
+     ],
+     "lines": 131
+    },
+    {
+     "file": "NA-S-104_rotor_hub_B_440MX.nc",
+     "machine": "PCNC 440MX",
+     "setup": "B (-Z face up)",
+     "workholding": "4 in vise, soft jaws bored \u00d830.00",
+     "tools": [
+      {
+       "n": 1,
+       "key": "emL3",
+       "desc": "End mill \u00d83 3FL long reach (Al)",
+       "dia": 3.0,
+       "stick": 8.0
+      },
+      {
+       "n": 2,
+       "key": "em2.5",
+       "desc": "End mill \u00d82.5 3FL carbide (Al)",
+       "dia": 2.5,
+       "stick": 8.0
+      }
+     ],
+     "lines": 68
+    },
+    {
+     "file": "NA-S-104_rotor_hub_K_440MX-4th.nc",
+     "machine": "PCNC 440MX + microARC 4",
+     "setup": "K (4th axis)",
+     "workholding": "microARC 4 chuck + tailstock",
+     "tools": [
+      {
+       "n": 1,
+       "key": "em1.5",
+       "desc": "End mill \u00d81.5 2FL carbide (keyseat)",
+       "dia": 1.5,
+       "stick": 7.2
+      }
+     ],
+     "lines": 44
+    }
+   ],
+   "flags": [
+    "OP10: shallow recess around the \u00d83.5 hole milled on the 440MX (interpolated; finish pass, gauge H7 fits)",
+    "OP10: boring from \u00d83.5, below the 3/8 in bar minimum \u00d812 - use a 1/4 in bar",
+    "OP10 face groove 23.0 mm deep: long-reach face grooving tool"
+   ],
+   "stock": "7075-T6 bar, \u00d81.5 in [38.1 mm] round bar, AF50 sawn blank 53.0 mm [2.087 in] long",
+   "lathe_check": {
+    "OP10": {
+     "gouge_mm2": 0.0,
+     "hits": [],
+     "gouge_at": null
+    },
+    "OP20": {
+     "gouge_mm2": 0.0,
+     "hits": [],
+     "gouge_at": null
+    },
+    "material_left": []
+   },
+   "classes": {
+    "bore": 30,
+    "milled": 3,
+    "turn": 103,
+    "face_groove": 4
+   },
+   "op_split": {
+    "e1": "-Z",
+    "z_split": -13.0,
+    "grip_d": 30.0,
+    "grip_len": 23.0
+   },
+   "mill_check": {
+    "gouges": [],
+    "thin_wall_under_point": [],
+    "uncut_mm3": 0,
+    "uncut": [],
+    "uncut_below_1mm3": 0
+   }
+  },
+  {
+   "part": "NA-S-105_rear_cover",
+   "material": "6061-T6",
+   "route": "8L turn > 440MX holes",
+   "programs": [
+    {
+     "file": "NA-S-105_rear_cover_OP10_8L.nc",
+     "machine": "8L lathe",
+     "setup": "OP10",
+     "workholding": "3-jaw, hard jaws on raw blank",
+     "end": "+Z",
+     "tools": [
+      {
+       "n": 1,
+       "desc": "OD turn/face RH, CCMT 32.51 (r0.4) 7075 polished, SCLCR 12 mm"
+      },
+      {
+       "n": 2,
+       "desc": "Boring bar 3/8 in, CCMT 21.51 (r0.4), min bore \u00d812, reach 4xD"
+      },
+      {
+       "n": 5,
+       "desc": "Face grooving W3 mm (\u00d8 range per setup sheet), ref. corner = inner"
+      },
+      {
+       "n": 6,
+       "desc": "Drill \u00d813 HSS-Co in tool-post drill holder on centre"
+      },
+      {
+       "n": 7,
+       "desc": "Centre drill #2 (\u00d85 x 60\u00b0)"
+      }
+     ],
+     "lines": 208
+    },
+    {
+     "file": "NA-S-105_rear_cover_OP20_8L.nc",
+     "machine": "8L lathe",
+     "setup": "OP20",
+     "workholding": "3-jaw soft jaws bored \u00d871.00",
+     "end": "-Z",
+     "tools": [
+      {
+       "n": 1,
+       "desc": "OD turn/face RH, CCMT 32.51 (r0.4) 7075 polished, SCLCR 12 mm"
+      },
+      {
+       "n": 2,
+       "desc": "Boring bar 3/8 in, CCMT 21.51 (r0.4), min bore \u00d812, reach 4xD"
+      },
+      {
+       "n": 5,
+       "desc": "Face grooving W3 mm (\u00d8 range per setup sheet), ref. corner = inner"
+      }
+     ],
+     "lines": 244
+    },
+    {
+     "file": "NA-S-105_rear_cover_B_440MX.nc",
+     "machine": "PCNC 440MX",
+     "setup": "B (-Z face up)",
+     "workholding": "4 in vise, soft jaws bored \u00d871.00",
+     "tools": [
+      {
+       "n": 1,
+       "key": "spot",
+       "desc": "Spot drill \u00d86 90\u00b0 carbide",
+       "dia": 6.0,
+       "stick": 8.0
+      },
+      {
+       "n": 2,
+       "key": "drill2.9",
+       "desc": "Drill \u00d82.9 carbide 140\u00b0",
+       "dia": 2.9,
+       "stick": 18.439999999999998
+      },
+      {
+       "n": 3,
+       "key": "em3",
+       "desc": "End mill \u00d83 3FL carbide (Al)",
+       "dia": 3.0,
+       "stick": 8.7
+      }
+     ],
+     "lines": 133
+    }
+   ],
+   "flags": [],
+   "stock": "6061-T6, \u00d83 in [76.2 mm] round bar, AF50 sawn blank 26.0 mm [1.024 in] long",
+   "lathe_check": {
+    "OP10": {
+     "gouge_mm2": 0.0,
+     "hits": [],
+     "gouge_at": null
+    },
+    "OP20": {
+     "gouge_mm2": 0.0,
+     "hits": [],
+     "gouge_at": null
+    },
+    "material_left": []
+   },
+   "classes": {
+    "bore": 45,
+    "face_groove": 18,
+    "turn": 9
+   },
+   "op_split": {
+    "e1": "+Z",
+    "z_split": -51.0,
+    "grip_d": 71.0,
+    "grip_len": 11.0
+   },
+   "mill_check": {
+    "gouges": [],
+    "thin_wall_under_point": [],
+    "uncut_mm3": 0,
+    "uncut": [],
+    "uncut_below_1mm3": 0
+   }
+  },
+  {
+   "part": "NA-S-106_rear_cap",
+   "material": "6061-T6 2 mm plate",
+   "route": "440MX in soft-jaw plate fixture",
+   "programs": [
+    {
+     "file": "NA-S-106_rear_cap_A_440MX.nc",
+     "machine": "PCNC 440MX",
+     "setup": "A",
+     "workholding": "2.03 mm plate blank 72 sq on spoil plate FX-440-SPOIL, 4 x M5 SHCS + washer through \u00d85.5 corner holes at (\u00b130, \u00b130)",
+     "tools": [
+      {
+       "n": 1,
+       "key": "spot",
+       "desc": "Spot drill \u00d86 90\u00b0 carbide",
+       "dia": 6.0,
+       "stick": 10.0
+      },
+      {
+       "n": 2,
+       "key": "drill2.7",
+       "desc": "Drill \u00d82.7 carbide 140\u00b0",
+       "dia": 2.7,
+       "stick": 11.32
+      },
+      {
+       "n": 3,
+       "key": "em3",
+       "desc": "End mill \u00d83 3FL carbide (Al)",
+       "dia": 3.0,
+       "stick": 10.0
+      },
+      {
+       "n": 4,
+       "key": "em6",
+       "desc": "End mill \u00d86 3FL carbide (Al)",
+       "dia": 6.0,
+       "stick": 10.0
+      }
+     ],
+     "lines": 157
+    }
+   ],
+   "flags": [
+    "2.0 mm plate: buy 0.080 in [2.03 mm] 6061-T6 sheet, faces as supplied"
+   ],
+   "stock": "6061-T6 2 mm plate, 2.03 mm [0.0799 in] plate, blank 72 x 72 mm with 4 x \u00d85.5 holes at (\u00b130, \u00b130) (AF50 / 24R)",
+   "check": {
+    "gouges": [],
+    "thin_wall_under_point": [],
+    "uncut_mm3": 0,
+    "uncut": [],
+    "uncut_below_1mm3": 0
+   }
+  },
+  {
+   "part": "NA-S-107_clamp_ring",
+   "material": "7075-T651 3 mm plate",
+   "route": "440MX in plate fixture",
+   "programs": [
+    {
+     "file": "NA-S-107_clamp_ring_A_440MX.nc",
+     "machine": "PCNC 440MX",
+     "setup": "A",
+     "workholding": "3.17 mm plate blank 92 sq on spoil plate FX-440-SPOIL, 4 x M5 SHCS + washer through \u00d85.5 corner holes at (\u00b140, \u00b140)",
+     "tools": [
+      {
+       "n": 1,
+       "key": "spot",
+       "desc": "Spot drill \u00d86 90\u00b0 carbide",
+       "dia": 6.0,
+       "stick": 8.0
+      },
+      {
+       "n": 2,
+       "key": "drill2.9",
+       "desc": "Drill \u00d82.9 carbide 140\u00b0",
+       "dia": 2.9,
+       "stick": 10.440000000000001
+      },
+      {
+       "n": 3,
+       "key": "em6",
+       "desc": "End mill \u00d86 3FL carbide (Al)",
+       "dia": 6.0,
+       "stick": 11.0
+      }
+     ],
+     "lines": 186
+    }
+   ],
+   "flags": [
+    "face plate 3.17 -> 3.00 mm (fly-cut both sides before setup A)"
+   ],
+   "stock": "7075-T651 3 mm plate, 3.17 mm [0.1250 in] plate, blank 92 x 92 mm with 4 x \u00d85.5 holes at (\u00b140, \u00b140) (AF50 / 24R)",
+   "check": {
+    "gouges": [],
+    "thin_wall_under_point": [],
+    "uncut_mm3": 0,
+    "uncut": [],
+    "uncut_below_1mm3": 0
+   }
+  },
+  {
+   "part": "NA-S-108_fs_clamp",
+   "material": "7075-T651 plate",
+   "route": "440MX in plate fixture",
+   "programs": [
+    {
+     "file": "NA-S-108_fs_clamp_A_440MX.nc",
+     "machine": "PCNC 440MX",
+     "setup": "A",
+     "workholding": "2.03 mm plate blank 72 sq on spoil plate FX-440-SPOIL, 4 x M5 SHCS + washer through \u00d85.5 corner holes at (\u00b130, \u00b130)",
+     "tools": [
+      {
+       "n": 1,
+       "key": "spot",
+       "desc": "Spot drill \u00d86 90\u00b0 carbide",
+       "dia": 6.0,
+       "stick": 8.0
+      },
+      {
+       "n": 2,
+       "key": "drill4.5",
+       "desc": "Drill \u00d84.5 carbide 140\u00b0",
+       "dia": 4.5,
+       "stick": 10.399999999999999
+      },
+      {
+       "n": 3,
+       "key": "em5",
+       "desc": "End mill \u00d85 3FL carbide (Al)",
+       "dia": 5.0,
+       "stick": 10.0
+      },
+      {
+       "n": 4,
+       "key": "em6",
+       "desc": "End mill \u00d86 3FL carbide (Al)",
+       "dia": 6.0,
+       "stick": 10.0
+      }
+     ],
+     "lines": 171
+    }
+   ],
+   "flags": [
+    "2.0 mm plate: buy 0.080 in [2.03 mm] 6061-T6 sheet, faces as supplied"
+   ],
+   "stock": "7075-T651 plate, 2.03 mm [0.0799 in] plate, blank 72 x 72 mm with 4 x \u00d85.5 holes at (\u00b130, \u00b130) (AF50 / 24R)",
+   "check": {
+    "gouges": [],
+    "thin_wall_under_point": [],
+    "uncut_mm3": 0,
+    "uncut": [],
+    "uncut_below_1mm3": 0
+   }
+  },
+  {
+   "part": "NA-S-109_encoder_rod",
+   "material": "Ti-6Al-4V rod h6",
+   "route": "8L cut-off + face",
+   "programs": [
+    {
+     "file": "NA-S-109_encoder_rod_OP10_8L.nc",
+     "machine": "8L lathe",
+     "setup": "OP10",
+     "workholding": "ER16 collet chuck, \u00d82.5 collet",
+     "end": "+Z",
+     "tools": [
+      {
+       "n": 1,
+       "desc": "OD turn/face RH, CCMT 32.51 (r0.4) 7075 polished, SCLCR 12 mm"
+      }
+     ],
+     "lines": 33
+    },
+    {
+     "file": "NA-S-109_encoder_rod_OP20_8L.nc",
+     "machine": "8L lathe",
+     "setup": "OP20",
+     "workholding": "ER16 collet chuck, \u00d82.5 collet + brass shim",
+     "end": "-Z",
+     "tools": [
+      {
+       "n": 1,
+       "desc": "OD turn/face RH, CCMT 32.51 (r0.4) 7075 polished, SCLCR 12 mm"
+      }
+     ],
+     "lines": 111
+    }
+   ],
+   "flags": [],
+   "stock": "\u00d82.5 h6 ground rod (bought to size), cut off on the 8L from bar (length 77.25 + 2.0 parting/facing)",
+   "lathe_check": {
+    "OP10": {
+     "gouge_mm2": 0.0,
+     "hits": [],
+     "gouge_at": null
+    },
+    "OP20": {
+     "gouge_mm2": 0.0,
+     "hits": [],
+     "gouge_at": null
+    },
+    "material_left": []
+   },
+   "classes": {},
+   "op_split": {
+    "e1": "+Z",
+    "z_split": -50.0,
+    "grip_d": 2.5,
+    "grip_len": 77.25
+   }
+  }
+ ],
+ "NA-M": [
+  {
+   "part": "NA-M-101_rear_housing",
+   "material": "7075-T651",
+   "route": "AF50 saw > 8L turn blank > 440MX op1/op2 (4th axis for radial)",
+   "programs": [
+    {
+     "file": "NA-M-101_rear_housing_OP10_8L.nc",
+     "machine": "8L lathe",
+     "setup": "OP10",
+     "workholding": "3-jaw, hard jaws on raw blank",
+     "end": "+Z",
+     "tools": [
+      {
+       "n": 1,
+       "desc": "OD turn/face RH, CCMT 32.51 (r0.4) 7075 polished, SCLCR 12 mm"
+      },
+      {
+       "n": 2,
+       "desc": "Boring bar 3/8 in, CCMT 21.51 (r0.4), min bore \u00d812, reach 4xD"
+      },
+      {
+       "n": 6,
+       "desc": "Drill \u00d813 HSS-Co in tool-post drill holder on centre"
+      },
+      {
+       "n": 7,
+       "desc": "Centre drill #2 (\u00d85 x 60\u00b0)"
+      }
+     ],
+     "lines": 275
+    },
+    {
+     "file": "NA-M-101_rear_housing_OP20_8L.nc",
+     "machine": "8L lathe",
+     "setup": "OP20",
+     "workholding": "3-jaw soft jaws bored \u00d878.00",
+     "end": "-Z",
+     "tools": [
+      {
+       "n": 1,
+       "desc": "OD turn/face RH, CCMT 32.51 (r0.4) 7075 polished, SCLCR 12 mm"
+      },
+      {
+       "n": 2,
+       "desc": "Boring bar 3/8 in, CCMT 21.51 (r0.4), min bore \u00d812, reach 4xD"
+      },
+      {
+       "n": 3,
+       "desc": "OD grooving W3 mm, ref. corner = end side"
+      }
+     ],
+     "lines": 297
+    },
+    {
+     "file": "NA-M-101_rear_housing_A_440MX.nc",
+     "machine": "PCNC 440MX",
+     "setup": "A (+Z face up)",
+     "workholding": "4 in vise, soft jaws bored \u00d878.00",
+     "tools": [
+      {
+       "n": 1,
+       "key": "spot",
+       "desc": "Spot drill \u00d86 90\u00b0 carbide",
+       "dia": 6.0,
+       "stick": 14.0
+      },
+      {
+       "n": 2,
+       "key": "drill2.5",
+       "desc": "Drill \u00d82.5 carbide 140\u00b0",
+       "dia": 2.5,
+       "stick": 21.25
+      },
+      {
+       "n": 3,
+       "key": "guide",
+       "desc": "Spring tap guide (hand tapping, spindle off)",
+       "dia": 6.0,
+       "stick": 20
+      }
+     ],
+     "lines": 121
+    },
+    {
+     "file": "NA-M-101_rear_housing_B_440MX.nc",
+     "machine": "PCNC 440MX",
+     "setup": "B (-Z face up)",
+     "workholding": "4 in vise, soft jaws bored \u00d878.00",
+     "tools": [
+      {
+       "n": 1,
+       "key": "spot",
+       "desc": "Spot drill \u00d86 90\u00b0 carbide",
+       "dia": 6.0,
+       "stick": 8.0
+      },
+      {
+       "n": 2,
+       "key": "drill2.05",
+       "desc": "Drill \u00d82.05 carbide 140\u00b0",
+       "dia": 2.05,
+       "stick": 11.615
+      },
+      {
+       "n": 3,
+       "key": "guide",
+       "desc": "Spring tap guide (hand tapping, spindle off)",
+       "dia": 6.0,
+       "stick": 20
+      },
+      {
+       "n": 4,
+       "key": "emL6",
+       "desc": "End mill \u00d86 3FL long reach (Al)",
+       "dia": 6.0,
+       "stick": 37.0
+      }
+     ],
+     "lines": 118
+    }
+   ],
+   "flags": [
+    "OP20 annular pocket \u00d825.0-\u00d842.0 at 32.0 mm reach: milled on the 440MX (long-reach end mill), not face grooved"
+   ],
+   "stock": "7075-T651, \u00d83.25 in [82.5 mm] round bar, AF50 sawn blank 49.0 mm [1.929 in] long",
+   "lathe_check": {
+    "OP10": {
+     "gouge_mm2": 0.0,
+     "hits": [],
+     "gouge_at": null
+    },
+    "OP20": {
+     "gouge_mm2": 0.0,
+     "hits": [],
+     "gouge_at": null
+    },
+    "material_left": []
+   },
+   "classes": {
+    "bore": 197,
+    "turn": 34,
+    "od_groove": 4,
+    "face_groove": 9
+   },
+   "op_split": {
+    "e1": "+Z",
+    "z_split": -2.0,
+    "grip_d": 78.0,
+    "grip_len": 8.0
+   },
+   "mill_check": {
+    "gouges": [],
+    "thin_wall_under_point": [],
+    "uncut_mm3": 0,
+    "uncut": [],
+    "uncut_below_1mm3": 0
+   }
+  },
+  {
+   "part": "NA-M-102_front_housing",
+   "material": "7075-T651",
+   "route": "AF50 saw plate blank > 1100MX OP10 / OP20 mill-turn in a frame (part too big for the 8L) > 440MX if needed",
+   "programs": [
+    {
+     "file": "NA-M-102_front_housing_FRAME_1100MX.nc",
+     "machine": "1100MX",
+     "setup": "FRAME",
+     "workholding": "blank on two parallels clear of the hole lines, 2 strap clamps at the Y edge centres in the 1100MX table T-slots; holes drilled 3 mm past the bottom face",
+     "tools": [
+      {
+       "n": 1,
+       "key": "spot",
+       "desc": "Spot drill \u00d86 90\u00b0 carbide",
+       "dia": 6.0,
+       "stick": 10
+      },
+      {
+       "n": 2,
+       "key": "drill9",
+       "desc": "Drill \u00d89 carbide",
+       "dia": 9.0,
+       "stick": 41.75
+      },
+      {
+       "n": 3,
+       "key": "drill7.8",
+       "desc": "Drill \u00d87.8 carbide (dowel pre-drill)",
+       "dia": 7.8,
+       "stick": 41.75
+      },
+      {
+       "n": 4,
+       "key": "ream8",
+       "desc": "Reamer \u00d88 H7 carbide",
+       "dia": 8.0,
+       "stick": 41.75
+      }
+     ],
+     "lines": 71
+    },
+    {
+     "file": "NA-M-102_front_housing_OP10_1100MX.nc",
+     "machine": "1100MX",
+     "setup": "OP10 (-Z end up)",
+     "workholding": "framed plate 232x232: 4 x M8 SHCS at (104, 104) corners + 2 x \u00d88 dowels at (+-104, 0) into the 1100MX sub-plate FX-1100-SUB; OP20 = flip about X onto the same dowels",
+     "tools": [
+      {
+       "n": 1,
+       "key": "em10",
+       "desc": "End mill \u00d810 3FL carbide (Al)",
+       "dia": 10.0,
+       "stick": 13.0
+      },
+      {
+       "n": 2,
+       "key": "em3",
+       "desc": "End mill \u00d83 3FL carbide (Al)",
+       "dia": 3.0,
+       "stick": 14.0
+      }
+     ],
+     "lines": 791
+    },
+    {
+     "file": "NA-M-102_front_housing_OP20_1100MX.nc",
+     "machine": "1100MX",
+     "setup": "OP20 (+Z end up)",
+     "workholding": "framed plate 232x232: 4 x M8 SHCS at (104, 104) corners + 2 x \u00d88 dowels at (+-104, 0) into the 1100MX sub-plate FX-1100-SUB; OP20 = flip about X onto the same dowels",
+     "tools": [
+      {
+       "n": 1,
+       "key": "em10",
+       "desc": "End mill \u00d810 3FL carbide (Al)",
+       "dia": 10.0,
+       "stick": 30.0001
+      },
+      {
+       "n": 2,
+       "key": "tslot",
+       "desc": "T-slot cutter \u00d825 x 6, neck \u00d811 (undercuts)",
+       "dia": 25.0,
+       "stick": 30.0
+      },
+      {
+       "n": 3,
+       "key": "spot",
+       "desc": "Spot drill \u00d86 90\u00b0 carbide",
+       "dia": 6.0,
+       "stick": 33.0
+      },
+      {
+       "n": 4,
+       "key": "drill3.5",
+       "desc": "Drill \u00d83.5 carbide 140\u00b0",
+       "dia": 3.5,
+       "stick": 28.700000000000003
+      },
+      {
+       "n": 5,
+       "key": "drill2.05",
+       "desc": "Drill \u00d82.05 carbide 140\u00b0",
+       "dia": 2.05,
+       "stick": 12.865
+      },
+      {
+       "n": 6,
+       "key": "drill4.5",
+       "desc": "Drill \u00d84.5 carbide 140\u00b0",
+       "dia": 4.5,
+       "stick": 38.300000000000004
+      },
+      {
+       "n": 7,
+       "key": "guide",
+       "desc": "Spring tap guide (hand tapping, spindle off)",
+       "dia": 6.0,
+       "stick": 20
+      }
+     ],
+     "lines": 1196
+    }
+   ],
+   "flags": [
+    "\u00d8100.0 part needs a \u00d8156 blank, over the 8L 4 in [100 mm] swing over the cross slide: mill-turned on the 1100MX"
+   ],
+   "stock": "7075-T651, 1.25 in [31.75 mm] plate, blank 232 x 232 mm [9.13 x 9.13 in] (AF50)",
+   "lathe_check": {
+    "OP10": {
+     "gouge_mm2": 0.0,
+     "hits": [],
+     "gouge_at": null
+    },
+    "OP20": {
+     "gouge_mm2": 0.0,
+     "hits": [],
+     "gouge_at": null
+    },
+    "material_left": []
+   },
+   "op_split": {
+    "e1": "-Z",
+    "z_split": 12.0,
+    "mill_turn": true,
+    "blank": 232,
+    "plate_in": 1.25
+   },
+   "mill_check": {
+    "gouges": [],
+    "thin_wall_under_point": [],
+    "uncut_mm3": 0,
+    "uncut": [],
+    "uncut_below_1mm3": 0
+   }
+  },
+  {
+   "part": "NA-M-103_output_flange",
+   "material": "7075-T651",
+   "route": "AF50 saw > 8L turn > 440MX holes",
+   "programs": [
+    {
+     "file": "NA-M-103_output_flange_OP10_8L.nc",
+     "machine": "8L lathe",
+     "setup": "OP10",
+     "workholding": "3-jaw, hard jaws on raw blank",
+     "end": "+Z",
+     "tools": [
+      {
+       "n": 1,
+       "desc": "OD turn/face RH, CCMT 32.51 (r0.4) 7075 polished, SCLCR 12 mm"
+      },
+      {
+       "n": 2,
+       "desc": "Boring bar 3/8 in, CCMT 21.51 (r0.4), min bore \u00d812, reach 4xD"
+      },
+      {
+       "n": 6,
+       "desc": "Drill \u00d813 HSS-Co in tool-post drill holder on centre"
+      },
+      {
+       "n": 7,
+       "desc": "Centre drill #2 (\u00d85 x 60\u00b0)"
+      }
+     ],
+     "lines": 139
+    },
+    {
+     "file": "NA-M-103_output_flange_OP20_8L.nc",
+     "machine": "8L lathe",
+     "setup": "OP20",
+     "workholding": "3-jaw soft jaws bored \u00d865.00",
+     "end": "-Z",
+     "tools": [
+      {
+       "n": 1,
+       "desc": "OD turn/face RH, CCMT 32.51 (r0.4) 7075 polished, SCLCR 12 mm"
+      },
+      {
+       "n": 5,
+       "desc": "Face grooving W3 mm (\u00d8 range per setup sheet), ref. corner = inner"
+      },
+      {
+       "n": 6,
+       "desc": "Drill \u00d82.05 HSS-Co in tool-post drill holder on centre"
+      },
+      {
+       "n": 9,
+       "desc": "Machine reamer \u00d82.5 H7 in tool-post drill holder"
+      }
+     ],
+     "lines": 177
+    },
+    {
+     "file": "NA-M-103_output_flange_A_440MX.nc",
+     "machine": "PCNC 440MX",
+     "setup": "A (+Z face up)",
+     "workholding": "4 in vise, soft jaws bored \u00d865.00",
+     "tools": [
+      {
+       "n": 1,
+       "key": "spot",
+       "desc": "Spot drill \u00d86 90\u00b0 carbide",
+       "dia": 6.0,
+       "stick": 8.0
+      },
+      {
+       "n": 2,
+       "key": "drill3.3",
+       "desc": "Drill \u00d83.3 carbide 140\u00b0",
+       "dia": 3.3,
+       "stick": 14.99
+      },
+      {
+       "n": 3,
+       "key": "drill3.8",
+       "desc": "Drill \u00d83.8 carbide 140\u00b0 (dowel pre-drill)",
+       "dia": 3.8,
+       "stick": 14.14
+      },
+      {
+       "n": 4,
+       "key": "ream4",
+       "desc": "Reamer \u00d84 H7 carbide",
+       "dia": 4.0,
+       "stick": 14.0
+      },
+      {
+       "n": 5,
+       "key": "tm4",
+       "desc": "Thread mill M4x0.7 single-profile, \u00d82.4",
+       "dia": 2.4,
+       "stick": 13.6
+      }
+     ],
+     "lines": 228
+    },
+    {
+     "file": "NA-M-103_output_flange_B_440MX.nc",
+     "machine": "PCNC 440MX",
+     "setup": "B (-Z face up)",
+     "workholding": "4 in vise, soft jaws bored \u00d865.00",
+     "tools": [
+      {
+       "n": 1,
+       "key": "spot",
+       "desc": "Spot drill \u00d86 90\u00b0 carbide",
+       "dia": 6.0,
+       "stick": 8.0
+      },
+      {
+       "n": 2,
+       "key": "drill4.2",
+       "desc": "Drill \u00d84.2 carbide 140\u00b0",
+       "dia": 4.2,
+       "stick": 19.02
+      },
+      {
+       "n": 3,
+       "key": "tm5",
+       "desc": "Thread mill M5x0.8 single-profile, \u00d83.2",
+       "dia": 3.2,
+       "stick": 15.4
+      }
+     ],
+     "lines": 204
+    }
+   ],
+   "flags": [],
+   "stock": "7075-T651, \u00d82.75 in [69.8 mm] round bar, AF50 sawn blank 20.0 mm [0.787 in] long",
+   "lathe_check": {
+    "OP10": {
+     "gouge_mm2": 0.0,
+     "hits": [],
+     "gouge_at": null
+    },
+    "OP20": {
+     "gouge_mm2": 0.0,
+     "hits": [],
+     "gouge_at": null
+    },
+    "material_left": []
+   },
+   "classes": {
+    "bore": 18,
+    "face_groove": 5,
+    "turn": 11
+   },
+   "op_split": {
+    "e1": "+Z",
+    "z_split": 37.0,
+    "grip_d": 65.0,
+    "grip_len": 5.0
+   },
+   "mill_check": {
+    "gouges": [],
+    "thin_wall_under_point": [],
+    "uncut_mm3": 0,
+    "uncut": [],
+    "uncut_below_1mm3": 0.735
+   }
+  },
+  {
+   "part": "NA-M-104_rotor_hub",
+   "material": "7075-T6 bar",
+   "route": "8L turn (between centres) > 440MX key seat on 4th axis",
+   "programs": [
+    {
+     "file": "NA-M-104_rotor_hub_OP10_8L.nc",
+     "machine": "8L lathe",
+     "setup": "OP10",
+     "workholding": "3-jaw, hard jaws on raw blank",
+     "end": "-Z",
+     "tools": [
+      {
+       "n": 1,
+       "desc": "OD turn/face RH, CCMT 32.51 (r0.4) 7075 polished, SCLCR 12 mm"
+      },
+      {
+       "n": 2,
+       "desc": "Boring bar 3/8 in, CCMT 21.51 (r0.4), min bore \u00d812, reach 4xD"
+      },
+      {
+       "n": 5,
+       "desc": "Face grooving W3 mm (\u00d8 range per setup sheet), ref. corner = inner"
+      },
+      {
+       "n": 6,
+       "desc": "Drill \u00d83.3 HSS-Co in tool-post drill holder on centre"
+      },
+      {
+       "n": 9,
+       "desc": "Machine reamer \u00d83.5 H7 in tool-post drill holder"
+      }
+     ],
+     "lines": 290
+    },
+    {
+     "file": "NA-M-104_rotor_hub_OP20_8L.nc",
+     "machine": "8L lathe",
+     "setup": "OP20",
+     "workholding": "3-jaw soft jaws bored \u00d830.00",
+     "end": "+Z",
+     "tools": [
+      {
+       "n": 1,
+       "desc": "OD turn/face RH, CCMT 32.51 (r0.4) 7075 polished, SCLCR 12 mm"
+      }
+     ],
+     "lines": 119
+    },
+    {
+     "file": "NA-M-104_rotor_hub_B_440MX.nc",
+     "machine": "PCNC 440MX",
+     "setup": "B (-Z face up)",
+     "workholding": "4 in vise, soft jaws bored \u00d830.00",
+     "tools": [
+      {
+       "n": 1,
+       "key": "emL3",
+       "desc": "End mill \u00d83 3FL long reach (Al)",
+       "dia": 3.0,
+       "stick": 8.0
+      },
+      {
+       "n": 2,
+       "key": "em2.5",
+       "desc": "End mill \u00d82.5 3FL carbide (Al)",
+       "dia": 2.5,
+       "stick": 8.0
+      }
+     ],
+     "lines": 68
+    },
+    {
+     "file": "NA-M-104_rotor_hub_K_440MX-4th.nc",
+     "machine": "PCNC 440MX + microARC 4",
+     "setup": "K (4th axis)",
+     "workholding": "microARC 4 chuck + tailstock",
+     "tools": [
+      {
+       "n": 1,
+       "key": "em2.5",
+       "desc": "End mill \u00d82.5 2FL carbide (keyseat)",
+       "dia": 2.5,
+       "stick": 7.8
+      }
+     ],
+     "lines": 47
+    }
+   ],
+   "flags": [
+    "OP10: shallow recess around the \u00d83.5 hole milled on the 440MX (interpolated; finish pass, gauge H7 fits)",
+    "OP10: boring from \u00d83.5, below the 3/8 in bar minimum \u00d812 - use a 1/4 in bar",
+    "OP10 face groove 23.0 mm deep: long-reach face grooving tool"
+   ],
+   "stock": "7075-T6 bar, \u00d81.5 in [38.1 mm] round bar, AF50 sawn blank 56.0 mm [2.205 in] long",
+   "lathe_check": {
+    "OP10": {
+     "gouge_mm2": 0.0,
+     "hits": [],
+     "gouge_at": null
+    },
+    "OP20": {
+     "gouge_mm2": 0.0,
+     "hits": [],
+     "gouge_at": null
+    },
+    "material_left": []
+   },
+   "classes": {
+    "bore": 28,
+    "milled": 3,
+    "turn": 81,
+    "face_groove": 4
+   },
+   "op_split": {
+    "e1": "-Z",
+    "z_split": -14.0,
+    "grip_d": 30.0,
+    "grip_len": 23.0
+   },
+   "mill_check": {
+    "gouges": [],
+    "thin_wall_under_point": [],
+    "uncut_mm3": 0,
+    "uncut": [],
+    "uncut_below_1mm3": 0
+   }
+  },
+  {
+   "part": "NA-M-105_rear_cover",
+   "material": "6061-T6",
+   "route": "8L turn > 440MX holes",
+   "programs": [
+    {
+     "file": "NA-M-105_rear_cover_OP10_8L.nc",
+     "machine": "8L lathe",
+     "setup": "OP10",
+     "workholding": "3-jaw, hard jaws on raw blank",
+     "end": "+Z",
+     "tools": [
+      {
+       "n": 1,
+       "desc": "OD turn/face RH, CCMT 32.51 (r0.4) 7075 polished, SCLCR 12 mm"
+      },
+      {
+       "n": 2,
+       "desc": "Boring bar 3/8 in, CCMT 21.51 (r0.4), min bore \u00d812, reach 4xD"
+      },
+      {
+       "n": 5,
+       "desc": "Face grooving W3 mm (\u00d8 range per setup sheet), ref. corner = inner"
+      },
+      {
+       "n": 6,
+       "desc": "Drill \u00d813 HSS-Co in tool-post drill holder on centre"
+      },
+      {
+       "n": 7,
+       "desc": "Centre drill #2 (\u00d85 x 60\u00b0)"
+      }
+     ],
+     "lines": 208
+    },
+    {
+     "file": "NA-M-105_rear_cover_OP20_8L.nc",
+     "machine": "8L lathe",
+     "setup": "OP20",
+     "workholding": "3-jaw soft jaws bored \u00d871.00",
+     "end": "-Z",
+     "tools": [
+      {
+       "n": 1,
+       "desc": "OD turn/face RH, CCMT 32.51 (r0.4) 7075 polished, SCLCR 12 mm"
+      },
+      {
+       "n": 2,
+       "desc": "Boring bar 3/8 in, CCMT 21.51 (r0.4), min bore \u00d812, reach 4xD"
+      },
+      {
+       "n": 5,
+       "desc": "Face grooving W3 mm (\u00d8 range per setup sheet), ref. corner = inner"
+      }
+     ],
+     "lines": 244
+    },
+    {
+     "file": "NA-M-105_rear_cover_B_440MX.nc",
+     "machine": "PCNC 440MX",
+     "setup": "B (-Z face up)",
+     "workholding": "4 in vise, soft jaws bored \u00d871.00",
+     "tools": [
+      {
+       "n": 1,
+       "key": "spot",
+       "desc": "Spot drill \u00d86 90\u00b0 carbide",
+       "dia": 6.0,
+       "stick": 8.0
+      },
+      {
+       "n": 2,
+       "key": "drill2.9",
+       "desc": "Drill \u00d82.9 carbide 140\u00b0",
+       "dia": 2.9,
+       "stick": 18.439999999999998
+      },
+      {
+       "n": 3,
+       "key": "em3",
+       "desc": "End mill \u00d83 3FL carbide (Al)",
+       "dia": 3.0,
+       "stick": 8.7
+      }
+     ],
+     "lines": 133
+    }
+   ],
+   "flags": [],
+   "stock": "6061-T6, \u00d83 in [76.2 mm] round bar, AF50 sawn blank 26.0 mm [1.024 in] long",
+   "lathe_check": {
+    "OP10": {
+     "gouge_mm2": 0.0,
+     "hits": [],
+     "gouge_at": null
+    },
+    "OP20": {
+     "gouge_mm2": 0.0,
+     "hits": [],
+     "gouge_at": null
+    },
+    "material_left": []
+   },
+   "classes": {
+    "bore": 45,
+    "face_groove": 18,
+    "turn": 9
+   },
+   "op_split": {
+    "e1": "+Z",
+    "z_split": -52.0,
+    "grip_d": 71.0,
+    "grip_len": 11.0
+   },
+   "mill_check": {
+    "gouges": [],
+    "thin_wall_under_point": [],
+    "uncut_mm3": 0,
+    "uncut": [],
+    "uncut_below_1mm3": 0
+   }
+  },
+  {
+   "part": "NA-M-106_rear_cap",
+   "material": "6061-T6 2 mm plate",
+   "route": "440MX in soft-jaw plate fixture",
+   "programs": [
+    {
+     "file": "NA-M-106_rear_cap_A_440MX.nc",
+     "machine": "PCNC 440MX",
+     "setup": "A",
+     "workholding": "2.03 mm plate blank 72 sq on spoil plate FX-440-SPOIL, 4 x M5 SHCS + washer through \u00d85.5 corner holes at (\u00b130, \u00b130)",
+     "tools": [
+      {
+       "n": 1,
+       "key": "spot",
+       "desc": "Spot drill \u00d86 90\u00b0 carbide",
+       "dia": 6.0,
+       "stick": 10.0
+      },
+      {
+       "n": 2,
+       "key": "drill2.7",
+       "desc": "Drill \u00d82.7 carbide 140\u00b0",
+       "dia": 2.7,
+       "stick": 11.32
+      },
+      {
+       "n": 3,
+       "key": "em3",
+       "desc": "End mill \u00d83 3FL carbide (Al)",
+       "dia": 3.0,
+       "stick": 10.0
+      },
+      {
+       "n": 4,
+       "key": "em6",
+       "desc": "End mill \u00d86 3FL carbide (Al)",
+       "dia": 6.0,
+       "stick": 10.0
+      }
+     ],
+     "lines": 157
+    }
+   ],
+   "flags": [
+    "2.0 mm plate: buy 0.080 in [2.03 mm] 6061-T6 sheet, faces as supplied"
+   ],
+   "stock": "6061-T6 2 mm plate, 2.03 mm [0.0799 in] plate, blank 72 x 72 mm with 4 x \u00d85.5 holes at (\u00b130, \u00b130) (AF50 / 24R)",
+   "check": {
+    "gouges": [],
+    "thin_wall_under_point": [],
+    "uncut_mm3": 0,
+    "uncut": [],
+    "uncut_below_1mm3": 0
+   }
+  },
+  {
+   "part": "NA-M-107_clamp_ring",
+   "material": "7075-T651 3 mm plate",
+   "route": "440MX in plate fixture",
+   "programs": [
+    {
+     "file": "NA-M-107_clamp_ring_A_440MX.nc",
+     "machine": "PCNC 440MX",
+     "setup": "A",
+     "workholding": "3.17 mm plate blank 98 sq on spoil plate FX-440-SPOIL, 4 x M5 SHCS + washer through \u00d85.5 corner holes at (\u00b140, \u00b140)",
+     "tools": [
+      {
+       "n": 1,
+       "key": "spot",
+       "desc": "Spot drill \u00d86 90\u00b0 carbide",
+       "dia": 6.0,
+       "stick": 8.0
+      },
+      {
+       "n": 2,
+       "key": "drill2.9",
+       "desc": "Drill \u00d82.9 carbide 140\u00b0",
+       "dia": 2.9,
+       "stick": 10.440000000000001
+      },
+      {
+       "n": 3,
+       "key": "em6",
+       "desc": "End mill \u00d86 3FL carbide (Al)",
+       "dia": 6.0,
+       "stick": 11.0
+      }
+     ],
+     "lines": 198
+    }
+   ],
+   "flags": [
+    "face plate 3.17 -> 3.00 mm (fly-cut both sides before setup A)"
+   ],
+   "stock": "7075-T651 3 mm plate, 3.17 mm [0.1250 in] plate, blank 98 x 98 mm with 4 x \u00d85.5 holes at (\u00b140, \u00b140) (AF50 / 24R)",
+   "check": {
+    "gouges": [],
+    "thin_wall_under_point": [],
+    "uncut_mm3": 0,
+    "uncut": [],
+    "uncut_below_1mm3": 0
+   }
+  },
+  {
+   "part": "NA-M-108_fs_clamp",
+   "material": "7075-T651 plate",
+   "route": "440MX in plate fixture",
+   "programs": [
+    {
+     "file": "NA-M-108_fs_clamp_A_440MX.nc",
+     "machine": "PCNC 440MX",
+     "setup": "A",
+     "workholding": "2.03 mm plate blank 92 sq on spoil plate FX-440-SPOIL, 4 x M5 SHCS + washer through \u00d85.5 corner holes at (\u00b140, \u00b140)",
+     "tools": [
+      {
+       "n": 1,
+       "key": "spot",
+       "desc": "Spot drill \u00d86 90\u00b0 carbide",
+       "dia": 6.0,
+       "stick": 8.0
+      },
+      {
+       "n": 2,
+       "key": "drill5.5",
+       "desc": "Drill \u00d85.5 carbide 140\u00b0",
+       "dia": 5.5,
+       "stick": 11.0
+      },
+      {
+       "n": 3,
+       "key": "em5",
+       "desc": "End mill \u00d85 3FL carbide (Al)",
+       "dia": 5.0,
+       "stick": 10.0
+      },
+      {
+       "n": 4,
+       "key": "em6",
+       "desc": "End mill \u00d86 3FL carbide (Al)",
+       "dia": 6.0,
+       "stick": 10.0
+      }
+     ],
+     "lines": 180
+    }
+   ],
+   "flags": [
+    "2.0 mm plate: buy 0.080 in [2.03 mm] 6061-T6 sheet, faces as supplied"
+   ],
+   "stock": "7075-T651 plate, 2.03 mm [0.0799 in] plate, blank 92 x 92 mm with 4 x \u00d85.5 holes at (\u00b140, \u00b140) (AF50 / 24R)",
+   "check": {
+    "gouges": [],
+    "thin_wall_under_point": [],
+    "uncut_mm3": 0,
+    "uncut": [],
+    "uncut_below_1mm3": 0
+   }
+  },
+  {
+   "part": "NA-M-109_encoder_rod",
+   "material": "Ti-6Al-4V rod h6",
+   "route": "8L cut-off + face",
+   "programs": [
+    {
+     "file": "NA-M-109_encoder_rod_OP10_8L.nc",
+     "machine": "8L lathe",
+     "setup": "OP10",
+     "workholding": "ER16 collet chuck, \u00d82.5 collet",
+     "end": "+Z",
+     "tools": [
+      {
+       "n": 1,
+       "desc": "OD turn/face RH, CCMT 32.51 (r0.4) 7075 polished, SCLCR 12 mm"
+      }
+     ],
+     "lines": 33
+    },
+    {
+     "file": "NA-M-109_encoder_rod_OP20_8L.nc",
+     "machine": "8L lathe",
+     "setup": "OP20",
+     "workholding": "ER16 collet chuck, \u00d82.5 collet + brass shim",
+     "end": "-Z",
+     "tools": [
+      {
+       "n": 1,
+       "desc": "OD turn/face RH, CCMT 32.51 (r0.4) 7075 polished, SCLCR 12 mm"
+      }
+     ],
+     "lines": 111
+    }
+   ],
+   "flags": [],
+   "stock": "\u00d82.5 h6 ground rod (bought to size), cut off on the 8L from bar (length 86.25 + 2.0 parting/facing)",
+   "lathe_check": {
+    "OP10": {
+     "gouge_mm2": 0.0,
+     "hits": [],
+     "gouge_at": null
+    },
+    "OP20": {
+     "gouge_mm2": 0.0,
+     "hits": [],
+     "gouge_at": null
+    },
+    "material_left": []
+   },
+   "classes": {},
+   "op_split": {
+    "e1": "+Z",
+    "z_split": -51.0,
+    "grip_d": 2.5,
+    "grip_len": 86.25
+   }
+  }
+ ],
+ "NA-L": [
+  {
+   "part": "NA-L-101_rear_housing",
+   "material": "7075-T651",
+   "route": "AF50 saw plate blank > 1100MX OP10 / OP20 mill-turn in a frame (part too big for the 8L) > 440MX if needed",
+   "programs": [
+    {
+     "file": "NA-L-101_rear_housing_FRAME_1100MX.nc",
+     "machine": "1100MX",
+     "setup": "FRAME",
+     "workholding": "blank on two parallels clear of the hole lines, 2 strap clamps at the Y edge centres in the 1100MX table T-slots; holes drilled 3 mm past the bottom face",
+     "tools": [
+      {
+       "n": 1,
+       "key": "spot",
+       "desc": "Spot drill \u00d86 90\u00b0 carbide",
+       "dia": 6.0,
+       "stick": 10
+      },
+      {
+       "n": 2,
+       "key": "drill9",
+       "desc": "Drill \u00d89 carbide",
+       "dia": 9.0,
+       "stick": 67.15
+      },
+      {
+       "n": 3,
+       "key": "drill7.8",
+       "desc": "Drill \u00d87.8 carbide (dowel pre-drill)",
+       "dia": 7.8,
+       "stick": 67.15
+      },
+      {
+       "n": 4,
+       "key": "ream8",
+       "desc": "Reamer \u00d88 H7 carbide",
+       "dia": 8.0,
+       "stick": 67.15
+      }
+     ],
+     "lines": 71
+    },
+    {
+     "file": "NA-L-101_rear_housing_OP10_1100MX.nc",
+     "machine": "1100MX",
+     "setup": "OP10 (-Z end up)",
+     "workholding": "framed plate 232x232: 4 x M8 SHCS at (104, 104) corners + 2 x \u00d88 dowels at (+-104, 0) into the 1100MX sub-plate FX-1100-SUB; OP20 = flip about X onto the same dowels",
+     "tools": [
+      {
+       "n": 1,
+       "key": "em10",
+       "desc": "End mill \u00d810 3FL carbide (Al)",
+       "dia": 10.0,
+       "stick": 41.0
+      },
+      {
+       "n": 2,
+       "key": "em2",
+       "desc": "End mill \u00d82 3FL carbide (Al)",
+       "dia": 2.0,
+       "stick": 41.0
+      },
+      {
+       "n": 3,
+       "key": "spot",
+       "desc": "Spot drill \u00d86 90\u00b0 carbide",
+       "dia": 6.0,
+       "stick": 8.0
+      },
+      {
+       "n": 4,
+       "key": "drill2.05",
+       "desc": "Drill \u00d82.05 carbide 140\u00b0",
+       "dia": 2.05,
+       "stick": 11.615
+      },
+      {
+       "n": 5,
+       "key": "guide",
+       "desc": "Spring tap guide (hand tapping, spindle off)",
+       "dia": 6.0,
+       "stick": 20
+      }
+     ],
+     "lines": 1275
+    },
+    {
+     "file": "NA-L-101_rear_housing_OP20_1100MX.nc",
+     "machine": "1100MX",
+     "setup": "OP20 (+Z end up)",
+     "workholding": "framed plate 232x232: 4 x M8 SHCS at (104, 104) corners + 2 x \u00d88 dowels at (+-104, 0) into the 1100MX sub-plate FX-1100-SUB; OP20 = flip about X onto the same dowels",
+     "tools": [
+      {
+       "n": 1,
+       "key": "em10",
+       "desc": "End mill \u00d810 3FL carbide (Al)",
+       "dia": 10.0,
+       "stick": 49.5001
+      },
+      {
+       "n": 2,
+       "key": "tslot",
+       "desc": "T-slot cutter \u00d825 x 6, neck \u00d811 (undercuts)",
+       "dia": 25.0,
+       "stick": 49.5
+      },
+      {
+       "n": 3,
+       "key": "spot",
+       "desc": "Spot drill \u00d86 90\u00b0 carbide",
+       "dia": 6.0,
+       "stick": 14.0
+      },
+      {
+       "n": 4,
+       "key": "drill3.3",
+       "desc": "Drill \u00d83.3 carbide 140\u00b0",
+       "dia": 3.3,
+       "stick": 23.99
+      },
+      {
+       "n": 5,
+       "key": "tm4",
+       "desc": "Thread mill M4x0.7 single-profile, \u00d82.4",
+       "dia": 2.4,
+       "stick": 16.6
+      }
+     ],
+     "lines": 1992
+    }
+   ],
+   "flags": [
+    "\u00d896.0 part needs a \u00d8152 blank, over the 8L 4 in [100 mm] swing over the cross slide: mill-turned on the 1100MX"
+   ],
+   "stock": "7075-T651, 2.25 in [57.15 mm] plate, blank 232 x 232 mm [9.13 x 9.13 in] (AF50)",
+   "lathe_check": {
+    "OP10": {
+     "gouge_mm2": 0.0,
+     "hits": [],
+     "gouge_at": null
+    },
+    "OP20": {
+     "gouge_mm2": 0.0,
+     "hits": [],
+     "gouge_at": null
+    },
+    "material_left": []
+   },
+   "op_split": {
+    "e1": "-Z",
+    "z_split": -38.5,
+    "mill_turn": true,
+    "blank": 232,
+    "plate_in": 2.25
+   },
+   "mill_check": {
+    "gouges": [],
+    "thin_wall_under_point": [],
+    "uncut_mm3": 0,
+    "uncut": [],
+    "uncut_below_1mm3": 0
+   }
+  },
+  {
+   "part": "NA-L-102_front_housing",
+   "material": "7075-T651",
+   "route": "AF50 saw plate blank > 1100MX OP10 / OP20 mill-turn in a frame (part too big for the 8L) > 440MX if needed",
+   "programs": [
+    {
+     "file": "NA-L-102_front_housing_FRAME_1100MX.nc",
+     "machine": "1100MX",
+     "setup": "FRAME",
+     "workholding": "blank on two parallels clear of the hole lines, 2 strap clamps at the Y edge centres in the 1100MX table T-slots; holes drilled 3 mm past the bottom face",
+     "tools": [
+      {
+       "n": 1,
+       "key": "spot",
+       "desc": "Spot drill \u00d86 90\u00b0 carbide",
+       "dia": 6.0,
+       "stick": 10
+      },
+      {
+       "n": 2,
+       "key": "drill9",
+       "desc": "Drill \u00d89 carbide",
+       "dia": 9.0,
+       "stick": 54.449999999999996
+      },
+      {
+       "n": 3,
+       "key": "drill7.8",
+       "desc": "Drill \u00d87.8 carbide (dowel pre-drill)",
+       "dia": 7.8,
+       "stick": 54.449999999999996
+      },
+      {
+       "n": 4,
+       "key": "ream8",
+       "desc": "Reamer \u00d88 H7 carbide",
+       "dia": 8.0,
+       "stick": 54.449999999999996
+      }
+     ],
+     "lines": 71
+    },
+    {
+     "file": "NA-L-102_front_housing_OP10_1100MX.nc",
+     "machine": "1100MX",
+     "setup": "OP10 (-Z end up)",
+     "workholding": "framed plate 232x232: 4 x M8 SHCS at (104, 104) corners + 2 x \u00d88 dowels at (+-104, 0) into the 1100MX sub-plate FX-1100-SUB; OP20 = flip about X onto the same dowels",
+     "tools": [
+      {
+       "n": 1,
+       "key": "em10",
+       "desc": "End mill \u00d810 3FL carbide (Al)",
+       "dia": 10.0,
+       "stick": 14.0
+      },
+      {
+       "n": 2,
+       "key": "em6",
+       "desc": "End mill \u00d86 3FL carbide (Al)",
+       "dia": 6.0,
+       "stick": 14.0
+      }
+     ],
+     "lines": 726
+    },
+    {
+     "file": "NA-L-102_front_housing_OP20_1100MX.nc",
+     "machine": "1100MX",
+     "setup": "OP20 (+Z end up)",
+     "workholding": "framed plate 232x232: 4 x M8 SHCS at (104, 104) corners + 2 x \u00d88 dowels at (+-104, 0) into the 1100MX sub-plate FX-1100-SUB; OP20 = flip about X onto the same dowels",
+     "tools": [
+      {
+       "n": 1,
+       "key": "em10",
+       "desc": "End mill \u00d810 3FL carbide (Al)",
+       "dia": 10.0,
+       "stick": 36.5001
+      },
+      {
+       "n": 2,
+       "key": "tslot",
+       "desc": "T-slot cutter \u00d825 x 6, neck \u00d811 (undercuts)",
+       "dia": 25.0,
+       "stick": 36.5
+      },
+      {
+       "n": 3,
+       "key": "spot",
+       "desc": "Spot drill \u00d86 90\u00b0 carbide",
+       "dia": 6.0,
+       "stick": 39.5
+      },
+      {
+       "n": 4,
+       "key": "drill4.5",
+       "desc": "Drill \u00d84.5 carbide 140\u00b0",
+       "dia": 4.5,
+       "stick": 36.800000000000004
+      },
+      {
+       "n": 5,
+       "key": "drill2.5",
+       "desc": "Drill \u00d82.5 carbide 140\u00b0",
+       "dia": 2.5,
+       "stick": 13.5
+      },
+      {
+       "n": 6,
+       "key": "drill5.5",
+       "desc": "Drill \u00d85.5 carbide 140\u00b0",
+       "dia": 5.5,
+       "stick": 46.4
+      },
+      {
+       "n": 7,
+       "key": "guide",
+       "desc": "Spring tap guide (hand tapping, spindle off)",
+       "dia": 6.0,
+       "stick": 20
+      }
+     ],
+     "lines": 1376
+    }
+   ],
+   "flags": [
+    "\u00d8110.0 part needs a \u00d8166 blank, over the 8L 4 in [100 mm] swing over the cross slide: mill-turned on the 1100MX"
+   ],
+   "stock": "7075-T651, 1.75 in [44.45 mm] plate, blank 232 x 232 mm [9.13 x 9.13 in] (AF50)",
+   "lathe_check": {
+    "OP10": {
+     "gouge_mm2": 0.0,
+     "hits": [],
+     "gouge_at": null
+    },
+    "OP20": {
+     "gouge_mm2": 0.0,
+     "hits": [],
+     "gouge_at": null
+    },
+    "material_left": []
+   },
+   "op_split": {
+    "e1": "-Z",
+    "z_split": 13.0,
+    "mill_turn": true,
+    "blank": 232,
+    "plate_in": 1.75
+   },
+   "mill_check": {
+    "gouges": [],
+    "thin_wall_under_point": [],
+    "uncut_mm3": 0,
+    "uncut": [],
+    "uncut_below_1mm3": 0
+   }
+  },
+  {
+   "part": "NA-L-103_output_flange",
+   "material": "7075-T651",
+   "route": "AF50 saw > 8L turn > 440MX holes",
+   "programs": [
+    {
+     "file": "NA-L-103_output_flange_OP10_8L.nc",
+     "machine": "8L lathe",
+     "setup": "OP10",
+     "workholding": "3-jaw, hard jaws on raw blank",
+     "end": "+Z",
+     "tools": [
+      {
+       "n": 1,
+       "desc": "OD turn/face RH, CCMT 32.51 (r0.4) 7075 polished, SCLCR 12 mm"
+      },
+      {
+       "n": 2,
+       "desc": "Boring bar 3/8 in, CCMT 21.51 (r0.4), min bore \u00d812, reach 4xD"
+      },
+      {
+       "n": 6,
+       "desc": "Drill \u00d813 HSS-Co in tool-post drill holder on centre"
+      },
+      {
+       "n": 7,
+       "desc": "Centre drill #2 (\u00d85 x 60\u00b0)"
+      }
+     ],
+     "lines": 164
+    },
+    {
+     "file": "NA-L-103_output_flange_OP20_8L.nc",
+     "machine": "8L lathe",
+     "setup": "OP20",
+     "workholding": "3-jaw soft jaws bored \u00d875.00",
+     "end": "-Z",
+     "tools": [
+      {
+       "n": 1,
+       "desc": "OD turn/face RH, CCMT 32.51 (r0.4) 7075 polished, SCLCR 12 mm"
+      },
+      {
+       "n": 5,
+       "desc": "Face grooving W3 mm (\u00d8 range per setup sheet), ref. corner = inner"
+      },
+      {
+       "n": 6,
+       "desc": "Drill \u00d82.5 HSS-Co in tool-post drill holder on centre"
+      },
+      {
+       "n": 9,
+       "desc": "Machine reamer \u00d83 H7 in tool-post drill holder"
+      }
+     ],
+     "lines": 200
+    },
+    {
+     "file": "NA-L-103_output_flange_A_440MX.nc",
+     "machine": "PCNC 440MX",
+     "setup": "A (+Z face up)",
+     "workholding": "4 in vise, soft jaws bored \u00d875.00",
+     "tools": [
+      {
+       "n": 1,
+       "key": "spot",
+       "desc": "Spot drill \u00d86 90\u00b0 carbide",
+       "dia": 6.0,
+       "stick": 8.0
+      },
+      {
+       "n": 2,
+       "key": "drill4.2",
+       "desc": "Drill \u00d84.2 carbide 140\u00b0",
+       "dia": 4.2,
+       "stick": 17.259999999999998
+      },
+      {
+       "n": 3,
+       "key": "drill4.8",
+       "desc": "Drill \u00d84.8 carbide 140\u00b0 (dowel pre-drill)",
+       "dia": 4.8,
+       "stick": 14.44
+      },
+      {
+       "n": 4,
+       "key": "ream5",
+       "desc": "Reamer \u00d85 H7 carbide",
+       "dia": 5.0,
+       "stick": 14.0
+      },
+      {
+       "n": 5,
+       "key": "tm5",
+       "desc": "Thread mill M5x0.8 single-profile, \u00d83.2",
+       "dia": 3.2,
+       "stick": 15.4
+      }
+     ],
+     "lines": 316
+    },
+    {
+     "file": "NA-L-103_output_flange_B_440MX.nc",
+     "machine": "PCNC 440MX",
+     "setup": "B (-Z face up)",
+     "workholding": "4 in vise, soft jaws bored \u00d875.00",
+     "tools": [
+      {
+       "n": 1,
+       "key": "spot",
+       "desc": "Spot drill \u00d86 90\u00b0 carbide",
+       "dia": 6.0,
+       "stick": 8.0
+      },
+      {
+       "n": 2,
+       "key": "drill5",
+       "desc": "Drill \u00d85 carbide 140\u00b0",
+       "dia": 5.0,
+       "stick": 19.5
+      },
+      {
+       "n": 3,
+       "key": "tm6",
+       "desc": "Thread mill M6x1 single-profile, \u00d83.8",
+       "dia": 3.8,
+       "stick": 15.0
+      }
+     ],
+     "lines": 180
+    }
+   ],
+   "flags": [],
+   "stock": "7075-T651, \u00d83.25 in [82.5 mm] round bar, AF50 sawn blank 20.0 mm [0.787 in] long",
+   "lathe_check": {
+    "OP10": {
+     "gouge_mm2": 0.0,
+     "hits": [],
+     "gouge_at": null
+    },
+    "OP20": {
+     "gouge_mm2": 0.0,
+     "hits": [],
+     "gouge_at": null
+    },
+    "material_left": []
+   },
+   "classes": {
+    "bore": 24,
+    "face_groove": 5,
+    "turn": 19
+   },
+   "op_split": {
+    "e1": "+Z",
+    "z_split": 44.5,
+    "grip_d": 75.0,
+    "grip_len": 5.0
+   },
+   "mill_check": {
+    "gouges": [],
+    "thin_wall_under_point": [],
+    "uncut_mm3": 0,
+    "uncut": [],
+    "uncut_below_1mm3": 0.924
+   }
+  },
+  {
+   "part": "NA-L-104_rotor_hub",
+   "material": "7075-T6 bar",
+   "route": "8L turn (between centres) > 440MX key seat on 4th axis",
+   "programs": [
+    {
+     "file": "NA-L-104_rotor_hub_OP10_8L.nc",
+     "machine": "8L lathe",
+     "setup": "OP10",
+     "workholding": "3-jaw, hard jaws on raw blank",
+     "end": "-Z",
+     "tools": [
+      {
+       "n": 1,
+       "desc": "OD turn/face RH, CCMT 32.51 (r0.4) 7075 polished, SCLCR 12 mm"
+      },
+      {
+       "n": 2,
+       "desc": "Boring bar 3/8 in, CCMT 21.51 (r0.4), min bore \u00d812, reach 4xD"
+      },
+      {
+       "n": 5,
+       "desc": "Face grooving W3 mm (\u00d8 range per setup sheet), ref. corner = inner"
+      },
+      {
+       "n": 6,
+       "desc": "Drill \u00d812 HSS-Co in tool-post drill holder on centre"
+      },
+      {
+       "n": 9,
+       "desc": "Machine reamer \u00d84 H7 in tool-post drill holder"
+      }
+     ],
+     "lines": 472
+    },
+    {
+     "file": "NA-L-104_rotor_hub_OP20_8L.nc",
+     "machine": "8L lathe",
+     "setup": "OP20",
+     "workholding": "3-jaw soft jaws bored \u00d840.50",
+     "end": "+Z",
+     "tools": [
+      {
+       "n": 1,
+       "desc": "OD turn/face RH, CCMT 32.51 (r0.4) 7075 polished, SCLCR 12 mm"
+      }
+     ],
+     "lines": 136
+    },
+    {
+     "file": "NA-L-104_rotor_hub_K_440MX-4th.nc",
+     "machine": "PCNC 440MX + microARC 4",
+     "setup": "K (4th axis)",
+     "workholding": "microARC 4 chuck + tailstock",
+     "tools": [
+      {
+       "n": 1,
+       "key": "em3",
+       "desc": "End mill \u00d83 2FL carbide (keyseat)",
+       "dia": 3.0,
+       "stick": 8.5
+      }
+     ],
+     "lines": 53
+    }
+   ],
+   "flags": [
+    "OP10 face groove 25.0 mm deep: long-reach face grooving tool"
+   ],
+   "stock": "7075-T6 bar, \u00d81.75 in [44.4 mm] round bar, AF50 sawn blank 65.0 mm [2.559 in] long",
+   "lathe_check": {
+    "OP10": {
+     "gouge_mm2": 0.0,
+     "hits": [],
+     "gouge_at": null
+    },
+    "OP20": {
+     "gouge_mm2": 0.0,
+     "hits": [],
+     "gouge_at": null
+    },
+    "material_left": []
+   },
+   "classes": {
+    "bore": 48,
+    "turn": 90,
+    "face_groove": 6
+   },
+   "op_split": {
+    "e1": "-Z",
+    "z_split": -15.0,
+    "grip_d": 40.5,
+    "grip_len": 27.0
+   },
+   "mill_check": {
+    "gouges": [],
+    "thin_wall_under_point": [],
+    "uncut_mm3": 0,
+    "uncut": [],
+    "uncut_below_1mm3": 0
+   }
+  },
+  {
+   "part": "NA-L-105_rear_cover",
+   "material": "6061-T6",
+   "route": "AF50 saw plate blank > 1100MX OP10 / OP20 mill-turn in a frame (part too big for the 8L) > 440MX if needed",
+   "programs": [
+    {
+     "file": "NA-L-105_rear_cover_FRAME_1100MX.nc",
+     "machine": "1100MX",
+     "setup": "FRAME",
+     "workholding": "blank on two parallels clear of the hole lines, 2 strap clamps at the Y edge centres in the 1100MX table T-slots; holes drilled 3 mm past the bottom face",
+     "tools": [
+      {
+       "n": 1,
+       "key": "spot",
+       "desc": "Spot drill \u00d86 90\u00b0 carbide",
+       "dia": 6.0,
+       "stick": 10
+      },
+      {
+       "n": 2,
+       "key": "drill9",
+       "desc": "Drill \u00d89 carbide",
+       "dia": 9.0,
+       "stick": 25.875
+      },
+      {
+       "n": 3,
+       "key": "drill7.8",
+       "desc": "Drill \u00d87.8 carbide (dowel pre-drill)",
+       "dia": 7.8,
+       "stick": 25.875
+      },
+      {
+       "n": 4,
+       "key": "ream8",
+       "desc": "Reamer \u00d88 H7 carbide",
+       "dia": 8.0,
+       "stick": 25.875
+      }
+     ],
+     "lines": 71
+    },
+    {
+     "file": "NA-L-105_rear_cover_OP10_1100MX.nc",
+     "machine": "1100MX",
+     "setup": "OP10 (+Z end up)",
+     "workholding": "framed plate 176x176: 4 x M8 SHCS at (76, 76) corners + 2 x \u00d88 dowels at (+-76, 0) into the 1100MX sub-plate FX-1100-SUB; OP20 = flip about X onto the same dowels",
+     "tools": [
+      {
+       "n": 1,
+       "key": "em10",
+       "desc": "End mill \u00d810 3FL carbide (Al)",
+       "dia": 10.0,
+       "stick": 18.0001
+      }
+     ],
+     "lines": 722
+    },
+    {
+     "file": "NA-L-105_rear_cover_OP20_1100MX.nc",
+     "machine": "1100MX",
+     "setup": "OP20 (-Z end up)",
+     "workholding": "framed plate 176x176: 4 x M8 SHCS at (76, 76) corners + 2 x \u00d88 dowels at (+-76, 0) into the 1100MX sub-plate FX-1100-SUB; OP20 = flip about X onto the same dowels",
+     "tools": [
+      {
+       "n": 1,
+       "key": "em10",
+       "desc": "End mill \u00d810 3FL carbide (Al)",
+       "dia": 10.0,
+       "stick": 11.0
+      },
+      {
+       "n": 2,
+       "key": "spot",
+       "desc": "Spot drill \u00d86 90\u00b0 carbide",
+       "dia": 6.0,
+       "stick": 8.0
+      },
+      {
+       "n": 3,
+       "key": "drill2.9",
+       "desc": "Drill \u00d82.9 carbide 140\u00b0",
+       "dia": 2.9,
+       "stick": 20.439999999999998
+      },
+      {
+       "n": 4,
+       "key": "em3",
+       "desc": "End mill \u00d83 3FL carbide (Al)",
+       "dia": 3.0,
+       "stick": 8.7
+      }
+     ],
+     "lines": 805
+    }
+   ],
+   "flags": [
+    "\u00d896.0 part needs a \u00d8116 blank, over the 8L 4 in [100 mm] swing over the cross slide: mill-turned on the 1100MX"
+   ],
+   "stock": "6061-T6, 0.625 in [15.88 mm] plate, blank 176 x 176 mm [6.93 x 6.93 in] (AF50)",
+   "lathe_check": {
+    "OP10": {
+     "gouge_mm2": 0.0,
+     "hits": [],
+     "gouge_at": null
+    },
+    "OP20": {
+     "gouge_mm2": 0.0,
+     "hits": [],
+     "gouge_at": null
+    },
+    "material_left": []
+   },
+   "op_split": {
+    "e1": "+Z",
+    "z_split": -59.0,
+    "mill_turn": true,
+    "blank": 176,
+    "plate_in": 0.625
+   },
+   "mill_check": {
+    "gouges": [],
+    "thin_wall_under_point": [],
+    "uncut_mm3": 0,
+    "uncut": [],
+    "uncut_below_1mm3": 0
+   }
+  },
+  {
+   "part": "NA-L-106_rear_cap",
+   "material": "6061-T6 2 mm plate",
+   "route": "440MX in soft-jaw plate fixture",
+   "programs": [
+    {
+     "file": "NA-L-106_rear_cap_A_440MX.nc",
+     "machine": "PCNC 440MX",
+     "setup": "A",
+     "workholding": "2.03 mm plate blank 95 sq on spoil plate FX-440-SPOIL, 4 x M5 SHCS + washer through \u00d85.5 corner holes at (\u00b140, \u00b140)",
+     "tools": [
+      {
+       "n": 1,
+       "key": "spot",
+       "desc": "Spot drill \u00d86 90\u00b0 carbide",
+       "dia": 6.0,
+       "stick": 10.0
+      },
+      {
+       "n": 2,
+       "key": "drill2.7",
+       "desc": "Drill \u00d82.7 carbide 140\u00b0",
+       "dia": 2.7,
+       "stick": 11.32
+      },
+      {
+       "n": 3,
+       "key": "em3",
+       "desc": "End mill \u00d83 3FL carbide (Al)",
+       "dia": 3.0,
+       "stick": 10.0
+      },
+      {
+       "n": 4,
+       "key": "em6",
+       "desc": "End mill \u00d86 3FL carbide (Al)",
+       "dia": 6.0,
+       "stick": 10.0
+      }
+     ],
+     "lines": 157
+    }
+   ],
+   "flags": [
+    "2.0 mm plate: buy 0.080 in [2.03 mm] 6061-T6 sheet, faces as supplied"
+   ],
+   "stock": "6061-T6 2 mm plate, 2.03 mm [0.0799 in] plate, blank 95 x 95 mm with 4 x \u00d85.5 holes at (\u00b140, \u00b140) (AF50 / 24R)",
+   "check": {
+    "gouges": [],
+    "thin_wall_under_point": [],
+    "uncut_mm3": 0,
+    "uncut": [],
+    "uncut_below_1mm3": 0
+   }
+  },
+  {
+   "part": "NA-L-107_clamp_ring",
+   "material": "7075-T651 3 mm plate",
+   "route": "440MX in plate fixture",
+   "programs": [
+    {
+     "file": "NA-L-107_clamp_ring_A_440MX.nc",
+     "machine": "PCNC 440MX",
+     "setup": "A",
+     "workholding": "3.17 mm plate blank 112 sq on spoil plate FX-440-SPOIL, 4 x M5 SHCS + washer through \u00d85.5 corner holes at (\u00b150, \u00b150)",
+     "tools": [
+      {
+       "n": 1,
+       "key": "spot",
+       "desc": "Spot drill \u00d86 90\u00b0 carbide",
+       "dia": 6.0,
+       "stick": 8.0
+      },
+      {
+       "n": 2,
+       "key": "drill3.4",
+       "desc": "Drill \u00d83.4 carbide 140\u00b0",
+       "dia": 3.4,
+       "stick": 10.74
+      },
+      {
+       "n": 3,
+       "key": "em6",
+       "desc": "End mill \u00d86 3FL carbide (Al)",
+       "dia": 6.0,
+       "stick": 11.0
+      }
+     ],
+     "lines": 210
+    }
+   ],
+   "flags": [
+    "face plate 3.17 -> 3.00 mm (fly-cut both sides before setup A)"
+   ],
+   "stock": "7075-T651 3 mm plate, 3.17 mm [0.1250 in] plate, blank 112 x 112 mm with 4 x \u00d85.5 holes at (\u00b150, \u00b150) (AF50 / 24R)",
+   "check": {
+    "gouges": [],
+    "thin_wall_under_point": [],
+    "uncut_mm3": 0,
+    "uncut": [],
+    "uncut_below_1mm3": 0
+   }
+  },
+  {
+   "part": "NA-L-108_fs_clamp",
+   "material": "7075-T651 plate",
+   "route": "440MX in plate fixture",
+   "programs": [
+    {
+     "file": "NA-L-108_fs_clamp_A_440MX.nc",
+     "machine": "PCNC 440MX",
+     "setup": "A",
+     "workholding": "3.17 mm plate blank 92 sq on spoil plate FX-440-SPOIL, 4 x M5 SHCS + washer through \u00d85.5 corner holes at (\u00b140, \u00b140)",
+     "tools": [
+      {
+       "n": 1,
+       "key": "spot",
+       "desc": "Spot drill \u00d86 90\u00b0 carbide",
+       "dia": 6.0,
+       "stick": 8.0
+      },
+      {
+       "n": 2,
+       "key": "drill6.6",
+       "desc": "Drill \u00d86.6 carbide 140\u00b0",
+       "dia": 6.6,
+       "stick": 12.16
+      },
+      {
+       "n": 3,
+       "key": "em6",
+       "desc": "End mill \u00d86 3FL carbide (Al)",
+       "dia": 6.0,
+       "stick": 10.5
+      }
+     ],
+     "lines": 162
+    }
+   ],
+   "flags": [
+    "face plate 3.17 -> 2.50 mm (fly-cut both sides before setup A)"
+   ],
+   "stock": "7075-T651 plate, 3.17 mm [0.1250 in] plate, blank 92 x 92 mm with 4 x \u00d85.5 holes at (\u00b140, \u00b140) (AF50 / 24R)",
+   "check": {
+    "gouges": [],
+    "thin_wall_under_point": [],
+    "uncut_mm3": 0,
+    "uncut": [],
+    "uncut_below_1mm3": 0
+   }
+  },
+  {
+   "part": "NA-L-109_encoder_rod",
+   "material": "Ti-6Al-4V rod h6",
+   "route": "8L cut-off + face",
+   "programs": [
+    {
+     "file": "NA-L-109_encoder_rod_OP10_8L.nc",
+     "machine": "8L lathe",
+     "setup": "OP10",
+     "workholding": "ER16 collet chuck, \u00d83 collet",
+     "end": "+Z",
+     "tools": [
+      {
+       "n": 1,
+       "desc": "OD turn/face RH, CCMT 32.51 (r0.4) 7075 polished, SCLCR 12 mm"
+      }
+     ],
+     "lines": 33
+    },
+    {
+     "file": "NA-L-109_encoder_rod_OP20_8L.nc",
+     "machine": "8L lathe",
+     "setup": "OP20",
+     "workholding": "ER16 collet chuck, \u00d83 collet + brass shim",
+     "end": "-Z",
+     "tools": [
+      {
+       "n": 1,
+       "desc": "OD turn/face RH, CCMT 32.51 (r0.4) 7075 polished, SCLCR 12 mm"
+      }
+     ],
+     "lines": 111
+    }
+   ],
+   "flags": [],
+   "stock": "\u00d83 h6 ground rod (bought to size), cut off on the 8L from bar (length 102.00 + 2.0 parting/facing)",
+   "lathe_check": {
+    "OP10": {
+     "gouge_mm2": 0.0,
+     "hits": [],
+     "gouge_at": null
+    },
+    "OP20": {
+     "gouge_mm2": 0.0,
+     "hits": [],
+     "gouge_at": null
+    },
+    "material_left": []
+   },
+   "classes": {},
+   "op_split": {
+    "e1": "+Z",
+    "z_split": -58.0,
+    "grip_d": 3.0,
+    "grip_len": 102.0
+   }
+  }
+ ],
+ "NA-XL": [
+  {
+   "part": "NA-XL-101_rear_housing",
+   "material": "7075-T651",
+   "route": "AF50 saw plate blank > 1100MX OP10 / OP20 mill-turn in a frame (part too big for the 8L) > 440MX if needed",
+   "programs": [
+    {
+     "file": "NA-XL-101_rear_housing_FRAME_1100MX.nc",
+     "machine": "1100MX",
+     "setup": "FRAME",
+     "workholding": "blank on two parallels clear of the hole lines, 2 strap clamps at the Y edge centres in the 1100MX table T-slots; holes drilled 3 mm past the bottom face",
+     "tools": [
+      {
+       "n": 1,
+       "key": "spot",
+       "desc": "Spot drill \u00d86 90\u00b0 carbide",
+       "dia": 6.0,
+       "stick": 10
+      },
+      {
+       "n": 2,
+       "key": "drill9",
+       "desc": "Drill \u00d89 carbide",
+       "dia": 9.0,
+       "stick": 67.15
+      },
+      {
+       "n": 3,
+       "key": "drill7.8",
+       "desc": "Drill \u00d87.8 carbide (dowel pre-drill)",
+       "dia": 7.8,
+       "stick": 67.15
+      },
+      {
+       "n": 4,
+       "key": "ream8",
+       "desc": "Reamer \u00d88 H7 carbide",
+       "dia": 8.0,
+       "stick": 67.15
+      }
+     ],
+     "lines": 71
+    },
+    {
+     "file": "NA-XL-101_rear_housing_OP10_1100MX.nc",
+     "machine": "1100MX",
+     "setup": "OP10 (+Z end up)",
+     "workholding": "framed plate 232x232: 4 x M8 SHCS at (104, 104) corners + 2 x \u00d88 dowels at (+-104, 0) into the 1100MX sub-plate FX-1100-SUB; OP20 = flip about X onto the same dowels",
+     "tools": [
+      {
+       "n": 1,
+       "key": "em10",
+       "desc": "End mill \u00d810 3FL carbide (Al)",
+       "dia": 10.0,
+       "stick": 19.0
+      },
+      {
+       "n": 2,
+       "key": "spot",
+       "desc": "Spot drill \u00d86 90\u00b0 carbide",
+       "dia": 6.0,
+       "stick": 14.0
+      },
+      {
+       "n": 3,
+       "key": "drill4.2",
+       "desc": "Drill \u00d84.2 carbide 140\u00b0",
+       "dia": 4.2,
+       "stick": 26.000000000000004
+      },
+      {
+       "n": 4,
+       "key": "tm5",
+       "desc": "Thread mill M5x0.8 single-profile, \u00d83.2",
+       "dia": 3.2,
+       "stick": 18.14
+      }
+     ],
+     "lines": 1525
+    },
+    {
+     "file": "NA-XL-101_rear_housing_OP20_1100MX.nc",
+     "machine": "1100MX",
+     "setup": "OP20 (-Z end up)",
+     "workholding": "framed plate 232x232: 4 x M8 SHCS at (104, 104) corners + 2 x \u00d88 dowels at (+-104, 0) into the 1100MX sub-plate FX-1100-SUB; OP20 = flip about X onto the same dowels",
+     "tools": [
+      {
+       "n": 1,
+       "key": "em10",
+       "desc": "End mill \u00d810 3FL carbide (Al)",
+       "dia": 10.0,
+       "stick": 49.0001
+      },
+      {
+       "n": 2,
+       "key": "tslot",
+       "desc": "T-slot cutter \u00d825 x 6, neck \u00d811 (undercuts)",
+       "dia": 25.0,
+       "stick": 49.0
+      },
+      {
+       "n": 3,
+       "key": "spot",
+       "desc": "Spot drill \u00d86 90\u00b0 carbide",
+       "dia": 6.0,
+       "stick": 8.0
+      },
+      {
+       "n": 4,
+       "key": "drill2.05",
+       "desc": "Drill \u00d82.05 carbide 140\u00b0",
+       "dia": 2.05,
+       "stick": 11.615
+      },
+      {
+       "n": 5,
+       "key": "guide",
+       "desc": "Spring tap guide (hand tapping, spindle off)",
+       "dia": 6.0,
+       "stick": 20
+      }
+     ],
+     "lines": 2417
+    }
+   ],
+   "flags": [
+    "\u00d8118.0 part needs a \u00d8174 blank, over the 8L 4 in [100 mm] swing over the cross slide: mill-turned on the 1100MX"
+   ],
+   "stock": "7075-T651, 2.25 in [57.15 mm] plate, blank 232 x 232 mm [9.13 x 9.13 in] (AF50)",
+   "lathe_check": {
+    "OP10": {
+     "gouge_mm2": 0.0,
+     "hits": [],
+     "gouge_at": null
+    },
+    "OP20": {
+     "gouge_mm2": 0.0,
+     "hits": [],
+     "gouge_at": null
+    },
+    "material_left": []
+   },
+   "op_split": {
+    "e1": "+Z",
+    "z_split": -2.0,
+    "mill_turn": true,
+    "blank": 232,
+    "plate_in": 2.25
+   },
+   "mill_check": {
+    "gouges": [],
+    "thin_wall_under_point": [],
+    "uncut_mm3": 0,
+    "uncut": [],
+    "uncut_below_1mm3": 0
+   }
+  },
+  {
+   "part": "NA-XL-102_front_housing",
+   "material": "7075-T651",
+   "route": "AF50 saw plate blank > 1100MX OP10 / OP20 mill-turn in a frame (part too big for the 8L) > 440MX if needed",
+   "programs": [
+    {
+     "file": "NA-XL-102_front_housing_FRAME_1100MX.nc",
+     "machine": "1100MX",
+     "setup": "FRAME",
+     "workholding": "blank on two parallels clear of the hole lines, 2 strap clamps at the Y edge centres in the 1100MX table T-slots; holes drilled 3 mm past the bottom face",
+     "tools": [
+      {
+       "n": 1,
+       "key": "spot",
+       "desc": "Spot drill \u00d86 90\u00b0 carbide",
+       "dia": 6.0,
+       "stick": 10
+      },
+      {
+       "n": 2,
+       "key": "drill9",
+       "desc": "Drill \u00d89 carbide",
+       "dia": 9.0,
+       "stick": 60.8
+      },
+      {
+       "n": 3,
+       "key": "drill7.8",
+       "desc": "Drill \u00d87.8 carbide (dowel pre-drill)",
+       "dia": 7.8,
+       "stick": 60.8
+      },
+      {
+       "n": 4,
+       "key": "ream8",
+       "desc": "Reamer \u00d88 H7 carbide",
+       "dia": 8.0,
+       "stick": 60.8
+      }
+     ],
+     "lines": 71
+    },
+    {
+     "file": "NA-XL-102_front_housing_OP10_1100MX.nc",
+     "machine": "1100MX",
+     "setup": "OP10 (-Z end up)",
+     "workholding": "framed plate 260x260: 4 x M8 SHCS at (118, 118) corners + 2 x \u00d88 dowels at (+-118, 0) into the 1100MX sub-plate FX-1100-SUB; OP20 = flip about X onto the same dowels",
+     "tools": [
+      {
+       "n": 1,
+       "key": "em10",
+       "desc": "End mill \u00d810 3FL carbide (Al)",
+       "dia": 10.0,
+       "stick": 14.0
+      },
+      {
+       "n": 2,
+       "key": "em6",
+       "desc": "End mill \u00d86 3FL carbide (Al)",
+       "dia": 6.0,
+       "stick": 14.0
+      }
+     ],
+     "lines": 914
+    },
+    {
+     "file": "NA-XL-102_front_housing_OP20_1100MX.nc",
+     "machine": "1100MX",
+     "setup": "OP20 (+Z end up)",
+     "workholding": "framed plate 260x260: 4 x M8 SHCS at (118, 118) corners + 2 x \u00d88 dowels at (+-118, 0) into the 1100MX sub-plate FX-1100-SUB; OP20 = flip about X onto the same dowels",
+     "tools": [
+      {
+       "n": 1,
+       "key": "em10",
+       "desc": "End mill \u00d810 3FL carbide (Al)",
+       "dia": 10.0,
+       "stick": 46.0001
+      },
+      {
+       "n": 2,
+       "key": "tslot",
+       "desc": "T-slot cutter \u00d825 x 6, neck \u00d811 (undercuts)",
+       "dia": 25.0,
+       "stick": 46.0
+      },
+      {
+       "n": 3,
+       "key": "spot",
+       "desc": "Spot drill \u00d86 90\u00b0 carbide",
+       "dia": 6.0,
+       "stick": 49.0
+      },
+      {
+       "n": 4,
+       "key": "drill5.5",
+       "desc": "Drill \u00d85.5 carbide 140\u00b0",
+       "dia": 5.5,
+       "stick": 55.9
+      },
+      {
+       "n": 5,
+       "key": "drill2.5",
+       "desc": "Drill \u00d82.5 carbide 140\u00b0",
+       "dia": 2.5,
+       "stick": 13.5
+      },
+      {
+       "n": 6,
+       "key": "guide",
+       "desc": "Spring tap guide (hand tapping, spindle off)",
+       "dia": 6.0,
+       "stick": 20
+      }
+     ],
+     "lines": 1897
+    }
+   ],
+   "flags": [
+    "\u00d8140.0 part needs a \u00d8196 blank, over the 8L 4 in [100 mm] swing over the cross slide: mill-turned on the 1100MX"
+   ],
+   "stock": "7075-T651, 2 in [50.80 mm] plate, blank 260 x 260 mm [10.24 x 10.24 in] (AF50)",
+   "lathe_check": {
+    "OP10": {
+     "gouge_mm2": 0.0,
+     "hits": [],
+     "gouge_at": null
+    },
+    "OP20": {
+     "gouge_mm2": 0.0,
+     "hits": [],
+     "gouge_at": null
+    },
+    "material_left": []
+   },
+   "op_split": {
+    "e1": "-Z",
+    "z_split": 13.0,
+    "mill_turn": true,
+    "blank": 260,
+    "plate_in": 2.0
+   },
+   "mill_check": {
+    "gouges": [],
+    "thin_wall_under_point": [],
+    "uncut_mm3": 0,
+    "uncut": [],
+    "uncut_below_1mm3": 0
+   }
+  },
+  {
+   "part": "NA-XL-103_output_flange",
+   "material": "7075-T651",
+   "route": "AF50 saw plate blank > 1100MX OP10 / OP20 mill-turn in a frame (part too big for the 8L) > 440MX if needed",
+   "programs": [
+    {
+     "file": "NA-XL-103_output_flange_FRAME_1100MX.nc",
+     "machine": "1100MX",
+     "setup": "FRAME",
+     "workholding": "blank on two parallels clear of the hole lines, 2 strap clamps at the Y edge centres in the 1100MX table T-slots; holes drilled 3 mm past the bottom face",
+     "tools": [
+      {
+       "n": 1,
+       "key": "spot",
+       "desc": "Spot drill \u00d86 90\u00b0 carbide",
+       "dia": 6.0,
+       "stick": 10
+      },
+      {
+       "n": 2,
+       "key": "drill9",
+       "desc": "Drill \u00d89 carbide",
+       "dia": 9.0,
+       "stick": 25.875
+      },
+      {
+       "n": 3,
+       "key": "drill7.8",
+       "desc": "Drill \u00d87.8 carbide (dowel pre-drill)",
+       "dia": 7.8,
+       "stick": 25.875
+      },
+      {
+       "n": 4,
+       "key": "ream8",
+       "desc": "Reamer \u00d88 H7 carbide",
+       "dia": 8.0,
+       "stick": 25.875
+      }
+     ],
+     "lines": 71
+    },
+    {
+     "file": "NA-XL-103_output_flange_OP10_1100MX.nc",
+     "machine": "1100MX",
+     "setup": "OP10 (+Z end up)",
+     "workholding": "framed plate 204x204: 4 x M8 SHCS at (90, 90) corners + 2 x \u00d88 dowels at (+-90, 0) into the 1100MX sub-plate FX-1100-SUB; OP20 = flip about X onto the same dowels",
+     "tools": [
+      {
+       "n": 1,
+       "key": "em10",
+       "desc": "End mill \u00d810 3FL carbide (Al)",
+       "dia": 10.0,
+       "stick": 10.5
+      },
+      {
+       "n": 2,
+       "key": "spot",
+       "desc": "Spot drill \u00d86 90\u00b0 carbide",
+       "dia": 6.0,
+       "stick": 8.0
+      },
+      {
+       "n": 3,
+       "key": "drill4.2",
+       "desc": "Drill \u00d84.2 carbide 140\u00b0",
+       "dia": 4.2,
+       "stick": 17.259999999999998
+      },
+      {
+       "n": 4,
+       "key": "drill4.8",
+       "desc": "Drill \u00d84.8 carbide 140\u00b0 (dowel pre-drill)",
+       "dia": 4.8,
+       "stick": 14.44
+      },
+      {
+       "n": 5,
+       "key": "drill3.8",
+       "desc": "Drill \u00d83.8 carbide 140\u00b0 (dowel pre-drill)",
+       "dia": 3.8,
+       "stick": 21.78
+      },
+      {
+       "n": 6,
+       "key": "ream5",
+       "desc": "Reamer \u00d85 H7 carbide",
+       "dia": 5.0,
+       "stick": 14.0
+      },
+      {
+       "n": 7,
+       "key": "ream4",
+       "desc": "Reamer \u00d84 H7 carbide",
+       "dia": 4.0,
+       "stick": 20.0
+      },
+      {
+       "n": 8,
+       "key": "tm5",
+       "desc": "Thread mill M5x0.8 single-profile, \u00d83.2",
+       "dia": 3.2,
+       "stick": 15.4
+      },
+      {
+       "n": 9,
+       "key": "em4",
+       "desc": "End mill \u00d84 3FL carbide (Al)",
+       "dia": 4.0,
+       "stick": 22.0
+      }
+     ],
+     "lines": 1223
+    },
+    {
+     "file": "NA-XL-103_output_flange_OP20_1100MX.nc",
+     "machine": "1100MX",
+     "setup": "OP20 (-Z end up)",
+     "workholding": "framed plate 204x204: 4 x M8 SHCS at (90, 90) corners + 2 x \u00d88 dowels at (+-90, 0) into the 1100MX sub-plate FX-1100-SUB; OP20 = flip about X onto the same dowels",
+     "tools": [
+      {
+       "n": 1,
+       "key": "em10",
+       "desc": "End mill \u00d810 3FL carbide (Al)",
+       "dia": 10.0,
+       "stick": 13.0001
+      },
+      {
+       "n": 2,
+       "key": "spot",
+       "desc": "Spot drill \u00d86 90\u00b0 carbide",
+       "dia": 6.0,
+       "stick": 8.0
+      },
+      {
+       "n": 3,
+       "key": "drill6.8",
+       "desc": "Drill \u00d86.8 carbide 140\u00b0",
+       "dia": 6.8,
+       "stick": 21.58
+      },
+      {
+       "n": 4,
+       "key": "tm8",
+       "desc": "Thread mill M8x1.25 single-profile, \u00d85",
+       "dia": 5.0,
+       "stick": 15.5
+      }
+     ],
+     "lines": 892
+    }
+   ],
+   "flags": [
+    "\u00d8105.0 part needs a \u00d8125 blank, over the 8L 4 in [100 mm] swing over the cross slide: mill-turned on the 1100MX"
+   ],
+   "stock": "7075-T651, 0.625 in [15.88 mm] plate, blank 204 x 204 mm [8.03 x 8.03 in] (AF50)",
+   "lathe_check": {
+    "OP10": {
+     "gouge_mm2": 0.0,
+     "hits": [],
+     "gouge_at": null
+    },
+    "OP20": {
+     "gouge_mm2": 0.0,
+     "hits": [],
+     "gouge_at": null
+    },
+    "material_left": []
+   },
+   "op_split": {
+    "e1": "+Z",
+    "z_split": 54.0,
+    "mill_turn": true,
+    "blank": 204,
+    "plate_in": 0.625
+   },
+   "mill_check": {
+    "gouges": [],
+    "thin_wall_under_point": [],
+    "uncut_mm3": 0,
+    "uncut": [],
+    "uncut_below_1mm3": 0.924
+   }
+  },
+  {
+   "part": "NA-XL-104_rotor_hub",
+   "material": "7075-T6 bar",
+   "route": "8L turn (between centres) > 440MX key seat on 4th axis",
+   "programs": [
+    {
+     "file": "NA-XL-104_rotor_hub_OP10_8L.nc",
+     "machine": "8L lathe",
+     "setup": "OP10",
+     "workholding": "3-jaw, hard jaws on raw blank",
+     "end": "-Z",
+     "tools": [
+      {
+       "n": 1,
+       "desc": "OD turn/face RH, CCMT 32.51 (r0.4) 7075 polished, SCLCR 12 mm"
+      },
+      {
+       "n": 2,
+       "desc": "Boring bar 3/8 in, CCMT 21.51 (r0.4), min bore \u00d812, reach 4xD"
+      },
+      {
+       "n": 5,
+       "desc": "Face grooving W3 mm (\u00d8 range per setup sheet), ref. corner = inner"
+      },
+      {
+       "n": 6,
+       "desc": "Drill \u00d813 HSS-Co in tool-post drill holder on centre"
+      },
+      {
+       "n": 9,
+       "desc": "Machine reamer \u00d85 H7 in tool-post drill holder"
+      }
+     ],
+     "lines": 475
+    },
+    {
+     "file": "NA-XL-104_rotor_hub_OP20_8L.nc",
+     "machine": "8L lathe",
+     "setup": "OP20",
+     "workholding": "3-jaw soft jaws bored \u00d845.00",
+     "end": "+Z",
+     "tools": [
+      {
+       "n": 1,
+       "desc": "OD turn/face RH, CCMT 32.51 (r0.4) 7075 polished, SCLCR 12 mm"
+      }
+     ],
+     "lines": 146
+    },
+    {
+     "file": "NA-XL-104_rotor_hub_K_440MX-4th.nc",
+     "machine": "PCNC 440MX + microARC 4",
+     "setup": "K (4th axis)",
+     "workholding": "microARC 4 chuck + tailstock",
+     "tools": [
+      {
+       "n": 1,
+       "key": "em4",
+       "desc": "End mill \u00d84 2FL carbide (keyseat)",
+       "dia": 4.0,
+       "stick": 9.0
+      }
+     ],
+     "lines": 56
+    }
+   ],
+   "flags": [
+    "OP10 face groove 25.0 mm deep: long-reach face grooving tool"
+   ],
+   "stock": "7075-T6 bar, \u00d82 in [50.8 mm] round bar, AF50 sawn blank 68.0 mm [2.677 in] long",
+   "lathe_check": {
+    "OP10": {
+     "gouge_mm2": 0.0,
+     "hits": [],
+     "gouge_at": null
+    },
+    "OP20": {
+     "gouge_mm2": 0.0,
+     "hits": [],
+     "gouge_at": null
+    },
+    "material_left": []
+   },
+   "classes": {
+    "bore": 72,
+    "turn": 121,
+    "face_groove": 7
+   },
+   "op_split": {
+    "e1": "-Z",
+    "z_split": -16.0,
+    "grip_d": 45.0,
+    "grip_len": 26.0
+   },
+   "mill_check": {
+    "gouges": [],
+    "thin_wall_under_point": [],
+    "uncut_mm3": 0,
+    "uncut": [],
+    "uncut_below_1mm3": 0
+   }
+  },
+  {
+   "part": "NA-XL-105_rear_cover",
+   "material": "6061-T6",
+   "route": "AF50 saw plate blank > 1100MX OP10 / OP20 mill-turn in a frame (part too big for the 8L) > 440MX if needed",
+   "programs": [
+    {
+     "file": "NA-XL-105_rear_cover_FRAME_1100MX.nc",
+     "machine": "1100MX",
+     "setup": "FRAME",
+     "workholding": "blank on two parallels clear of the hole lines, 2 strap clamps at the Y edge centres in the 1100MX table T-slots; holes drilled 3 mm past the bottom face",
+     "tools": [
+      {
+       "n": 1,
+       "key": "spot",
+       "desc": "Spot drill \u00d86 90\u00b0 carbide",
+       "dia": 6.0,
+       "stick": 10
+      },
+      {
+       "n": 2,
+       "key": "drill9",
+       "desc": "Drill \u00d89 carbide",
+       "dia": 9.0,
+       "stick": 25.875
+      },
+      {
+       "n": 3,
+       "key": "drill7.8",
+       "desc": "Drill \u00d87.8 carbide (dowel pre-drill)",
+       "dia": 7.8,
+       "stick": 25.875
+      },
+      {
+       "n": 4,
+       "key": "ream8",
+       "desc": "Reamer \u00d88 H7 carbide",
+       "dia": 8.0,
+       "stick": 25.875
+      }
+     ],
+     "lines": 71
+    },
+    {
+     "file": "NA-XL-105_rear_cover_OP10_1100MX.nc",
+     "machine": "1100MX",
+     "setup": "OP10 (+Z end up)",
+     "workholding": "framed plate 204x204: 4 x M8 SHCS at (90, 90) corners + 2 x \u00d88 dowels at (+-90, 0) into the 1100MX sub-plate FX-1100-SUB; OP20 = flip about X onto the same dowels",
+     "tools": [
+      {
+       "n": 1,
+       "key": "em10",
+       "desc": "End mill \u00d810 3FL carbide (Al)",
+       "dia": 10.0,
+       "stick": 18.0001
+      }
+     ],
+     "lines": 775
+    },
+    {
+     "file": "NA-XL-105_rear_cover_OP20_1100MX.nc",
+     "machine": "1100MX",
+     "setup": "OP20 (-Z end up)",
+     "workholding": "framed plate 204x204: 4 x M8 SHCS at (90, 90) corners + 2 x \u00d88 dowels at (+-90, 0) into the 1100MX sub-plate FX-1100-SUB; OP20 = flip about X onto the same dowels",
+     "tools": [
+      {
+       "n": 1,
+       "key": "em10",
+       "desc": "End mill \u00d810 3FL carbide (Al)",
+       "dia": 10.0,
+       "stick": 11.0
+      },
+      {
+       "n": 2,
+       "key": "spot",
+       "desc": "Spot drill \u00d86 90\u00b0 carbide",
+       "dia": 6.0,
+       "stick": 8.0
+      },
+      {
+       "n": 3,
+       "key": "drill2.9",
+       "desc": "Drill \u00d82.9 carbide 140\u00b0",
+       "dia": 2.9,
+       "stick": 20.439999999999998
+      },
+      {
+       "n": 4,
+       "key": "em3",
+       "desc": "End mill \u00d83 3FL carbide (Al)",
+       "dia": 3.0,
+       "stick": 8.7
+      }
+     ],
+     "lines": 867
+    }
+   ],
+   "flags": [
+    "\u00d8115.0 part needs a \u00d8135 blank, over the 8L 4 in [100 mm] swing over the cross slide: mill-turned on the 1100MX"
+   ],
+   "stock": "6061-T6, 0.625 in [15.88 mm] plate, blank 204 x 204 mm [8.03 x 8.03 in] (AF50)",
+   "lathe_check": {
+    "OP10": {
+     "gouge_mm2": 0.0,
+     "hits": [],
+     "gouge_at": null
+    },
+    "OP20": {
+     "gouge_mm2": 0.0,
+     "hits": [],
+     "gouge_at": null
+    },
+    "material_left": []
+   },
+   "op_split": {
+    "e1": "+Z",
+    "z_split": -59.0,
+    "mill_turn": true,
+    "blank": 204,
+    "plate_in": 0.625
+   },
+   "mill_check": {
+    "gouges": [],
+    "thin_wall_under_point": [],
+    "uncut_mm3": 0,
+    "uncut": [],
+    "uncut_below_1mm3": 0
+   }
+  },
+  {
+   "part": "NA-XL-106_rear_cap",
+   "material": "6061-T6 2 mm plate",
+   "route": "440MX in soft-jaw plate fixture",
+   "programs": [
+    {
+     "file": "NA-XL-106_rear_cap_A_440MX.nc",
+     "machine": "PCNC 440MX",
+     "setup": "A",
+     "workholding": "2.03 mm plate blank 114 sq on spoil plate FX-440-SPOIL, 4 x M5 SHCS + washer through \u00d85.5 corner holes at (\u00b150, \u00b150)",
+     "tools": [
+      {
+       "n": 1,
+       "key": "spot",
+       "desc": "Spot drill \u00d86 90\u00b0 carbide",
+       "dia": 6.0,
+       "stick": 10.0
+      },
+      {
+       "n": 2,
+       "key": "drill2.7",
+       "desc": "Drill \u00d82.7 carbide 140\u00b0",
+       "dia": 2.7,
+       "stick": 11.32
+      },
+      {
+       "n": 3,
+       "key": "em3",
+       "desc": "End mill \u00d83 3FL carbide (Al)",
+       "dia": 3.0,
+       "stick": 10.0
+      },
+      {
+       "n": 4,
+       "key": "em6",
+       "desc": "End mill \u00d86 3FL carbide (Al)",
+       "dia": 6.0,
+       "stick": 10.0
+      }
+     ],
+     "lines": 157
+    }
+   ],
+   "flags": [
+    "2.0 mm plate: buy 0.080 in [2.03 mm] 6061-T6 sheet, faces as supplied"
+   ],
+   "stock": "6061-T6 2 mm plate, 2.03 mm [0.0799 in] plate, blank 114 x 114 mm with 4 x \u00d85.5 holes at (\u00b150, \u00b150) (AF50 / 24R)",
+   "check": {
+    "gouges": [],
+    "thin_wall_under_point": [],
+    "uncut_mm3": 0,
+    "uncut": [],
+    "uncut_below_1mm3": 0
+   }
+  },
+  {
+   "part": "NA-XL-107_clamp_ring",
+   "material": "7075-T651 3 mm plate",
+   "route": "440MX in plate fixture",
+   "programs": [
+    {
+     "file": "NA-XL-107_clamp_ring_A_440MX.nc",
+     "machine": "PCNC 440MX",
+     "setup": "A",
+     "workholding": "3.17 mm plate blank 138 sq on spoil plate FX-440-SPOIL, 4 x M5 SHCS + washer through \u00d85.5 corner holes at (\u00b160, \u00b160)",
+     "tools": [
+      {
+       "n": 1,
+       "key": "spot",
+       "desc": "Spot drill \u00d86 90\u00b0 carbide",
+       "dia": 6.0,
+       "stick": 8.0
+      },
+      {
+       "n": 2,
+       "key": "drill3.4",
+       "desc": "Drill \u00d83.4 carbide 140\u00b0",
+       "dia": 3.4,
+       "stick": 10.74
+      },
+      {
+       "n": 3,
+       "key": "em6",
+       "desc": "End mill \u00d86 3FL carbide (Al)",
+       "dia": 6.0,
+       "stick": 11.0
+      }
+     ],
+     "lines": 258
+    }
+   ],
+   "flags": [
+    "face plate 3.17 -> 3.00 mm (fly-cut both sides before setup A)"
+   ],
+   "stock": "7075-T651 3 mm plate, 3.17 mm [0.1250 in] plate, blank 138 x 138 mm with 4 x \u00d85.5 holes at (\u00b160, \u00b160) (AF50 / 24R)",
+   "check": {
+    "gouges": [],
+    "thin_wall_under_point": [],
+    "uncut_mm3": 0,
+    "uncut": [],
+    "uncut_below_1mm3": 0
+   }
+  },
+  {
+   "part": "NA-XL-108_fs_clamp",
+   "material": "7075-T651 plate",
+   "route": "440MX in plate fixture",
+   "programs": [
+    {
+     "file": "NA-XL-108_fs_clamp_A_440MX.nc",
+     "machine": "PCNC 440MX",
+     "setup": "A",
+     "workholding": "3.17 mm plate blank 119 sq on spoil plate FX-440-SPOIL, 4 x M5 SHCS + washer through \u00d85.5 corner holes at (\u00b150, \u00b150)",
+     "tools": [
+      {
+       "n": 1,
+       "key": "spot",
+       "desc": "Spot drill \u00d86 90\u00b0 carbide",
+       "dia": 6.0,
+       "stick": 8.0
+      },
+      {
+       "n": 2,
+       "key": "drill9",
+       "desc": "Drill \u00d89 carbide 140\u00b0",
+       "dia": 9.0,
+       "stick": 14.1
+      },
+      {
+       "n": 3,
+       "key": "em8",
+       "desc": "End mill \u00d88 3FL carbide (Al)",
+       "dia": 8.0,
+       "stick": 11.0
+      },
+      {
+       "n": 4,
+       "key": "em6",
+       "desc": "End mill \u00d86 3FL carbide (Al)",
+       "dia": 6.0,
+       "stick": 11.0
+      }
+     ],
+     "lines": 209
+    }
+   ],
+   "flags": [
+    "face plate 3.17 -> 3.00 mm (fly-cut both sides before setup A)"
+   ],
+   "stock": "7075-T651 plate, 3.17 mm [0.1250 in] plate, blank 119 x 119 mm with 4 x \u00d85.5 holes at (\u00b150, \u00b150) (AF50 / 24R)",
+   "check": {
+    "gouges": [],
+    "thin_wall_under_point": [],
+    "uncut_mm3": 0,
+    "uncut": [],
+    "uncut_below_1mm3": 0
+   }
+  },
+  {
+   "part": "NA-XL-109_encoder_rod",
+   "material": "Ti-6Al-4V rod h6",
+   "route": "8L cut-off + face",
+   "programs": [
+    {
+     "file": "NA-XL-109_encoder_rod_OP10_8L.nc",
+     "machine": "8L lathe",
+     "setup": "OP10",
+     "workholding": "ER16 collet chuck, \u00d84 collet",
+     "end": "+Z",
+     "tools": [
+      {
+       "n": 1,
+       "desc": "OD turn/face RH, CCMT 32.51 (r0.4) 7075 polished, SCLCR 12 mm"
+      }
+     ],
+     "lines": 33
+    },
+    {
+     "file": "NA-XL-109_encoder_rod_OP20_8L.nc",
+     "machine": "8L lathe",
+     "setup": "OP20",
+     "workholding": "ER16 collet chuck, \u00d84 collet + brass shim",
+     "end": "-Z",
+     "tools": [
+      {
+       "n": 1,
+       "desc": "OD turn/face RH, CCMT 32.51 (r0.4) 7075 polished, SCLCR 12 mm"
+      }
+     ],
+     "lines": 111
+    }
+   ],
+   "flags": [],
+   "stock": "\u00d84 h6 ground rod (bought to size), cut off on the 8L from bar (length 114.00 + 2.0 parting/facing)",
+   "lathe_check": {
+    "OP10": {
+     "gouge_mm2": 0.0,
+     "hits": [],
+     "gouge_at": null
+    },
+    "OP20": {
+     "gouge_mm2": 0.0,
+     "hits": [],
+     "gouge_at": null
+    },
+    "material_left": []
+   },
+   "classes": {},
+   "op_split": {
+    "e1": "+Z",
+    "z_split": -58.0,
+    "grip_d": 4.0,
+    "grip_len": 114.0
+   }
+  }
+ ]
+}

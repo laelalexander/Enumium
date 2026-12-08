@@ -1,0 +1,55 @@
+{
+ "part": "NA-XL-106_rear_cap",
+ "material": "6061-T6 2 mm plate",
+ "route": "440MX in soft-jaw plate fixture",
+ "programs": [
+  {
+   "file": "NA-XL-106_rear_cap_A_440MX.nc",
+   "machine": "PCNC 440MX",
+   "setup": "A",
+   "workholding": "2.03 mm plate blank 114 sq on spoil plate FX-440-SPOIL, 4 x M5 SHCS + washer through \u00d85.5 corner holes at (\u00b150, \u00b150)",
+   "tools": [
+    {
+     "n": 1,
+     "key": "spot",
+     "desc": "Spot drill \u00d86 90\u00b0 carbide",
+     "dia": 6.0,
+     "stick": 10.0
+    },
+    {
+     "n": 2,
+     "key": "drill2.7",
+     "desc": "Drill \u00d82.7 carbide 140\u00b0",
+     "dia": 2.7,
+     "stick": 11.32
+    },
+    {
+     "n": 3,
+     "key": "em3",
+     "desc": "End mill \u00d83 3FL carbide (Al)",
+     "dia": 3.0,
+     "stick": 10.0
+    },
+    {
+     "n": 4,
+     "key": "em6",
+     "desc": "End mill \u00d86 3FL carbide (Al)",
+     "dia": 6.0,
+     "stick": 10.0
+    }
+   ],
+   "lines": 157
+  }
+ ],
+ "flags": [
+  "2.0 mm plate: buy 0.080 in [2.03 mm] 6061-T6 sheet, faces as supplied"
+ ],
+ "stock": "6061-T6 2 mm plate, 2.03 mm [0.0799 in] plate, blank 114 x 114 mm with 4 x \u00d85.5 holes at (\u00b150, \u00b150) (AF50 / 24R)",
+ "check": {
+  "gouges": [],
+  "thin_wall_under_point": [],
+  "uncut_mm3": 0,
+  "uncut": [],
+  "uncut_below_1mm3": 0
+ }
+}

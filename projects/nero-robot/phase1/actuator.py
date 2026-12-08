@@ -21,6 +21,7 @@ released.
 from __future__ import annotations
 
 import json
+import math
 import sys
 from dataclasses import dataclass, asdict, field
 from pathlib import Path
@@ -125,6 +126,7 @@ def cyl(d, z0, h, mode=Mode.ADD, x=0.0, y=0.0):
         Cylinder(d / 2, h, align=MIN, mode=mode)
 
 REC: list = []        # hole patterns of the part being built (read by the drawing generator)
+FEAT: list = []       # milled non-axisymmetric features (read by the CAM generator)
 
 def ring_holes(z, pcd, n, d, depth, start=0.0, down=True):
     REC.append(dict(z=z, pcd=pcd, n=n, d=d, depth=depth, start=start, down=down))
@@ -175,6 +177,16 @@ class Layout:
         self.z_cap0 = self.z_rc0 - 2.0
         self.pcd_cover = m["od"] + 5.0
         self.od_rear_ring = self.pcd_cover + 6.0
+        self.rear_ring_h = 7.5                       # rev B.1: 6 mm M2.5 tap + drill point + 0.9 floor
+        # rev B.1: blind tapped depths limited by the material under them (drill point + 1 mm floor)
+        self.cs_tap_depth = min(2.5 * cm + 2, -self.z_bulk0 - 0.3 * TAP[cm] - 1.0)
+        self.ring_tap_depth = min(2.5 * s.ring_m + 1, (B + 1.5) - 0.3 * TAP[s.ring_m] - 1.0)
+        assert self.cs_tap_depth - 2 * {2.5: .45, 3: .5, 4: .7, 5: .8}[cm] >= 1.5 * cm, f"{s.name}: CS thread too short"
+        self.out_pcd = round(0.85 * d)
+        self.spigot_id = min(d - 12.0, self.out_pcd - TAP[s.out_m] - 3.0)   # rev B.1: output taps in solid
+        # rev B.1: output pilot recess clears the FS boss taps, which run through into it
+        self.pilot_d = float(max(round(0.45 * d), math.ceil(g["fs_pcd"] + TAP[g["fs_m"]] + 3.0)))
+        self.fs_tap_depth = round(min(2 * g["fs_m"] + 2, B + s.lip_t - 2.0), 2)
         self.pcb_d = min(m["od"] - 4.0, self.pcd_cover - 8.0)
 
 # ------------------------------------------------------------ parts
@@ -184,7 +196,7 @@ def rear_housing(L: Layout) -> Part:
         cyl(L.od_rh_motor, L.z_rh0, L.p_rear - L.z_rh0)
         cyl(L.od_cs_zone, L.z_bulk0, L.p_rear - L.z_bulk0)
         cyl(L.od_rh, -2.0, L.p_rear + 2.0)
-        cyl(L.od_rear_ring, L.z_rh0, 4.0)
+        cyl(L.od_rear_ring, L.z_rh0, L.rear_ring_h)
         cyl(g["cs_od"], 0.0, L.p_rear, Mode.SUBTRACT)                       # CS pilot H7
         cyl(L.wg_cav, L.z_bulk1, -L.z_bulk1, Mode.SUBTRACT)                 # WG cavity
         cyl(L.bf[1], L.z_bulk0, L.bf[2], Mode.SUBTRACT)                     # front bearing H7
@@ -207,7 +219,7 @@ def rear_housing(L: Layout) -> Part:
                 Cylinder(r_b, -L.z_bulk0 - 3.0, align=MIN, mode=Mode.SUBTRACT)
                 Cylinder(r_a, -L.z_bulk0 - 3.0, align=MIN)
             cyl(g["wg_od"] + 6.0, L.z_bulk1, -L.z_bulk1, Mode.SUBTRACT)
-        ring_holes(0.0, g["cs_pcd"], g["cs_n"], TAP[g["cs_m"]], 2.5 * g["cs_m"] + 2)
+        ring_holes(0.0, g["cs_pcd"], g["cs_n"], TAP[g["cs_m"]], round(L.cs_tap_depth, 2))
         ring_holes(L.z_rh0, L.pcd_cover, 6, TAP[2.5], 6.0, 30.0, down=False)
     return p.part
 
@@ -223,13 +235,22 @@ def front_housing(L: Layout) -> Part:
         cyl(L.head_bore, L.z_web1, L.z_fl0 - L.z_web1, Mode.SUBTRACT)       # head clearance
         cyl(L.crb_D, L.z_fl0, L.z_fh1 - L.z_fl0, Mode.SUBTRACT)             # CRB seat H7
         ring_holes(L.z_web1, g["cs_pcd"], g["cs_n"], g["cs_hole"], L.web_t + 0.1)
-        ring_holes(L.z_fh1, L.pcd_ring, 8, TAP[s.ring_m], 2.5 * s.ring_m + 1, 11.25)
+        ring_holes(L.z_fh1, L.pcd_ring, 8, TAP[s.ring_m], round(L.ring_tap_depth, 2), 11.25)
         ring_holes(L.z_fh0 + s.mount_t, L.pcd_mount, 8, CLEAR[s.mount_m], s.mount_t + 0.1, 22.5)
         # scallops between the mounting lugs (lug width 2.4 x screw dia)
         sc_r = (3.1416 * L.pcd_mount / 8 - 2.4 * s.mount_m) / 2
+        r_body = max(g["cs_od"] + 2 * s.wall, L.od_fh - 6.0) / 2
+        sc_R = sc_r + (L.od_mount - L.od_fh) / 2
+        sc_c = r_body + 0.5 + sc_R                    # rev B.1: scallop stops 0.5 mm off the body
+        hx = L.pcd_mount / 2 * math.cos(math.radians(22.5))
+        hy = L.pcd_mount / 2 * math.sin(math.radians(22.5))
+        while math.hypot(hx - sc_c, hy) < sc_R + CLEAR[s.mount_m] / 2 + 1.5:   # >= 1.5 mm to the lug hole
+            sc_c += 0.1
+        FEAT.append(dict(kind="circ", what="scallop", z=L.z_fh0, depth=s.mount_t, n=8, start=0.0,
+                         pcd=2 * sc_c, d=2 * sc_R, down=False))     # from the flange (-Z) face: CRB zone overhangs
         with Locations((0, 0, L.z_fh0)):
-            with PL(L.od_mount / 2 + sc_r * 0.35, 8, start_angle=0.0):
-                Cylinder(sc_r + (L.od_mount - L.od_fh) / 2, s.mount_t, align=MIN, mode=Mode.SUBTRACT)
+            with PL(sc_c, 8, start_angle=0.0):
+                Cylinder(sc_R, s.mount_t, align=MIN, mode=Mode.SUBTRACT)
     return p.part
 
 def output_flange(L: Layout) -> Part:
@@ -238,19 +259,21 @@ def output_flange(L: Layout) -> Part:
     with BuildPart() as p:
         cyl(L.crb_d, L.z_fl0, L.crb_B)                                      # spigot k5
         cyl(L.crb_d + 5.0, L.z_crb1, s.lip_t)                               # lip
-        cyl(L.crb_d - 12.0, L.z_fl0, L.crb_B, Mode.SUBTRACT)                # hollow spigot
+        cyl(L.spigot_id, L.z_fl0, L.crb_B, Mode.SUBTRACT)                   # hollow spigot
         cyl(2 * boss_r, L.z_fl0, L.crb_B)                                   # FS boss hub
-        ring_holes(L.z_fl0, g["fs_pcd"], g["fs_n"], TAP[g["fs_m"]], 2 * g["fs_m"] + 2, down=False)
+        ring_holes(L.z_fl0, g["fs_pcd"], g["fs_n"], TAP[g["fs_m"]], L.fs_tap_depth, down=False)
         cyl(s.rod_d, L.z_fl0, 2.5 * s.rod_d + 2, Mode.SUBTRACT)             # rod seat H7
         # 6 windows through the disc between the FS hub and the output bolt circle
         out_pcd0 = round(0.85 * L.crb_d)
         w_in, w_out = boss_r + 1.5, out_pcd0 / 2 - s.out_m - 1.0
         if w_out - w_in >= 4.0:
+            FEAT.append(dict(kind="circ", what="window", z=L.z_fl1, depth=L.z_fl1 - L.z_fl0, n=6, start=30.0,
+                             pcd=w_in + w_out, d=w_out - w_in, down=True))
             with Locations((0, 0, L.z_fl0)):
                 with PL((w_in + w_out) / 2, 6, start_angle=30.0):
                     Cylinder((w_out - w_in) / 2, L.z_fl1 - L.z_fl0, align=MIN, mode=Mode.SUBTRACT)
         out_pcd = round(0.85 * L.crb_d)
-        cyl(round(0.45 * L.crb_d), L.z_fl1 - 2.0, 2.0, Mode.SUBTRACT)       # output pilot H7
+        cyl(L.pilot_d, L.z_fl1 - 2.0, 2.0, Mode.SUBTRACT)                   # output pilot H7
         ring_holes(L.z_fl1, out_pcd, 12 if L.crb_d >= 70 else 8, TAP[s.out_m], 2 * s.out_m + 1, 15.0)
         ring_holes(L.z_fl1, out_pcd, 2, 4.0 if s.out_m == 4 else 5.0, 8.0)  # dowels H7
     return p.part
@@ -274,11 +297,13 @@ def rotor_hub(L: Layout) -> Part:
         cyl(r[0] - 6.0, z_b0, L.z_st1 - 3.0 - z_b0, Mode.SUBTRACT)
         # face groove from the rear step: leaves a 2 mm sleeve under the rotor and a 3 mm front web
         with Locations((0, 0, L.z_st0)):
-            Cylinder(m["rotor_id"] / 2 - 2.0, m["length"] - 3.0, align=MIN, mode=Mode.SUBTRACT)
-            Cylinder((r[0] + 4.0) / 2, m["length"] - 3.0, align=MIN)
-            Cylinder((s.rod_d + 1.0) / 2, m["length"] - 3.0, align=MIN, mode=Mode.SUBTRACT)
+            gd = min(m["length"] - 3.0, 11.0)     # rev B.1: face-groove reach <= 25 mm from the hub end
+            Cylinder(m["rotor_id"] / 2 - 2.0, gd, align=MIN, mode=Mode.SUBTRACT)
+            Cylinder((r[0] + 4.0) / 2, gd, align=MIN)
+            Cylinder((r[0] - 6.0) / 2, gd, align=MIN, mode=Mode.SUBTRACT)   # rev B.1: keep the core bore open
         b, t1 = KEY[int(g["wg_bore"])]
         klen = 0.8 * (wg_end - g["wg_z0"])
+        FEAT.append(dict(kind="keyseat", b=b, t1=t1, z0=wg_end - 1.5 - klen, z1=wg_end - 1.5, shaft_d=g["wg_bore"]))
         with XLoc((g["wg_bore"] / 2 - t1 / 2 + 0.25, 0, wg_end - 1.5 - klen / 2)):
             Box(t1 + 0.5, b, klen, mode=Mode.SUBTRACT)
     return p.part
@@ -305,6 +330,8 @@ def rear_cover(L: Layout) -> Part:
 def rear_cap(L: Layout) -> Part:
     with BuildPart() as p:
         cyl(L.pcb_d - 0.2, L.z_cap0, 2.0)
+        FEAT.append(dict(kind="rect", what="connector window", x=L.pcb_d * 0.28, y=0.0, w=10.0, h=22.0,
+                         z=L.z_cap0 + 2.0, depth=2.0, down=True))
         with XLoc((L.pcb_d * 0.28, 0, L.z_cap0)):
             Box(10.0, 22.0, 6.0, mode=Mode.SUBTRACT)                        # connector window
         ring_holes(L.z_cap0, L.pcb_d - 8.0, 4, 2.7, 2.2, 45, down=False)
@@ -325,6 +352,8 @@ def fs_clamp(L: Layout) -> Part:
         cyl(g["boss_hole"] + 2.0, L.z_boss, s.clamp_t, Mode.SUBTRACT)
         ring_holes(L.z_boss + s.clamp_t, g["fs_pcd"], g["fs_n"], CLEAR[g["fs_m"]], s.clamp_t + 0.2)
         with Locations((0, 0, L.z_boss)):
+            FEAT.append(dict(kind="circ", what="lightening", z=L.z_boss + s.clamp_t, depth=s.clamp_t, n=6, start=0.0,
+                             pcd=2 * ((g["fs_pcd"] / 2 + L.crb_d / 2) / 2 + 1.0), d=2 * 0.22 * (L.crb_d / 2 - g["fs_pcd"] / 2), down=True))
             with PL((g["fs_pcd"] / 2 + L.crb_d / 2) / 2 + 1.0, 6):
                 Cylinder(0.22 * (L.crb_d / 2 - g["fs_pcd"] / 2), s.clamp_t, align=MIN, mode=Mode.SUBTRACT)
     return p.part

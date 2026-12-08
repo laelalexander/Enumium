@@ -23,7 +23,7 @@
       "part": "NA-M-101_rear_housing",
       "material": "7075-T651",
       "route": "AF50 saw > 8L turn blank > 440MX op1/op2 (4th axis for radial)",
-      "mass_g": 142.8,
+      "mass_g": 149.0,
       "envelope_mm": [
         78.0,
         78.0,
@@ -35,10 +35,10 @@
       "part": "NA-M-102_front_housing",
       "material": "7075-T651",
       "route": "AF50 saw > 8L turn blank > 440MX op1/op2",
-      "mass_g": 81.1,
+      "mass_g": 102.6,
       "envelope_mm": [
-        84.0,
-        84.0,
+        94.5,
+        94.5,
         30.0
       ],
       "valid": true
@@ -47,7 +47,7 @@
       "part": "NA-M-103_output_flange",
       "material": "7075-T651",
       "route": "AF50 saw > 8L turn > 440MX holes",
-      "mass_g": 83.3,
+      "mass_g": 87.4,
       "envelope_mm": [
         65.0,
         65.0,
@@ -59,7 +59,7 @@
       "part": "NA-M-104_rotor_hub",
       "material": "7075-T6 bar",
       "route": "8L turn (between centres) > 440MX key seat on 4th axis",
-      "mass_g": 38.8,
+      "mass_g": 42.0,
       "envelope_mm": [
         30.0,
         30.0,
@@ -195,9 +195,9 @@
       "qty": 1
     }
   ],
-  "custom_mass_kg": 0.451,
+  "custom_mass_kg": 0.486,
   "bought_mass_kg": 0.602,
-  "total_mass_kg": 1.053,
+  "total_mass_kg": 1.088,
   "length_mm": 96.0,
   "body_od_mm": 84.0,
   "mount_od_mm": 100.0,
@@ -233,6 +233,13 @@
     "z_cap0": -54.0,
     "pcd_cover": 65.0,
     "od_rear_ring": 71.0,
+    "rear_ring_h": 7.5,
+    "cs_tap_depth": 9.5,
+    "ring_tap_depth": 7.25,
+    "out_pcd": 51,
+    "spigot_id": 44.7,
+    "pilot_d": 32.0,
+    "fs_tap_depth": 11.0,
     "pcb_d": 56.0
   }
 }

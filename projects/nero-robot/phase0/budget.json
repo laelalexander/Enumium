@@ -5,11 +5,12 @@
     "compute (T5000 module, carrier, cooling)": 1.2,
     "sensors (stereo heads, IMU, foot F/T)": 0.8,
     "wiring, power distribution, connectors": 1.5,
-    "structure (7075 links, pelvis, chest frame, feet)": 8.48,
+    "structure (7075 links, pelvis, chest frame, feet)": 7.17,
     "cosmetic shells": 4.0,
-    "body actuators (30)": 37.82
+    "body actuators (30)": 39.13
   },
   "bottom_up_total_kg": 60.0,
+  "structure_warning": "structure allowance 7.17 kg is below the 7.5 kg estimate floor",
   "targets": {
     "height_m": 1.7,
     "mass_limit_kg": 60.0,
@@ -366,5 +367,5 @@
     "NA-XL": 4,
     "NA-L": 4
   },
-  "body_actuator_mass_kg": 37.82
+  "body_actuator_mass_kg": 39.13
 }

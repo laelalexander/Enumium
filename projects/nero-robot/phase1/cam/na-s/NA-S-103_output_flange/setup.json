@@ -1,0 +1,168 @@
+{
+ "part": "NA-S-103_output_flange",
+ "material": "7075-T651",
+ "route": "AF50 saw > 8L turn > 440MX holes",
+ "programs": [
+  {
+   "file": "NA-S-103_output_flange_OP10_8L.nc",
+   "machine": "8L lathe",
+   "setup": "OP10",
+   "workholding": "3-jaw, hard jaws on raw blank",
+   "end": "+Z",
+   "tools": [
+    {
+     "n": 1,
+     "desc": "OD turn/face RH, CCMT 32.51 (r0.4) 7075 polished, SCLCR 12 mm"
+    },
+    {
+     "n": 2,
+     "desc": "Boring bar 3/8 in, CCMT 21.51 (r0.4), min bore \u00d812, reach 4xD"
+    },
+    {
+     "n": 6,
+     "desc": "Drill \u00d813 HSS-Co in tool-post drill holder on centre"
+    },
+    {
+     "n": 7,
+     "desc": "Centre drill #2 (\u00d85 x 60\u00b0)"
+    }
+   ],
+   "lines": 104
+  },
+  {
+   "file": "NA-S-103_output_flange_OP20_8L.nc",
+   "machine": "8L lathe",
+   "setup": "OP20",
+   "workholding": "3-jaw soft jaws bored \u00d855.00",
+   "end": "-Z",
+   "tools": [
+    {
+     "n": 1,
+     "desc": "OD turn/face RH, CCMT 32.51 (r0.4) 7075 polished, SCLCR 12 mm"
+    },
+    {
+     "n": 5,
+     "desc": "Face grooving W3 mm (\u00d8 range per setup sheet), ref. corner = inner"
+    },
+    {
+     "n": 6,
+     "desc": "Drill \u00d82.05 HSS-Co in tool-post drill holder on centre"
+    },
+    {
+     "n": 9,
+     "desc": "Machine reamer \u00d82.5 H7 in tool-post drill holder"
+    }
+   ],
+   "lines": 172
+  },
+  {
+   "file": "NA-S-103_output_flange_A_440MX.nc",
+   "machine": "PCNC 440MX",
+   "setup": "A (+Z face up)",
+   "workholding": "4 in vise, soft jaws bored \u00d855.00",
+   "tools": [
+    {
+     "n": 1,
+     "key": "spot",
+     "desc": "Spot drill \u00d86 90\u00b0 carbide",
+     "dia": 6.0,
+     "stick": 8.0
+    },
+    {
+     "n": 2,
+     "key": "drill3.3",
+     "desc": "Drill \u00d83.3 carbide 140\u00b0",
+     "dia": 3.3,
+     "stick": 14.99
+    },
+    {
+     "n": 3,
+     "key": "drill3.8",
+     "desc": "Drill \u00d83.8 carbide 140\u00b0 (dowel pre-drill)",
+     "dia": 3.8,
+     "stick": 14.14
+    },
+    {
+     "n": 4,
+     "key": "ream4",
+     "desc": "Reamer \u00d84 H7 carbide",
+     "dia": 4.0,
+     "stick": 14.0
+    },
+    {
+     "n": 5,
+     "key": "tm4",
+     "desc": "Thread mill M4x0.7 single-profile, \u00d82.4",
+     "dia": 2.4,
+     "stick": 13.6
+    }
+   ],
+   "lines": 228
+  },
+  {
+   "file": "NA-S-103_output_flange_B_440MX.nc",
+   "machine": "PCNC 440MX",
+   "setup": "B (-Z face up)",
+   "workholding": "4 in vise, soft jaws bored \u00d855.00",
+   "tools": [
+    {
+     "n": 1,
+     "key": "spot",
+     "desc": "Spot drill \u00d86 90\u00b0 carbide",
+     "dia": 6.0,
+     "stick": 8.0
+    },
+    {
+     "n": 2,
+     "key": "drill3.3",
+     "desc": "Drill \u00d83.3 carbide 140\u00b0",
+     "dia": 3.3,
+     "stick": 17.48
+    },
+    {
+     "n": 3,
+     "key": "tm4",
+     "desc": "Thread mill M4x0.7 single-profile, \u00d82.4",
+     "dia": 2.4,
+     "stick": 14.6
+    }
+   ],
+   "lines": 170
+  }
+ ],
+ "flags": [
+  "OP20 grip band only 4.0 mm long: stepped soft jaws, light cuts"
+ ],
+ "stock": "7075-T651, \u00d82.25 in [57.1 mm] round bar, AF50 sawn blank 19.0 mm [0.748 in] long",
+ "lathe_check": {
+  "OP10": {
+   "gouge_mm2": 0.0,
+   "hits": [],
+   "gouge_at": null
+  },
+  "OP20": {
+   "gouge_mm2": 0.0,
+   "hits": [],
+   "gouge_at": null
+  },
+  "material_left": []
+ },
+ "classes": {
+  "bore": 14,
+  "face_groove": 5,
+  "turn": 7
+ },
+ "op_split": {
+  "e1": "+Z",
+  "z_split": 29.0,
+  "grip_d": 55.0,
+  "grip_len": 4.0
+ },
+ "mill_check": {
+  "gouges": [],
+  "thin_wall_under_point": [],
+  "uncut_mm3": 0,
+  "uncut": [],
+  "uncut_below_1mm3": 0.735
+ }
+}

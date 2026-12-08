@@ -18,12 +18,12 @@
 <text x="12" y="2092.0" font-size="14" text-anchor="middle">A</text><text x="3444" y="2092.0" font-size="14" text-anchor="middle">A</text>
 <g><rect x="2556" y="1954" width="876" height="326" fill="#fff" stroke="#111" stroke-width="2"/>
 <text x="2568" y="1988" font-size="26" font-weight="bold">FLEXSPLINE CLAMP RING (CRB INNER RACE)</text>
-<text x="2568" y="2012" font-size="15">Nero Robot · Phase 1 · NA-M joint actuator (shoulder pitch/roll, elbow, waist pitch, hip roll) · rev B</text>
+<text x="2568" y="2012" font-size="15">Nero Robot · Phase 1 · NA-M joint actuator (shoulder pitch/roll, elbow, waist pitch, hip roll) · rev B.1</text>
 <line x1="2556" y1="2024" x2="3432" y2="2024" stroke="#111"/>
 <rect x="2556.0" y="2024" width="438.0" height="44" fill="none" stroke="#90a4ae" stroke-width="0.8"/><text x="2562.0" y="2037" font-size="10.5" fill="#555">DRAWING NO.</text>
 <text x="2562.0" y="2059" font-size="17" font-weight="bold">NA-M-108</text>
 <rect x="2994.0" y="2024" width="219.0" height="44" fill="none" stroke="#90a4ae" stroke-width="0.8"/><text x="3000.0" y="2037" font-size="10.5" fill="#555">REV</text>
-<text x="3000.0" y="2059" font-size="17" font-weight="bold">B</text>
+<text x="3000.0" y="2059" font-size="17" font-weight="bold">B.1</text>
 <rect x="3213.0" y="2024" width="219.0" height="44" fill="none" stroke="#90a4ae" stroke-width="0.8"/><text x="3219.0" y="2037" font-size="10.5" fill="#555">SCALE</text>
 <text x="3219.0" y="2059" font-size="17" font-weight="normal">4:1</text>
 <rect x="2556.0" y="2068" width="876.0" height="44" fill="none" stroke="#90a4ae" stroke-width="0.8"/><text x="2562.0" y="2081" font-size="10.5" fill="#555">MATERIAL</text>

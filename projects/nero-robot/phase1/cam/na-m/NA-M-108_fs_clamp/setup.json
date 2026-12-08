@@ -1,0 +1,55 @@
+{
+ "part": "NA-M-108_fs_clamp",
+ "material": "7075-T651 plate",
+ "route": "440MX in plate fixture",
+ "programs": [
+  {
+   "file": "NA-M-108_fs_clamp_A_440MX.nc",
+   "machine": "PCNC 440MX",
+   "setup": "A",
+   "workholding": "2.03 mm plate blank 92 sq on spoil plate FX-440-SPOIL, 4 x M5 SHCS + washer through \u00d85.5 corner holes at (\u00b140, \u00b140)",
+   "tools": [
+    {
+     "n": 1,
+     "key": "spot",
+     "desc": "Spot drill \u00d86 90\u00b0 carbide",
+     "dia": 6.0,
+     "stick": 8.0
+    },
+    {
+     "n": 2,
+     "key": "drill5.5",
+     "desc": "Drill \u00d85.5 carbide 140\u00b0",
+     "dia": 5.5,
+     "stick": 11.0
+    },
+    {
+     "n": 3,
+     "key": "em5",
+     "desc": "End mill \u00d85 3FL carbide (Al)",
+     "dia": 5.0,
+     "stick": 10.0
+    },
+    {
+     "n": 4,
+     "key": "em6",
+     "desc": "End mill \u00d86 3FL carbide (Al)",
+     "dia": 6.0,
+     "stick": 10.0
+    }
+   ],
+   "lines": 180
+  }
+ ],
+ "flags": [
+  "2.0 mm plate: buy 0.080 in [2.03 mm] 6061-T6 sheet, faces as supplied"
+ ],
+ "stock": "7075-T651 plate, 2.03 mm [0.0799 in] plate, blank 92 x 92 mm with 4 x \u00d85.5 holes at (\u00b140, \u00b140) (AF50 / 24R)",
+ "check": {
+  "gouges": [],
+  "thin_wall_under_point": [],
+  "uncut_mm3": 0,
+  "uncut": [],
+  "uncut_below_1mm3": 0
+ }
+}

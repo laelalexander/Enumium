@@ -1,0 +1,184 @@
+{
+ "part": "NA-XL-103_output_flange",
+ "material": "7075-T651",
+ "route": "AF50 saw plate blank > 1100MX OP10 / OP20 mill-turn in a frame (part too big for the 8L) > 440MX if needed",
+ "programs": [
+  {
+   "file": "NA-XL-103_output_flange_FRAME_1100MX.nc",
+   "machine": "1100MX",
+   "setup": "FRAME",
+   "workholding": "blank on two parallels clear of the hole lines, 2 strap clamps at the Y edge centres in the 1100MX table T-slots; holes drilled 3 mm past the bottom face",
+   "tools": [
+    {
+     "n": 1,
+     "key": "spot",
+     "desc": "Spot drill \u00d86 90\u00b0 carbide",
+     "dia": 6.0,
+     "stick": 10
+    },
+    {
+     "n": 2,
+     "key": "drill9",
+     "desc": "Drill \u00d89 carbide",
+     "dia": 9.0,
+     "stick": 25.875
+    },
+    {
+     "n": 3,
+     "key": "drill7.8",
+     "desc": "Drill \u00d87.8 carbide (dowel pre-drill)",
+     "dia": 7.8,
+     "stick": 25.875
+    },
+    {
+     "n": 4,
+     "key": "ream8",
+     "desc": "Reamer \u00d88 H7 carbide",
+     "dia": 8.0,
+     "stick": 25.875
+    }
+   ],
+   "lines": 71
+  },
+  {
+   "file": "NA-XL-103_output_flange_OP10_1100MX.nc",
+   "machine": "1100MX",
+   "setup": "OP10 (+Z end up)",
+   "workholding": "framed plate 204x204: 4 x M8 SHCS at (90, 90) corners + 2 x \u00d88 dowels at (+-90, 0) into the 1100MX sub-plate FX-1100-SUB; OP20 = flip about X onto the same dowels",
+   "tools": [
+    {
+     "n": 1,
+     "key": "em10",
+     "desc": "End mill \u00d810 3FL carbide (Al)",
+     "dia": 10.0,
+     "stick": 10.5
+    },
+    {
+     "n": 2,
+     "key": "spot",
+     "desc": "Spot drill \u00d86 90\u00b0 carbide",
+     "dia": 6.0,
+     "stick": 8.0
+    },
+    {
+     "n": 3,
+     "key": "drill4.2",
+     "desc": "Drill \u00d84.2 carbide 140\u00b0",
+     "dia": 4.2,
+     "stick": 17.259999999999998
+    },
+    {
+     "n": 4,
+     "key": "drill4.8",
+     "desc": "Drill \u00d84.8 carbide 140\u00b0 (dowel pre-drill)",
+     "dia": 4.8,
+     "stick": 14.44
+    },
+    {
+     "n": 5,
+     "key": "drill3.8",
+     "desc": "Drill \u00d83.8 carbide 140\u00b0 (dowel pre-drill)",
+     "dia": 3.8,
+     "stick": 21.78
+    },
+    {
+     "n": 6,
+     "key": "ream5",
+     "desc": "Reamer \u00d85 H7 carbide",
+     "dia": 5.0,
+     "stick": 14.0
+    },
+    {
+     "n": 7,
+     "key": "ream4",
+     "desc": "Reamer \u00d84 H7 carbide",
+     "dia": 4.0,
+     "stick": 20.0
+    },
+    {
+     "n": 8,
+     "key": "tm5",
+     "desc": "Thread mill M5x0.8 single-profile, \u00d83.2",
+     "dia": 3.2,
+     "stick": 15.4
+    },
+    {
+     "n": 9,
+     "key": "em4",
+     "desc": "End mill \u00d84 3FL carbide (Al)",
+     "dia": 4.0,
+     "stick": 22.0
+    }
+   ],
+   "lines": 1223
+  },
+  {
+   "file": "NA-XL-103_output_flange_OP20_1100MX.nc",
+   "machine": "1100MX",
+   "setup": "OP20 (-Z end up)",
+   "workholding": "framed plate 204x204: 4 x M8 SHCS at (90, 90) corners + 2 x \u00d88 dowels at (+-90, 0) into the 1100MX sub-plate FX-1100-SUB; OP20 = flip about X onto the same dowels",
+   "tools": [
+    {
+     "n": 1,
+     "key": "em10",
+     "desc": "End mill \u00d810 3FL carbide (Al)",
+     "dia": 10.0,
+     "stick": 13.0001
+    },
+    {
+     "n": 2,
+     "key": "spot",
+     "desc": "Spot drill \u00d86 90\u00b0 carbide",
+     "dia": 6.0,
+     "stick": 8.0
+    },
+    {
+     "n": 3,
+     "key": "drill6.8",
+     "desc": "Drill \u00d86.8 carbide 140\u00b0",
+     "dia": 6.8,
+     "stick": 21.58
+    },
+    {
+     "n": 4,
+     "key": "tm8",
+     "desc": "Thread mill M8x1.25 single-profile, \u00d85",
+     "dia": 5.0,
+     "stick": 15.5
+    }
+   ],
+   "lines": 892
+  }
+ ],
+ "flags": [
+  "\u00d8105.0 part needs a \u00d8125 blank, over the 8L 4 in [100 mm] swing over the cross slide: mill-turned on the 1100MX"
+ ],
+ "stock": "7075-T651, 0.625 in [15.88 mm] plate, blank 204 x 204 mm [8.03 x 8.03 in] (AF50)",
+ "lathe_check": {
+  "OP10": {
+   "gouge_mm2": 0.0,
+   "hits": [],
+   "gouge_at": null
+  },
+  "OP20": {
+   "gouge_mm2": 0.0,
+   "hits": [],
+   "gouge_at": null
+  },
+  "material_left": []
+ },
+ "op_split": {
+  "e1": "+Z",
+  "z_split": 54.0,
+  "mill_turn": true,
+  "blank": 204,
+  "plate_in": 0.625
+ },
+ "mill_check": {
+  "gouges": [],
+  "thin_wall_under_point": [],
+  "uncut_mm3": 0,
+  "uncut": [],
+  "uncut_below_1mm3": 0.924
+ }
+}

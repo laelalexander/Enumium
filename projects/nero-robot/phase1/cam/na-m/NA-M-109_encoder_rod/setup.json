@@ -1,0 +1,57 @@
+{
+ "part": "NA-M-109_encoder_rod",
+ "material": "Ti-6Al-4V rod h6",
+ "route": "8L cut-off + face",
+ "programs": [
+  {
+   "file": "NA-M-109_encoder_rod_OP10_8L.nc",
+   "machine": "8L lathe",
+   "setup": "OP10",
+   "workholding": "ER16 collet chuck, \u00d82.5 collet",
+   "end": "+Z",
+   "tools": [
+    {
+     "n": 1,
+     "desc": "OD turn/face RH, CCMT 32.51 (r0.4) 7075 polished, SCLCR 12 mm"
+    }
+   ],
+   "lines": 33
+  },
+  {
+   "file": "NA-M-109_encoder_rod_OP20_8L.nc",
+   "machine": "8L lathe",
+   "setup": "OP20",
+   "workholding": "ER16 collet chuck, \u00d82.5 collet + brass shim",
+   "end": "-Z",
+   "tools": [
+    {
+     "n": 1,
+     "desc": "OD turn/face RH, CCMT 32.51 (r0.4) 7075 polished, SCLCR 12 mm"
+    }
+   ],
+   "lines": 111
+  }
+ ],
+ "flags": [],
+ "stock": "\u00d82.5 h6 ground rod (bought to size), cut off on the 8L from bar (length 86.25 + 2.0 parting/facing)",
+ "lathe_check": {
+  "OP10": {
+   "gouge_mm2": 0.0,
+   "hits": [],
+   "gouge_at": null
+  },
+  "OP20": {
+   "gouge_mm2": 0.0,
+   "hits": [],
+   "gouge_at": null
+  },
+  "material_left": []
+ },
+ "classes": {},
+ "op_split": {
+  "e1": "+Z",
+  "z_split": -51.0,
+  "grip_d": 2.5,
+  "grip_len": 86.25
+ }
+}

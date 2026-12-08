@@ -23,7 +23,7 @@ import actuator as A  # noqa: E402
 from section_view import section_polys  # noqa: E402
 
 DATE = "2026-12-08"
-REV = "B"
+REV = "B.1"
 PXMM = 96 / 25.4
 PROJECT = "Nero Robot · Phase 1 · {size} joint actuator ({joints}) · rev " + REV
 

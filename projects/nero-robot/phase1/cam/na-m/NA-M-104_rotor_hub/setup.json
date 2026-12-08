@@ -1,0 +1,128 @@
+{
+ "part": "NA-M-104_rotor_hub",
+ "material": "7075-T6 bar",
+ "route": "8L turn (between centres) > 440MX key seat on 4th axis",
+ "programs": [
+  {
+   "file": "NA-M-104_rotor_hub_OP10_8L.nc",
+   "machine": "8L lathe",
+   "setup": "OP10",
+   "workholding": "3-jaw, hard jaws on raw blank",
+   "end": "-Z",
+   "tools": [
+    {
+     "n": 1,
+     "desc": "OD turn/face RH, CCMT 32.51 (r0.4) 7075 polished, SCLCR 12 mm"
+    },
+    {
+     "n": 2,
+     "desc": "Boring bar 3/8 in, CCMT 21.51 (r0.4), min bore \u00d812, reach 4xD"
+    },
+    {
+     "n": 5,
+     "desc": "Face grooving W3 mm (\u00d8 range per setup sheet), ref. corner = inner"
+    },
+    {
+     "n": 6,
+     "desc": "Drill \u00d83.3 HSS-Co in tool-post drill holder on centre"
+    },
+    {
+     "n": 9,
+     "desc": "Machine reamer \u00d83.5 H7 in tool-post drill holder"
+    }
+   ],
+   "lines": 290
+  },
+  {
+   "file": "NA-M-104_rotor_hub_OP20_8L.nc",
+   "machine": "8L lathe",
+   "setup": "OP20",
+   "workholding": "3-jaw soft jaws bored \u00d830.00",
+   "end": "+Z",
+   "tools": [
+    {
+     "n": 1,
+     "desc": "OD turn/face RH, CCMT 32.51 (r0.4) 7075 polished, SCLCR 12 mm"
+    }
+   ],
+   "lines": 119
+  },
+  {
+   "file": "NA-M-104_rotor_hub_B_440MX.nc",
+   "machine": "PCNC 440MX",
+   "setup": "B (-Z face up)",
+   "workholding": "4 in vise, soft jaws bored \u00d830.00",
+   "tools": [
+    {
+     "n": 1,
+     "key": "emL3",
+     "desc": "End mill \u00d83 3FL long reach (Al)",
+     "dia": 3.0,
+     "stick": 8.0
+    },
+    {
+     "n": 2,
+     "key": "em2.5",
+     "desc": "End mill \u00d82.5 3FL carbide (Al)",
+     "dia": 2.5,
+     "stick": 8.0
+    }
+   ],
+   "lines": 68
+  },
+  {
+   "file": "NA-M-104_rotor_hub_K_440MX-4th.nc",
+   "machine": "PCNC 440MX + microARC 4",
+   "setup": "K (4th axis)",
+   "workholding": "microARC 4 chuck + tailstock",
+   "tools": [
+    {
+     "n": 1,
+     "key": "em2.5",
+     "desc": "End mill \u00d82.5 2FL carbide (keyseat)",
+     "dia": 2.5,
+     "stick": 7.8
+    }
+   ],
+   "lines": 47
+  }
+ ],
+ "flags": [
+  "OP10: shallow recess around the \u00d83.5 hole milled on the 440MX (interpolated; finish pass, gauge H7 fits)",
+  "OP10: boring from \u00d83.5, below the 3/8 in bar minimum \u00d812 - use a 1/4 in bar",
+  "OP10 face groove 23.0 mm deep: long-reach face grooving tool"
+ ],
+ "stock": "7075-T6 bar, \u00d81.5 in [38.1 mm] round bar, AF50 sawn blank 56.0 mm [2.205 in] long",
+ "lathe_check": {
+  "OP10": {
+   "gouge_mm2": 0.0,
+   "hits": [],
+   "gouge_at": null
+  },
+  "OP20": {
+   "gouge_mm2": 0.0,
+   "hits": [],
+   "gouge_at": null
+  },
+  "material_left": []
+ },
+ "classes": {
+  "bore": 28,
+  "milled": 3,
+  "turn": 81,
+  "face_groove": 4
+ },
+ "op_split": {
+  "e1": "-Z",
+  "z_split": -14.0,
+  "grip_d": 30.0,
+  "grip_len": 23.0
+ },
+ "mill_check": {
+  "gouges": [],
+  "thin_wall_under_point": [],
+  "uncut_mm3": 0,
+  "uncut": [],
+  "uncut_below_1mm3": 0
+ }
+}
