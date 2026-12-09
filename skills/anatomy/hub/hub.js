@@ -143,11 +143,16 @@ let consoleUi = null;
 try { if (fs.existsSync(path.join(UI, 'index.html'))) consoleUi = require('./console').create({ PROJ, UI, PREFIX, loadIndex, ID_RE }); }
 catch (e) { console.error('web console disabled:', e.message); }
 
+// Private presentation links (see shares.js): /s/<token>/ is public, the rest of the share API needs the token.
+const shares = require('./shares').create({ DATA, PROJ, ID_RE, send, readBody, readJson, writeJsonAtomic });
+
 // ---------------------------------------------------------------- routes
 const server = http.createServer(async (req, res) => {
   try {
     const url = new URL(req.url, 'http://hub');
     const parts = url.pathname.replace(/^\/+/, '').split('/').filter(Boolean);
+    // A presentation link: public by design, serves only <project>/present/site/.
+    if (parts[0] === 's' && parts[1]) return shares.servePublic(req, res, parts);
     // The full Anatomy console, read-only, for any signed-in browser.
     if (parts[0] === 'console') {
       if (!authed(req)) {
@@ -172,9 +177,11 @@ const server = http.createServer(async (req, res) => {
       if (req.method === 'DELETE') { res.setHeader('Set-Cookie', `${COOKIE}=; Path=${PREFIX}; HttpOnly; SameSite=Lax; Max-Age=0${secure}`); return send(res, 200, { ok: true }); }
       if (req.method === 'GET') return send(res, authed(req) ? 200 : 401, { ok: authed(req) });
     }
-    if (parts[1] === 'health') return send(res, 200, { ok: true, app: 'anatomy-hub', version: 3, console: !!consoleUi });
+    if (parts[1] === 'health') return send(res, 200, { ok: true, app: 'anatomy-hub', version: 4, console: !!consoleUi, shares: true });
     if (!authed(req)) return send(res, 401, { error: 'bad or missing token' });
     const pc = String(req.headers['x-anatomy-pc'] || 'unknown').slice(0, 60);
+
+    if (await shares.api(req, res, parts, pc)) return;
 
     if (parts[1] === 'whoami') {
       let free = null; try { const s = fs.statfsSync(DATA); free = s.bavail * s.bsize; } catch {}

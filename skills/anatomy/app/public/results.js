@@ -30,6 +30,7 @@ export async function renderResults(host, ctx) {
   const tabs = [
     ['overview', 'Overview', true],
     ['build', 'Build', true],
+    ['present', 'Present', true],
     ['sim', 'Simulate', true],
     ['run', 'Try it', (manifest.apps || []).length > 0 || has(f => /(^|\/)(index\.html)$/i.test(f.path) && !/assembly/i.test(f.path))],
     ['model', '3D model', has(f => MODEL.includes(ext(f.path)))],
@@ -48,7 +49,7 @@ export async function renderResults(host, ctx) {
     host.querySelectorAll('.rtabs button').forEach(b => b.classList.toggle('on', b.dataset.t === t));
     disposeViewer();
     body.innerHTML = '';
-    ({ overview, build, sim, run, model, drawings, renders, bom, print, electronics, software, assembly, docs })[t](body);
+    ({ overview, build, present, sim, run, model, drawings, renders, bom, print, electronics, software, assembly, docs })[t](body);
     try { localStorage.setItem('anatomy.tab.' + S.id, t); } catch {}
   };
   host.querySelectorAll('.rtabs button').forEach(b => b.onclick = () => show(b.dataset.t));
@@ -142,6 +143,12 @@ async function overview(el) {
   const doc = ov[0] ? await fetchText(ov[0].path) : '';
   el.querySelector('#ovtext').innerHTML = (summary ? `<div class="summary"><div class="h"><span class="pill done">result</span> ${esc(meta.title)}</div>${S.md(summary)}</div>` : '') +
     (doc ? `<h3 style="color:var(--muted)">${esc(ov[0].path)}</h3>${S.md(doc)}` : '');
+}
+
+// ---------------------------------------------------------------- Present (client presentation site + private link)
+async function present(el) {
+  try { const m = await import('./present-ui.js'); await m.presentTab(el, S); }
+  catch (e) { el.innerHTML = `<div class="alert">The Present tab could not load: ${esc(e.message || e)}</div>`; }
 }
 
 // ---------------------------------------------------------------- Try it (run the project's software)
