@@ -4,7 +4,7 @@ const human = n => n > 1e6 ? (n / 1e6).toFixed(1) + ' MB' : n > 1e3 ? Math.round
 const when = t => { if (!t) return ''; const d = new Date(t); return isNaN(d) ? t : d.toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' }); };
 const SECTIONS = [['overview', 'Overview'], ['model', '3D model'], ['gallery', 'Gallery'], ['specs', 'Specifications'], ['drawings', 'Drawings'],
   ['components', 'Key components'], ['build', 'Build package'], ['production', 'Path to production'], ['contact', 'Contact']];
-const PITCH = `Write the client presentation for this project. Follow the anatomy skill's references/presentation-site.md: read what the project produced, then edit only present/present.json (title, tagline, summary, highlights, stats, specs, status, gallery captions and order, hero), keeping contact, options and sections as they are, and set "draft" to false. Then build the site with the skill's tools/present/make_present.py on this folder and fix every warning it prints. Do not change any other project file.`;
+const PITCH = (g, t) => `Write the client presentation for this project. Follow the anatomy skill's references/presentation-site.md${g ? ` (a copy is at ${g})` : ''}: read what the project produced, then edit only present/present.json (title, tagline, summary, highlights, stats, specs, status, gallery captions and order, hero), keeping contact, options and sections as they are, and set "draft" to false. Then build the site with the skill's tools/present/make_present.py${t ? ` (${t})` : ''} on this folder and fix every warning it prints. Do not change any other project file.`;
 
 export async function presentTab(el, S) {
   el.innerHTML = `<style>
@@ -80,7 +80,7 @@ export async function presentTab(el, S) {
     const pitchBtn = b('Write the pitch with Claude', c.draft || !c.title ? 'primary' : 'ghost', async () => {
       if (!st.built) { await busy(pitchBtn, 'Preparing…', async () => { await post('build', settings()).catch(() => null); }); }
       else await post('build', settings()).catch(() => null);
-      if (S.startRun) S.startRun(PITCH);
+      if (S.startRun) S.startRun(PITCH(st.guidePath, st.toolPath));
     });
     el.querySelector('#pv-b1').append(pitchBtn, buildBtn);
     if (st.built) el.querySelector('#pv-b2').append(b('Preview', 'primary', () => window.open(st.preview, '_blank', 'width=1440,height=920')));

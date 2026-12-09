@@ -50,7 +50,8 @@ function create({ projectDir, readMeta, send, readBody, realPython, hub, hubRequ
     const link = readJson(path.join(pd, 'link.json'));
     return { config: readJson(path.join(pd, 'present.json')), report, link: link && link.url && !link.revoked ? link : null,
       built: fs.existsSync(path.join(pd, 'site', 'index.html')), preview: `/p/${encodeURIComponent(id)}/present/site/index.html`,
-      hub: hub ? hub.status() : { configured: false }, tool: !!tool() };
+      hub: hub ? hub.status() : { configured: false }, tool: !!tool(), toolPath: tool(),
+      guidePath: tool() ? path.join(path.dirname(tool()), '..', '..', 'references', 'presentation-site.md') : null };
   }
 
   function publicBase() {
