@@ -44,3 +44,10 @@ Finding: the real actuators are longer than the concept envelope (0.85 x OD). NA
 NA-M 102 (84), NA-L / NA-XL 110.5 (84), NA-XXL 125 (122). The clearance check reports 26 pairs closer than 4 mm or
 overlapping (worst: waist pair 18.5 mm, forearm roll / wrist A 11.5 mm, neck 11.5 mm). Next: shorten the actuators
 (compact axial stack) so they fit the approved body, then re-run the clearance and fit checks.
+
+### Shortening plan (2026-12-09)
+Flat strain-wave sets (Harmonic Drive CSD-2A; ratings from the CSD-2A manual ED 1019659: TR / TN / TM) cover these
+joints with the rev C torque budget: wrist, forearm roll, neck -> CSD-14; shoulder yaw, hip yaw, waist yaw -> CSD-17-100;
+elbow -> CSD-20-100; shoulder pitch / roll, hip roll, ankle -> CSD-25-100 (one size up from the CSG); waist pair,
+hip pitch, knee -> CSD-32-100 or stay CSG / cycloid. Axial dimensions of CSD parts come from the vendor STEP
+(download blocked by network policy; asked the user to place the files in _vendor-cad/harmonic-drive).
