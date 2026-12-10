@@ -71,6 +71,19 @@ a { color: var(--accent); }
 /* ---------- run view ---------- */
 #run { height: 100%; display: grid; grid-template-rows: auto 1fr; }
 #run > .hidden { display: none !important; }
+#run { position: relative; }
+/* Opening a project: shown until its history, files (and Results) are in, with real progress and clear errors */
+#opening { position: absolute; left: 0; right: 0; bottom: 0; z-index: 20; display: flex; align-items: center; justify-content: center; background: var(--bg); }
+#opening .box { width: min(440px, 86vw); padding: 22px 24px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); }
+#opening .h { font-weight: 600; font-size: 15px; margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#opening .sub { color: var(--muted); font-size: 13px; min-height: 18px; }
+#opening .bar { height: 8px; border-radius: 5px; background: var(--panel2); overflow: hidden; margin: 14px 0 12px; }
+#opening .bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--accent), var(--accent2)); border-radius: 5px; transition: width .2s; }
+#opening ul { list-style: none; margin: 0; padding: 0; font-size: 13px; color: var(--muted); }
+#opening li { display: flex; gap: 8px; padding: 3px 0; } #opening li b { width: 14px; text-align: center; font-weight: 400; }
+#opening li.on { color: var(--text); } #opening li.ok b { color: var(--ok); } #opening li.bad { color: var(--err); }
+#opening .err { color: var(--err); font-size: 13px; margin-top: 12px; white-space: pre-wrap; }
+#opening .acts { display: flex; gap: 8px; margin-top: 14px; }
 header.top { display: flex; align-items: center; gap: 12px; padding: 10px 16px; border-bottom: 1px solid var(--line); background: var(--panel); }
 header.top .title { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 55vw; }
 .grid { display: grid; grid-template-columns: 230px 1fr 300px; min-height: 0; }
@@ -329,6 +342,13 @@ a.btnlink { display: inline-block; padding: 8px 14px; border-radius: 9px; text-d
     <button class="ghost" id="reveal">Open folder</button>
     <button class="ghost hidden" id="stop">Stop</button>
   </header>
+  <div id="opening" class="hidden"><div class="box">
+    <div class="h" id="opTitle">Opening project…</div><div class="sub" id="opSub"></div>
+    <div class="bar"><i id="opBar"></i></div>
+    <ul id="opSteps"></ul>
+    <div class="err hidden" id="opErr"></div>
+    <div class="acts hidden" id="opActs"><button class="primary" id="opRetry">Try again</button><button class="ghost" id="opHome">Back to projects</button></div>
+  </div></div>
   <div id="results" class="hidden"></div>
   <div class="grid" id="livegrid">
     <aside>
@@ -488,32 +508,102 @@ async function loadHome() {
 // ---------------- run view ----------------
 let openAsResults = false;
 let es = null, cur = null, cwd = '', pending = new Map(), phase = 0, running = false, fileSeen = new Set(), firstFiles = true, filesTimer = null, startTs = 0;
+// While the run history replays, steps are built off-screen and shown in one go (laying out thousands of steps one by
+// one, each with a scroll check, is what kept the screen blank for so long on big projects).
+let replaying = false, replayFrag = null, openSeq = 0, replayStatus = ''; // replayStatus: the status the history ends on
 function show(view) { $('#home').classList.toggle('hidden', view !== 'home'); $('#run').classList.toggle('hidden', view !== 'run'); }
 window.addEventListener('hashchange', route);
 function route() {
   const id = location.hash.slice(1);
-  if (es) { es.close(); es = null; } clearInterval(filesTimer);
-  if (!id) { show('home'); loadHome(); promptEl.focus(); return; }
+  openSeq++;
+  if (es) { es.close(); es = null; } clearTimeout(filesTimer);
+  if (!id) { opHide(); show('home'); loadHome(); promptEl.focus(); return; }
   openRun(id);
 }
+
+// ---------------- opening a project: loading screen with real progress and clear errors ----------------
+const OP_STEPS = [['meta', 'Project details'], ['history', 'Run history'], ['files', 'Project files'], ['results', 'Results']];
+let op = null, opTimer = null;
+const mb = n => (n / 1048576).toFixed(n < 10485760 ? 1 : 0) + ' MB';
+function opShow() {
+  const o = $('#opening'); o.style.top = $('#run header.top').offsetHeight + 'px'; o.classList.remove('hidden');
+  $('#opTitle').textContent = 'Opening project…'; $('#opSub').textContent = '';
+  $('#opErr').classList.add('hidden'); $('#opActs').classList.add('hidden');
+  op = { st: {}, got: 0, bytes: 0, total: 0, results: false, failed: false };
+  opRender(); clearInterval(opTimer);
+  let last = '', since = Date.now();
+  opTimer = setInterval(() => {
+    if (!op || op.failed) return clearInterval(opTimer);
+    const k = JSON.stringify(op.st) + op.got;
+    if (k !== last) { last = k; since = Date.now(); }
+    else if (Date.now() - since > 40000) opFail(null, 'Nothing has arrived for 40 seconds. Anatomy may be busy, for example syncing a large project with the hub. Try again, or go back and open another project.');
+  }, 1000);
+}
+function opHide() { op = null; clearInterval(opTimer); $('#opening').classList.add('hidden'); }
+function opRender() {
+  if (!op) return;
+  const steps = OP_STEPS.filter(([k]) => k !== 'results' || op.results);
+  const lbl = k => k !== 'history' || !op.bytes ? '' : op.st.history === 'ok' ? ` · ${mb(op.bytes)}` : ` · ${mb(Math.min(op.got, op.bytes))} of ${mb(op.bytes)}`;
+  $('#opSteps').innerHTML = steps.map(([k, t]) => { const v = op.st[k] || ''; return `<li class="${v}"><b>${v === 'ok' ? '✓' : v === 'bad' ? '!' : v === 'on' ? '▸' : '○'}</b><span>${t}${lbl(k)}</span></li>`; }).join('');
+  // weights: details 5, history 70 (by bytes received), files 15, results 10
+  const W = { meta: 5, history: 70, files: 15, results: 10 }; let done = 0, all = 0;
+  for (const [k] of steps) { all += W[k]; const v = op.st[k];
+    done += v === 'ok' || v === 'bad' ? W[k] : k === 'history' && v === 'on' && op.bytes ? W[k] * Math.min(1, op.got / op.bytes) : 0; }
+  $('#opBar').style.width = Math.round(100 * done / all) + '%';
+  $('#opSub').textContent = op.st.history === 'on' && op.total > op.bytes ? `Showing the latest part of a ${mb(op.total)} history` : '';
+}
+function opStep(k, v) {
+  if (!op || op.failed) return;
+  op.st[k] = v; opRender();
+  const need = OP_STEPS.filter(([x]) => x !== 'results' || op.results).map(([x]) => x);
+  if (need.every(x => op.st[x] === 'ok' || op.st[x] === 'bad')) setTimeout(() => { if (op && !op.failed) opHide(); }, 150);
+}
+function opFail(k, msg) {
+  if (!op) return;
+  if (k) op.st[k] = 'bad'; op.failed = true; opRender(); clearInterval(opTimer);
+  $('#opErr').textContent = msg; $('#opErr').classList.remove('hidden'); $('#opActs').classList.remove('hidden');
+}
+$('#opRetry').onclick = () => route();
+$('#opHome').onclick = () => { location.hash = ''; };
+
 async function openRun(id) {
+  const seq = openSeq;
   show('run'); cur = id; cwd = ''; pending.clear(); phase = 0; running = false; fileSeen = new Set(); firstFiles = true;
-  $('#stream').innerHTML = ''; $('#todos').innerHTML = ''; $('#planWrap').classList.add('hidden'); $('#stats').innerHTML = '';
-  const meta = await api(`/api/projects/${id}`).catch(() => null);
-  if (!meta) { location.hash = ''; return; }
-  $('#rTitle').textContent = meta.title; document.title = meta.title + ' · Anatomy';
+  $('#stream').innerHTML = ''; $('#todos').innerHTML = ''; $('#planWrap').classList.add('hidden'); $('#stats').innerHTML = ''; $('#files').innerHTML = '';
+  $('#rTitle').textContent = ''; replaying = false; replayFrag = null;
+  opShow(); opStep('meta', 'on');
+  let meta;
+  try { meta = await api(`/api/projects/${id}`); }
+  catch (e) { if (seq === openSeq) opFail('meta', /no such project/i.test(e.message) ? 'This project is not on this PC. Go back and open it from the projects list (projects on the hub download first).' : 'Could not load this project: ' + e.message); return; }
+  if (seq !== openSeq) return;
+  $('#rTitle').textContent = meta.title; document.title = meta.title + ' · Anatomy'; $('#opTitle').textContent = 'Opening ' + meta.title;
   renderPhases(); setStatus(meta.running ? 'running' : meta.status);
   lastResult = ''; setView('live'); openAsResults = !meta.running && meta.status === 'done';
+  op.results = openAsResults; opStep('meta', 'ok'); opStep('history', 'on'); opStep('files', 'on');
   es = new EventSource(`/api/projects/${id}/events`);
-  es.onmessage = e => { try { handle(JSON.parse(e.data)); } catch (err) { console.error(err); } };
-  refreshFiles(); filesTimer = setInterval(refreshFiles, 3000);
+  es.onmessage = e => {
+    if (seq !== openSeq) return;
+    if (replaying && op) { op.got += e.data.length + 1; const t = performance.now(); if (!op.rt || t - op.rt > 80) { op.rt = t; opRender(); } }
+    try { handle(JSON.parse(e.data)); } catch (err) { console.error(err); }
+  };
+  es.onerror = () => {
+    if (seq !== openSeq || !op || op.st.history === 'ok') return; // after the history is in, the browser reconnects by itself
+    if (es && es.readyState === EventSource.CLOSED) opFail('history', 'Lost the connection to Anatomy while loading the run history.');
+    else $('#opSub').textContent = 'Connection dropped, reconnecting…';
+  };
+  refreshFiles(true).then(() => { if (seq === openSeq) pollFiles(seq); });
+}
+// The file panel refreshes every 3 s while Anatomy is working, and every 30 s otherwise.
+function pollFiles(seq) {
+  clearTimeout(filesTimer);
+  filesTimer = setTimeout(async () => { if (seq !== openSeq) return; await refreshFiles(); pollFiles(seq); }, running ? 3000 : 30000);
 }
 let view = 'live', lastResult = '';
 function setView(v) {
   view = v;
   $('#vswitch').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.v === v));
   $('#livegrid').classList.toggle('hidden', v !== 'live'); $('#results').classList.toggle('hidden', v !== 'results');
-  if (v === 'results') loadResults();
+  if (v === 'results') return loadResults();
 }
 async function loadResults() {
   const files = await api(`/api/projects/${cur}/files`).catch(() => []);
@@ -521,7 +611,9 @@ async function loadResults() {
 }
 $('#vswitch').onclick = e => { if (e.target.dataset.v) setView(e.target.dataset.v); };
 function setStatus(s) {
+  const was = running;
   running = s === 'running';
+  if (running && !was && filesTimer && !op) pollFiles(openSeq); // a run started: switch to quick file refresh
   const p = $('#rStatus'); p.className = 'pill ' + s; p.textContent = { running: 'working', done: 'done', failed: 'failed', stopped: 'stopped', new: 'ready' }[s] || s;
   $('#stop').classList.toggle('hidden', !running);
   $('#replyIn').placeholder = running ? 'Add insight or ask a question. Anatomy reads it at its next step and keeps working.' : 'Ask a follow-up or give direction (e.g. go deeper on the PCB)';
@@ -531,13 +623,14 @@ function renderPhases() {
   $('#phases').innerHTML = PHASES.map((p, i) => `<li class="${i + 1 < phase ? 'done' : i + 1 === phase ? (running ? 'active' : 'done') : ''}"><span class="dot"></span><span>${p}</span></li>`).join('');
 }
 function setThinking(on) {
+  if (replaying) return;
   let t = $('#thinking');
   if (on && !t) { t = document.createElement('div'); t.id = 'thinking'; t.className = 'thinking'; t.innerHTML = '<i></i> Working…'; $('#stream').append(t); }
   if (!on && t) t.remove();
   if (on && t) $('#stream').append(t);
 }
 const atBottom = () => { const s = $('#stream'); return s.scrollHeight - s.scrollTop - s.clientHeight < 120; };
-function add(el) { const stick = atBottom(); $('#stream').append(el); if (running) setThinking(true); if (stick) $('#stream').scrollTop = 1e9; return el; }
+function add(el) { if (replaying) { replayFrag.append(el); return el; } const stick = atBottom(); $('#stream').append(el); if (running) setThinking(true); if (stick) $('#stream').scrollTop = 1e9; return el; }
 function div(cls, html) { const d = document.createElement('div'); d.className = cls; d.innerHTML = html; return d; }
 const rel = p => { p = String(p || ''); if (cwd && p.toLowerCase().startsWith(cwd.toLowerCase())) p = p.slice(cwd.length).replace(/^[\\/]+/, ''); return p.replace(/\\/g, '/'); };
 const base = p => rel(p).split('/').pop();
@@ -575,18 +668,29 @@ function handleText(text) {
 }
 function handle(ev) {
   if (ev.type === 'anatomy') {
-    if (ev.kind === 'run-start') { if (!ev.auto) add(div('msg user', `<b>You</b><br>${esc(ev.text).replace(/\n/g, '<br>')}`)); startTs = startTs && ev.auto ? startTs : ev.ts; setStatus('running'); }
+    if (ev.kind === 'replay-start') {
+      // A reconnect replays the history again: start the Live view over instead of doubling it.
+      if (!replaying && $('#stream').childElementCount) { $('#stream').innerHTML = ''; pending.clear(); phase = 0; renderPhases(); }
+      replaying = true; replayFrag = document.createDocumentFragment(); replayStatus = '';
+      if (op) { op.bytes = ev.bytes || 0; op.total = ev.total || 0; op.got = 0; opRender(); }
+      return;
+    }
+    if (ev.kind === 'replay-done' && replaying) { replaying = false; $('#stream').append(replayFrag); replayFrag = null; }
+    if (ev.kind === 'run-start') { if (!ev.auto) add(div('msg user', `<b>You</b><br>${esc(ev.text).replace(/\n/g, '<br>')}`)); startTs = startTs && ev.auto ? startTs : ev.ts; if (replaying) replayStatus = 'running'; else setStatus('running'); }
     else if (ev.kind === 'notice') add(div('notice', esc(ev.text)));
     else if (ev.kind === 'steer') { add(div('msg user', `<b>You</b><span class="tag">while working</span><br>${esc(ev.text).replace(/\n/g, '<br>')}`)); if (running) setThinking(true); }
-    else if (ev.kind === 'run-end') { setStatus(ev.status); if (ev.status === 'done' && phase) renderPhases(); refreshFiles(); }
+    else if (ev.kind === 'run-end') { if (replaying) replayStatus = ev.status; else setStatus(ev.status); if (ev.status === 'done' && phase) renderPhases(); if (!replaying) refreshFiles(); }
     else if (ev.kind === 'error') {
       const d = div('alert', esc(ev.text));
       if (ev.details) { const x = document.createElement('details'); x.innerHTML = '<summary>Details</summary><pre></pre>'; x.querySelector('pre').textContent = ev.details; d.append(x); }
       if (/sign in/i.test(ev.text)) { const b = document.createElement('button'); b.className = 'primary'; b.textContent = 'Sign in to Claude'; b.onclick = () => api('/api/login', { method: 'POST' }); d.append(document.createElement('br'), b); }
       add(d);
     }
-    else if (ev.kind === 'replay-done') { if (openAsResults) { openAsResults = false; setView('results'); } }
-    if (ev.kind === 'replay-done') { setStatus(ev.running ? 'running' : ($('#rStatus').classList.contains('running') ? 'stopped' : $('#rStatus').className.split(' ')[1] || 'new')); $('#stream').scrollTop = 1e9; }
+    else if (ev.kind === 'replay-done') {
+      opStep('history', 'ok');
+      if (openAsResults) { openAsResults = false; opStep('results', 'on'); Promise.resolve(setView('results')).catch(e => console.error(e)).finally(() => opStep('results', 'ok')); }
+    }
+    if (ev.kind === 'replay-done') { setStatus(ev.running ? 'running' : replayStatus === 'running' ? 'stopped' : replayStatus || $('#rStatus').className.split(' ')[1] || 'new'); replayStatus = ''; $('#stream').scrollTop = 1e9; }
     else if (ev.kind === 'log') { /* raw non-JSON output; ignore */ }
     return;
   }
@@ -651,9 +755,13 @@ function renderTodos(todos) {
   $('#planWrap').classList.toggle('hidden', !todos.length);
   $('#todos').innerHTML = todos.map(t => `<li class="${esc(t.status)}"><span>${t.status === 'completed' ? '✓' : t.status === 'in_progress' ? '▸' : '○'}</span><span>${esc(t.activeForm && t.status === 'in_progress' ? t.activeForm : t.content)}</span></li>`).join('');
 }
-async function refreshFiles() {
+async function refreshFiles(first) {
   if (!cur) return;
-  const fs = await api(`/api/projects/${cur}/files`).catch(() => null); if (!fs) return;
+  const id = cur;
+  const fs = await api(`/api/projects/${id}/files`).catch(() => null);
+  if (id !== cur) return;
+  if (first) opStep('files', fs ? 'ok' : 'bad');
+  if (!fs) return;
   fs.sort((a, b) => a.path.localeCompare(b.path));
   if (!fs.length) { $('#files').innerHTML = '<li class="empty">Nothing yet.</li>'; return; }
   let html = '', lastDir = null;

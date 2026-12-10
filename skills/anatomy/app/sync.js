@@ -81,10 +81,15 @@ function create({ ROOT, readMeta, isRunning, onChange }) {
   }
   async function scanLocal(dir, base) {
     const out = {};
+    // Unchanged files are not re-read, so without a pause the walk of a big project (thousands of files) ran as one
+    // long synchronous stretch and froze the whole app (project switching, Live view) until it finished.
+    let seen = 0;
+    const breathe = () => new Promise(r => setImmediate(r));
     const walk = async (rel, depth) => {
       if (depth > 20) return;
       let ents = []; try { ents = fs.readdirSync(path.join(dir, rel), { withFileTypes: true }); } catch { return; }
       for (const e of ents) {
+        if (++seen % 200 === 0) await breathe();
         const r = rel ? rel + '/' + e.name : e.name;
         if (e.isDirectory()) { if (!SKIP_DIRS.has(e.name) && r !== META_DIR + '/conflicts' && !/(^|\/)work\/tools$/.test(r)) await walk(r, depth + 1); continue; }
         if (!e.isFile() || !syncable(r)) continue;

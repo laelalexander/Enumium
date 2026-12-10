@@ -10,6 +10,7 @@ const path = require('path');
 const { spawn, execFile } = require('child_process');
 const os = require('os');
 const xometry = require('./xometry');
+const replay = require('./replay'); // streamed run-history replay for the Live view
 const hubSync = require('./sync');
 const presentMod = require('./present'); // client presentation sites + private links
 
@@ -357,14 +358,26 @@ function stopRun(id) {
   else r.proc.kill('SIGTERM');
 }
 
+// Opening a project asks for its file list several times at once (Live file panel, Results, Build, Xometry, manifest),
+// and each walk stats every file (5,000+ in big projects, slow on Windows). Walks within a few seconds share one result.
+const filesCache = new Map(); // dir -> { t, list }
 function listFiles(base, rel = '', out = [], depth = 0) {
-  if (depth > 8 || out.length > 2000) return out;
+  if (rel || depth) return walkFiles(base, rel, out, depth);
+  const c = filesCache.get(base);
+  if (c && Date.now() - c.t < 2500) return c.list.slice();
+  const list = walkFiles(base);
+  filesCache.set(base, { t: Date.now(), list });
+  if (filesCache.size > 20) filesCache.delete(filesCache.keys().next().value);
+  return list.slice();
+}
+function walkFiles(base, rel = '', out = [], depth = 0) {
+  if (depth > 10 || out.length > 20000) return out;   // large engineering projects (full drawing + CAD sets) go past 2000 files
   let ents = [];
   try { ents = fs.readdirSync(path.join(base, rel), { withFileTypes: true }); } catch { return out; }
   for (const e of ents) {
     if (HIDDEN.has(e.name)) continue;
     const r = rel ? rel + '/' + e.name : e.name;
-    if (e.isDirectory()) listFiles(base, r, out, depth + 1);
+    if (e.isDirectory()) walkFiles(base, r, out, depth + 1);
     else {
       let st; try { st = fs.statSync(path.join(base, r)); } catch { continue; }
       out.push({ path: r, size: st.size, mtime: st.mtimeMs });
@@ -602,15 +615,23 @@ const server = http.createServer(async (req, res) => {
       }
 
       if (action === 'events' && req.method === 'GET') {
+        // Stream the history from disk (opening + latest part only, see replay.js) instead of reading 100 MB logs whole.
+        // Events emitted while the replay is going out are held and sent right after it, so none are lost or doubled.
         res.writeHead(200, { 'Content-Type': 'text/event-stream', 'Cache-Control': 'no-store', Connection: 'keep-alive' });
-        let past = '';
-        try { past = fs.readFileSync(logPath(id), 'utf8'); } catch {}
-        for (const line of past.split('\n')) if (line.trim()) res.write(`data: ${line}\n\n`);
-        res.write(`data: ${JSON.stringify({ type: 'anatomy', kind: 'replay-done', running: !!runs.get(id)?.proc })}\n\n`);
         const r = runs.get(id) || { clients: new Set() };
-        runs.set(id, r); r.clients.add(res);
+        runs.set(id, r);
+        const held = []; const holder = { write: s => { held.push(s); return true; } };
+        const size = replay.sizeOf(logPath(id)); r.clients.add(holder);
+        let closed = false;
+        req.on('close', () => { closed = true; r.clients.delete(holder); r.clients.delete(res); });
+        try { await replay.replay(logPath(id), size, res, () => closed); } catch (e) { res.write(`data: ${JSON.stringify({ type: 'anatomy', kind: 'error', text: 'Could not read the run history: ' + e.message })}\n\n`); }
+        r.clients.delete(holder);
+        if (closed) return;
+        for (const s of held) res.write(s);
+        res.write(`data: ${JSON.stringify({ type: 'anatomy', kind: 'replay-done', running: !!runs.get(id)?.proc })}\n\n`);
+        r.clients.add(res);
         const ping = setInterval(() => res.write(': ping\n\n'), 20000);
-        req.on('close', () => { clearInterval(ping); r.clients.delete(res); });
+        req.on('close', () => clearInterval(ping));
         return;
       }
       if (action === 'files' && req.method === 'GET') return send(res, 200, listFiles(dir));
