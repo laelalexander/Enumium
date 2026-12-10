@@ -94,11 +94,64 @@ async function loadIndex(id) {
     };
     if (fs.existsSync(root)) await walk('');
     writeJsonAtomic(path.join(INDEX, id + '.json'), idx);
+    saveSummary(id, idx);
   }
   indexes.set(id, idx);
+  applyIgnore(id, idx);
   return idx;
 }
-function saveIndex(id) { writeJsonAtomic(path.join(INDEX, id + '.json'), indexes.get(id) || {}); }
+// ---- Per-project sync exclusions: .anatomy/sync-ignore lists path prefixes (one per line, # comments) that are
+// not synced any more. Files already on the hub under them stay on disk; their index entries move once to
+// index/<id>.frozen.json, which is never rewritten on later syncs. Clients that send X-Anatomy-Sync: 2 get a manifest
+// without them; older clients still get them, so they never read the move as a deletion on the hub.
+const IGNORE_FILE = '.anatomy/sync-ignore';
+const ignoreCache = new Map();
+function ignoreOf(id) {
+  const f = path.join(PROJ, id, '.anatomy', 'sync-ignore');
+  let mt = 0; try { mt = fs.statSync(f).mtimeMs; } catch { ignoreCache.delete(id); return []; }
+  const c = ignoreCache.get(id); if (c && c.mt === mt) return c.list;
+  const BS = String.fromCharCode(92); // backslash
+  const list = fs.readFileSync(f, 'utf8').replace(String.fromCharCode(0xFEFF), '').split(String.fromCharCode(10))
+    .map(l => { l = l.replace(/#.*/, '').trim().split(BS).join('/'); while (l.startsWith('/')) l = l.slice(1); return l; })
+    .filter(l => l && !l.split('/').some(p => p === '..')).map(l => l.endsWith('/') ? l : l + '/');
+  ignoreCache.set(id, { mt, list });
+  return list;
+}
+const isIgnored = (id, rel) => rel !== IGNORE_FILE && ignoreOf(id).some(p => rel.startsWith(p));
+const frozenPath = id => path.join(INDEX, id + '.frozen.json');
+function frozenStats(id) { return readJson(path.join(INDEX, id + '.frozen.stats.json'), { size: 0, files: 0 }); }
+function applyIgnore(id, idx) {
+  const list = ignoreOf(id); if (!list.length) return;
+  const moving = Object.keys(idx).filter(r => isIgnored(id, r)); if (!moving.length) return;
+  const frozen = readJson(frozenPath(id), {});
+  for (const r of moving) { frozen[r] = idx[r]; delete idx[r]; }
+  writeJsonAtomic(frozenPath(id), frozen);
+  const st = indexStats(frozen); writeJsonAtomic(path.join(INDEX, id + '.frozen.stats.json'), { size: st.size, files: st.files });
+  saveIndex(id);
+  console.log(`sync-ignore: ${id}: moved ${moving.length} index entries to the frozen index`);
+}
+function saveIndex(id) { const idx = indexes.get(id) || {}; writeJsonAtomic(path.join(INDEX, id + '.json'), idx); saveSummary(id, idx); }
+// Small per-project totals (index/<id>.summary.json) so the project list never has to parse every full index:
+// one project with ~540k files has a 107 MB index, and holding all indexes at once ran the hub out of heap.
+function indexStats(idx) {
+  let size = 0, files = 0, changed = 0, by = null;
+  for (const v of Object.values(idx)) { size += v.size; files++; if ((v.at || 0) > changed) { changed = v.at; by = v.by; } }
+  return { size, files, changed, by };
+}
+function saveSummary(id, idx) { try { const s = indexStats(idx), fz = frozenStats(id); s.size += fz.size; s.files += fz.files; writeJsonAtomic(path.join(INDEX, id + '.summary.json'), s); } catch (e) { console.error('summary', id, e.message); } }
+async function loadStats(id) {
+  if (indexes.has(id)) { const s = indexStats(indexes.get(id)), fz = frozenStats(id); s.size += fz.size; s.files += fz.files; return s; }
+  const fi = path.join(INDEX, id + '.json'), fsum = path.join(INDEX, id + '.summary.json');
+  let ti = 0, ts = -1; try { ti = fs.statSync(fi).mtimeMs; } catch {} try { ts = fs.statSync(fsum).mtimeMs; } catch {}
+  if (ts >= ti) { const s = readJson(fsum, null); if (s) return s; }
+  // No fresh summary yet: read the index once, write the summary, and do not keep the index in memory for the list.
+  const had = indexes.has(id);
+  const idx = await loadIndex(id);
+  saveSummary(id, idx);
+  const st = readJson(path.join(INDEX, id + '.summary.json'), indexStats(idx));
+  if (!had && st.files > 20000) indexes.delete(id);
+  return st;
+}
 function toTrash(id, rel) {
   const src = projectFile(id, rel);
   if (!fs.existsSync(src)) return;
@@ -116,11 +169,10 @@ function lockOf(id) {
   const l = readJson(path.join(LOCKS, id + '.json'), null);
   return l && Date.now() - l.at < LOCK_TTL ? l : null;
 }
-function projectSummary(id, idx) {
+function projectSummary(id, st) {
   const meta = readJson(path.join(PROJ, id, '.anatomy', 'project.json'), null);
   if (!meta) return null;
-  let size = 0, files = 0, changed = 0, by = null;
-  for (const v of Object.values(idx)) { size += v.size; files++; if ((v.at || 0) > changed) { changed = v.at; by = v.by; } }
+  const { size, files, changed, by } = st;
   return { id, ...meta, size, files, changed: changed ? new Date(changed).toISOString() : null, changedBy: by, lock: lockOf(id) };
 }
 // Serialize writes per project so the index never loses an update.
@@ -180,7 +232,6 @@ const server = http.createServer(async (req, res) => {
     if (parts[1] === 'health') return send(res, 200, { ok: true, app: 'anatomy-hub', version: 4, console: !!consoleUi, shares: true });
     if (!authed(req)) return send(res, 401, { error: 'bad or missing token' });
     const pc = String(req.headers['x-anatomy-pc'] || 'unknown').slice(0, 60);
-
     if (await shares.api(req, res, parts, pc)) return;
 
     if (parts[1] === 'whoami') {
@@ -192,8 +243,10 @@ const server = http.createServer(async (req, res) => {
       const out = [];
       for (const e of fs.readdirSync(PROJ, { withFileTypes: true })) {
         if (!e.isDirectory() || !ID_RE.test(e.name)) continue;
-        const s = projectSummary(e.name, await loadIndex(e.name));
-        if (s) out.push(s);
+        try {
+          const s = projectSummary(e.name, await loadStats(e.name));
+          if (s) out.push(s);
+        } catch (err) { console.error('project list: skipped', e.name, err.message); }
       }
       out.sort((a, b) => (b.updated || '').localeCompare(a.updated || ''));
       return send(res, 200, out);
@@ -205,12 +258,23 @@ const server = http.createServer(async (req, res) => {
 
       if (action === 'manifest' && req.method === 'GET') {
         const idx = await loadIndex(id);
-        return send(res, 200, { id, exists: fs.existsSync(path.join(PROJ, id)), lock: lockOf(id), files: idx });
+        const ignore = ignoreOf(id), fz = frozenPath(id);
+        const head = { id, exists: fs.existsSync(path.join(PROJ, id)), lock: lockOf(id), ignore };
+        if (Number(req.headers['x-anatomy-sync'] || 0) >= 2 || !fs.existsSync(fz)) return send(res, 200, { ...head, files: idx });
+        // Older client: live entries plus the frozen ones, spliced as text (the frozen index is never parsed here).
+        const live = JSON.stringify(idx), fsize = fs.statSync(fz).size;
+        res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+        const pre = JSON.stringify(head).slice(0, -1) + ',"files":';
+        if (fsize <= 2) return res.end(pre + live + '}');
+        res.write(pre + (live === '{}' ? '{' : live.slice(0, -1) + ','));
+        return fs.createReadStream(fz, { start: 1 }).on('error', () => res.destroy()).on('end', () => res.end('}')).pipe(res, { end: false });
       }
 
       if (action === 'file') {
         const rel = cleanRel(url.searchParams.get('path'));
         const f = projectFile(id, rel);
+        if ((req.method === 'PUT' || req.method === 'DELETE') && isIgnored(id, rel))
+          return send(res, 403, { error: `${rel} is excluded from hub sync by ${IGNORE_FILE}` });
         if (req.method === 'GET') {
           let st; try { st = fs.statSync(f); } catch { return send(res, 404, { error: 'not found' }); }
           if (!st.isFile()) return send(res, 404, { error: 'not found' });
@@ -256,6 +320,7 @@ const server = http.createServer(async (req, res) => {
             try { fs.utimesSync(f, new Date(mtime), new Date(mtime)); } catch {}
             idx[rel] = { sha, size: n, mtime: Math.round(mtime), by: pc, at: Date.now() };
             saveIndex(id);
+            if (rel === IGNORE_FILE) applyIgnore(id, idx);
             send(res, 200, { ok: true, sha });
           });
         }
