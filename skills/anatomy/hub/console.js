@@ -67,7 +67,10 @@ async function sendRange(file, start, end, res, isClosed, { skipFirst = false, s
 }
 
 async function replayEvents(file, res, isClosed) {
-  let size = 0; try { size = fs.statSync(file).size; } catch { return; }
+  let size = 0; try { size = fs.statSync(file).size; } catch {}
+  // Tell the page how much is coming, so its loading screen shows real progress.
+  res.write(`data: ${JSON.stringify({ type: 'anatomy', kind: 'replay-start', bytes: Math.min(size, EVENTS_HEAD + EVENTS_TAIL), total: size })}\n\n`);
+  if (!size) return;
   if (size <= EVENTS_HEAD + EVENTS_TAIL) return sendRange(file, 0, size, res, isClosed);
   // opening: whole lines inside the first EVENTS_HEAD bytes (a line crossing the boundary is dropped)
   await sendRange(file, 0, EVENTS_HEAD, res, isClosed, { stopAtEnd: true });
