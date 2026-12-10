@@ -12,6 +12,8 @@ const os = require('os');
 const xometry = require('./xometry');
 const replay = require('./replay'); // streamed run-history replay for the Live view
 const hubSync = require('./sync');
+const { pipeline } = require('stream');
+const fdguard = require('./fdguard'); // recovers from Windows running out of file handles (EMFILE)
 const presentMod = require('./present'); // client presentation sites + private links
 
 const PORT = Number(process.env.ANATOMY_PORT || 4377);
@@ -492,15 +494,20 @@ function streamFile(res, p, cache) {
   let st; try { st = fs.statSync(p); } catch { return send(res, 404, { error: 'not found' }); }
   if (!st.isFile()) return send(res, 404, { error: 'not found' });
   const rs = fs.createReadStream(p);
-  rs.on('error', e => { if (!res.headersSent) send(res, 500, { error: 'could not read file: ' + e.code }); else res.destroy(); });
-  rs.once('open', () => { res.writeHead(200, { 'Content-Type': MIME[path.extname(p).toLowerCase()] || 'application/octet-stream', 'Cache-Control': cache }); rs.pipe(res); });
+  // pipeline (not rs.pipe) closes the file when the window stops loading it early, e.g. when a 3D model or
+  // drawing is still streaming and the user switches project. With pipe() each of those kept a file handle
+  // open forever, and after a few thousand the server could not open any file at all (EMFILE).
+  rs.on('error', e => { guard.note(e); if (!res.headersSent) send(res, 500, { error: 'could not read file: ' + e.code }); else res.destroy(); });
+  rs.once('open', () => { res.writeHead(200, { 'Content-Type': MIME[path.extname(p).toLowerCase()] || 'application/octet-stream', 'Cache-Control': cache }); pipeline(rs, res, () => {}); });
+  res.once('close', () => rs.destroy());
 }
 
 // Last-resort guard: log anything unexpected and keep the app up.
 const ERR_LOG = path.join(__dirname, 'server.err.log');
 for (const ev of ['uncaughtException', 'unhandledRejection']) {
-  process.on(ev, e => { try { fs.appendFileSync(ERR_LOG, `${new Date().toISOString()} ${ev}: ${(e && e.stack) || e}\n`); } catch {} });
+  process.on(ev, e => { if (guard.note(e)) return; try { fs.appendFileSync(ERR_LOG, `${new Date().toISOString()} ${ev}: ${(e && e.stack) || e}\n`); } catch {} });
 }
+const guard = fdguard.create({ publicDir: PUBLIC, errLog: ERR_LOG, isBusy: () => [...runs.values()].some(r => r && r.proc) });
 
 const server = http.createServer(async (req, res) => {
   try {
@@ -512,7 +519,7 @@ const server = http.createServer(async (req, res) => {
     if (origin && !/^http:\/\/(127\.0\.0\.1|localhost):\d+$/.test(origin)) return send(res, 403, { error: 'forbidden' });
 
     if (req.method === 'GET' && (url.pathname === '/' || url.pathname === '/index.html')) {
-      return send(res, 200, fs.readFileSync(path.join(PUBLIC, 'index.html')), MIME['.html']);
+      return send(res, 200, guard.indexHtml(), MIME['.html']);   // kept in memory: opens even if file handles run out
     }
     if (req.method === 'GET' && (parts[0] === 'vendor' || parts[0] === 'results.js' || parts[0] === 'xometry.js' || parts[0] === 'present-ui.js' || parts[0] === 'viewer.html' || parts[0] === 'editor.html')) {
       const p = safeJoin(PUBLIC, decodeURIComponent(url.pathname.slice(1)));
@@ -822,10 +829,18 @@ const server = http.createServer(async (req, res) => {
 
     send(res, 404, { error: 'not found' });
   } catch (e) {
+    if (guard.note(e)) return guard.sendBusyPage(req, res);
+    if (res.headersSent) { try { res.destroy(); } catch {} return; }
     send(res, 500, { error: e.message });
   }
 });
 
+// After a self-restart (see fdguard.js) the old server may still hold the port for a moment: wait for it.
+let takeoverTries = 0;
+server.on('error', e => {
+  if (e.code === 'EADDRINUSE' && process.env.ANATOMY_TAKEOVER && takeoverTries++ < 60) return setTimeout(() => server.listen(PORT, '127.0.0.1'), 500);
+  throw e;
+});
 server.listen(PORT, '127.0.0.1', () => {
   console.log(`Anatomy running at http://127.0.0.1:${PORT}  (projects in ${ROOT})`);
 });

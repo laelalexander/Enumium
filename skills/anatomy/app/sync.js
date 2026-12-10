@@ -10,6 +10,8 @@ const fs = require('fs');
 const path = require('path');
 const os = require('os');
 const crypto = require('crypto');
+const { promisify } = require('util');
+const pipelineP = promisify(require('stream').pipeline);
 const http = require('http');
 const https = require('https');
 const zlib = require('zlib');
@@ -47,10 +49,14 @@ function create({ ROOT, readMeta, isRunning, onChange }) {
     const u = new URL(c.url + p);
     const mod = u.protocol === 'https:' ? https : http;
     return new Promise((resolve, reject) => {
+      let sending = null;
       const req = mod.request(u, { method, timeout, headers: { Authorization: 'Bearer ' + c.token, 'X-Anatomy-PC': pcName(), ...headers } }, res => {
         if (stream && res.statusCode === 200) return resolve(res.headers['content-encoding'] === 'gzip' ? res.pipe(zlib.createGunzip()) : res);
         const chunks = []; res.on('data', d => chunks.push(d));
         res.on('end', () => {
+          // The hub has answered. If it did so before taking the whole upload (a refusal such as 409), stop
+          // sending and close the file and the connection, which otherwise stay open waiting for ever.
+          if (sending && !sending.readableEnded) { sending.destroy(); req.destroy(); }
           const txt = Buffer.concat(chunks).toString('utf8');
           let j = null; try { j = JSON.parse(txt); } catch {}
           if (res.statusCode >= 200 && res.statusCode < 300) return resolve(j);
@@ -59,7 +65,14 @@ function create({ ROOT, readMeta, isRunning, onChange }) {
       });
       req.on('timeout', () => req.destroy(new Error('hub did not answer in time')));
       req.on('error', reject);
-      if (body && typeof body.pipe === 'function') body.pipe(req); else req.end(body);
+      if (body && typeof body.pipe === 'function') {
+        // A file being uploaded must be closed however the request ends (early answer, error, timeout),
+        // or its handle stays open for good. A file that vanished mid-sync fails this request only.
+        sending = body;
+        body.on('error', e => req.destroy(e));
+        req.on('close', () => { if (typeof body.destroy === 'function') body.destroy(); });
+        body.pipe(req);
+      } else req.end(body);
     });
   }
   const enc = encodeURIComponent;
@@ -120,9 +133,11 @@ function create({ ROOT, readMeta, isRunning, onChange }) {
     const headers = { 'Content-Type': 'application/octet-stream', 'X-Sha256': info.sha, 'X-Base-Sha': baseSha || '' };
     if (gz) { headers['Content-Encoding'] = 'gzip'; headers['Transfer-Encoding'] = 'chunked'; } else headers['Content-Length'] = info.size;
     const src = fs.createReadStream(f);
-    return request('PUT', `/api/projects/${enc(id)}/file?path=${enc(rel)}&mtime=${info.mtime}`, {
-      body: gz ? src.pipe(zlib.createGzip({ level: 6 })) : src, timeout: 30 * 60000, headers,
-    });
+    const body = gz ? src.pipe(zlib.createGzip({ level: 6 })) : src;
+    if (gz) src.on('error', e => body.destroy(e));
+    try {
+      return await request('PUT', `/api/projects/${enc(id)}/file?path=${enc(rel)}&mtime=${info.mtime}`, { body, timeout: 30 * 60000, headers });
+    } finally { src.destroy(); }   // the file is closed however the upload ends
   }
   async function download(id, dir, rel, info, dest) {
     const f = dest || path.join(dir, ...rel.split('/'));
@@ -130,11 +145,11 @@ function create({ ROOT, readMeta, isRunning, onChange }) {
     const tmp = f + '.anatomy-dl';
     const res = await request('GET', `/api/projects/${enc(id)}/file?path=${enc(rel)}`, { stream: true, timeout: 30 * 60000, headers: hubVersion >= 2 ? { 'Accept-Encoding': 'gzip' } : {} });
     const h = crypto.createHash('sha256');
-    await new Promise((resolve, reject) => {
-      const ws = fs.createWriteStream(tmp);
-      res.on('data', d => h.update(d)); res.on('error', reject); ws.on('error', reject); ws.on('finish', resolve);
-      res.pipe(ws);
-    });
+    res.on('data', d => h.update(d));
+    // pipeline closes the temp file and the connection if the transfer fails or is cut off part way
+    // (plain pipe() left both open, and the promise waiting forever).
+    try { await pipelineP(res, fs.createWriteStream(tmp)); }
+    catch (e) { try { fs.rmSync(tmp, { force: true }); } catch {} throw e; }
     const sha = h.digest('hex');
     if (info.sha && sha !== info.sha) { fs.rmSync(tmp, { force: true }); throw new Error(`download of ${rel} was damaged`); }
     try { fs.renameSync(tmp, f); } catch (e) { fs.rmSync(tmp, { force: true }); throw new Error(`${rel} is open in another program`); }
@@ -172,7 +187,7 @@ function create({ ROOT, readMeta, isRunning, onChange }) {
         const lm = readMeta(id);
         if (lm && lm.created && rfiles[META_DIR + '/project.json']) {
           const r = await request('GET', `/api/projects/${enc(id)}/file?path=${enc(META_DIR + '/project.json')}`, { stream: true });
-          const txt = await new Promise(ok => { const c = []; r.on('data', d => c.push(d)); r.on('end', () => ok(Buffer.concat(c).toString('utf8'))); });
+          const txt = await new Promise(ok => { const c = []; r.on('data', d => c.push(d)); r.on('end', () => ok(Buffer.concat(c).toString('utf8'))); r.on('error', () => { r.destroy(); ok(''); }); });
           let rmeta = null; try { rmeta = JSON.parse(txt.replace(/^\uFEFF/, '')); } catch {}
           if (rmeta && rmeta.created && rmeta.created !== lm.created) { report.clash = true; return report; }
         }
