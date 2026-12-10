@@ -300,7 +300,9 @@ function create({ ROOT, readMeta, isRunning, onChange }) {
     });
   }
 
-  return { config, saveConfig, status, syncAll, syncProject, start, lock, unlock, test, remoteProjects: () => state.remote || [] };
+  // JSON call to the hub's API (presentation links).
+  const api = (method, p, body) => request(method, p, body === undefined ? {} : { body: JSON.stringify(body), headers: { 'Content-Type': 'application/json' } });
+  return { config, saveConfig, status, syncAll, syncProject, start, lock, unlock, test, api, remoteProjects: () => state.remote || [] };
 }
 
 module.exports = { create };

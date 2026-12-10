@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="{{THEME}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="referrer" content="no-referrer">
+<title>{{TITLE}}</title>
+<meta name="description" content="{{DESCRIPTION}}">
+<meta property="og:title" content="{{TITLE}}">
+<meta property="og:description" content="{{DESCRIPTION}}">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230c0e12'/%3E%3Cpath d='M9 23V9l14 14V9' stroke='%23d0a24c' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="present.css">
+<style>:root { --accent: {{ACCENT}}; }</style>
+<script type="importmap">{"imports": {"three": "./vendor/three/build/three.module.js", "three/addons/": "./vendor/three/examples/jsm/"}}</script>
+</head>
+<body>
+<div id="app"><div class="boot"><div class="boot-mark"></div><div class="boot-t">Loading presentation…</div></div></div>
+<script id="site-data" type="application/json">{{DATA}}</script>
+<script type="module" src="present.js"></script>
+<script nomodule>document.getElementById('app').innerHTML = '<p class="boot-t" style="padding:40px">This presentation needs a current browser (Chrome, Edge, Safari or Firefox).</p>';</script>
+<script>
+  // Opened straight from disk, browsers block the 3D model and modules: say so plainly instead of a blank page.
+  if (location.protocol === 'file:') setTimeout(function () {
+    var a = document.getElementById('app');
+    if (a && a.querySelector('.boot')) a.innerHTML = '<div class="boot"><div class="boot-t">This presentation must be opened from its link (or with Preview in the app), not as a file from disk.</div></div>';
+  }, 1500);
+</script>
+</body>
+</html>

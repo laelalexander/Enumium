@@ -15,6 +15,7 @@ install -d -o anatomy-hub -g anatomy-hub -m 750 /var/lib/anatomy-hub
 install -d -m 755 /opt/anatomy-hub
 install -m 644 "$SRC/hub.js" /opt/anatomy-hub/hub.js
 install -m 644 "$SRC/console.js" /opt/anatomy-hub/console.js
+install -m 644 "$SRC/shares.js" /opt/anatomy-hub/shares.js
 # The web console is the Anatomy app's own UI (app/public + xometry.js), served read-only by the hub.
 APP="$SRC/../app"
 if [ -d "$APP/public" ]; then

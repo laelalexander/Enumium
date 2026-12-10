@@ -11,6 +11,7 @@ const { spawn, execFile } = require('child_process');
 const os = require('os');
 const xometry = require('./xometry');
 const hubSync = require('./sync');
+const presentMod = require('./present'); // client presentation sites + private links
 
 const PORT = Number(process.env.ANATOMY_PORT || 4377);
 const ROOT = process.env.ANATOMY_ROOT || (process.platform === 'win32' ? 'C:\\Anatomy' : path.join(os.homedir(), 'Anatomy'));
@@ -400,6 +401,7 @@ function listProjects() {
 
 hub = hubSync.create({ ROOT, readMeta, isRunning: id => !!runs.get(id)?.proc });
 hub.start();
+const present = presentMod.create({ projectDir, readMeta, send, readBody, realPython: typeof realPython === 'function' ? realPython : null, hub, hubRequest: (m, p, b) => hub.api(m, p, b) });
 
 // Projects on this PC plus the ones that so far live only on the hub (other PCs' projects).
 function listAllProjects() {
@@ -499,7 +501,7 @@ const server = http.createServer(async (req, res) => {
     if (req.method === 'GET' && (url.pathname === '/' || url.pathname === '/index.html')) {
       return send(res, 200, fs.readFileSync(path.join(PUBLIC, 'index.html')), MIME['.html']);
     }
-    if (req.method === 'GET' && (parts[0] === 'vendor' || parts[0] === 'results.js' || parts[0] === 'xometry.js' || parts[0] === 'viewer.html' || parts[0] === 'editor.html')) {
+    if (req.method === 'GET' && (parts[0] === 'vendor' || parts[0] === 'results.js' || parts[0] === 'xometry.js' || parts[0] === 'present-ui.js' || parts[0] === 'viewer.html' || parts[0] === 'editor.html')) {
       const p = safeJoin(PUBLIC, decodeURIComponent(url.pathname.slice(1)));
       return streamFile(res, p, parts[0] === 'vendor' ? 'max-age=3600' : 'no-store');
     }
@@ -566,6 +568,7 @@ const server = http.createServer(async (req, res) => {
 
       if (!action && req.method === 'GET') return send(res, 200, { id, ...meta, running: !!runs.get(id)?.proc });
 
+      if (action === 'present') return present.handle(req, res, id, parts[4]);
       if (action === 'upload' && req.method === 'POST') {
         const name = path.basename(url.searchParams.get('name') || 'file').replace(/[<>:"|?*]/g, '_');
         const data = await readBody(req);
