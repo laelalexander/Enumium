@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Hosting {{ label(a) }} · Pyslate{% endblock %}
+{% block content %}
+<div class="wrap account-page">
+  <div class="account-head">
+    <div>
+      <span class="eyebrow">// hosted fab</span>
+      <h1>My onboarding · {{ label(a) }}</h1>
+    </div>
+    {% include "account/_nav.html" %}
+  </div>
+  {% if sent %}<p class="notice"><b>Application {{ label(a) }} is in.</b> Follow it here from application to your first job.</p>{% endif %}
+  {% set turn = whose_turn(a) %}
+  <p>
+    {% if a.status == 'withdrawn' %}<span class="hf-pill">Withdrawn</span>
+    {% elif a.status == 'declined' %}<span class="hf-pill bad">Declined</span>
+    {% elif a.stage == live %}<span class="hf-pill good">Live</span>
+    {% elif turn == 'owner' %}<span class="hf-pill warn">Your turn</span>
+    {% else %}<span class="hf-pill">With Pyslate</span>{% endif %}
+  </p>
+  <div class="hf-grid two-one">
+    <div class="hf-card">
+      <h3>Step {{ [a.stage + 1, 7] | min }} of 7</h3>
+      <div class="hf-prog"><i style="width:{{ (a.stage / live * 100) | round }}%"></i></div>
+      {% include "hosting/_timeline.html" %}
+    </div>
+    <div class="hf-card">
+      <h3>Your application</h3>
+      {% include "hosting/_summary.html" %}
+      {% if a.status == 'active' and a.stage <= 1 %}
+      <form method="post" action="/account/hosting/{{ a.number }}/withdraw" onsubmit="return confirm('Withdraw this application and release your slots?')">
+        <button class="link-button">Withdraw application</button>
+      </form>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

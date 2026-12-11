@@ -1,0 +1,42 @@
+{% extends "admin/base.html" %}
+{% block title %}{{ label(a) }} · Hosted Fab · Pyslate shop{% endblock %}
+{% block admin %}
+<p class="fine"><a href="/admin/hosting">Hosted Fab</a> / {{ label(a) }}</p>
+<div class="prod-head">
+  <h1>{{ label(a) }} · {{ a.name }}</h1>
+  <p class="fine">{% if a.status != 'active' %}{{ a.status | capitalize }}{% else %}Stage {{ a.stage + 1 }} of 7: {{ stages[a.stage].t }}{% endif %} · {{ a.term_months }}-month term</p>
+</div>
+<div class="hf-grid two-one">
+  <div class="hf-card">
+    <h3>Onboarding</h3>
+    {% include "hosting/_timeline.html" %}
+  </div>
+  <div>
+    <div class="hf-card">
+      <h3>Application</h3>
+      {% include "hosting/_summary.html" %}
+      {% if a.heard %}<p class="fine">Heard about us: {{ a.heard }}</p>{% endif %}
+    </div>
+    <div class="hf-card">
+      <h3>Shop notes</h3>
+      <form method="post" action="/admin/hosting/{{ a.number }}/notes" class="stack">
+        <textarea name="notes" rows="4">{{ a.shop_notes }}</textarea>
+        <button class="button small secondary">Save notes</button>
+      </form>
+    </div>
+    <div class="hf-card">
+      <h3>History</h3>
+      <ul class="hf-plain">{% for e in a.events %}<li><span class="fine">{{ e.at.strftime('%b %d, %H:%M') }} UTC</span> {{ e.title }} · {{ e.by }}{% if e.note %}<br><span class="fine">{{ e.note }}</span>{% endif %}</li>{% endfor %}</ul>
+    </div>
+    {% if a.status == 'active' and a.stage < live %}
+    <div class="hf-card">
+      <h3>Decline</h3>
+      <form method="post" action="/admin/hosting/{{ a.number }}/decline" class="stack" onsubmit="return confirm('Decline {{ label(a) }} and release its slots?')">
+        <label>Reason, kept in the history <input name="reason" maxlength="1000"></label>
+        <button class="button small danger">Decline and release slots</button>
+      </form>
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
