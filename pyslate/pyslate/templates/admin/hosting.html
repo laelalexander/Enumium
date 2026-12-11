@@ -1,0 +1,59 @@
+{% extends "admin/base.html" %}
+{% block title %}Hosted Fab · Pyslate shop{% endblock %}
+{% block admin %}
+<div class="prod-head">
+  <h1>Hosted Fab</h1>
+  <p class="fine">{{ counts.open }} of {{ counts.total }} slots open · {{ counts.applying }} in onboarding · {{ counts.hosted }} racked · sign-ups {{ 'open' if r.open else 'closed' }} · <a href="/hosted-fab" target="_blank">public page</a></p>
+</div>
+{% if saved == '1' %}<p class="notice">Hosting settings saved.</p>{% elif saved == 'bad' %}<div class="alert">Those settings weren't saved: check the numbers.</div>{% endif %}
+
+<h2>Applicants</h2>
+<p class="fine">Every sign-up moves through the same seven stages. Open one to act when it's the shop's turn.
+  {% if show == 'all' %}<a href="/admin/hosting">Show active only</a>{% else %}<a href="/admin/hosting?show=all">Show withdrawn and declined too</a>{% endif %}</p>
+<div class="table-scroll">
+<table class="orders">
+  <thead><tr><th>Application</th><th>Applicant</th><th>Printers</th><th>Slots</th><th>Delivery</th><th>Stage</th><th>Next</th></tr></thead>
+  <tbody>
+  {% for a in apps %}{% set turn = whose_turn(a) %}
+  <tr>
+    <td><a href="/admin/hosting/{{ a.number }}">{{ label(a) }}</a><br><span class="fine">{{ a.created_at.strftime('%b %d') }} · {{ a.term_months }} mo</span></td>
+    <td>{{ a.name }}<br><span class="fine">{{ a.email }}</span></td>
+    <td>{{ a.count }} × {{ a.model }}<br><span class="fine">{{ have_text(a) }}</span></td>
+    <td class="mono">{{ a.slots | join(', ') }}</td>
+    <td class="fine">{{ delivery_text(a) }}</td>
+    <td>{% if a.status != 'active' %}<span class="hf-pill">{{ a.status | capitalize }}</span>{% else %}{{ a.stage + 1 }}/7 {{ stages[a.stage].t }}{% endif %}</td>
+    <td>{% if turn == 'shop' %}<a class="button small" href="/admin/hosting/{{ a.number }}">{{ action_label(a) }}</a>{% elif turn == 'owner' %}<span class="hf-pill warn">Waiting on owner</span>{% elif a.status == 'active' %}<span class="hf-pill good">Live</span>{% endif %}</td>
+  </tr>
+  {% else %}<tr><td colspan="7">No applications yet.</td></tr>{% endfor %}
+  </tbody>
+</table>
+</div>
+
+<h2>Racks</h2>
+<div class="hf-slots">
+  {% for s in board %}
+  {% if s.app %}<a class="hf-slot {{ s.state }}" href="/admin/hosting/{{ s.app.number }}"><b>{{ s.id }}</b>{{ s.rack }}<span class="fine">{{ 'Racked' if s.state == 'racked' else 'Reserved' }}, {{ s.app.name }}</span></a>
+  {% else %}<div class="hf-slot {{ s.state }}"><b>{{ s.id }}</b>{{ s.rack }}<span class="fine">{{ 'Shop' if s.state == 'shop' else 'Open' }}</span></div>{% endif %}
+  {% endfor %}
+</div>
+
+<h2>Rates and slots</h2>
+<form method="post" action="/admin/hosting/settings" class="hf-card hf-settings">
+  <div class="hf-grid">
+    <label>Marketplace cut, % <input name="cut_pct" type="number" step="0.1" min="0" max="100" value="{{ r.cut_pct }}"></label>
+    <label>Rack space, $ per day <input name="rack_per_day" type="number" step="0.01" min="0" value="{{ r.rack_per_day }}"></label>
+    <label>Power, $ per kWh <input name="kwh" type="number" step="0.01" min="0" value="{{ r.kwh }}"></label>
+    <label>Refill service, $ per kg <input name="refill_per_kg" type="number" step="0.01" min="0" value="{{ r.refill_per_kg }}"></label>
+    <label>Maintenance, $ per print hour <input name="maint_per_hour" type="number" step="0.01" min="0" value="{{ r.maint_per_hour }}"></label>
+    <label>Filament, $ per kg <input name="filament_per_kg" type="number" step="0.01" min="0" value="{{ r.filament_per_kg }}"></label>
+    <label>Reserve held, % <input name="reserve_pct" type="number" step="1" min="0" max="100" value="{{ r.reserve_pct }}"></label>
+    <label>Notice period, days <input name="notice_days" type="number" min="0" max="365" value="{{ r.notice_days }}"></label>
+    <label>Rack slots <input name="slot_count" type="number" min="1" max="500" value="{{ r.slot_count }}"></label>
+    <label>Bays per rack <input name="slots_per_rack" type="number" min="1" max="50" value="{{ r.slots_per_rack }}"></label>
+    <label>Slots the shop keeps (comma separated) <input name="blocked" value="{{ r.blocked | join(', ') }}" placeholder="N-01, N-02"></label>
+    <label class="chk"><input type="checkbox" name="open" {% if r.open %}checked{% endif %}> Accept new sign-ups</label>
+  </div>
+  <p class="fine">New rates apply to new sign-ups. Each application keeps the rates and terms its owner signed.</p>
+  <button class="button">Save</button>
+</form>
+{% endblock %}

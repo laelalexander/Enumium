@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Hosted Fab: host your printer in our shop · Pyslate{% endblock %}
+{% block description %}Own a 3D printer and host it in the Pyslate shop. We give it rack space, power, filament and maintenance. You pick its jobs, approve each slice and sign off the parts.{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div class="wrap">
+    <span class="eyebrow">// hosted fab</span>
+    <h1>Own the printer. We host it. You run it from anywhere.</h1>
+    <p class="lead">Put your 3D printer in the Pyslate shop the way you would put a server in a datacenter. We give it floor space, power, filament and maintenance. You turn your node on, choose the jobs it takes, approve each slice and sign off the parts.</p>
+    <p class="hf-acts">
+      {% if r.open and counts.open %}<a class="button" href="/hosted-fab/apply">Sign up to host</a>{% else %}<span class="hf-pill warn">Founding slots are full</span>{% endif %}
+      <a class="button ghost" href="/hosted-fab/demo">See the operator and shop demo</a>
+    </p>
+  </div>
+</section>
+<div class="wrap hf-page">
+  <section>
+    <h2>How it works</h2>
+    <div class="hf-grid">
+      <div class="hf-card hf-step"><b>01</b><h3>Sign up</h3><p class="fine">Tell us what you own or want to buy, pick your rack slot and sign. We reply with a countersigned hosting agreement.</p></div>
+      <div class="hf-card hf-step"><b>02</b><h3>Send your printer</h3><p class="fine">Ship it or drop it off at the shop. You keep title. We rack it, meter it and connect its node.</p></div>
+      <div class="hf-card hf-step"><b>03</b><h3>Turn your node on</h3><p class="fine">Pick jobs from the board, approve each slice, watch the print live and sign off the parts. Cash out monthly.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>What hosting costs</h2>
+    <div class="table-scroll hf-card">
+      <table class="orders">
+        <thead><tr><th>Item</th><th>Rate</th><th>How it is metered</th></tr></thead>
+        <tbody>{% for name, rate, how in rates %}<tr><td>{{ name }}</td><td class="mono">{{ rate }}</td><td>{{ how }}</td></tr>{% endfor %}</tbody>
+      </table>
+      <p class="fine">Your hosting agreement sets the rates you sign up at. Cash-outs are monthly, and {{ r.reserve_pct | round(0) | int }}% of what you earn stays in reserve until the term ends.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>What you should know</h2>
+    <div class="hf-card"><ul class="hf-plain">
+      <li>You own the printer. You can ask for it back with {{ r.notice_days }} days' notice.</li>
+      <li>You are paid for jobs your printer completes and you sign off. Idle time earns nothing, and rack space is billed either way.</li>
+      <li>A failed print costs you the extra filament and power.</li>
+      <li>Pyslate does not promise any income or return. Your dashboard shows what your printer has done.</li>
+    </ul></div>
+  </section>
+
+  <section class="hf-grid two-one">
+    <div class="hf-card">
+      <h3>From sign-up to your first job</h3>
+      <ol class="hf-tl">{% for s in stages %}<li class="todo"><i></i><h4>{{ s.t }}</h4><div class="fine">{{ s.short }}</div></li>{% endfor %}</ol>
+    </div>
+    <div class="hf-card">
+      <h3>Founding round</h3>
+      <div class="hf-tiles">
+        <div class="hf-tile key"><b>{{ counts.open }}</b><span>Rack slots open</span></div>
+        <div class="hf-tile"><b>{{ counts.applying }}</b><span>Applications in progress</span></div>
+        <div class="hf-tile"><b>{{ counts.hosted }}</b><span>Printers hosted</span></div>
+      </div>
+      <p class="fine">The first {{ counts.total }} rack slots. Sign-up takes about five minutes with your Pyslate account, and you choose your slot as you go.</p>
+      {% if r.open and counts.open %}<p><a class="button" href="/hosted-fab/apply">Start sign-up</a></p>{% endif %}
+      {% if customer %}<p class="fine"><a href="/account/hosting">Track an application you already sent</a></p>{% endif %}
+    </div>
+  </section>
+</div>
+{% endblock %}

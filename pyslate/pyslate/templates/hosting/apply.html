@@ -1,0 +1,172 @@
+{% extends "base.html" %}
+{% block title %}Sign up to host your printer · Pyslate{% endblock %}
+{% block content %}
+<section class="page-head compact">
+  <div class="wrap">
+    <span class="eyebrow">// hosted fab</span>
+    <h1>Sign up to host</h1>
+    <p class="lead">Six short steps. You pick your rack slot as you go, then sign the hosting terms. Pyslate reviews and countersigns, usually within 2 business days.</p>
+  </div>
+</section>
+<div class="wrap hf-page">
+  {% if not r.open %}
+  <div class="alert">Sign-ups are closed right now. Email the shop to join the waitlist.</div>
+  {% elif not free %}
+  <div class="alert">All {{ board | length }} founding slots are taken. Email the shop to join the waitlist.</div>
+  {% else %}
+  <nav class="hf-steps" id="hf-steps" hidden aria-label="Sign-up steps">
+    {% for s in wsteps %}<button type="button" data-go="{{ loop.index0 }}" {% if not loop.first %}disabled{% endif %}>{{ loop.index }}. {{ s }}</button>{% endfor %}
+  </nav>
+  <form method="post" action="/hosted-fab/apply" class="hf-card hf-wiz" id="hf-wiz" novalidate>
+    <fieldset data-step="0">
+      <legend>Step 1 of 6: About you</legend>
+      <div class="two">
+        <label>Full name <input name="name" maxlength="255" autocomplete="name" value="{{ form.name or '' }}" required></label>
+        <label>Email <input name="email" type="email" maxlength="255" autocomplete="email" value="{{ form.email or '' }}" required></label>
+      </div>
+      <div class="two">
+        <label>Phone (optional) <input name="phone" type="tel" maxlength="64" autocomplete="tel" value="{{ form.phone or '' }}"></label>
+        <label>How did you hear about us? (optional) <input name="heard" maxlength="255" value="{{ form.heard or '' }}"></label>
+      </div>
+      <label class="hf-hp" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off"></label>
+      <p class="fine">Onboarding is tracked in your Pyslate account, signed in as {{ customer.email }}.</p>
+    </fieldset>
+
+    <fieldset data-step="1">
+      <legend>Step 2 of 6: Your printer</legend>
+      <div class="hf-choice">
+        <label class="pick"><input type="radio" name="have" value="own" {% if form.have != 'buy' %}checked{% endif %}><span><strong>I own a printer</strong><br><span class="fine">Send us the one you have.</span></span></label>
+        <label class="pick"><input type="radio" name="have" value="buy" {% if form.have == 'buy' %}checked{% endif %}><span><strong>I want to buy one</strong><br><span class="fine">Pyslate invoices you and orders it for delivery to the shop.</span></span></label>
+      </div>
+      <div class="two">
+        <label>Model <select name="model">{% for m in models %}<option {% if form.model == m %}selected{% endif %}>{{ m }}</option>{% endfor %}</select></label>
+        <label>How many printers <input name="count" type="number" min="1" max="{{ free }}" value="{{ form.count or 1 }}" required></label>
+      </div>
+      <div class="two" data-have="own">
+        <label>Serial number (optional) <input name="serial" maxlength="64" value="{{ form.serial or '' }}"></label>
+        <label>Condition <select name="condition">{% for c in conditions %}<option {% if form.condition == c %}selected{% endif %}>{{ c }}</option>{% endfor %}</select></label>
+      </div>
+      <label class="chk" data-have="own"><input type="checkbox" name="ams" value="1" {% if form.ams %}checked{% endif %}> It comes with an AMS unit for multi-colour printing</label>
+      <p class="hf-note" data-have="buy">Pyslate quotes the current price in an invoice before ordering anything. You own the printer from the day the invoice is paid.</p>
+      <p class="fine">{{ free }} of {{ board | length }} founding slots are open, so you can host up to {{ free }} printer{{ '' if free == 1 else 's' }} in this round.</p>
+    </fieldset>
+
+    <fieldset data-step="2">
+      <legend>Step 3 of 6: Rack slot</legend>
+      <p class="fine">Pick one open slot for each printer. Slots are grouped by rack, {{ r.slots_per_rack }} bays to a rack.</p>
+      <div class="hf-slots">
+        {% for s in board %}
+        {% if s.state == 'open' %}
+        <label class="hf-slot open"><input type="checkbox" name="slots" value="{{ s.id }}" {% if s.id in (form.slots or []) %}checked{% endif %}><b>{{ s.id }}</b>{{ s.rack }}<span class="fine">Open</span></label>
+        {% else %}
+        <div class="hf-slot taken"><b>{{ s.id }}</b>{{ s.rack }}<span class="fine">{{ {'reserved': 'Reserved', 'racked': 'Hosted', 'shop': 'Shop'}[s.state] }}</span></div>
+        {% endif %}
+        {% endfor %}
+      </div>
+      <p class="fine">Picked: <b class="mono" id="hf-picked">{{ (form.slots or []) | join(', ') or 'none yet' }}</b></p>
+    </fieldset>
+
+    <fieldset data-step="3">
+      <legend>Step 4 of 6: Hosting plan</legend>
+      <div class="hf-choice">
+        <label class="pick"><input type="radio" name="term" value="12" {% if (form.term | string) != '6' %}checked{% endif %}><span><strong>12-month term</strong><br><span class="fine">Hosting runs a year, then you renew or take your printer and reserve.</span></span></label>
+        <label class="pick"><input type="radio" name="term" value="6" {% if (form.term | string) == '6' %}checked{% endif %}><span><strong>6-month term</strong><br><span class="fine">A shorter first term. Same rates.</span></span></label>
+      </div>
+      <div class="table-scroll">
+        <table class="orders"><thead><tr><th>What you pay</th><th>Rate</th><th>How it is metered</th></tr></thead>
+        <tbody>{% for name, rate, how in rates %}<tr><td>{{ name }}</td><td class="mono">{{ rate }}</td><td>{{ how }}</td></tr>{% endfor %}</tbody></table>
+      </div>
+      <p class="fine">Rack space comes to about <b>{{ rack_month | money }}</b> a month per printer, plus metered use.</p>
+      <p class="hf-note">Cash-outs are monthly. {{ r.reserve_pct | round(0) | int }}% of what you earn stays in reserve until the term ends. You add your bank details in your account after approval, never on this form.</p>
+    </fieldset>
+
+    <fieldset data-step="4">
+      <legend>Step 5 of 6: Delivery</legend>
+      <div class="hf-choice">
+        <label class="pick" data-have="buy"><input type="radio" name="delivery" value="direct" {% if form.delivery == 'direct' %}checked{% endif %}><span><strong>Delivered to the shop</strong><br><span class="fine">The seller ships your new printer straight to us. Nothing for you to pack.</span></span></label>
+        <label class="pick" data-have="own"><input type="radio" name="delivery" value="ship" {% if form.delivery in (None, '', 'ship') %}checked{% endif %}><span><strong>Ship it</strong><br><span class="fine">Pack it in its original box if you have it and ship it insured.</span></span></label>
+        <label class="pick" data-have="own"><input type="radio" name="delivery" value="dropoff" {% if form.delivery == 'dropoff' %}checked{% endif %}><span><strong>Drop it off</strong><br><span class="fine">Bring it to the shop on a weekday you choose.</span></span></label>
+      </div>
+      <div class="two" id="hf-drop">
+        <label>Drop-off day <select name="dropoff_day">{% for d in days %}<option {% if form.dropoff_day == d %}selected{% endif %}>{{ d }}</option>{% endfor %}</select></label>
+        <label>Time <select name="dropoff_window">{% for w in windows %}<option {% if form.dropoff_window == w %}selected{% endif %}>{{ w }}</option>{% endfor %}</select></label>
+      </div>
+      <p class="fine">The shop address and a packing guide come with your countersigned agreement.</p>
+    </fieldset>
+
+    <fieldset data-step="5">
+      <legend>Step 6 of 6: Review and sign</legend>
+      <dl class="hf-sum" id="hf-sum"></dl>
+      <h3>Hosting terms</h3>
+      {% for t in terms %}<label class="chk hf-term"><input type="checkbox" name="agree" value="{{ loop.index0 }}" {% if (loop.index0 | string) in (form.agree or []) %}checked{% endif %}> {{ t }}</label>{% endfor %}
+      <label>Type your full name to sign <input name="signature" maxlength="255" autocomplete="off" value="{{ form.signature or '' }}"></label>
+      <p class="fine">Pyslate reviews your application and countersigns the hosting agreement. No payment is taken on this form. By signing you also agree to our <a href="/terms" target="_blank">Terms of Service</a> and <a href="/privacy" target="_blank">Privacy Policy</a>.</p>
+    </fieldset>
+
+    <p class="hf-why" id="hf-msg" role="status"></p>
+    <div class="hf-nav">
+      <span><button type="button" class="button ghost" id="hf-back" hidden>Back</button> <a class="button ghost" id="hf-cancel" href="/hosted-fab">Cancel</a></span>
+      <span><button type="button" class="button" id="hf-next" hidden>Continue</button> <button class="button" id="hf-send">Sign and send application</button></span>
+    </div>
+  </form>
+  {% endif %}
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+(() => {
+  const f = document.getElementById('hf-wiz'); if (!f) return;
+  const steps = [...f.querySelectorAll('fieldset[data-step]')], nav = document.getElementById('hf-steps');
+  const msg = t => document.getElementById('hf-msg').textContent = t || '';
+  const val = n => (f.elements[n] && f.elements[n].value || '').trim();
+  const radio = n => (f.querySelector(`input[name="${n}"]:checked`) || {}).value;
+  const picked = () => [...f.querySelectorAll('input[name="slots"]:checked')].map(x => x.value);
+  const freeN = {{ free }};
+  let cur = 0, max = 0;
+  function sync() {
+    const have = radio('have');
+    f.querySelectorAll('[data-have]').forEach(el => { el.hidden = el.dataset.have !== have; el.querySelectorAll('input,select').forEach(i => i.disabled = el.hidden); });
+    const d = radio('delivery');
+    if (!d || f.querySelector(`input[name="delivery"][value="${d}"]`).disabled) {
+      const first = f.querySelector('input[name="delivery"]:not([disabled])'); if (first) first.checked = true;
+    }
+    document.getElementById('hf-drop').hidden = radio('delivery') !== 'dropoff';
+    document.getElementById('hf-picked').textContent = picked().join(', ') || 'none yet';
+  }
+  function err(i) {
+    if (i === 0) { if (val('name').length < 2) return 'Enter your full name.'; if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(val('email'))) return 'Enter an email address we can reply to.'; }
+    const n = parseInt(val('count')) || 0;
+    if (i === 1 && (n < 1 || n > freeN)) return `Choose between 1 and ${freeN} printers. ${freeN} slots are open.`;
+    if (i === 2 && picked().length !== n) return `Pick ${n} slot${n > 1 ? 's' : ''}. You have picked ${picked().length}.`;
+    if (i === 5) { if ([...f.querySelectorAll('input[name="agree"]')].some(x => !x.checked)) return 'Tick each term to agree to it.';
+      if (val('signature').toLowerCase() !== val('name').toLowerCase()) return 'Type your full name exactly as entered in step 1 to sign.'; }
+    return '';
+  }
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  function summary() {
+    const have = radio('have'), d = radio('delivery'), n = val('count');
+    const del = d === 'direct' ? 'Delivered from the seller to the shop' : d === 'dropoff' ? `Drop-off ${val('dropoff_day')}, ${val('dropoff_window').toLowerCase()}` : 'You ship it insured';
+    const rows = [['You', `${esc(val('name'))} · ${esc(val('email'))}`, 0], ['Printers', `${esc(n)} × ${esc(val('model'))}, ${have === 'buy' ? 'buying through Pyslate' : 'own, hosting it'}`, 1],
+      ['Rack slots', esc(picked().join(', ')), 2], ['Term', `${radio('term')} months`, 3], ['Delivery', del, 4]];
+    document.getElementById('hf-sum').innerHTML = rows.map(([k, v, i]) => `<dt>${k}</dt><dd>${v} <button type="button" class="link-button" data-go="${i}">Edit</button></dd>`).join('');
+  }
+  function show(i) {
+    cur = i; max = Math.max(max, i);
+    steps.forEach((s, k) => s.hidden = k !== i);
+    nav.querySelectorAll('button').forEach((b, k) => { b.disabled = k > max; b.toggleAttribute('aria-current', k === i); b.classList.toggle('done', k < max && k !== i); });
+    const last = i === steps.length - 1;
+    document.getElementById('hf-back').hidden = i === 0; document.getElementById('hf-cancel').hidden = i !== 0;
+    document.getElementById('hf-next').hidden = last; document.getElementById('hf-send').hidden = !last;
+    if (last) summary(); msg(''); window.scrollTo({top: f.offsetTop - 120, behavior: 'smooth'});
+  }
+  f.classList.add('js'); nav.hidden = false; sync(); show(0);
+  f.addEventListener('change', sync);
+  f.addEventListener('click', e => { const g = e.target.closest('[data-go]'); if (g) { e.preventDefault(); show(+g.dataset.go); } });
+  nav.addEventListener('click', e => { const g = e.target.closest('[data-go]'); if (g && !g.disabled) show(+g.dataset.go); });
+  document.getElementById('hf-next').onclick = () => { const e = err(cur); if (e) return msg(e); show(cur + 1); };
+  document.getElementById('hf-back').onclick = () => show(cur - 1);
+  f.addEventListener('submit', e => { for (let i = 0; i < steps.length; i++) { const m = err(i); if (m) { e.preventDefault(); show(i); return msg(m); } }
+    document.getElementById('hf-send').disabled = true; msg('Sending.'); });
+})();
+</script>
+{% endblock %}

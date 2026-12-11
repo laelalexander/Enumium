@@ -1,0 +1,46 @@
+{# Onboarding timeline. Needs: a, side ('owner' or 'shop'), slots, stages, live, whose_turn, action_label, stage_now, inspect #}
+{% set turn = whose_turn(a) %}
+{% set post_to = ('/account/hosting/' if side == 'owner' else '/admin/hosting/') ~ a.number ~ '/advance' %}
+<ol class="hf-tl">
+  {% for s in stages %}
+  {% set i = loop.index0 %}
+  {% set st = 'done' if (i < a.stage or (a.stage == live)) else ('now' if i == a.stage and a.status == 'active' else 'todo') %}
+  {% set ev = a.events | selectattr('stage', 'equalto', i) | list %}
+  <li class="{{ st }}">
+    <i></i>
+    <h4>{{ s.t }}</h4>
+    {% if ev %}<div class="fine">{{ ev[-1].at.strftime('%b %d, %H:%M') }} UTC · {{ 'you' if side == 'owner' and ev[-1].by == 'applicant' else ev[-1].by }}</div>{% elif st == 'todo' %}<div class="fine">{{ s.short }}</div>{% endif %}
+    {% if st != 'todo' %}
+      {% if i == 2 and a.tracking %}<div class="fine">{{ 'Tracking' if a.delivery == 'ship' else 'Status' }}: <span class="mono">{{ a.tracking }}</span></div>{% endif %}
+      {% if i == 3 and a.stage >= 3 %}<ul class="hf-ticks">{% for x in inspect %}<li>{{ x }}</li>{% endfor %}</ul>{% endif %}
+      {% if i == 4 and a.stage >= 4 %}<div class="fine">In <strong>{% for id in a.slots %}{{ id }}, {{ slots[id].rack if id in slots else '' }}{% if not loop.last %}; {% endif %}{% endfor %}</strong>, on its own metered plug.</div>{% endif %}
+    {% endif %}
+    {% if st == 'now' and i < live %}
+    <div class="hf-box">
+      <p>{{ stage_now(a) }}</p>
+      {% if i == 4 and side == 'owner' %}<p>Pairing code <span class="hf-code">{{ a.pair_code }}</span></p>{% endif %}
+      {% if i == 4 and side == 'shop' %}<p class="fine">Pairing code on the appliance: <span class="hf-code">{{ a.pair_code }}</span></p>{% endif %}
+      {% if turn == side %}
+      <form method="post" action="{{ post_to }}" class="stack">
+        {% if i == 1 and side == 'owner' and a.have == 'own' and a.delivery == 'ship' %}
+        <label>Tracking number <input name="tracking" required minlength="6" maxlength="255" autocomplete="off"></label>
+        {% endif %}
+        {% if i == 2 and side == 'shop' %}
+        <fieldset class="hf-checks"><legend>Intake inspection</legend>
+          {% for x in inspect %}<label class="chk"><input type="checkbox" name="inspect" value="{{ x }}" required> {{ x }}</label>{% endfor %}
+        </fieldset>
+        {% endif %}
+        {% if i == 4 and side == 'owner' %}
+        <label>Code shown on your appliance <input name="pair_code" required maxlength="16" autocomplete="off" placeholder="HF-XXXX"></label>
+        {% endif %}
+        <div><button class="button">{{ action_label(a) }}</button></div>
+      </form>
+      {% else %}
+      <p><span class="hf-pill warn">Waiting on {{ 'Pyslate' if turn == 'shop' else ('you' if side == 'owner' else 'the owner') }}</span></p>
+      {% endif %}
+    </div>
+    {% endif %}
+    {% if i == live and a.stage == live %}<div class="hf-box"><p>{{ stage_now(a) }}</p></div>{% endif %}
+  </li>
+  {% endfor %}
+</ol>

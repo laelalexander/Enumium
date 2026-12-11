@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Hosting · Pyslate{% endblock %}
+{% block content %}
+<div class="wrap account-page">
+  <div class="account-head">
+    <div><span class="eyebrow">// hosted fab</span><h1>Hosting</h1></div>
+    {% include "account/_nav.html" %}
+  </div>
+  {% if apps %}
+  <div class="table-scroll"><table class="orders">
+    <thead><tr><th>Application</th><th>Printers</th><th>Slots</th><th>Stage</th></tr></thead>
+    <tbody>{% for a in apps %}<tr>
+      <td><a href="/account/hosting/{{ a.number }}">{{ label(a) }}</a><br><span class="fine">{{ a.created_at.strftime('%b %d, %Y') }}</span></td>
+      <td>{{ a.count }} × {{ a.model }}</td><td class="mono">{{ a.slots | join(', ') }}</td>
+      <td>{% if a.status != 'active' %}{{ a.status | capitalize }}{% else %}{{ stages[a.stage].t }}{% endif %}</td>
+    </tr>{% endfor %}</tbody>
+  </table></div>
+  <p><a class="button secondary" href="/hosted-fab/apply">Host another printer</a></p>
+  {% else %}
+  <div class="hf-card">
+    <p>You haven't applied to host a printer yet. Once you sign up, this page tracks your printer from application to your first job.</p>
+    <ol class="hf-tl">{% for s in stages %}<li class="todo"><i></i><h4>{{ s.t }}</h4><div class="fine">{{ s.short }}</div></li>{% endfor %}</ol>
+    <p><a class="button" href="/hosted-fab">About Hosted Fab</a> <a class="button ghost" href="/hosted-fab/apply">Start sign-up</a></p>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

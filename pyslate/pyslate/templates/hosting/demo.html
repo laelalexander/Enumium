@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hosted Fab demo · Pyslate</title>
+<meta name="claude:search" content="PySlate Hosted Fab page in PySlate's orange and graphite styling, light and dark. A visitor signs up in six steps, picks a rack slot and signs draft hosting terms, then tracks onboarding through seven stages to going live, while the shop moves applicants along. Demo tabs show a remote operator's live node, job board and wallet, and the shop's totals and fleet floor with 3D design file previews.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: PySlate's shop styling (light page, white cards, orange accent, graphite) applied to a datacenter-style control panel. Dark theme is derived from PySlate's graphite. */
+:root{--bg:#f6f7f8;--panel:#fff;--soft:#eff1f3;--ink:#16171b;--mute:#5c616b;--line:#e2e4e8;--accent:#c2410c;--fill:#ff7a1a;--fill-ink:#1d0e00;--accent-ink:#1d0e00;--accent-soft:#fff1e5;--strong:#1f2126;--strong-ink:#fff;--hdr:rgb(255 255 255/.92);--good:#15803d;--warn:#b45309;--bad:#b91c1c;
+--s1:#257de0;--s2:#f47230;--s3:#00b894;--s4:#f2a600;
+--disp:"Unbounded","Inter",system-ui,sans-serif;--body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#131417;--panel:#1f2126;--soft:#2a2d34;--ink:#f1f2f4;--mute:#a4a9b3;--line:#363a42;--accent:#ff9a3c;--fill:#ff7a1a;--fill-ink:#1d0e00;--accent-ink:#1d0e00;--accent-soft:#3b2413;--strong:#f1f2f4;--strong-ink:#16171b;--hdr:rgb(31 33 38/.92);--good:#4cc47a;--warn:#e3a54b;--bad:#f2857c;--s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#131417;--panel:#1f2126;--soft:#2a2d34;--ink:#f1f2f4;--mute:#a4a9b3;--line:#363a42;--accent:#ff9a3c;--fill:#ff7a1a;--fill-ink:#1d0e00;--accent-ink:#1d0e00;--accent-soft:#3b2413;--strong:#f1f2f4;--strong-ink:#16171b;--hdr:rgb(31 33 38/.92);--good:#4cc47a;--warn:#e3a54b;--bad:#f2857c;--s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--body)}
+h1,h2,h3{font-family:var(--disp);font-weight:600;letter-spacing:.02em;text-transform:uppercase;margin:0;text-wrap:balance}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--s1);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line)}
+.bar{max-width:1180px;margin:0 auto;padding:10px 16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.brand h1{font-size:26px;line-height:1}
+.brand p{margin:2px 0 0;color:var(--mute);font-size:13px}
+.sample{display:inline-block;border:1px dashed var(--warn);color:var(--warn);border-radius:3px;padding:0 6px;font-size:12px}
+.switch{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:6px;padding:6px 10px;background:var(--bg)}
+.switch button{border:0;border-radius:4px;padding:6px 14px;font-weight:600;background:var(--accent);color:var(--accent-ink)}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--mute);flex:none}
+.dot.on{background:var(--good);box-shadow:0 0 0 4px color-mix(in srgb,var(--good) 25%,transparent)}
+nav{max-width:1180px;margin:0 auto;padding:0 16px;display:flex;gap:4px;overflow-x:auto;align-items:center}
+nav span{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--mute);padding:0 6px 0 2px;white-space:nowrap}
+nav span+a~span{border-left:1px solid var(--line);padding-left:14px;margin-left:8px}
+nav a{padding:9px 12px;text-decoration:none;color:var(--mute);font-family:var(--disp);font-size:18px;text-transform:uppercase;letter-spacing:.04em;border-bottom:3px solid transparent;white-space:nowrap}
+nav a[aria-current="page"]{color:var(--ink);border-color:var(--s1)}
+</style>
+<header>
+  <div class="bar">
+    <div class="brand">
+      <h1>PY<span>/</span>SLATE <small>hosted fab</small></h1>
+      <p><span class="sample">Demo, sample data</span> Demo clock <b class="num" id="clock"></b>, 1 second is 1 minute</p>
+    </div>
+    <div class="switch" id="switch"></div>
+  </div>
+  <nav id="nav">
+    <span>Join</span><a href="#join">Host with us</a><a href="#apply">Sign up</a><a href="#onboarding">My onboarding</a><span>Remote operator</span><a href="#node">My node</a><a href="#jobs">Job board</a><a href="#wallet">Wallet</a>
+    <span>Shop</span><a href="#applicants">Applicants</a><a href="#shop">Shop totals</a><a href="#fleet">Fleet floor</a>
+  </nav>
+</header>
+
+<style>
+main{max-width:1180px;margin:0 auto;padding:20px 16px 40px;display:flex;flex-direction:column;gap:22px}
+section>h2{font-size:22px;margin-bottom:10px}
+.hint{color:var(--mute);font-size:14px;margin:-4px 0 10px;max-width:70ch}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.tiles{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.card,.tile{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:14px;min-width:0}
+.tile b{display:block;white-space:nowrap;font:500 20px/1.2 var(--mono);font-variant-numeric:tabular-nums}
+.tile span{color:var(--mute);font-size:13px}
+.tile.key{border-left:5px solid var(--s1)}
+.card{display:flex;flex-direction:column;gap:8px}
+.card h3{font-size:18px}
+.meta{color:var(--mute);font-size:13px}
+.row{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.pill{display:inline-block;border-radius:99px;padding:1px 9px;font-size:12px;font-weight:600;border:1px solid currentColor}
+.pill.good{color:var(--good)}.pill.warn{color:var(--warn)}.pill.bad{color:var(--bad)}.pill.mute{color:var(--mute)}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.btn{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:4px;padding:7px 12px;font-weight:500}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.why{font-size:13px;color:var(--warn)}
+.prog{height:10px;background:var(--soft);border-radius:99px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--s1)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--panel);flex-wrap:wrap}
+.seg button{border:0;background:none;color:var(--mute);padding:7px 14px;font-weight:500;border-right:1px solid var(--line)}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.head h2{margin:0}
+.ybar{display:flex;height:26px;border-radius:5px;overflow:hidden;gap:2px;background:var(--panel)}
+.ybar i{display:block;min-width:2px}
+.leg{display:grid;gap:6px 18px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));font-size:14px}
+.leg div{display:flex;gap:8px;align-items:center}
+.sw{width:12px;height:12px;border-radius:3px;flex:none}
+.cv{position:relative;height:250px}.cv.sm{height:170px}
+.gauges{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(92px,1fr))}
+.gauges div{background:var(--soft);border-radius:5px;padding:8px}
+.gauges b{display:block;font:500 18px/1.2 var(--mono)}
+.gauges span{font-size:12px;color:var(--mute)}
+.spool{display:grid;grid-template-columns:1fr auto;gap:2px 10px;font-size:14px;padding:5px 0}
+.spool .prog{grid-column:1/-1;height:7px}
+.spool.use b::after{content:" in use";font-weight:400;color:var(--mute);font-size:12px}
+.spool.low .prog i{background:var(--bad)}
+.log{list-style:none;margin:0;padding:0;font-size:13px;display:flex;flex-direction:column;gap:4px}
+.log li{display:flex;gap:10px}.log time{font-family:var(--mono);color:var(--mute);flex:none}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--mute);font-weight:500;font-size:13px}
+td.r,th.r{text-align:right}
+tr.tot td{font-weight:600;border-top:2px solid var(--line)}
+tr.me td{background:var(--soft)}
+.scroll{overflow-x:auto}
+.slots{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(108px,1fr))}
+.slot{background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--mute);border-radius:4px;padding:8px;font-size:13px}
+.slot b{display:block;font-family:var(--mono);font-weight:500}
+.slot.online{border-left-color:var(--good)}.slot.offline{border-left-color:var(--warn)}.slot.service{border-left-color:var(--bad)}.slot.open{border-style:dashed;color:var(--mute)}
+.slot.me{outline:2px solid var(--s1)}
+.note{background:var(--soft);border-radius:6px;padding:10px 12px;font-size:14px}
+.field{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+input[type=number]{font:inherit;font-family:var(--mono);padding:7px 10px;border:1px solid var(--line);border-radius:4px;background:var(--panel);color:var(--ink);width:140px}
+a{color:var(--s1)}
+a.slot{display:block;text-decoration:none;color:inherit}a.slot:hover{border-color:var(--s1)}
+.crumb{margin:0 0 8px;font-size:14px;color:var(--mute)}
+.cv3{height:340px;background:var(--soft);border-radius:6px;overflow:hidden;touch-action:none}
+.cv3 canvas{width:100%;height:100%;display:block;cursor:grab}
+.form{display:grid;grid-template-columns:auto 1fr;gap:10px 14px;align-items:center}
+select,input[type=file]{font:inherit;color:var(--ink)}
+select{padding:7px 10px;border:1px solid var(--line);border-radius:4px;background:var(--panel)}
+.btn.sm{padding:2px 8px;font-size:12px;margin-left:6px}
+a.btn{text-decoration:none}
+/* PySlate theme */
+h1,h2,h3{text-transform:none;letter-spacing:-.01em;font-weight:700}
+section>h2,.head h2{font-size:19px}
+section>h2::before,.head h2::before{content:"// ";font:500 .8rem var(--mono);color:var(--accent);letter-spacing:.04em;vertical-align:middle}
+.card h3{font-size:14px;letter-spacing:0}
+header{background:var(--hdr);backdrop-filter:blur(8px)}
+.brand h1{font-size:19px;letter-spacing:.02em}.brand h1 span{color:var(--fill)}.brand h1 small{font:500 .78rem var(--mono);color:var(--mute);margin-left:6px;letter-spacing:.04em}
+nav a{font:500 15px var(--body);text-transform:none;letter-spacing:0;border-bottom-width:2px;padding:10px 12px}
+nav a[aria-current="page"]{border-color:var(--fill)}
+.card,.tile{border-radius:10px}.btn,.switch button,.seg{border-radius:8px}
+.btn.pri,.switch button{background:var(--fill);border-color:var(--fill);color:var(--fill-ink)}
+.seg button[aria-pressed="true"]{background:var(--strong);color:var(--strong-ink)}
+.tile.key{border-left-color:var(--fill)}.prog i{background:var(--fill)}.slot.me{outline-color:var(--fill)}a.slot:hover{border-color:var(--fill)}
+a{color:var(--accent)}:focus-visible{outline-color:var(--fill)}
+.sample{border-radius:4px;font-family:var(--mono);font-size:11px}
+input[type=number],input[type=text],input[type=email],input[type=tel],select,textarea{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink)}
+.eyebrow{font:500 .8rem var(--mono);letter-spacing:.04em;color:var(--accent)}
+.hero h2.big{font-size:clamp(1.6rem,3.6vw,2.5rem);line-height:1.1;letter-spacing:-.02em;max-width:22ch;margin:8px 0 12px}
+.hero h2.big::before{content:none}
+.lead{font-size:17px;color:var(--mute);max-width:62ch;margin:0 0 14px}
+.step b{font:500 .8rem var(--mono);color:var(--accent)}
+.su{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.su label{display:flex;flex-direction:column;gap:5px;font-size:14px;font-weight:500}
+.su .wide{grid-column:1/-1}.su .chk{flex-direction:row;align-items:flex-start;gap:10px;font-weight:400}
+.su .chk input{width:18px;height:18px;flex:none;margin-top:2px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+ul.plain{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;max-width:75ch}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.steps button{border:1px solid var(--line);background:var(--panel);color:var(--mute);border-radius:99px;padding:5px 12px;font-size:13px}
+.steps button:disabled{cursor:default;opacity:.6}
+.steps button.done{color:var(--ink)}.steps button.done::before{content:"✓ ";color:var(--good)}
+.steps button[aria-current="step"]{background:var(--strong);color:var(--strong-ink);border-color:var(--strong);opacity:1}
+.choice{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.choice label{border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;flex-direction:row;gap:10px;align-items:flex-start;cursor:pointer;background:var(--panel);font-weight:400}
+.choice label:has(input:checked){border-color:var(--fill);background:var(--accent-soft)}
+.choice label:has(input:disabled){opacity:.5;cursor:not-allowed}
+.choice input{margin-top:3px;flex:none}.choice b{display:block;font-weight:600}
+button.slot{font:inherit;font-size:13px;text-align:left;cursor:pointer;color:var(--ink)}
+button.slot[aria-pressed="true"]{outline:2px solid var(--fill);background:var(--accent-soft);border-left-color:var(--fill)}
+.slot.taken{opacity:.55}
+.wiz-nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;margin-top:16px}
+.tl{list-style:none;margin:0;padding:0}
+.tl>li{position:relative;padding:0 0 18px 32px}
+.tl>li::before{content:"";position:absolute;left:8px;top:8px;bottom:-4px;width:2px;background:var(--line)}
+.tl>li:last-child::before{display:none}
+.tl>li>i{position:absolute;left:0;top:2px;width:18px;height:18px;border-radius:50%;border:2px solid var(--line);background:var(--panel)}
+.tl>li.done>i{background:var(--good);border-color:var(--good)}
+.tl>li.done>i::after{content:"✓";color:#fff;font:700 11px/14px var(--body);display:block;text-align:center}
+.tl>li.now>i{border-color:var(--fill);background:var(--accent-soft);box-shadow:0 0 0 4px color-mix(in srgb,var(--fill) 20%,transparent)}
+.tl>li.todo{color:var(--mute)}
+.tl h4{margin:0;font:600 15px/1.3 var(--body)}
+.tl .when{font:400 12px var(--mono);color:var(--mute)}
+.tl .box{margin-top:8px;background:var(--soft);border-radius:8px;padding:12px;display:flex;flex-direction:column;gap:8px;color:var(--ink)}
+.code{font:500 22px var(--mono);letter-spacing:.12em}
+ul.ticks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px;font-size:14px}
+ul.ticks li::before{content:"✓ ";color:var(--good);font-weight:700}
+dl.sum{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0;font-size:14px}
+dl.sum dt{color:var(--mute)}dl.sum dd{margin:0}
+footer{max-width:1180px;margin:0 auto;padding:0 16px 32px;color:var(--mute);font-size:13px}
+</style>
+<div style="background:var(--strong);color:var(--strong-ink);padding:10px 16px;text-align:center;font-size:14px">This is a demo on sample data, and nothing you do here is saved. <a href="/hosted-fab" style="color:var(--fill);font-weight:600">Hosted Fab home</a> · <a href="/hosted-fab/apply" style="color:var(--fill);font-weight:600">Sign up for real</a></div>
+<main id="view"></main>
+<footer>The dashboards on this page run on generated sample data: no real printer is connected and no real money moves. Rates are examples. Figures show what completed jobs paid in the sample, and this page makes no projection or promise of income. The sign-up form is the only part that saves anything.</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+// ---------- rates (placeholders) ----------
+const R={cut:.20,kwh:.14,rack:1.25,refill:1.5,maint:.05,fil:.022,reserve:.30};
+const $=n=>(n<0?'−':'')+'$'+Math.abs(n).toLocaleString('en-US',Math.abs(n)>=1000?{maximumFractionDigits:0}:{minimumFractionDigits:2,maximumFractionDigits:2});
+const N=(n,d=0)=>n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const r2=n=>Math.round(n*100)/100, el=id=>document.getElementById(id);
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const KEYS=['hrs','jobs','fails','gross','kwh','filG','days'];
+const Z=()=>({hrs:0,jobs:0,fails:0,gross:0,kwh:0,filG:0,days:0});
+const add=(a,b)=>{KEYS.forEach(k=>a[k]+=b[k]);return a};
+const sum=a=>a.reduce(add,Z());
+function cost(b){const cut=b.gross*R.cut,power=b.kwh*R.kwh,space=b.days*R.rack,refill=b.filG/1000*R.refill,maint=b.hrs*R.maint,fil=b.filG*R.fil,host=power+space+refill+maint;
+ return{...b,cut,power,space,refill,maint,fil,host,net:b.gross-cut-host-fil}}
+
+// ---------- sample data generator ----------
+function rng(s){return()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function span(r,h,d,daily){const b=Z();b.hrs=h;b.days=d;b.gross=h*(1.7+r()*.9);b.filG=h*(20+r()*12);b.kwh=h*(.10+r()*.03)+(d*24-h)*.008;
+ b.jobs=daily?(h>2?Math.max(1,Math.round(h/6.5)):0):(r()<h/6.5?1:0);
+ for(let i=0;i<b.jobs;i++)if(r()<.07){b.fails++;b.filG+=45}
+ return b}
+function genNode(seed){const r=rng(seed),u=.55+r()*.45,days=[],hours=[];
+ for(let i=0;i<341;i++){const ramp=Math.min(1,.5+i/300);days.push(span(r,r()<.08?0:Math.round((3+r()*15*u*ramp)*10)/10,1,true))}
+ for(let i=0;i<48;i++)hours.push(span(r,r()<.3+.45*u?(r()<.8?1:.5):0,1/24,false));
+ return{days,hours,w:60+r()*70}}
+const slotMap='ooxoooooo.oos.oxo..oo.xo.', stName={o:'online',x:'offline','.':'open',s:'service'};
+const slots=[...slotMap].map((c,i)=>{const id='N-'+String(i+1).padStart(2,'0'),st=stName[c];return st==='open'?{id,st}:{id,st,...genNode(1000+i*77)}});
+const hosted=slots.filter(s=>s.st!=='open'), ME=slots[6];
+slots.forEach((s,i)=>s.rack='Rack '+'ABCDE'[Math.floor(i/5)]+', bay '+(i%5+1));
+const PARTS=[['Hinge bracket','bracket'],['Cable clip','clip'],['Drone frame arm','arm'],['Sign letter','letter'],['Fixture jig','jig'],['Planter','planter'],['Spur gear','gear'],['Sensor enclosure','box'],['Control knob','knob'],['Wall hook','bracket'],['Fan duct','planter'],['Shelf pin','knob']];
+const MATS=['PLA white','PETG black','PETG grey','PA-CF','ABS black'];
+const DEF={layer:.2,infill:15,sup:false,copies:1,scale:100};
+let jobSeq=3000;
+function mkJob(o){const set={...DEF,copies:o.copies||1};return{pct:0,usedG:0,usedHrs:0,usedKwh:0,reprints:0,file:o.shape+'-v2.3mf',...o,set,base:{hrs:o.hrs,filG:o.filG,price:o.price,copies:set.copies}}}
+function genJob(r,nodeId,st){const [part,shape]=PARTS[Math.floor(r()*PARTS.length)],copies=1+Math.floor(r()*12),hrs=Math.round((2+r()*10)*2)/2;
+ return mkJob({id:'J-'+(jobSeq++),part:part+(copies>1?'s, '+copies+' pcs':''),shape,file:part.toLowerCase().replace(/ /g,'-')+'-v'+(1+Math.floor(r()*4))+'.3mf',mat:MATS[Math.floor(r()*MATS.length)],hrs,price:r2(hrs*(2+r()*.8)),filG:Math.round(hrs*26),copies,st,nodeId,order:'PO-'+(4100+Math.floor(r()*800))})}
+hosted.forEach((n,i)=>{if(n===ME)return;const r=rng(500+i);n.paused=false;n.cur=null;n.queue=[];n.hist=[];
+ if(n.st!=='service'){n.cur=genJob(r,n.id,'printing');n.cur.pct=5+r()*85}
+ for(let k=0,m=1+Math.floor(r()*3);k<m;k++)n.queue.push(genJob(r,n.id,'queued'));
+ for(let k=0;k<5;k++){const j=genJob(r,n.id,'done');j.pct=100;n.hist.push(j)}
+ n.spools=MATS.slice(0,4).map(m=>({m,g:Math.round(80+r()*900)}))});
+let now=new Date(2026,11,9,13,40);
+const node={id:ME.id,printer:'Bambu Lab P1S',serial:'SAMPLE-01P-0731',rack:ME.rack,on:true,returnAsked:false};
+
+// live minute samples for my node (last 60 minutes)
+ME.mins=Array.from({length:60},()=>{const s=Z();s.hrs=1/60;s.days=1/1440;s.filG=.45;s.kwh=(95+Math.random()*40)/6e4;return s});
+ME.mins[24].gross=14.3;ME.mins[24].jobs=1;ME.hours[47]=sum(ME.mins);
+const pw=ME.mins.map(s=>Math.round(s.kwh*6e4));
+const live={paused:false,why:'',w:112,noz:221,bed:70,ch:38,lat:23,refills:3,log:[],
+ spools:[{m:'PETG black',g:85},{m:'PLA white',g:880},{m:'PETG grey',g:640},{m:'PA-CF',g:520}]};
+let tickets=[];
+const hm=d=>String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+function log(t){live.log.unshift({t:hm(now),m:t});live.log.length=Math.min(live.log.length,8)}
+live.log=[{t:'13:38',m:'Layer 362 of 402 complete'},{t:'13:15',m:'J-2289 passed quality check, paid to wallet'},{t:'12:51',m:'Heartbeat restored after 4 s gap'},{t:'11:02',m:'Floor tech loaded PLA white, 1 kg'}];
+
+const jobs=[
+ {id:'J-2290',shape:'bracket',copies:24,order:'PO-4471',part:'Hinge brackets, 24 pcs',mat:'PETG black',slot:0,hrs:5.5,price:15.40,filG:150,st:'printing',pct:90,usedG:135,usedHrs:4.95,usedKwh:.55},
+ {id:'J-2291',shape:'clip',copies:40,order:'PO-4480',part:'Cable clips, 40 pcs',mat:'PETG black',slot:0,hrs:6.5,price:17.80,filG:170},
+ {id:'J-2292',shape:'arm',copies:8,order:'PO-4483',part:'Drone frame arms, 8 pcs',mat:'PA-CF',slot:3,hrs:9,price:31.50,filG:240},
+ {id:'J-2293',shape:'letter',copies:4,order:'PO-4489',part:'Sign letter set, 4 letters',mat:'PLA white',slot:1,hrs:4,price:10.60,filG:95},
+ {id:'J-2294',shape:'jig',copies:1,order:'PO-4492',part:'Fixture jig for the laser bay',mat:'PETG grey',slot:2,hrs:11,price:29.90,filG:310},
+ {id:'J-2295',shape:'planter',copies:3,order:'PO-4496',part:'Planter prototypes, 3 pcs',mat:'PLA white',slot:1,hrs:7.5,price:18.20,filG:210}
+].map(j=>mkJob({st:'offered',nodeId:ME.id,...j}));
+const jobFees=j=>{const est=j.st==='offered',g=est?j.filG:j.usedG,h=est?j.hrs:j.usedHrs,k=est?j.hrs*.11:j.usedKwh;
+ return{cut:j.price*R.cut,fil:g*R.fil,host:k*R.kwh+h*R.maint+g/1000*R.refill}};
+const jobNet=j=>{const f=jobFees(j);return j.price-f.cut-f.fil-f.host};
+const active=()=>jobs.find(j=>['accepted','printing','qc'].includes(j.st));
+
+// ---------- period buckets ----------
+let per='week';
+const PERS=[['hour','This hour'],['2d','2 days'],['week','This week'],['month','This month'],['year','This year']];
+const perNote={hour:'Rolling last 60 minutes, live.','2d':'Last 48 hours, by hour.',week:'Last 7 days, by day.',month:'Last 30 days, by day.',year:'2026 to date, by month.'};
+const dayLbl=i=>{const d=new Date(2026,0,1+i);return MON[d.getMonth()]+' '+d.getDate()};
+const hLbl=j=>{const d=new Date(2026,11,9,13-(47-j));return['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d.getDay()]+' '+String(d.getHours()).padStart(2,'0')+':00'};
+function buckets(n,p){const D=n.days,H=n.hours,L=(l,b)=>({l,...b});
+ if(p==='hour'){const out=[];for(let k=0;k<12;k++){const l=hm(new Date(+now-(60-5*k)*6e4));
+   if(n.mins)out.push(L(l,sum(n.mins.slice(k*5,k*5+5))));else{const b=Z();KEYS.forEach(x=>b[x]=H[47][x]/12);out.push(L(l,b))}}return out}
+ if(p==='2d')return H.map((b,j)=>L(hLbl(j),b));
+ const d2=[L('Dec 8',sum(H.slice(0,24))),L('Dec 9',sum(H.slice(24)))];
+ if(p==='week')return D.slice(-5).map((b,i)=>L(dayLbl(336+i),b)).concat(d2);
+ if(p==='month')return D.slice(-28).map((b,i)=>L(dayLbl(313+i),b)).concat(d2);
+ const m=[];D.forEach((b,i)=>{const mo=new Date(2026,0,1+i).getMonth();if(!m[mo])m[mo]=L(MON[mo],Z());add(m[mo],b)});d2.forEach(b=>add(m[11],b));return m}
+function shopBuckets(p){const all=hosted.map(n=>buckets(n,p));return all[0].map((b,i)=>({l:b.l,...sum(all.map(a=>a[i]))}))}
+const util=t=>t.days?Math.min(100,t.hrs/(t.days*24)*100):0;
+const okPct=t=>t.jobs>=.5?Math.max(0,(t.jobs-t.fails)/t.jobs*100):null;
+
+// ---------- wallet ----------
+const ledger=[];
+buckets(ME,'year').forEach((b,i)=>{const c=cost(b),cr=c.gross-c.cut-c.power-c.refill-c.maint-c.fil;
+ ledger.push({d:MON[i],t:'Jobs paid, '+Math.round(b.jobs),a:r2(cr)},{d:MON[i],t:'Rack space',a:-r2(c.space)});
+ if(i<11)ledger.push({d:MON[i]+' 30',t:'Cash-out to bank',a:-r2((cr-c.space)*.65)})});
+let cashedThisMonth=false,walletMsg='';
+const wallet=()=>{const isOut=e=>e.t.startsWith('Cash-out'),earned=ledger.filter(e=>!isOut(e)).reduce((s,e)=>s+e.a,0),out=-ledger.filter(isOut).reduce((s,e)=>s+e.a,0);
+ const bal=earned-out,res=earned*R.reserve;return{earned,out,bal,res,avail:Math.max(0,r2(bal-res))}};
+
+// ---------- views ----------
+const seg=()=>`<div class="seg" role="group" aria-label="Period">${PERS.map(([k,l])=>`<button data-act="per" data-p="${k}" aria-pressed="${per===k}">${l}</button>`).join('')}</div>`;
+const charts3=who=>`<section><div class="grid">
+ <div class="card" style="grid-column:1/-1"><h3>Where the job dollars went</h3><div class="cv"><canvas id="cMoney" aria-label="Stacked bars of job revenue split into ${who}, marketplace cut, hosting fees and filament"></canvas></div></div>
+ <div class="card"><h3>Print hours</h3><div class="cv sm"><canvas id="cHrs"></canvas></div></div>
+ <div class="card"><h3>Energy used, kWh</h3><div class="cv sm"><canvas id="cKwh"></canvas></div></div>
+</div></section>`;
+
+function vNode(){
+ const j=active(),pr=j&&j.st==='printing';
+ return `<section><h2>Node appliance ${node.id}</h2><p class="hint">Live feed from the controller attached to your printer in ${node.rack}. It reports the print, meters power and filament, and takes your commands.</p>
+ <div class="grid">
+  <div class="card"><div class="row"><h3 id="a-state"></h3><span class="meta num" id="a-hb"></span></div>
+   <div class="prog"><i id="a-prog" style="width:0"></i></div><div class="meta" id="a-sub"></div>
+   <div class="gauges"><div><b id="a-noz"></b><span>Nozzle °C</span></div><div><b id="a-bed"></b><span>Bed °C</span></div><div><b id="a-ch"></b><span>Chamber °C</span></div><div><b id="a-w"></b><span>Power W</span></div><div><b id="a-acc"></b><span>Accruing on this print</span></div></div>
+   <div class="acts">${pr?`<button class="btn" data-act="pause">${live.paused?'Resume print':'Pause print'}</button><button class="btn" data-act="skip">Skip to end of print (demo)</button>`:''}
+    ${j&&j.st!=='printing'?`<a class="btn pri" href="#jobs" style="text-decoration:none">${j.st==='qc'?'Quality check waiting':'Slice approval waiting'}</a>`:''}
+    ${!j?'<a class="btn pri" href="#jobs" style="text-decoration:none">Pick a job</a>':''}
+    <button class="btn" data-act="askrefill">Request a refill</button></div>
+   ${live.paused&&pr?`<div class="why">${live.why}</div>`:''}</div>
+  <div class="card"><h3>Spools</h3><div id="a-spools"></div><div class="meta">The shop buys and loads filament, then bills it to you at cost. Refills this month: <span class="num" id="a-ref"></span></div></div>
+  <div class="card"><h3>Power draw, last 60 minutes</h3><div class="cv sm"><canvas id="cPw" aria-label="Line chart of power draw in watts"></canvas></div></div>
+  <div class="card"><h3>Event log</h3><ol class="log" id="a-log"></ol></div>
+ </div></section>
+ <section><div class="head"><h2>Your totals</h2>${seg()}</div><p class="hint">${perNote[per]}</p><div class="tiles" id="p-tiles"></div></section>
+ <section><h2>Yield breakdown</h2><div class="card" id="p-yield"></div></section>
+ ${charts3('your net')}
+ <section><h2>Consumables and hosting</h2><div class="card scroll" id="p-cons"></div></section>
+ <section><h2>Your equipment</h2><div class="card">
+  <div class="row"><span>Printer</span><b>${node.printer}</b></div><div class="row"><span>Serial</span><span class="num">${node.serial}</span></div>
+  <div class="row"><span>Location</span><span>${node.rack}</span></div><div class="row"><span>Owner</span><span>You. The shop hosts it and never holds title.</span></div>
+  ${node.returnAsked?'<div class="note">Return requested. The shop ships your printer after the 14-day notice period. No message was sent in this demo.</div>':'<div class="acts"><button class="btn" data-act="return">Request my printer back</button></div>'}
+ </div></section>`;
+}
+function fillNode(){
+ const j=jobs.find(x=>x.st==='printing'),a=active();
+ el('a-state').textContent=!node.on?'Node off':j?(live.paused?'Paused '+j.id:'Printing '+j.id):a?'Waiting on you, '+a.id:'Idle, ready for a job';
+ el('a-prog').style.width=(j?j.pct:0)+'%';
+ el('a-sub').textContent=j?`${j.part} · ${Math.round(j.pct)}% · layer ${Math.round(j.pct*4.02)} of 402 · about ${Math.max(0,Math.round(j.hrs*60*(1-j.pct/100)))} min left`:!node.on?'Turn the node on to be offered jobs.':'No print running.';
+ el('a-hb').textContent=node.on?`heartbeat ${live.lat} ms`:'no heartbeat';
+ el('a-noz').textContent=Math.round(live.noz);el('a-bed').textContent=Math.round(live.bed);el('a-ch').textContent=Math.round(live.ch);el('a-w').textContent=Math.round(live.w);
+ el('a-acc').textContent=j?$(jobNet(j)*j.pct/100):'$0.00';el('a-ref').textContent=live.refills;
+ el('a-spools').innerHTML=live.spools.map((s,i)=>`<div class="spool${j&&j.slot===i?' use':''}${s.g<60?' low':''}"><b>${i+1}. ${s.m}</b><span class="num">${Math.max(0,Math.round(s.g))} g${tickets.some(t=>t.slot===i)?' · refill ticket open':''}</span><div class="prog"><i style="width:${Math.max(0,s.g)/10}%"></i></div></div>`).join('');
+ el('a-log').innerHTML=live.log.map(e=>`<li><time>${e.t}</time><span>${e.m}</span></li>`).join('');
+ const B=buckets(ME,per),t=cost(sum(B)),ok=okPct(t);
+ el('p-tiles').innerHTML=[['Net to you',$(t.net),1],['Job revenue',$(t.gross)],['Marketplace cut',$(t.cut)],['Hosting fees',$(t.host)],['Filament billed',$(t.fil)],
+  ['Print hours',N(t.hrs,1)+' h'],['Utilization',N(util(t))+'%'],['Jobs paid',N(Math.round(t.jobs))],['Print success',ok===null?'n/a':N(ok)+'%'],['Energy used',N(t.kwh,2)+' kWh']]
+  .map(([l,v,k])=>`<div class="tile${k?' key':''}"><b>${v}</b><span>${l}</span></div>`).join('');
+ const parts=[['Net to you',t.net,'--s1'],['Marketplace cut',t.cut,'--s2'],['Hosting fees',t.host,'--s3'],['Filament',t.fil,'--s4']];
+ el('p-yield').innerHTML=t.gross<.01?'<div class="note">No job has been paid in this window yet. Hosting and filament still accrue while the printer runs.</div>':
+  `<div class="ybar" role="img" aria-label="Share of job revenue">${parts.map(([l,v,c])=>`<i style="flex:${Math.max(0,v)} 0 0;background:var(${c})" title="${l}"></i>`).join('')}</div>
+  <div class="leg">${parts.map(([l,v,c])=>`<div><span class="sw" style="background:var(${c})"></span><span>${l}</span><b class="num">${$(v)}</b><span class="meta num">${N(v/t.gross*100)}%</span></div>`).join('')}</div>
+  <div class="meta">Of every job dollar. Net per print hour: <b class="num">${t.hrs?$(t.net/t.hrs):'n/a'}</b>. Filament per print hour: <b class="num">${t.hrs?N(t.filG/t.hrs)+' g':'n/a'}</b>.</div>`;
+ el('p-cons').innerHTML=`<table><thead><tr><th>Item</th><th class="r">Metered</th><th class="r">Rate</th><th class="r">Charged to you</th></tr></thead><tbody>
+  <tr><td>Filament, bought by the shop</td><td class="r num">${N(t.filG)} g</td><td class="r num">${$(R.fil*1000)} per kg, at cost</td><td class="r num">${$(t.fil)}</td></tr>
+  <tr><td>Hosting: rack space</td><td class="r num">${N(t.days,2)} days</td><td class="r num">${$(R.rack)} per day</td><td class="r num">${$(t.space)}</td></tr>
+  <tr><td>Hosting: power</td><td class="r num">${N(t.kwh,2)} kWh</td><td class="r num">${$(R.kwh)} per kWh</td><td class="r num">${$(t.power)}</td></tr>
+  <tr><td>Hosting: refill service</td><td class="r num">${N(t.filG/1000,2)} kg loaded</td><td class="r num">${$(R.refill)} per kg</td><td class="r num">${$(t.refill)}</td></tr>
+  <tr><td>Hosting: maintenance</td><td class="r num">${N(t.hrs,1)} print h</td><td class="r num">${$(R.maint)} per hour</td><td class="r num">${$(t.maint)}</td></tr>
+  <tr class="tot"><td>Hosting total</td><td></td><td></td><td class="r num">${$(t.host)}</td></tr>
+  <tr class="tot"><td>Consumables and hosting</td><td></td><td></td><td class="r num">${$(t.host+t.fil)}</td></tr></tbody></table>`;
+ fillCharts(B);
+}
+
+function vShop(){return `<section><div class="head"><h2>Fab Shop totals</h2>${seg()}</div><p class="hint">${perNote[per]} All ${hosted.length} hosted printers combined.</p><div class="tiles" id="s-tiles"></div></section>
+ ${charts3('operator earnings')}
+ <section><h2>By node</h2><div class="card scroll" id="s-table"></div></section>`}
+function fillShop(){
+ const B=shopBuckets(per),t=cost(sum(B)),ok=okPct(t);
+ el('s-tiles').innerHTML=[['Shop revenue, cut plus hosting',$(t.cut+t.host),1],['Customer job revenue',$(t.gross)],['Earned by operators',$(t.net)],['Marketplace cut',$(t.cut)],['Hosting fees billed',$(t.host)],
+  ['Filament fronted, billed back',$(t.fil)],['Filament used',N(t.filG/1000,t.filG>1e5?0:1)+' kg'],['Energy metered',N(t.kwh,t.kwh>100?0:1)+' kWh'],['Power billed',$(t.power)],['Print hours',N(t.hrs,t.hrs>100?0:1)+' h'],['Fleet utilization',N(util(t))+'%'],['Jobs paid',N(Math.round(t.jobs))],['Print success',ok===null?'n/a':N(ok)+'%']]
+  .map(([l,v,k])=>`<div class="tile${k?' key':''}"><b>${v}</b><span>${l}</span></div>`).join('');
+ const rows=hosted.map(n=>({n,c:cost(sum(buckets(n,per)))}));
+ el('s-table').innerHTML=`<table><thead><tr><th>Node</th><th>Status</th><th class="r">Print hours</th><th class="r">Utilization</th><th class="r">Jobs</th><th class="r">Success</th><th class="r">kWh</th><th class="r">Filament</th><th class="r">Job revenue</th><th class="r">Shop revenue</th><th class="r">To operator</th></tr></thead><tbody>
+ ${rows.map(({n,c})=>{const o=okPct(c),st=status(n);return `<tr class="${n===ME?'me':''}"><td class="num">${n.id}</td><td><span class="pill ${st==='online'?'good':st==='offline'?'warn':'bad'}">${stLabel[st]}</span></td><td class="r num">${N(c.hrs,1)}</td><td class="r num">${N(util(c))}%</td><td class="r num">${N(Math.round(c.jobs))}</td><td class="r num">${o===null?'n/a':N(o)+'%'}</td><td class="r num">${N(c.kwh,1)}</td><td class="r num">${N(c.filG)} g</td><td class="r num">${$(c.gross)}</td><td class="r num">${$(c.cut+c.host)}</td><td class="r num">${$(c.net)}</td></tr>`}).join('')}
+ <tr class="tot"><td>Total</td><td></td><td class="r num">${N(t.hrs,1)}</td><td class="r num">${N(util(t))}%</td><td class="r num">${N(Math.round(t.jobs))}</td><td class="r num">${ok===null?'n/a':N(ok)+'%'}</td><td class="r num">${N(t.kwh,1)}</td><td class="r num">${N(t.filG)} g</td><td class="r num">${$(t.gross)}</td><td class="r num">${$(t.cut+t.host)}</td><td class="r num">${$(t.net)}</td></tr></tbody></table>`;
+ fillCharts(B);
+}
+const stLabel={online:'Node on',offline:'Node off',open:'Open slot',service:'In repair'};
+const status=n=>n===ME?(node.on?'online':'offline'):n.st;
+const watts=n=>n===ME?live.w:n.st==='online'?(n.cur&&!n.paused?n.w:8):n.st==='offline'?6:0;
+
+function vFleet(){
+ const cnt=s=>slots.filter(x=>status(x)===s).length;
+ const metal=[['xTool MetalFab laser welder and cutter',8],['xTool F2 Ultra dual laser',4],['xTool P3',4],['xTool P1',4]];
+ return `<section><h2>Fleet floor, live</h2><div class="tiles">
+  <div class="tile key"><b id="f-kw"></b><span>Facility draw right now</span></div><div class="tile"><b>${cnt('online')}</b><span>Nodes on</span></div><div class="tile"><b>${cnt('offline')}</b><span>Hosted, node off</span></div>
+  <div class="tile"><b>${cnt('service')}</b><span>In repair</span></div><div class="tile"><b>${cnt('open')}</b><span>Open slots of 25</span></div><div class="tile"><b>${tickets.length}</b><span>Open refill tickets</span></div></div></section>
+ <section><h2>Refill tickets</h2>${tickets.length?`<div class="grid">${tickets.map(t=>`<div class="card"><div class="row"><h3>${node.id}, spool ${t.slot+1}</h3><span class="pill warn">${t.by==='auto'?'Low spool':'Operator request'}</span></div>
+  <div class="meta">${live.spools[t.slot].m}, ${Math.max(0,Math.round(live.spools[t.slot].g))} g left. Opened ${t.at}. Loading 1 kg adds ${$(1000*R.fil)} filament and ${$(R.refill)} refill service to the operator's bill.</div>
+  <div class="acts"><button class="btn pri" data-act="refill" data-slot="${t.slot}">Mark refilled</button></div></div>`).join('')}</div>`:'<div class="note">No open tickets. A ticket opens when a spool drops below 60 g or an operator asks for a refill.</div>'}</section>
+ <section><h2>Printer racks</h2><p class="hint">Select a printer to open it, then open its job to see the design file and slice settings.</p><div class="slots">${slots.map(s=>{const st=status(s);const ra=holder(s.id);return st==='open'?`<div class="slot open"><b>${s.id}</b>${ra?(ra.stage>=4?'Racked':'Reserved')+(ra.me?', you':', '+esc(ra.name)):'Open slot'}</div>`:`<a class="slot ${st}${s===ME?' me':''}" href="#printer-${s.id}"><b>${s.id}</b>${stLabel[st]}<div class="num" id="fw-${s.id}"></div><div class="meta" id="fj-${s.id}"></div></a>`}).join('')}</div></section>
+ <section><h2>Jobs on the floor</h2><div class="card scroll"><table><thead><tr><th>Printer</th><th>Job</th><th>Part</th><th>Material</th><th class="r">Progress</th><th class="r">Job price</th></tr></thead><tbody>
+ ${hosted.filter(curJob).map(n=>{const j=curJob(n);return `<tr><td><a href="#printer-${n.id}">${n.id}</a></td><td><a href="#job-${j.id}">${j.id}</a></td><td>${j.part}</td><td>${j.mat}</td><td class="r num" id="fp-${n.id}"></td><td class="r num">${$(j.price)}</td></tr>`}).join('')}</tbody></table></div></section>
+ <section><h2>Metal bay seats</h2><p class="hint">Laser welding and cutting can't be run remotely, so these seats are for owners who work on site. They are listed here and not part of this demo.</p>
+ <div class="card scroll"><table><thead><tr><th>Machine</th><th class="r">Seats</th><th class="r">Claimed</th></tr></thead><tbody>${metal.map(([m,n])=>`<tr><td>${m}</td><td class="r num">${n}</td><td class="r num">0</td></tr>`).join('')}</tbody></table></div></section>`;
+}
+function fillFleet(){el('f-kw').textContent=N(hosted.reduce((s,n)=>s+watts(n),0)/1000,2)+' kW';
+ hosted.forEach(n=>{const c=el('fw-'+n.id),j=curJob(n),t=j?(j.st==='printing'?(isPaused(n)?'paused ':'')+Math.round(j.pct)+'%':stTxt[j.st]):'';if(c)c.textContent=Math.round(watts(n))+' W';if(el('fj-'+n.id))el('fj-'+n.id).textContent=j?j.id+' · '+t:'no job';if(el('fp-'+n.id))el('fp-'+n.id).textContent=t})}
+
+const API=null; // demo only: real sign-ups go through /hosted-fab/apply
+let su={sent:false,email:''};
+function vJoin(){
+ const steps=[['01','Sign up','Tell us what you own or want to buy. We reply with a hosting agreement and a rack slot.'],['02','Send your printer','Ship it or have it delivered to the shop. You keep title. We rack it, meter it and connect its node.'],['03','Turn your node on','Pick jobs from the board, approve each slice, watch the print live and sign off the parts. Cash out monthly.']];
+ return `<section class="hero"><span class="eyebrow">// hosted fab</span><h2 class="big">Own the printer. We host it. You run it from anywhere.</h2>
+ <p class="lead">Put your 3D printer in the PySlate shop the way you would put a server in a datacenter. We give it floor space, power, filament and maintenance. You turn your node on, choose the jobs it takes, approve each slice and sign off the parts.</p>
+ <div class="acts"><a class="btn pri" href="#apply">Sign up to host</a><a class="btn" href="#node">See the operator demo</a><a class="btn" href="#fleet">See the shop floor demo</a></div></section>
+ <section><h2>How it works</h2><div class="grid">${steps.map(([n,t,d])=>`<div class="card step"><b>${n}</b><h3>${t}</h3><div class="meta" style="font-size:14px">${d}</div></div>`).join('')}</div></section>
+ <section><h2>What hosting costs</h2><div class="card scroll"><table><thead><tr><th>Item</th><th class="r">Example rate</th><th>How it is metered</th></tr></thead><tbody>
+  <tr><td>Marketplace cut</td><td class="r num">${R.cut*100}%</td><td>Of each paid job's price</td></tr>
+  <tr><td>Rack space</td><td class="r num">${$(R.rack)} per day</td><td>Every day the printer is racked, busy or idle</td></tr>
+  <tr><td>Power</td><td class="r num">${$(R.kwh)} per kWh</td><td>Metered at your printer's own plug</td></tr>
+  <tr><td>Refill service</td><td class="r num">${$(R.refill)} per kg</td><td>Each spool the floor tech loads</td></tr>
+  <tr><td>Maintenance</td><td class="r num">${$(R.maint)} per print hour</td><td>Nozzles, plates, belts and cleaning</td></tr>
+  <tr><td>Filament</td><td class="r num">${$(R.fil*1000)} per kg</td><td>Bought by the shop, billed to you at cost</td></tr></tbody></table>
+  <div class="meta">Example rates and terms used in the demo. Your hosting agreement sets the real ones.</div></div></section>
+ <section><h2>What you should know</h2><div class="card"><ul class="plain">
+  <li>You own the printer. You can ask for it back, and the agreement sets the notice period.</li>
+  <li>You are paid for jobs your printer completes and you sign off. Idle time earns nothing, and rack space is billed either way.</li>
+  <li>A failed print costs you the extra filament and power.</li>
+  <li>PySlate does not promise any income or return. Your dashboard shows what your printer has done. The dashboards on this page run on sample data.</li></ul></div></section>
+ <section id="signup"><h2>The sign-up journey</h2><div class="grid">
+  <div class="card"><h3>From sign-up to your first job</h3><ol class="tl">${STAGES.map((s,i)=>`<li class="todo"><i></i><h4>${s.t}</h4><div class="meta">${s.short}</div></li>`).join('')}</ol></div>
+  <div class="card"><h3>Founding round</h3><div class="tiles"><div class="tile key"><b>${openSlots().length}</b><span>Rack slots open</span></div><div class="tile"><b>${apps.filter(a=>!a.me).length}</b><span>Applications in progress</span></div><div class="tile"><b>${hosted.length}</b><span>Printers hosted</span></div></div>
+   <div class="meta">The first 25 rack slots. Sign-up takes about five minutes and you choose your slot as you go.</div>
+   <div class="acts"><a class="btn pri" href="#apply">${app.sent?'Back to your application':'Start sign-up'}</a>${app.sent?'<a class="btn" href="#onboarding">Track my onboarding</a>':''}</div></div>
+ </div></section>`;
+}
+function sendSignup(){
+ const g=id=>el(id).value.trim(),msg=t=>el('su-msg').textContent=t,d={name:g('su-name'),email:g('su-email'),phone:g('su-phone'),have:g('su-have'),model:g('su-model'),count:Math.max(1,Math.min(25,parseInt(g('su-count'))||1)),notes:g('su-notes'),website:g('su-web'),consent:el('su-ok').checked};
+ if(d.name.length<2)return msg('Enter your full name.');
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email))return msg('Enter an email address we can reply to.');
+ if(!d.consent)return msg('Tick the box so we may contact you.');
+ if(!API)return msg('This is the demo, so nothing was sent. Sign up for real at pyslate.com/hosted-fab/apply.');
+ el('su-go').disabled=true;msg('Sending.');
+ fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)}).then(r=>r.json().then(j=>({ok:r.ok,j}))).then(({ok,j})=>{
+  if(ok&&j.ok){su={sent:true,email:d.email};render()}else{el('su-go').disabled=false;msg(j.error||'That did not go through. Try again in a minute.')}
+ }).catch(()=>{el('su-go').disabled=false;msg('We could not reach the server. Check your connection and try again.')});
+}
+// ---------- sign-up journey ----------
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const stamp=()=>MON[now.getMonth()]+' '+now.getDate()+', '+hm(now);
+const MODELS=['Bambu Lab P1S','Bambu Lab X1 Carbon','Bambu Lab P1P','Bambu Lab A1','Bambu Lab A1 mini','Other Bambu Lab model'];
+const DAYS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const dropDays=(()=>{const o=[];let d=new Date(2026,11,10);while(o.length<8){d=new Date(+d+864e5);if(d.getDay()%6)o.push(DAYS[d.getDay()]+' '+MON[d.getMonth()]+' '+d.getDate())}return o})();
+const TERMS=['I own the printer, or will once PySlate\'s invoice for it is paid. PySlate never holds title.',
+ 'PySlate bills the marketplace cut, hosting fees and filament at the rates shown, and pays me for jobs my printer completes and I sign off.',
+ '30% of what I earn stays in reserve until the term ends. I can cash out the rest once a month.',
+ 'PySlate makes no promise of income. Idle time earns nothing, and rack space is billed either way.',
+ 'Either side can end hosting with 14 days\' notice, and I get my printer back.'];
+const STAGES=[
+ {t:'Application sent',short:'You pick a slot, choose a plan and sign.',who:()=>'shop',act:()=>'Approve and countersign',
+  now:()=>'PySlate reviews your application, confirms your rack slot and countersigns the hosting agreement, usually within 2 business days.'},
+ {t:'Agreement countersigned',short:'PySlate confirms your slot and signs.',who:a=>a.have==='buy'?'shop':'operator',
+  act:a=>a.have==='buy'?'Printer ordered for delivery to the shop':a.delivery==='dropoff'?'I dropped it off':'I shipped it',
+  now:a=>a.have==='buy'?'PySlate emails you an invoice for the printer. Once it is paid, we order it for delivery straight to the shop. You own it from the day you pay.':
+   a.delivery==='dropoff'?`Bring the printer to the shop on ${a.date}, ${a.win.toLowerCase()}. The address comes with your countersigned agreement. Mark it dropped off when you hand it over.`:
+   'Pack the printer in its original box if you have it, ship it insured to the address in your agreement, then mark it shipped here.'},
+ {t:'Printer on its way',short:'You ship it, drop it off, or we order it for you.',who:()=>'shop',act:()=>'Receive and pass intake inspection',
+  now:()=>'When it arrives we check it for damage, match the serial number to your agreement, update its firmware and check the nozzle and plate.'},
+ {t:'Received and inspected',short:'We check it, match the serial and update firmware.',who:()=>'shop',act:()=>'Rack and meter',
+  now:()=>'We put it in your rack slot, plug it into a metered outlet and attach its node appliance.'},
+ {t:'Racked and metered',short:'It goes in your slot on its own metered plug.',who:()=>'operator',act:()=>'Pair my node',
+  now:()=>'Your node appliance is ready to pair with your PySlate account. Check that the code below matches the one shown on the appliance in its camera view, then pair it.'},
+ {t:'Node paired',short:'You pair the node with your PySlate account.',who:()=>'shop',act:()=>'Test print passed, go live',
+  now:()=>'We run a test print while you watch on the camera. When it passes, your node goes live on the job board.'},
+ {t:'Live on the job board',short:'Turn your node on and start taking jobs.',who:()=>null,act:()=>'',now:()=>'You are live. Turn your node on to be offered jobs.'}];
+const INSPECT=['Arrived without damage','Serial number matches the agreement','Firmware updated','Nozzle, plate and belts checked'];
+const mkLog=(n,dates)=>dates.slice(0,n+1).map((at,i)=>({t:STAGES[i].t,at,by:i===0?'applicant':'PySlate'}));
+const apps=[
+ {id:'A-118',name:'Marcus T.',have:'own',model:'Bambu Lab P1S',count:2,slots:['N-18','N-19'],delivery:'ship',term:12,stage:2,track:'1Z 84F 2X0 03 1185 4471',log:mkLog(2,['Dec 2, 09:14','Dec 3, 15:02','Dec 6, 11:40'])},
+ {id:'A-121',name:'Dana R.',have:'buy',model:'Bambu Lab X1 Carbon',count:1,slots:['N-14'],delivery:'direct',term:12,stage:1,log:mkLog(1,['Dec 5, 19:22','Dec 8, 10:05'])},
+ {id:'A-124',name:'Priya S.',have:'own',model:'Bambu Lab A1',count:1,slots:[],delivery:'dropoff',date:dropDays[2],win:'Morning, 9 to 12',term:6,stage:0,log:mkLog(0,['Dec 8, 21:47'])}];
+const mine=()=>apps.find(a=>a.me);
+const holder=id=>apps.find(a=>a.slots.includes(id));
+const openSlots=()=>slots.filter(s=>s.st==='open'&&!holder(s.id));
+let app={step:0,max:0,sent:false,preview:false,d:{name:'',email:'',phone:'',heard:'',web:'',have:'own',model:'Bambu Lab P1S',count:1,serial:'',cond:'Like new',ams:false,slots:[],term:12,delivery:'ship',date:dropDays[0],win:'Morning, 9 to 12',agree:[false,false,false,false,false],sig:''}};
+const WSTEPS=['About you','Your printer','Rack slot','Hosting plan','Delivery','Review and sign'];
+const rackFee=d=>R.rack*30.4*d.count;
+const haveTxt=a=>a.have==='buy'?'Buying through PySlate':'Own, hosting it';
+const delTxt=a=>a.delivery==='direct'?'Delivered from the seller to the shop':a.delivery==='dropoff'?`Drop-off ${a.date}, ${a.win.toLowerCase()}`:'You ship it insured';
+function wErr(i){const d=app.d,o=openSlots().length;
+ if(i===0){if(d.name.trim().length<2)return 'Enter your full name.';if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email.trim()))return 'Enter an email address we can reply to.'}
+ if(i===1){if(!o)return 'All founding slots are taken. Join the waitlist by emailing the shop.';if(d.count<1||d.count>o)return `Choose between 1 and ${o} printers. ${o} slots are open.`}
+ if(i===2&&d.slots.length!==d.count)return `Pick ${d.count} slot${d.count>1?'s':''}. You have picked ${d.slots.length}.`;
+ if(i===5){if(d.agree.some(x=>!x))return 'Tick each term to agree to it.';if(d.sig.trim().toLowerCase()!==d.name.trim().toLowerCase())return 'Type your full name exactly as entered in step 1 to sign.'}
+ return ''}
+function wBody(){const d=app.d,o=openSlots(),r=(k,v,t,s,dis)=>`<label><input type="radio" name="${k}" data-k="${k}" data-r value="${v}" ${d[k]==v?'checked':''} ${dis?'disabled':''}><span><b>${t}</b><span class="meta">${s}</span></span></label>`;
+ switch(app.step){
+ case 0:return `<div class="su">
+  <label>Full name<input type="text" data-k="name" autocomplete="name" maxlength="120" value="${esc(d.name)}"></label>
+  <label>Email<input type="email" data-k="email" autocomplete="email" maxlength="200" value="${esc(d.email)}"></label>
+  <label>Phone, optional<input type="tel" data-k="phone" autocomplete="tel" maxlength="40" value="${esc(d.phone)}"></label>
+  <label>How did you hear about us? optional<input type="text" data-k="heard" maxlength="200" value="${esc(d.heard)}"></label>
+  <label class="hp" aria-hidden="true">Website<input type="text" data-k="web" tabindex="-1" autocomplete="off"></label></div>
+  <p class="meta">You'll use this email to sign in to PySlate. If you already have a PySlate account, use the same email.</p>`;
+ case 1:return `<div class="choice">${r('have','own','I own a printer','Send us the one you have.')}${r('have','buy','I want to buy one','PySlate invoices you and orders it for delivery to the shop.')}</div>
+  <div class="su" style="margin-top:14px"><label>Model<select data-k="model">${MODELS.map(m=>`<option ${d.model===m?'selected':''}>${m}</option>`).join('')}</select></label>
+  <label>How many printers<input type="number" data-k="count" data-r min="1" max="${o.length}" value="${d.count}"></label>
+  ${d.have==='own'?`<label>Serial number, optional<input type="text" data-k="serial" maxlength="40" value="${esc(d.serial)}"></label>
+  <label>Condition<select data-k="cond">${['Like new','Used, working well','Used, needs a look'].map(c=>`<option ${d.cond===c?'selected':''}>${c}</option>`).join('')}</select></label>
+  <label class="wide chk"><input type="checkbox" data-k="ams" ${d.ams?'checked':''}><span>It comes with an AMS unit for multi-colour printing</span></label>`:
+  `<div class="wide note">PySlate quotes the current price in an invoice before ordering anything. You own the printer from the day the invoice is paid.</div>`}</div>
+  <p class="meta">${o.length} of 25 founding slots are open, so you can host up to ${o.length} printer${o.length===1?'':'s'} in this round.</p>`;
+ case 2:return `<p class="hint" style="margin:0 0 10px">Pick ${d.count} open slot${d.count>1?'s':''}. Slots are grouped by rack, five bays to a rack.</p>
+  <div class="slots">${slots.map(s=>{const a=holder(s.id),open=s.st==='open'&&!a,on=d.slots.includes(s.id);
+   return open?`<button class="slot open" data-act="wslot" data-id="${s.id}" aria-pressed="${on}"><b>${s.id}</b>${s.rack}<div class="meta">${on?'Your pick':'Open'}</div></button>`:
+   `<div class="slot taken ${a?'':status(s)}"><b>${s.id}</b>${s.rack}<div class="meta">${a?'Reserved':'Hosted'}</div></div>`}).join('')}</div>
+  <p class="meta">Picked: <b class="num">${d.slots.join(', ')||'none yet'}</b></p>`;
+ case 3:return `<div class="choice">${r('term',12,'12-month term','Hosting runs a year, then you renew or take your printer and reserve.')}${r('term',6,'6-month term','A shorter first term. Same rates.')}</div>
+  <div class="scroll" style="margin-top:14px"><table><thead><tr><th>What you pay</th><th class="r">Rate</th><th>When</th></tr></thead><tbody>
+  <tr><td>Rack space</td><td class="r num">${$(R.rack)} per day</td><td>Every day, about ${$(rackFee(d))} a month for ${d.count} printer${d.count>1?'s':''}</td></tr>
+  <tr><td>Power</td><td class="r num">${$(R.kwh)} per kWh</td><td>Metered at your printer's plug</td></tr>
+  <tr><td>Refill service</td><td class="r num">${$(R.refill)} per kg</td><td>Each spool loaded</td></tr>
+  <tr><td>Maintenance</td><td class="r num">${$(R.maint)} per print hour</td><td>While printing</td></tr>
+  <tr><td>Filament</td><td class="r num">${$(R.fil*1000)} per kg</td><td>At cost, as used</td></tr>
+  <tr><td>Marketplace cut</td><td class="r num">${R.cut*100}%</td><td>Of each paid job</td></tr></tbody></table></div>
+  <div class="note" style="margin-top:12px">Cash-outs are monthly. 30% of what you earn stays in reserve until the term ends. You add your bank details in your PySlate account after approval, never on this form.</div>`;
+ case 4:return `<div class="choice">${d.have==='buy'?r('delivery','direct','Delivered to the shop','The seller ships your new printer straight to us. Nothing for you to pack.'):
+  r('delivery','ship','Ship it','Pack it in its original box if you have it and ship it insured.')+r('delivery','dropoff','Drop it off','Bring it to the shop on a weekday you choose.')}</div>
+  ${d.delivery==='dropoff'?`<div class="su" style="margin-top:14px"><label>Drop-off day<select data-k="date">${dropDays.map(x=>`<option ${d.date===x?'selected':''}>${x}</option>`).join('')}</select></label>
+  <label>Time<select data-k="win">${['Morning, 9 to 12','Afternoon, 1 to 5'].map(x=>`<option ${d.win===x?'selected':''}>${x}</option>`).join('')}</select></label></div>`:''}
+  <p class="meta">The shop address and a packing guide come with your countersigned agreement.</p>`;
+ case 5:return `<dl class="sum">
+  <dt>You</dt><dd>${esc(d.name)} · ${esc(d.email)} <button class="btn sm" data-act="wstep" data-i="0">Edit</button></dd>
+  <dt>Printers</dt><dd>${d.count} × ${esc(d.model)}, ${haveTxt(d).toLowerCase()} <button class="btn sm" data-act="wstep" data-i="1">Edit</button></dd>
+  <dt>Rack slots</dt><dd class="num">${d.slots.map(id=>id+' ('+slots.find(s=>s.id===id).rack+')').join(', ')} <button class="btn sm" data-act="wstep" data-i="2">Edit</button></dd>
+  <dt>Term</dt><dd>${d.term} months, about ${$(rackFee(d))} a month rack space plus metered use <button class="btn sm" data-act="wstep" data-i="3">Edit</button></dd>
+  <dt>Delivery</dt><dd>${delTxt(d)} <button class="btn sm" data-act="wstep" data-i="4">Edit</button></dd></dl>
+  <h3 style="margin:18px 0 8px">Hosting terms</h3><div class="su">${TERMS.map((t,i)=>`<label class="wide chk"><input type="checkbox" data-k="agree.${i}" ${d.agree[i]?'checked':''}><span>${t}</span></label>`).join('')}
+  <label class="wide">Type your full name to sign<input type="text" data-k="sig" maxlength="120" value="${esc(d.sig)}" autocomplete="off"></label></div>
+  <p class="meta">Draft terms for this demo. Your real hosting agreement comes from PySlate and is countersigned after review.</p>`}}
+function vApply(){
+ if(app.sent)return `<section><h2>Sign up</h2><div class="card"><div class="note"><b>Application ${mine().id} is in.</b> Follow it from here to your first job.</div><div class="acts"><a class="btn pri" href="#onboarding">Track my onboarding</a></div></div></section>`;
+ const last=app.step===WSTEPS.length-1;
+ return `<section><h2>Step ${app.step+1} of ${WSTEPS.length}: ${WSTEPS[app.step]}</h2>
+ <div class="steps">${WSTEPS.map((s,i)=>`<button data-act="wstep" data-i="${i}" class="${i<app.step||i<=app.max&&i!==app.step?'done':''}" ${i>app.max?'disabled':''} ${i===app.step?'aria-current="step"':''}>${s}</button>`).join('')}</div>
+ <div class="card" id="wiz">${wBody()}
+  <div class="why" id="w-msg" role="status"></div>
+  <div class="wiz-nav"><span>${app.step?'<button class="btn" data-act="wback">Back</button>':'<a class="btn" href="#join">Cancel</a>'}</span>
+  <button class="btn pri" data-act="${last?'wsubmit':'wnext'}">${last?'Sign and send application':'Continue'}</button></div></div></section>`}
+function finishApp(preview){const d=app.d;
+ apps.push({id:'A-125',me:true,name:d.name.trim(),email:d.email.trim(),have:d.have,model:d.model,count:d.count,slots:[...d.slots],delivery:d.delivery,date:d.date,win:d.win,term:d.term,stage:0,
+  pair:'HF-'+Math.random().toString(36).slice(2,6).toUpperCase(),log:[{t:STAGES[0].t,at:stamp(),by:'you'}]});
+ app.sent=true;app.preview=preview;location.hash='#onboarding'}
+function sendApp(){const d=app.d,err=wErr(5),msg=t=>el('w-msg').textContent=t;if(err)return msg(err);
+ if(!API)return finishApp(true);
+ const b=document.querySelector('[data-act="wsubmit"]');b.disabled=true;msg('Sending.');
+ fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:d.name,email:d.email,phone:d.phone,have:d.have,model:d.model,count:d.count,notes:d.heard,website:d.web,consent:true,
+  details:{slots:d.slots,term:d.term,delivery:d.delivery,date:d.date,win:d.win,serial:d.serial,cond:d.cond,ams:d.ams,signature:d.sig,agreed:TERMS.length}})})
+ .then(r=>r.json().then(j=>({ok:r.ok,j}))).then(({ok,j})=>{if(ok&&j.ok)finishApp(false);else{b.disabled=false;msg(j.error||'That did not go through. Try again in a minute.')}})
+ .catch(()=>{b.disabled=false;msg('We could not reach the server. Check your connection and try again.')})}
+function advance(a,by){
+ if(a.stage===0&&!a.slots.length)a.slots=openSlots().slice(0,a.count).map(s=>s.id);
+ if(a.stage===1)a.track=a.have==='buy'?'Ordered from the seller, delivery to the shop':a.delivery==='dropoff'?'Handed over at the shop front desk':'1Z '+Math.random().toString(36).slice(2,5).toUpperCase()+' 2X0 03 '+(1000+Math.floor(Math.random()*9000))+' '+(1000+Math.floor(Math.random()*9000));
+ if(a.stage===4&&!a.pair)a.pair='HF-'+Math.random().toString(36).slice(2,6).toUpperCase();
+ a.stage++;a.log.push({t:STAGES[a.stage].t,at:stamp(),by});}
+function stageExtra(a,i){
+ if(i===2&&a.track)return `<div class="meta">${a.delivery==='ship'?'Tracking':'Status'}: <span class="num">${a.track}</span></div>`;
+ if(i===3&&a.stage>=3)return `<ul class="ticks">${INSPECT.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+ if(i===4&&a.stage>=4)return `<div class="meta">In <b>${a.slots.map(id=>id+', '+slots.find(s=>s.id===id).rack).join('; ')}</b>, on its own metered plug.</div>`;
+ return ''}
+function timeline(a,side){
+ return `<ol class="tl">${STAGES.map((s,i)=>{const st=i<a.stage||a.stage===6?'done':i===a.stage?'now':'todo',lg=a.log.find(x=>x.t===s.t),who=s.who(a),turn=side==='op'?who==='operator':who==='shop';
+  let box='';
+  if(i===a.stage&&i<6){box=`<div class="box"><div>${s.now(a)}</div>${i===4&&side==='op'?`<div>Pairing code <span class="code">${a.pair}</span></div>`:''}
+   ${turn?`<div class="acts"><button class="btn pri" data-act="adv" data-id="${a.id}" data-by="${side==='op'?'you':'PySlate'}">${s.act(a)}</button></div>`:
+   `<div><span class="pill warn">Waiting on ${who==='shop'?'PySlate':side==='op'?'you':'the operator'}</span>${side==='op'&&who==='shop'?' <a href="#applicants" class="meta">Act as the shop (demo)</a>':''}${side==='shop'&&who==='operator'&&a.me?' <a href="#onboarding" class="meta">Act as the operator (demo)</a>':''}</div>`}</div>`}
+  if(i===6&&a.stage===6)box=`<div class="box"><div>${s.now(a)}</div>${side==='op'?'<div class="acts"><a class="btn pri" href="#node">Open my node</a><a class="btn" href="#jobs">See the job board</a></div>':''}</div>`;
+  return `<li class="${st}"><i></i><h4>${s.t}</h4>${lg?`<div class="when">${lg.at} · ${lg.by}</div>`:''}${st!=='todo'?stageExtra(a,i):''}${box}</li>`}).join('')}</ol>`}
+function vOnb(){const a=mine();
+ if(!a)return `<section><h2>My onboarding</h2><div class="card"><div class="note">You haven't applied yet. Once you sign up, this page tracks your printer from application to your first job.</div>
+  <ol class="tl" style="margin-top:12px">${STAGES.map(s=>`<li class="todo"><i></i><h4>${s.t}</h4><div class="meta">${s.short}</div></li>`).join('')}</ol>
+  <div class="acts"><a class="btn pri" href="#apply">Start sign-up</a></div></div></section>`;
+ const who=a.stage<6?STAGES[a.stage].who(a):null;
+ return `<section><div class="head"><h2>My onboarding · ${a.id}</h2><span class="pill ${a.stage===6?'good':who==='operator'?'warn':'mute'}">${a.stage===6?'Live':who==='operator'?'Your turn':'With PySlate'}</span></div>
+ ${app.preview?'<div class="note" style="margin-bottom:12px">Demo only, so your application was not sent anywhere. <a href="/hosted-fab/apply">Sign up for real</a> to reserve a slot.</div>':''}
+ <div class="grid"><div class="card" style="grid-column:span 2"><h3>Step ${Math.min(a.stage+1,7)} of 7</h3><div class="prog"><i style="width:${a.stage/6*100}%"></i></div>${timeline(a,'op')}</div>
+ <div class="card"><h3>Your application</h3><dl class="sum"><dt>Name</dt><dd>${esc(a.name)}</dd><dt>Email</dt><dd>${esc(a.email)}</dd><dt>Printers</dt><dd>${a.count} × ${esc(a.model)}</dd><dt>How</dt><dd>${haveTxt(a)}</dd>
+  <dt>Slots</dt><dd class="num">${a.slots.join(', ')}</dd><dt>Term</dt><dd>${a.term} months</dd><dt>Delivery</dt><dd>${delTxt(a)}</dd><dt>Rack space</dt><dd>About ${$(rackFee(a))} a month</dd></dl>
+  <div class="meta">Questions about your application go to the shop by email. Your account, bank details and cash-outs live in your PySlate account.</div></div></div></section>`}
+function vApps(){
+ const by=i=>apps.filter(a=>a.stage===i).length,res=apps.reduce((s,a)=>s+(a.stage<6?a.slots.length:0),0);
+ return `<section><h2>Applicants</h2><p class="hint">Every sign-up moves through the same seven stages. Buttons appear when it is the shop's turn.</p>
+ <div class="tiles"><div class="tile key"><b>${apps.filter(a=>a.stage<6&&STAGES[a.stage].who(a)==='shop').length}</b><span>Waiting on the shop</span></div>
+  <div class="tile"><b>${by(0)}</b><span>To review</span></div><div class="tile"><b>${by(1)+by(2)}</b><span>Printers coming in</span></div><div class="tile"><b>${by(3)+by(4)+by(5)}</b><span>Racking and pairing</span></div>
+  <div class="tile"><b>${res}</b><span>Slots reserved</span></div><div class="tile"><b>${openSlots().length}</b><span>Slots still open</span></div></div></section>
+ <section><div class="card scroll"><table><thead><tr><th>Application</th><th>Applicant</th><th>Printers</th><th>Slots</th><th>Delivery</th><th>Stage</th><th>Next</th></tr></thead><tbody>
+ ${[...apps].reverse().map(a=>{const w=a.stage<6?STAGES[a.stage].who(a):null;return `<tr class="${a.me?'me':''}"><td class="num">${a.id}</td><td>${esc(a.name)}${a.me?' <span class="pill mute">you, demo</span>':''}</td><td>${a.count} × ${esc(a.model.replace('Bambu Lab ',''))}<div class="meta">${haveTxt(a)}</div></td>
+  <td class="num">${a.slots.join(', ')||'to assign'}</td><td style="white-space:normal;min-width:180px">${delTxt(a)}</td><td><span class="pill ${a.stage===6?'good':'mute'}">${a.stage+1}. ${STAGES[a.stage].t}</span></td>
+  <td>${a.stage===6?'Live':w==='shop'?`<button class="btn pri sm" style="margin:0" data-act="adv" data-id="${a.id}" data-by="PySlate">${["Approve","Mark ordered","Receive","Rack","","Go live"][a.stage]}</button>`:`<span class="pill warn">Waiting on operator</span>${a.me?' <a href="#onboarding" class="meta">Act as operator</a>':''}`}</td></tr>`}).join('')}</tbody></table></div></section>
+ <section><h2>Application detail</h2><div class="grid">${[...apps].reverse().map(a=>`<div class="card"><div class="row"><h3>${a.id} · ${esc(a.name)}</h3><span class="meta">${a.term}-month term</span></div>${timeline(a,'shop')}</div>`).join('')}</div></section>`}
+function jobCard(j){
+ const f=jobFees(j),a=active(),est=j.st==='offered';let body='';
+ const breakdown=`<div class="meta num">${$(j.price)} job price, less ${$(f.cut)} marketplace cut, ${$(f.host)} hosting, ${$(f.fil)} filament${est?' (estimated)':''}</div>`;
+ if(est){const why=!node.on?'Turn your node on to accept jobs.':a?`Your printer is busy with ${a.id}.`:'';
+  body=`${breakdown}<div class="row"><span>You would net about</span><b class="num">${$(jobNet(j))}</b></div>
+  <div class="acts"><button class="btn pri" data-act="accept" data-id="${j.id}" ${why?'disabled':''}>Accept job</button><button class="btn" data-act="decline" data-id="${j.id}">Decline</button></div>${why?`<div class="why">${why}</div>`:''}`;
+ }else if(j.st==='accepted')body=`<span class="pill warn">Waiting on you</span><div class="meta">Slice ready for review: 0.2 mm layers, 15% infill, estimated ${j.hrs} h, ${j.filG} g.${j.reprints?' Reprint '+j.reprints+'.':''}</div>
+  <div class="acts"><button class="btn pri" data-act="start" data-id="${j.id}">Approve slice and start print</button></div>`;
+ else if(j.st==='printing')body=`<span class="pill good">${live.paused?'Paused':'Printing'}</span><div class="meta">Follow it live on <a href="#node">My node</a>.</div><div class="acts"><button class="btn" data-act="fail" data-id="${j.id}">Stop, the print failed</button></div>`;
+ else if(j.st==='qc')body=`<span class="pill warn">Waiting on you</span><div class="meta">Print finished. Check the camera photos, then sign off or send it back. A reprint uses more filament and power, and both are billed to you.</div>
+  <div class="acts"><button class="btn pri" data-act="pass" data-id="${j.id}">Pass quality check</button><button class="btn" data-act="fail" data-id="${j.id}">Fail and reprint</button></div>`;
+ else if(j.st==='done')body=`<span class="pill good">Paid to wallet</span>${breakdown}<div class="row"><span>Net credited</span><b class="num">${$(jobNet(j))}</b></div>`;
+ return `<article class="card"><div class="row"><h3>${j.part}</h3><span class="meta num">${j.id}</span></div><div class="meta">${j.mat} · ${j.hrs} h print · ${j.filG} g · <a href="#job-${j.id}">Design file and slice settings</a></div>${body}</article>`;
+}
+function vJobs(){
+ const a=jobs.filter(j=>['accepted','printing','qc'].includes(j.st)),o=jobs.filter(j=>j.st==='offered'),d=jobs.filter(j=>j.st==='done');
+ return `<section><h2>On your printer</h2>${a.length?`<div class="grid">${a.map(jobCard).join('')}</div>`:`<div class="note">Nothing running. Accept a job below to put ${node.printer} to work.</div>`}</section>
+ <section><h2>Open jobs</h2><p class="hint">Jobs go to nodes that are on. You choose what your printer takes, approve the slice, watch the print and sign off quality. The shop loads filament, pulls plates and ships.</p>
+ ${o.length?`<div class="grid">${o.map(jobCard).join('')}</div>`:'<div class="note">No open jobs right now.</div>'}</section>
+ ${d.length?`<section><h2>Finished today</h2><div class="grid">${d.map(jobCard).join('')}</div></section>`:''}`;
+}
+function vWallet(){
+ const w=wallet();
+ return `<section><h2>Wallet</h2><div class="tiles">
+  <div class="tile key"><b>${$(w.avail)}</b><span>Available to cash out now</span></div><div class="tile"><b>${$(w.bal)}</b><span>Wallet balance</span></div>
+  <div class="tile"><b>${$(w.res)}</b><span>Reserve, 30% of 2026 earnings, released Dec 31</span></div><div class="tile"><b>${$(w.earned)}</b><span>Earned in 2026 after all fees</span></div><div class="tile"><b>${$(w.out)}</b><span>Cashed out in 2026</span></div></div></section>
+ <section><h2>Monthly cash-out</h2><div class="card">
+  ${cashedThisMonth?'<div class="note">December cash-out used. The next window opens Jan 1.</div>':
+  `<form class="field" id="cash"><label for="amt">Amount</label><input id="amt" type="number" min="1" step="0.01" max="${w.avail}" value="${w.avail.toFixed(2)}"><button class="btn pri" type="submit" ${w.avail<1?'disabled':''}>Cash out</button></form>
+   <div class="meta">One cash-out per month. 30% of what you earn stays in reserve until the hosting term ends, then you take it all or start a new term.</div>`}
+  ${walletMsg?`<div class="why">${walletMsg}</div>`:''}</div></section>
+ <section><h2>Ledger</h2><div class="card scroll"><table><thead><tr><th>Date</th><th>Entry</th><th class="r">Amount</th></tr></thead><tbody>
+ ${[...ledger].reverse().map(e=>`<tr><td>${e.d}</td><td>${e.t}</td><td class="r num">${e.a<0?'':'+'}${$(e.a)}</td></tr>`).join('')}</tbody></table></div></section>`;
+}
+
+// ---------- drill-down: printer and job ----------
+let selNode=null,selJob=null,draft=null,draftId=null,T=null;
+const stTxt={offered:'On the job board',accepted:'Waiting for slice approval',printing:'Printing',qc:'Waiting for quality check',done:'Done',queued:'Queued',declined:'Declined'};
+const allJobs=()=>jobs.concat(...hosted.filter(n=>n!==ME).map(n=>[n.cur,...n.queue,...n.hist].filter(Boolean)));
+const findJob=id=>allJobs().find(j=>j.id===id), nodeOf=j=>hosted.find(n=>n.id===j.nodeId);
+const curJob=n=>n===ME?(jobs.find(j=>j.st==='printing')||active()||null):n.cur;
+const isPaused=n=>n===ME?live.paused:n.paused;
+const running=n=>{const j=curJob(n);return status(n)==='online'&&j&&j.st==='printing'&&!isPaused(n)};
+const left=j=>Math.max(0,Math.round(j.hrs*60*(1-j.pct/100)));
+function est(j,s){const f=.75+s.infill/60,k=(s.sup?1.12:1)*(s.copies/j.base.copies)*Math.pow(s.scale/100,2.5);
+ const hrs=j.base.hrs*(.2/s.layer)*(.6+.4*f)*k,filG=j.base.filG*(.55+.45*f)*k,price=j.base.price*s.copies/j.base.copies;
+ const fil=filG*R.fil,host=hrs*.11*R.kwh+hrs*R.maint+filG/1000*R.refill,cut=price*R.cut;return{hrs,filG,price,fil,host,cut,net:price-cut-fil-host}}
+
+function vPrinter(n){
+ const j=curJob(n),st=status(n),q=n===ME?jobs.filter(x=>['accepted','qc'].includes(x.st)&&x!==j):n.queue,h=n===ME?jobs.filter(x=>x.st==='done'):n.hist,sp=n===ME?live.spools:n.spools;
+ return `<section><p class="crumb"><a href="#fleet">Fleet floor</a> / Printer ${n.id}</p>
+ <div class="head"><h2>Printer ${n.id}</h2><span class="pill ${st==='online'?'good':st==='offline'?'warn':'bad'}">${stLabel[st]}</span></div>
+ <p class="hint">${node.printer} in ${n.rack}. Owned by its remote operator, hosted by the shop.${n===ME?' This is the demo operator\'s node.':''}</p>
+ <div class="grid">
+  <div class="card"><h3>${j?'On the plate':'Plate is empty'}</h3>
+   ${j?`<div class="row"><a href="#job-${j.id}"><b>${j.id}</b> ${j.part}</a><span class="meta">${j.mat}</span></div><div class="prog"><i id="pr-prog"></i></div><div class="meta" id="pr-sub"></div>`:'<div class="note">No job on this printer. Start one from the queue.</div>'}
+   <div class="gauges"><div><b id="pr-noz"></b><span>Nozzle °C</span></div><div><b id="pr-bed"></b><span>Bed °C</span></div><div><b id="pr-w"></b><span>Power W</span></div></div>
+   <div class="acts">${j?`<a class="btn pri" href="#job-${j.id}">Open job and design file</a>`:''}
+    ${j&&j.st==='printing'?`<button class="btn" data-act="npause">${isPaused(n)?'Resume print':'Pause print'}</button>`:''}
+    ${n!==ME?`<button class="btn" data-act="nrepair">${n.st==='service'?'Return to service':'Take out for repair'}</button>`:''}</div></div>
+  <div class="card"><h3>Spools</h3>${sp.map((s,i)=>`<div class="spool${s.g<60?' low':''}"><b>${i+1}. ${s.m}</b><span class="num">${Math.max(0,Math.round(s.g))} g<button class="btn sm" data-act="nrefill" data-slot="${i}">Load 1 kg</button></span><div class="prog"><i style="width:${Math.max(0,Math.min(1000,s.g))/10}%"></i></div></div>`).join('')}
+   <div class="meta">Loading a spool bills the operator ${$(1000*R.fil)} filament and ${$(R.refill)} refill service.</div></div>
+  <div class="card"><h3>Queue</h3>${q.length?q.map((x,i)=>`<div class="row"><a href="#job-${x.id}"><b>${x.id}</b> ${x.part}</a><span class="meta num">${x.hrs} h · ${stTxt[x.st]}</span></div>${n!==ME&&!j&&i===0&&st==='online'?`<div class="acts"><button class="btn pri" data-act="jstart" data-id="${x.id}">Start this print</button></div>`:''}`).join(''):'<div class="note">Queue is empty.</div>'}</div>
+  <div class="card scroll"><h3>Recent jobs</h3>${h.length?`<table><tbody>${h.slice(0,6).map(x=>`<tr><td><a href="#job-${x.id}">${x.id}</a></td><td>${x.part}</td><td class="r num">${x.hrs} h</td><td class="r num">${$(x.price)}</td></tr>`).join('')}</tbody></table>`:'<div class="note">No finished jobs yet today.</div>'}</div>
+ </div></section>
+ <section><div class="head"><h2>Totals for ${n.id}</h2>${seg()}</div><p class="hint">${perNote[per]}</p><div class="tiles" id="n-tiles"></div></section>
+ ${charts3('operator earnings')}`;
+}
+function fillPrinter(n){
+ const j=curJob(n),run=running(n);
+ if(j&&el('pr-prog')){el('pr-prog').style.width=j.pct+'%';el('pr-sub').textContent=j.st==='printing'?`${isPaused(n)?'Paused at ':''}${Math.round(j.pct)}%, about ${left(j)} min left`:stTxt[j.st]}
+ el('pr-noz').textContent=n===ME?Math.round(live.noz):run?219+Math.round(Math.random()*3):28;el('pr-bed').textContent=n===ME?Math.round(live.bed):run?70:27;el('pr-w').textContent=Math.round(watts(n));
+ const B=buckets(n,per),t=cost(sum(B)),ok=okPct(t);
+ el('n-tiles').innerHTML=[['Shop revenue from this node',$(t.cut+t.host),1],['Job revenue',$(t.gross)],['To the operator',$(t.net)],['Hosting fees',$(t.host)],['Filament billed',$(t.fil)],['Print hours',N(t.hrs,t.hrs>100?0:1)+' h'],['Utilization',N(util(t))+'%'],['Jobs paid',N(Math.round(t.jobs))],['Print success',ok===null?'n/a':N(ok)+'%'],['Energy used',N(t.kwh,t.kwh>100?0:2)+' kWh']]
+  .map(([l,v,k])=>`<div class="tile${k?' key':''}"><b>${v}</b><span>${l}</span></div>`).join('');
+ fillCharts(B);
+}
+function vJob(j){
+ const n=nodeOf(j),mine=jobs.includes(j),lock=!['offered','accepted','queued'].includes(j.st),d=draft,dis=lock?'disabled':'',others=hosted.filter(x=>x!==n&&x!==ME&&x.st==='online');
+ let ctl='<div class="note">No actions for a finished job.</div>';
+ if(j.st==='printing')ctl=`<div class="acts"><button class="btn" data-act="jpause">${isPaused(n)?'Resume print':'Pause print'}</button><button class="btn" data-act="jstop">Stop and re-slice</button></div><div class="meta">Stopping sends the job back to be sliced again. Filament and power already used stay on the operator's bill.</div>`;
+ else if(mine&&j.st!=='done')ctl='<div class="note">This job sits with the remote operator, who accepts it, approves the slice and signs off quality on the <a href="#jobs">job board</a>. The shop can still adjust the slice above before it prints.</div>';
+ else if(j.st==='queued')ctl=`<div class="acts">${!n.cur&&n.st==='online'?`<button class="btn pri" data-act="jstart" data-id="${j.id}">Start this print on ${n.id}</button>`:''}
+  ${others.length?`<label for="mv">Move to</label><select id="mv">${others.map(x=>`<option value="${x.id}">${x.id}, ${x.queue.length} queued</option>`).join('')}</select><button class="btn" data-act="jmove">Move job</button>`:''}
+  <button class="btn" data-act="jcancel">Cancel job</button></div>`;
+ return `<section><p class="crumb"><a href="#fleet">Fleet floor</a> / <a href="#printer-${n.id}">Printer ${n.id}</a> / Job ${j.id}</p>
+ <div class="head"><h2>${j.id} · ${j.part}</h2><span class="pill ${j.st==='printing'||j.st==='done'?'good':'warn'}">${stTxt[j.st]}</span></div>
+ <p class="hint">${j.mat} · customer order ${j.order} · design file <b class="num" id="j-name">${j.fileName||j.file}</b></p>
+ <div class="prog"><i id="j-prog"></i></div><div class="meta" id="j-sub" style="margin-top:6px"></div></section>
+ <section><div class="grid">
+  <div class="card"><h3>Design file preview</h3><div class="cv3"><canvas id="cv3" aria-label="3D preview of the parts on the build plate"></canvas></div>
+   <div class="field"><label for="lay">Show up to layer <b class="num" id="layn"></b></label><input type="range" id="lay" min="1" max="1" value="1" style="flex:1;min-width:140px"></div>
+   <div class="acts"><button class="btn" data-act="view" data-v="iso">Angled</button><button class="btn" data-act="view" data-v="top">Top</button><button class="btn" data-act="view" data-v="front">Front</button></div>
+   <div class="meta" id="j-file"></div>
+   <div class="field"><label for="stl">Preview a real STL file</label><input type="file" id="stl" accept=".stl"></div><div class="why" id="j-msg"></div>
+   <div class="meta">Drag to rotate. Until you load a file, the shape is a stand-in generated for this demo. A loaded file stays in your browser.</div></div>
+  <div class="card"><h3>Slice settings</h3>
+   <form id="jform" class="form">
+    <label for="s-layer">Layer height</label><select id="s-layer" ${dis}>${[.12,.16,.2,.28].map(x=>`<option value="${x}" ${d.layer===x?'selected':''}>${x} mm</option>`).join('')}</select>
+    <label for="s-infill">Infill <span class="num" id="io"></span></label><input type="range" id="s-infill" min="5" max="60" step="5" value="${d.infill}" ${dis}>
+    <label for="s-copies">Copies</label><input type="number" id="s-copies" min="1" max="200" value="${d.copies}" ${dis}>
+    <label for="s-scale">Scale %</label><input type="number" id="s-scale" min="25" max="300" step="5" value="${d.scale}" ${dis}>
+    <label for="s-sup">Supports</label><input type="checkbox" id="s-sup" ${d.sup?'checked':''} ${dis} style="justify-self:start;width:18px;height:18px">
+   </form>
+   <div id="j-est" class="scroll"></div>
+   ${lock?`<div class="note">Settings are locked ${j.st==='printing'?'while this prints. Stop the print to change them.':'for this job.'}</div>`:`<div class="acts"><button class="btn pri" data-act="saveSlice">Save and re-slice</button><button class="btn" data-act="resetSlice">Discard changes</button></div><div class="meta">Changing copies changes the customer order and reprices the job.</div>`}
+  </div></div></section>
+ <section><h2>Job controls</h2><div class="card">${ctl}</div></section>`;
+}
+function fillJob(j){const n=nodeOf(j);el('j-prog').style.width=j.pct+'%';
+ el('j-sub').textContent=j.st==='printing'?`${isPaused(n)?'Paused at ':''}${Math.round(j.pct)}% printed, about ${left(j)} min left on ${n.id}`:stTxt[j.st]+' on '+n.id}
+function fillJobEst(j){
+ const a=est(j,j.set),b=est(j,draft),i=T&&T.info,row=(l,x,y)=>`<tr><td>${l}</td><td class="r num">${x}</td><td class="r num">${y}</td></tr>`;
+ el('j-est').innerHTML=`<table><thead><tr><th></th><th class="r">Saved</th><th class="r">With these settings</th></tr></thead><tbody>
+ ${row('Print time',N(a.hrs,1)+' h',N(b.hrs,1)+' h')}${row('Filament',N(a.filG)+' g',N(b.filG)+' g')}${row('Customer price',$(a.price),$(b.price))}${row('Marketplace cut',$(a.cut),$(b.cut))}${row('Filament bill',$(a.fil),$(b.fil))}${row('Hosting',$(a.host),$(b.host))}
+ <tr class="tot"><td>Operator net</td><td class="r num">${$(a.net)}</td><td class="r num">${$(b.net)}</td></tr></tbody></table>`;
+ el('io').textContent=draft.infill+'%';
+ if(i)el('j-file').innerHTML=`One part is <span class="num">${N(i.w,1)} × ${N(i.d,1)} × ${N(i.h,1)} mm</span>, <span class="num">${N(i.tris)}</span> triangles, <span class="num">${i.layers}</span> layers at ${draft.layer} mm. ${i.plates>1?`<b>${i.plates} plates needed</b>, showing plate 1 with ${i.show} of ${draft.copies}.`:'Fits one 256 mm plate.'}`;
+}
+function buildPart(shape,mat){
+ const g=new THREE.Group(),M=(geo,x,y,z,rx)=>{const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);if(rx)m.rotation.x=rx;g.add(m);return m},
+  B=(w,h,d,x,y,z)=>M(new THREE.BoxGeometry(w,h,d),x,y,z),C=(rt,rb,h,x,y,z,open)=>M(new THREE.CylinderGeometry(rt,rb,h,32,1,!!open),x,y,z);
+ ({bracket(){B(30,4,20,0,2,0);B(4,24,20,-13,16,0)},
+  clip(){M(new THREE.TorusGeometry(9,2.5,10,28,Math.PI*1.5),0,2.5,0,Math.PI/2)},
+  arm(){B(90,6,12,0,3,0);C(9,9,6,-45,3,0);C(9,9,6,45,3,0)},
+  letter(){B(12,6,50,-12,3,0);B(30,6,12,9,3,19)},
+  jig(){B(120,6,80,0,3,0);B(120,14,6,0,13,-37);[[-45,20],[45,20],[-45,-10],[45,-10]].forEach(([x,z])=>C(5,5,18,x,15,z))},
+  planter(){C(28,20,45,0,22.5,0,true);C(20,20,2,0,1,0)},
+  gear(){C(22,22,8,0,4,0);C(8,8,14,0,7,0);for(let i=0;i<12;i++){const a=i/12*Math.PI*2;B(6,8,5,Math.cos(a)*24,4,Math.sin(a)*24).rotation.y=-a}},
+  box(){B(60,2,40,0,1,0);B(60,28,2,0,16,-19);B(60,28,2,0,16,19);B(2,28,40,-29,16,0);B(2,28,40,29,16,0)},
+  knob(){C(12,12,10,0,5,0);C(5,5,18,0,19,0)}})[shape]();
+ return g}
+function parseSTL(buf){
+ const dv=new DataView(buf),n=buf.byteLength>=84?dv.getUint32(80,true):0;let pos;
+ if(n>0&&84+n*50===buf.byteLength){pos=new Float32Array(n*9);for(let i=0;i<n;i++)for(let k=0;k<9;k++)pos[i*9+k]=dv.getFloat32(84+i*50+12+k*4,true)}
+ else{const m=new TextDecoder().decode(buf).match(/vertex\s+\S+\s+\S+\s+\S+/g);if(!m||m.length<3)throw new Error('not STL');pos=new Float32Array(m.length*3);m.forEach((l,i)=>{const p=l.trim().split(/\s+/);pos[i*3]=+p[1];pos[i*3+1]=+p[2];pos[i*3+2]=+p[3]})}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.rotateX(-Math.PI/2);g.computeBoundingBox();const b=g.boundingBox;
+ g.translate(-(b.min.x+b.max.x)/2,-b.min.y,-(b.min.z+b.max.z)/2);g.computeVertexNormals();return g}
+function mount3D(j){
+ if(T&&T.renderer)T.renderer.dispose();T=null;const cv=el('cv3');
+ try{if(!window.THREE)throw 0;
+  const cs=getComputedStyle(document.documentElement),v=k=>cs.getPropertyValue(k).trim();
+  const renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));renderer.setSize(cv.clientWidth,cv.clientHeight,false);renderer.localClippingEnabled=true;
+  const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(35,cv.clientWidth/cv.clientHeight,1,4000);
+  scene.add(new THREE.AmbientLight(0xffffff,.65));const dl=new THREE.DirectionalLight(0xffffff,.8);dl.position.set(150,300,200);scene.add(dl);
+  scene.add(new THREE.GridHelper(256,16,v('--mute'),v('--line')));
+  const plane=new THREE.Plane(new THREE.Vector3(0,-1,0),1e4),mat=new THREE.MeshStandardMaterial({color:v('--fill'),roughness:.6,metalness:.05,side:THREE.DoubleSide,clippingPlanes:[plane]}),root=new THREE.Group();scene.add(root);
+  T={renderer,scene,camera,plane,mat,root,th:.8,ph:1,dist:470,ty:10,info:null};
+  let drag=null;cv.onpointerdown=e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)};
+  cv.onpointermove=e=>{if(!drag||!T)return;T.th+=(e.clientX-drag[0])*.01;T.ph=Math.max(.15,Math.min(1.5,T.ph-(e.clientY-drag[1])*.01));drag=[e.clientX,e.clientY];draw()};
+  cv.onpointerup=cv.onpointercancel=()=>drag=null;
+  layout(j);
+ }catch(err){T=null;cv.parentNode.innerHTML='<div class="note" style="margin:12px">The 3D preview is not available in this browser.</div>'}
+ fillJobEst(j);
+}
+function draw(){if(!T)return;const c=T.camera,s=Math.sin(T.ph);c.position.set(T.dist*s*Math.cos(T.th),T.ty+T.dist*Math.cos(T.ph),T.dist*s*Math.sin(T.th));c.lookAt(0,T.ty,0);T.renderer.render(T.scene,c)}
+function layout(j){
+ if(!T)return;const s=draft;while(T.root.children.length)T.root.remove(T.root.children[0]);
+ let proto;if(j.custom){proto=new THREE.Group();proto.add(new THREE.Mesh(j.custom,T.mat))}else proto=buildPart(j.shape,T.mat);
+ proto.scale.setScalar(s.scale/100);proto.updateMatrixWorld(true);
+ const bb=new THREE.Box3().setFromObject(proto),sz=bb.getSize(new THREE.Vector3()),cx=(bb.min.x+bb.max.x)/2,cz=(bb.min.z+bb.max.z)/2,gap=6;
+ const cols=Math.max(1,Math.floor(250/(sz.x+gap))),rows=Math.max(1,Math.floor(250/(sz.z+gap))),per=cols*rows,show=Math.min(s.copies,per),uc=Math.min(cols,show),ur=Math.ceil(show/cols);
+ let tris=0;proto.traverse(o=>{if(o.isMesh){const g=o.geometry;tris+=(g.index?g.index.count:g.attributes.position.count)/3}});
+ for(let i=0;i<show;i++){const c=i?proto.clone():proto;c.position.set((i%cols-(uc-1)/2)*(sz.x+gap)-cx,0,(Math.floor(i/cols)-(ur-1)/2)*(sz.z+gap)-cz);T.root.add(c)}
+ T.ty=sz.y/2;T.info={w:sz.x,h:sz.y,d:sz.z,per,plates:Math.ceil(s.copies/per),layers:Math.max(1,Math.round(sz.y/s.layer)),tris:Math.round(tris),show};
+ const lay=el('lay');lay.max=T.info.layers;lay.value=T.info.layers;setLayer();
+}
+function setLayer(){if(!T)return;const n=+el('lay').value;T.plane.constant=n>=T.info.layers?1e4:n*draft.layer+.01;el('layn').textContent=n+' of '+T.info.layers;draw()}
+
+// ---------- charts ----------
+let charts={};
+function mount(){
+ Object.values(charts).forEach(c=>c.destroy());charts={};if(!window.Chart)return;
+ const cs=getComputedStyle(document.documentElement),v=k=>cs.getPropertyValue(k).trim(),font={family:'Inter'};
+ const base=(money,stack)=>({responsive:true,maintainAspectRatio:false,animation:false,interaction:{mode:'index',intersect:false},
+  plugins:{legend:{display:stack,position:'bottom',labels:{color:v('--mute'),boxWidth:12,font}},tooltip:{callbacks:{label:c=>c.dataset.label+': '+(money?$(c.parsed.y):N(c.parsed.y,2)+c.dataset.unit)}}},
+  scales:{x:{stacked:stack,grid:{display:false},ticks:{color:v('--mute'),maxTicksLimit:12,maxRotation:0,font}},y:{stacked:stack,grid:{color:v('--line')},border:{display:false},ticks:{color:v('--mute'),font,callback:x=>money?'$'+Number(x.toFixed(2)):x}}}});
+ const bar=(label,c,unit)=>({label,unit,data:[],backgroundColor:v(c),borderRadius:3,borderColor:v('--panel'),borderWidth:1});
+ const shop=cur()!=='node';
+ if(el('cMoney'))charts.cMoney=new Chart(el('cMoney'),{type:'bar',data:{labels:[],datasets:[bar(shop?'To operators':'Net to you','--s1'),bar('Marketplace cut','--s2'),bar('Hosting fees','--s3'),bar('Filament','--s4')]},options:base(true,true)});
+ if(el('cHrs'))charts.cHrs=new Chart(el('cHrs'),{type:'bar',data:{labels:[],datasets:[bar('Print hours','--s1',' h')]},options:base(false,false)});
+ if(el('cKwh'))charts.cKwh=new Chart(el('cKwh'),{type:'bar',data:{labels:[],datasets:[bar('Energy','--s1',' kWh')]},options:base(false,false)});
+ if(el('cPw')){const o=base(false,false);o.scales.x.ticks.maxTicksLimit=7;o.scales.y.suggestedMin=0;o.scales.y.suggestedMax=150;
+  charts.cPw=new Chart(el('cPw'),{type:'line',data:{labels:pwLabels(),datasets:[{label:'Power draw',unit:' W',data:pw,borderColor:v('--s1'),backgroundColor:v('--s1')+'22',fill:true,borderWidth:2,pointRadius:0,tension:.3}]},options:o})}
+}
+const pwLabels=()=>pw.map((_,i)=>hm(new Date(+now-(59-i)*6e4)));
+function setC(id,lab,ds){const c=charts[id];if(!c)return;c.data.labels=lab;ds.forEach((d,i)=>c.data.datasets[i].data=d.map(x=>Math.round(x*1000)/1000));c.update('none')}
+function fillCharts(B){const C=B.map(cost),lab=B.map(b=>b.l);
+ setC('cMoney',lab,[C.map(c=>c.net),C.map(c=>c.cut),C.map(c=>c.host),C.map(c=>c.fil)]);setC('cHrs',lab,[B.map(b=>b.hrs)]);setC('cKwh',lab,[B.map(b=>b.kwh)]);
+ if(charts.cPw){charts.cPw.data.labels=pwLabels();charts.cPw.update('none')}}
+
+// ---------- render loop ----------
+const views={join:vJoin,apply:vApply,onboarding:vOnb,applicants:vApps,node:vNode,jobs:vJobs,wallet:vWallet,shop:vShop,fleet:vFleet};
+function route(){const h=location.hash.slice(1);
+ if(h.startsWith('printer-')){const n=hosted.find(x=>x.id===h.slice(8));if(n)return{v:'printer',n}}
+ if(h.startsWith('job-')){const j=findJob(h.slice(4));if(j)return{v:'job',j}}
+ return{v:views[h]?h:'join'}}
+function cur(){return route().v}
+function refresh(){const v=cur();el('clock').textContent=hm(now);if(v==='node')fillNode();else if(v==='shop')fillShop();else if(v==='fleet')fillFleet();else if(v==='printer'&&selNode)fillPrinter(selNode);else if(v==='job'&&selJob)fillJob(selJob)}
+function render(){
+ const r=route(),v=r.v;selNode=r.n||null;selJob=r.j||null;
+ if(selJob&&draftId!==selJob.id){draft={...selJob.set};draftId=selJob.id}
+ el('view').innerHTML=v==='printer'?vPrinter(selNode):v==='job'?vJob(selJob):views[v]();
+ const tab=v==='printer'||v==='job'?'fleet':v;
+ document.querySelectorAll('#nav a').forEach(a=>a.getAttribute('href')==='#'+tab?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ el('switch').innerHTML=`<span class="dot ${node.on?'on':''}"></span><span><b>Node ${node.id}</b> is ${node.on?'on':'off'}</span><button data-act="toggle">${node.on?'Turn off':'Turn on'}</button>`;
+ mount();if(v==='job')mount3D(selJob);refresh();
+}
+function openTicket(slot,by){if(tickets.some(t=>t.slot===slot))return;tickets.push({slot,by,at:hm(now),age:0});log(`Refill ticket opened for spool ${slot+1}, ${live.spools[slot].m}`)}
+function refill(slot,who){const s=live.spools[slot];s.g=1000;live.refills++;tickets=tickets.filter(t=>t.slot!==slot);log(`${who} loaded ${s.m}, 1 kg`);
+ if(live.paused&&live.why.startsWith('Spool')){live.paused=false;live.why='';log('Print resumed')}}
+function credit(s){add(ME.mins[59],s);add(ME.hours[47],s)}
+function tick(){
+ now=new Date(+now+6e4);let changed=false;
+ const j=jobs.find(x=>x.st==='printing'),s=Z();s.days=1/1440;let run=node.on&&j&&!live.paused;
+ if(run&&live.spools[j.slot].g<=1){live.paused=true;live.why='Spool empty. The print resumes when the shop refills it.';log('Paused: '+live.spools[j.slot].m+' spool is empty');openTicket(j.slot,'auto');run=false;changed=true}
+ if(run){const sp=live.spools[j.slot],g=j.filG/(j.hrs*60);live.w=95+Math.random()*40;sp.g-=g;s.filG=g;s.hrs=1/60;
+  j.pct+=100/(j.hrs*60);j.usedG+=g;j.usedHrs+=1/60;j.usedKwh+=live.w/6e4;
+  if(sp.g<60&&!tickets.some(t=>t.slot===j.slot)){openTicket(j.slot,'auto');changed=true}
+  if(j.pct>=100){j.pct=100;j.st='qc';log(j.id+' finished printing, waiting for your quality check');changed=true}
+ }else live.w=node.on?8+Math.random()*3:0;
+ const hot=run?1:0;live.noz+=((hot?220:28)-live.noz)*.25+(Math.random()-.5);live.bed+=((hot?70:27)-live.bed)*.2+(Math.random()-.5)*.4;live.ch+=((hot?38:26)-live.ch)*.1;
+ live.lat=18+Math.round(Math.random()*12);s.kwh=live.w/6e4;
+ ME.mins.push(s);ME.mins.shift();add(ME.hours[47],s);pw.push(Math.round(live.w));pw.shift();
+ hosted.forEach(n=>{if(n!==ME&&n.st==='online')n.w=Math.max(8,Math.min(140,n.w+(Math.random()-.5)*14))});
+ tickets.forEach(t=>{if(++t.age>25){refill(t.slot,'Floor tech');changed=true}});
+const v=cur();
+ hosted.forEach(n=>{if(n===ME||n.st!=='online'||!n.cur||n.paused)return;n.cur.pct+=100/(n.cur.hrs*60);
+  if(n.cur.pct>=100){const d=n.cur;d.pct=100;d.st='done';n.hist.unshift(d);n.cur=n.queue.shift()||null;if(n.cur){n.cur.st='printing';n.cur.pct=0}
+   if(v==='fleet'||(v==='printer'&&selNode===n)||(v==='job'&&selJob&&selJob.nodeId===n.id))changed=true}});
+ const typing=document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#jform');
+ if(changed&&['node','jobs','shop','fleet','printer','job'].includes(v)&&!typing)render();else refresh();
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-act]');if(!b)return;
+ const j=jobs.find(x=>x.id===b.dataset.id),act=b.dataset.act,pj=jobs.find(x=>x.st==='printing');
+const sj=selJob,sn=sj?nodeOf(sj):selNode;
+ if(act==='wstep'){const i=+b.dataset.i;if(i<=app.max){app.step=i;render();scrollTo(0,0)}return}
+ if(act==='wback'){app.step=Math.max(0,app.step-1);render();scrollTo(0,0);return}
+ if(act==='wnext'){const err=wErr(app.step);if(err){el('w-msg').textContent=err;return}app.step++;app.max=Math.max(app.max,app.step);render();scrollTo(0,0);return}
+ if(act==='wsubmit'){sendApp();return}
+ if(act==='wslot'){const d=app.d,id=b.dataset.id;d.slots=d.slots.includes(id)?d.slots.filter(x=>x!==id):d.slots.length<d.count?[...d.slots,id]:d.count===1?[id]:d.slots;render();return}
+ if(act==='adv'){const a=apps.find(x=>x.id===b.dataset.id);if(a&&a.stage<6)advance(a,b.dataset.by);render();return}
+ if(act==='view'){if(T){[T.th,T.ph]={iso:[.8,1],top:[1.5708,.16],front:[1.5708,1.45]}[b.dataset.v];draw()}return}
+ if(act==='saveSlice'){sj.set={...draft};const x=est(sj,sj.set);sj.hrs=Math.round(x.hrs*10)/10;sj.filG=Math.round(x.filG);sj.price=r2(x.price);sj.part=/\d+ (pcs|letters)/.test(sj.part)?sj.part.replace(/\d+ (pcs|letters)/,sj.set.copies+' $1'):sj.part+(sj.set.copies>1?', '+sj.set.copies+' pcs':'');if(jobs.includes(sj))log('Slice settings changed on '+sj.id)}
+ else if(act==='resetSlice')draftId=null;
+ else if(act==='jpause'||act==='npause'){if(sn===ME){live.paused=!live.paused;live.why=live.paused?'Paused by the shop.':'';log(live.paused?'Print paused by the shop':'Print resumed by the shop')}else sn.paused=!sn.paused}
+ else if(act==='jstop'){if(jobs.includes(sj)){sj.reprints++;sj.st='accepted';sj.pct=0;live.paused=false;log(sj.id+' stopped by the shop for re-slicing')}else{sj.st='queued';sj.pct=0;sn.cur=null;sn.queue.unshift(sj)}}
+ else if(act==='jstart'){const x=sn.queue.find(q=>q.id===b.dataset.id);if(x&&!sn.cur){sn.queue=sn.queue.filter(q=>q!==x);sn.cur=x;x.st='printing';x.pct=0;sn.paused=false}}
+ else if(act==='jmove'){const t=hosted.find(x=>x.id===el('mv').value);if(t){sn.queue=sn.queue.filter(q=>q!==sj);t.queue.push(sj);sj.nodeId=t.id}}
+ else if(act==='jcancel'){sn.queue=sn.queue.filter(q=>q!==sj);location.hash='#printer-'+sn.id;return}
+ else if(act==='nrepair')sn.st=sn.st==='service'?'online':'service';
+ else if(act==='nrefill'){if(sn===ME)refill(+b.dataset.slot,'Floor tech');else sn.spools[+b.dataset.slot].g=1000}
+ else if(act==='toggle'){node.on=!node.on;log(node.on?'Node turned on':'Node turned off')}
+ else if(act==='per')per=b.dataset.p;
+ else if(act==='return')node.returnAsked=true;
+ else if(act==='pause'){live.paused=!live.paused;live.why=live.paused?'Paused by you.':'';log(live.paused?'Print paused by operator':'Print resumed by operator')}
+ else if(act==='askrefill'){const sl=pj?pj.slot:live.spools.reduce((m,s,i,a)=>s.g<a[m].g?i:m,0);openTicket(sl,'operator')}
+ else if(act==='refill')refill(+b.dataset.slot,'Floor tech');
+ else if(act==='skip'&&pj){const rem=(100-pj.pct)/100,s=Z();s.hrs=pj.hrs*rem;s.filG=Math.min(pj.filG*rem,Math.max(0,live.spools[pj.slot].g-5));s.kwh=s.hrs*.11;
+  live.spools[pj.slot].g-=s.filG;pj.usedG+=s.filG;pj.usedHrs+=s.hrs;pj.usedKwh+=s.kwh;credit(s);pj.pct=100;pj.st='qc';log(pj.id+' finished printing, waiting for your quality check')}
+ else if(act==='accept'&&node.on&&!active()){j.st='accepted';log('You accepted '+j.id)}
+ else if(act==='decline')j.st='declined';
+ else if(act==='start'){j.st='printing';j.pct=0;live.paused=false;log('Slice approved, '+j.id+' started')}
+ else if(act==='fail'){j.reprints++;j.st='accepted';j.pct=0;const s=Z();s.fails=1;s.jobs=1;credit(s);log(j.id+' failed, sent back for reprint')}
+ else if(act==='pass'){j.st='done';const s=Z();s.gross=j.price;s.jobs=1;credit(s);ledger.push({d:'Dec 9',t:'Job '+j.id,a:r2(jobNet(j))});log(j.id+' passed quality check, paid to wallet')}
+ render();
+});
+document.addEventListener('submit',e=>{
+ if(e.target.id==='jform'){e.preventDefault();return}
+ if(e.target.id==='suform'){e.preventDefault();sendSignup();return}
+ if(e.target.id!=='cash')return;e.preventDefault();
+ const w=wallet(),amt=r2(parseFloat(el('amt').value));
+ if(!(amt>=1))walletMsg='Enter an amount of at least $1.00.';
+ else if(amt>w.avail)walletMsg='That is more than the '+$(w.avail)+' available. The rest is held in reserve until the term ends.';
+ else{ledger.push({d:'Dec 9',t:'Cash-out to bank',a:-amt});cashedThisMonth=true;walletMsg=''}
+ render();
+});
+document.addEventListener('input',e=>{if(!selJob)return;if(e.target.id==='lay'){setLayer();return}
+ if(e.target.closest('#jform')){draft.layer=+el('s-layer').value;draft.infill=+el('s-infill').value;draft.sup=el('s-sup').checked;
+  draft.copies=Math.max(1,Math.min(200,Math.round(+el('s-copies').value)||1));draft.scale=Math.max(25,Math.min(300,+el('s-scale').value||100));layout(selJob);fillJobEst(selJob)}});
+document.addEventListener('change',e=>{if(e.target.id!=='stl'||!selJob)return;const f=e.target.files[0],j=selJob;if(!f)return;
+ if(f.size>3e7){el('j-msg').textContent='That file is over 30 MB. Try a smaller STL.';return}
+ f.arrayBuffer().then(buf=>{j.custom=parseSTL(buf);j.fileName=f.name;el('j-name').textContent=f.name;el('j-msg').textContent='';layout(j);fillJobEst(j)}).catch(()=>{el('j-msg').textContent='That file could not be read as an STL.'})});
+function setK(t){const k=t.dataset.k,d=app.d;let v=t.type==='checkbox'?t.checked:t.value;
+ if(k.startsWith('agree.')){d.agree[+k.slice(6)]=v;return}
+ if(k==='count'){v=Math.max(1,Math.min(openSlots().length||1,parseInt(v)||1));d.slots=d.slots.slice(0,v)}
+ if(k==='term')v=+v;
+ if(k==='have'){d.delivery=v==='buy'?'direct':d.delivery==='direct'?'ship':d.delivery}
+ d[k]=v}
+document.addEventListener('input',e=>{const t=e.target;if(t.dataset&&t.dataset.k&&t.closest('#wiz')&&t.type!=='radio'&&t.dataset.r===undefined)setK(t)});
+document.addEventListener('change',e=>{const t=e.target;if(!(t.dataset&&t.dataset.k&&t.closest('#wiz')))return;setK(t);if(t.dataset.r!==undefined)render()});
+window.addEventListener('hashchange',render);
+setInterval(tick,1000);
+render();
+</script>
+</body>
+</html>

@@ -355,6 +355,56 @@ class CarrierLabel(Base):
     order: Mapped[Order] = relationship()
 
 
+# ---- Hosted Fab: customers host their own printers in the shop (new tables only) ----
+
+
+class HostingApplication(Base):
+    """A sign-up to host one or more printers in the shop's racks, and where it is in onboarding."""
+
+    __tablename__ = "hosting_applications"
+    id: Mapped[str] = mapped_column(String(32), primary_key=True, default=new_id)
+    number: Mapped[int] = mapped_column(Integer, unique=True, index=True)
+    customer_id: Mapped[str] = mapped_column(ForeignKey("customers.id"), index=True)
+    name: Mapped[str] = mapped_column(String(255))
+    email: Mapped[str] = mapped_column(String(255))
+    phone: Mapped[str] = mapped_column(String(64), default="")
+    heard: Mapped[str] = mapped_column(String(255), default="")
+    have: Mapped[str] = mapped_column(String(8), default="own")  # own | buy
+    model: Mapped[str] = mapped_column(String(64))
+    count: Mapped[int] = mapped_column(Integer, default=1)
+    serial: Mapped[str] = mapped_column(String(64), default="")
+    condition: Mapped[str] = mapped_column(String(64), default="")
+    ams: Mapped[bool] = mapped_column(default=False)
+    slots: Mapped[list] = mapped_column(JSON, default=list)  # ["N-07", ...]
+    term_months: Mapped[int] = mapped_column(Integer, default=12)
+    delivery: Mapped[str] = mapped_column(String(16), default="ship")  # ship | dropoff | direct
+    dropoff_day: Mapped[str] = mapped_column(String(32), default="")
+    dropoff_window: Mapped[str] = mapped_column(String(32), default="")
+    signature: Mapped[str] = mapped_column(String(255))
+    terms: Mapped[list] = mapped_column(JSON, default=list)  # the exact terms text agreed to
+    rates: Mapped[dict] = mapped_column(JSON, default=dict)  # the rates shown when they signed
+    stage: Mapped[int] = mapped_column(Integer, default=0)  # 0..6, see hosting.STAGES
+    status: Mapped[str] = mapped_column(String(16), default="active")  # active | withdrawn | declined
+    tracking: Mapped[str] = mapped_column(String(255), default="")
+    pair_code: Mapped[str] = mapped_column(String(16), default="")
+    shop_notes: Mapped[str] = mapped_column(Text, default="")
+    ip: Mapped[str] = mapped_column(String(64), default="")
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, onupdate=utcnow)
+    events: Mapped[list["HostingEvent"]] = relationship(order_by="HostingEvent.at", cascade="all, delete-orphan")
+
+
+class HostingEvent(Base):
+    __tablename__ = "hosting_events"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    application_id: Mapped[str] = mapped_column(ForeignKey("hosting_applications.id"), index=True)
+    stage: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    title: Mapped[str] = mapped_column(String(255))
+    by: Mapped[str] = mapped_column(String(64))  # applicant | Pyslate
+    note: Mapped[str] = mapped_column(Text, default="")
+    at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
 def make_session_factory(url: str):
     connect_args = {"check_same_thread": False} if url.startswith("sqlite") else {}
     engine = create_engine(url, connect_args=connect_args, future=True)

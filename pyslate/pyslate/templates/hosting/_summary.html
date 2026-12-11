@@ -1,0 +1,14 @@
+<dl class="hf-sum">
+  <dt>Name</dt><dd>{{ a.name }}</dd>
+  <dt>Email</dt><dd>{{ a.email }}{% if a.phone %} · {{ a.phone }}{% endif %}</dd>
+  <dt>Printers</dt><dd>{{ a.count }} × {{ a.model }}</dd>
+  <dt>How</dt><dd>{{ have_text(a) }}{% if a.serial %} · serial <span class="mono">{{ a.serial }}</span>{% endif %}{% if a.condition %} · {{ a.condition }}{% endif %}{% if a.ams %} · with AMS{% endif %}</dd>
+  <dt>Rack slots</dt><dd class="mono">{% for id in a.slots %}{{ id }}{% if id in slots %} ({{ slots[id].rack }}){% endif %}{% if not loop.last %}, {% endif %}{% endfor %}</dd>
+  <dt>Term</dt><dd>{{ a.term_months }} months</dd>
+  <dt>Delivery</dt><dd>{{ delivery_text(a) }}</dd>
+  <dt>Signed</dt><dd>{{ a.signature }}, {{ a.created_at.strftime('%b %d, %Y') }}</dd>
+</dl>
+<details class="hf-terms"><summary>Terms and rates you signed</summary>
+  <ol>{% for t in a.terms %}<li>{{ t }}</li>{% endfor %}</ol>
+  <p class="fine">Rack ${{ '%.2f' | format(a.rates.rack_per_day) }}/day · power ${{ '%.2f' | format(a.rates.kwh) }}/kWh · refill ${{ '%.2f' | format(a.rates.refill_per_kg) }}/kg · maintenance ${{ '%.2f' | format(a.rates.maint_per_hour) }}/print hour · filament ${{ '%.2f' | format(a.rates.filament_per_kg) }}/kg at cost · cut {{ a.rates.cut_pct }}%</p>
+</details>
