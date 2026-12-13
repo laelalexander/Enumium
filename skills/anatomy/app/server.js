@@ -521,7 +521,7 @@ const server = http.createServer(async (req, res) => {
     if (req.method === 'GET' && (url.pathname === '/' || url.pathname === '/index.html')) {
       return send(res, 200, guard.indexHtml(), MIME['.html']);   // kept in memory: opens even if file handles run out
     }
-    if (req.method === 'GET' && (parts[0] === 'vendor' || parts[0] === 'results.js' || parts[0] === 'xometry.js' || parts[0] === 'present-ui.js' || parts[0] === 'viewer.html' || parts[0] === 'editor.html')) {
+    if (req.method === 'GET' && (parts[0] === 'vendor' || parts[0] === 'results.js' || parts[0] === 'xometry.js' || parts[0] === 'threemf.js' || parts[0] === 'present-ui.js' || parts[0] === 'viewer.html' || parts[0] === 'editor.html')) {
       const p = safeJoin(PUBLIC, decodeURIComponent(url.pathname.slice(1)));
       return streamFile(res, p, parts[0] === 'vendor' ? 'max-age=3600' : 'no-store');
     }
