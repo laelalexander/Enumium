@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { STLLoader } from 'three/addons/loaders/STLLoader.js';
-import { ThreeMFLoader } from 'three/addons/loaders/3MFLoader.js';
+import { parse3MF } from './threemf.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { OBJLoader } from 'three/addons/loaders/OBJLoader.js';
 import { loadXometry, xometryStage } from './xometry.js';
@@ -52,6 +52,7 @@ export async function renderResults(host, ctx) {
     ({ overview, build, present, sim, run, model, drawings, renders, bom, print, electronics, software, assembly, docs })[t](body);
     try { localStorage.setItem('anatomy.tab.' + S.id, t); } catch {}
   };
+  S.show = show;   // lets one tab send the user to another (a part's G-code link opens the 3D printing tab)
   host.querySelectorAll('.rtabs button').forEach(b => b.onclick = () => show(b.dataset.t));
   let start = 'overview'; try { start = localStorage.getItem('anatomy.tab.' + S.id) || 'overview'; } catch {}
   show(tabs.some(t => t[0] === start) ? start : 'overview');
@@ -229,7 +230,7 @@ async function loadOcct() {
 async function loadModel(p) {
   const e = ext(p), url = raw(p);
   if (e === 'stl') { const g = new STLLoader().parse(await (await fetch(url)).arrayBuffer()); g.computeVertexNormals(); return new THREE.Mesh(g, MAT()); }
-  if (e === '3mf') return new ThreeMFLoader().parse(await (await fetch(url)).arrayBuffer());
+  if (e === '3mf') return parse3MF(await (await fetch(url)).arrayBuffer(), MAT);
   if (e === 'obj') return new OBJLoader().parse(await (await fetch(url)).text());
   if (e === 'glb' || e === 'gltf') {
     // glTF is Y-up by spec; this viewer is Z-up. CAD exporters (OCCT/cadquery) convert to Y-up, so turn the
@@ -331,12 +332,25 @@ async function model(el) {
         <tr><td>Volume</td><td>${(s.vol / 1000).toFixed(1)} cm³ [${(s.vol / 16387.064).toFixed(2)} in³]</td></tr>
         <tr><td>PLA / PETG</td><td>≈ ${(s.vol / 1000 * 1.24).toFixed(0)} g / ${(s.vol / 1000 * 1.27).toFixed(0)} g solid</td></tr><tr><td>Triangles</td><td>${s.tris.toLocaleString()}</td></tr></table>`;
     }
-    const list = (title, fs) => fs.length ? `<p class="sect">${title}</p>` + fs.map(f => `<div class="fl" data-p="${esc(f.path)}">${esc(base(f.path))}</div>`).join('') : '';
+    // Same-named files from other folders (e.g. build/ and prototype/ copies) get their folder shown, and this part's own tree comes first.
+    const top = q => q.split('/').slice(0, 2).join('/');
+    const list = (title, fs) => {
+      if (!fs.length) return '';
+      fs = fs.slice().sort((a, b) => (top(b.path) === top(p)) - (top(a.path) === top(p)) || a.path.localeCompare(b.path));
+      const dup = n => fs.filter(f => base(f.path) === n).length > 1;
+      return `<p class="sect">${title}</p>` + fs.map(f => `<div class="fl" data-p="${esc(f.path)}" title="${esc(f.path)}">${esc(base(f.path))}${dup(base(f.path)) ? ` <small style="opacity:.6">${esc(shortDir(dirOf(f.path)))}</small>` : ''}</div>`).join('');
+    };
     insp.innerHTML = `<p class="pt">${esc(base(p))}</p><p class="pd">${esc(dirOf(p))}</p>${info}
       ${bomRow ? `<p class="sect">BOM</p><div class="bomrow"><span class="tag ${bomRow.type}">${bomRow.type}</span> ${esc(bomRow.ref)} ${esc(bomRow.desc)} × ${bomRow.qty}</div>` : ''}
       ${list('Drawings', drawings)}${list('CAD source', src)}${list('G-code', gcode)}${list('Other formats', others)}
       <div class="ib" id="ib"></div>`;
-    insp.querySelectorAll('.fl').forEach(x => x.onclick = () => S.preview(x.dataset.p));
+    insp.querySelectorAll('.fl').forEach(x => x.onclick = () => {
+      const q = x.dataset.p, e = ext(q);
+      if (e === 'gcode') { S.pendingGcode = q; return S.show('print'); }   // toolpath viewer, not the raw-text drawer
+      if (e === 'gcode.3mf' || e === 'bgcode') return openExt(q);
+      if (['stl', '3mf', 'obj', 'glb', 'gltf', 'step', 'stp'].includes(e)) { pl.querySelectorAll('.pi').forEach(y => y.classList.toggle('on', y.dataset.p === q)); return showOne(q); }
+      S.preview(q);
+    });
     const ib = insp.querySelector('#ib');
     ib.append(btn('Open in program', () => openExt(p)), btn('Show in folder', () => reveal(p)));
     const a = document.createElement('a'); a.href = raw(p); a.download = base(p); a.className = 'ghost'; a.textContent = 'Download'; ib.append(a);
@@ -393,7 +407,7 @@ function gcodeMeta(t) {
   m.time = g(/estimated printing time \(normal mode\)\s*=\s*(.+)/i) || g(/;\s*total estimated time:\s*(.+)/i) || g(/;TIME:(\d+)/);
   m.grams = g(/filament used \[g\]\s*=\s*([\d.]+)/i) || g(/total filament weight \[g\]\s*:\s*([\d.]+)/i);
   m.meters = g(/filament used \[mm\]\s*=\s*([\d.]+)/i);
-  m.layer = g(/layer_height\s*=\s*([\d.]+)/i);
+  m.layer = g(/(?:^|[;\s])layer_height\s*=\s*([\d.]+)/im);   // not independent_support_/max_/min_layer_height
   m.mat = g(/filament_type\s*=\s*(\S+)/i);
   m.printer = g(/printer_model\s*=\s*(.+)/i) || g(/printer_settings_id\s*=\s*(.+)/i);
   return m;
@@ -420,13 +434,14 @@ async function print(el) {
     meta.innerHTML = ''; meta.append(btn('Open in slicer', () => openExt(p)), btn('Show in folder', () => reveal(p)));
     if (ext(p) !== 'gcode') { hint.textContent = 'This is a packaged printer file (Bambu .gcode.3mf or binary G-code). Open it in your slicer to preview and send it to the printer.'; hint.classList.remove('hidden'); V.root.clear(); return; }
     const f = S.files.find(x => x.path === p);
-    if (f.size > 60e6) { hint.textContent = 'This file is too large to preview here. Open it in your slicer.'; return; }
+    if (f.size > 400e6) { hint.textContent = 'This file is too large to preview here. Open it in your slicer.'; return; }
     hint.textContent = 'Reading G-code…'; hint.classList.remove('hidden');
-    const t = await fetchText(p);
+    const t = f.size > 40e6 ? await (await fetch(raw(p))).text() : await fetchText(p);   // the file API caps at 50 MB; big prints stream from /p/
     const m = gcodeMeta(t);
     meta.insertAdjacentHTML('afterbegin', `<span>${m.printer ? esc(m.printer) + ' · ' : ''}${m.mat ? esc(m.mat) + ' · ' : ''}${m.layer ? m.layer + ' mm layers · ' : ''}${m.time ? '⏱ ' + esc(m.time) + ' · ' : ''}${m.grams ? m.grams + ' g' : ''}</span>`);
     drawToolpath(t, el); hint.classList.add('hidden');
   };
+  if (S.pendingGcode) { const want = S.pendingGcode; S.pendingGcode = null; const it = [...gl.querySelectorAll('.pi')].find(x => x.dataset.p === want); if (it) { it.scrollIntoView({ block: 'nearest' }); it.click(); } }
 }
 function drawToolpath(t, el) {
   V.root.clear();

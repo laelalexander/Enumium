@@ -159,7 +159,7 @@ function create({ PROJ, UI, PREFIX, loadIndex, ID_RE }) {
   // parts: path after /console, already split. Returns true if handled.
   async function handle(req, res, parts, url) {
     if (!parts.length || parts[0] === 'index.html') return send(res, 200, ui('index.html'), MIME['.html']);
-    if (['results.js', 'viewer.html', 'xometry.js'].includes(parts[0]) && parts.length === 1) return send(res, 200, ui(parts[0]), MIME[path.extname(parts[0])]);
+    if (['results.js', 'viewer.html', 'xometry.js', 'threemf.js'].includes(parts[0]) && parts.length === 1) return send(res, 200, ui(parts[0]), MIME[path.extname(parts[0])]);
     if (parts[0] === 'vendor') return stream(res, safeJoin(path.join(UI, 'vendor'), decodeURIComponent(parts.slice(1).join('/'))));
     if (parts[0] === 'p' && parts[1]) {
       if (!ID_RE.test(parts[1])) return send(res, 400, { error: 'bad id' });

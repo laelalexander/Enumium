@@ -139,7 +139,7 @@ import { TransformControls } from 'three/addons/controls/TransformControls.js';
 import { STLLoader } from 'three/addons/loaders/STLLoader.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { OBJLoader } from 'three/addons/loaders/OBJLoader.js';
-import { ThreeMFLoader } from 'three/addons/loaders/3MFLoader.js';
+import { parse3MF } from './threemf.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
@@ -306,13 +306,13 @@ function setEng(info) {
   ENG.records = info.records || info.report?.records || null; ENG.provisional = !info.records && !!info.report?.provisional;
 }
 
-const ldr = { stl: new STLLoader(), glb: new GLTFLoader(), obj: new OBJLoader(), '3mf': new ThreeMFLoader() };
+const ldr = { stl: new STLLoader(), glb: new GLTFLoader(), obj: new OBJLoader() };
 function geosOf(obj) { const gs = []; obj.updateMatrixWorld(true); obj.traverse(o => { if (o.isMesh) { const g = o.geometry.clone(); g.applyMatrix4(o.matrixWorld); for (const k of Object.keys(g.attributes)) if (k !== 'position') g.deleteAttribute(k); gs.push(g.index ? g.toNonIndexed() : g); } }); return gs; }
 async function loadGeo(path) {
   const url = `/p/${encodeURIComponent(id)}/${enc(path)}`, e = path.toLowerCase().split('.').pop();
   if (e === 'stl') return [ldr.stl.parse(await (await fetch(url, { cache: 'no-store' })).arrayBuffer())];
   if (e === 'obj') return geosOf(ldr.obj.parse(await (await fetch(url)).text()));
-  if (e === '3mf') return geosOf(ldr['3mf'].parse(await (await fetch(url)).arrayBuffer()));
+  if (e === '3mf') return geosOf(parse3MF(await (await fetch(url)).arrayBuffer()));
   if (e === 'glb' || e === 'gltf') { const g = await ldr.glb.loadAsync(url); const w = new THREE.Group(); if (D.up === 'Z' && !/trimesh/i.test(g.parser?.json?.asset?.generator || '')) g.scene.rotation.x = Math.PI / 2; w.add(g.scene); return geosOf(w); }
   return [];
 }
