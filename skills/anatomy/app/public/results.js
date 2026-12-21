@@ -456,7 +456,9 @@ function gallery(el, files, intro) {
   el.innerHTML = (intro ? `<p class="lead">${intro}</p>` : '') + [...g].map(([d, list]) => `<p class="sect">${esc(shortDir(d))}</p><div class="gal">${list.map(f => {
     const e = ext(f.path);
     const thumb = IMG.includes(e) ? `<img src="${raw(f.path)}" loading="lazy">` : `<div class="ficon">${e.toUpperCase()}</div>`;
-    return `<div class="gi" data-p="${esc(f.path)}">${thumb}<span>${esc(base(f.path))}</span></div>`;
+    const dt = f.mtime ? new Date(f.mtime) : null;   // when this drawing / render was saved
+    const stamp = dt ? dt.toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' }) + ' · ' + dt.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) : '';
+    return `<div class="gi" data-p="${esc(f.path)}" title="${esc(f.path + (stamp ? '\nSaved ' + stamp : ''))}">${thumb}<span>${esc(base(f.path))}</span>${stamp ? `<small style="display:block;padding:0 8px 6px;font-size:11px;color:var(--faint)">${esc(stamp)}</small>` : ''}</div>`;
   }).join('')}</div>`).join('');
   el.querySelectorAll('.gi').forEach(x => x.onclick = () => {
     const p = x.dataset.p, e = ext(p);
