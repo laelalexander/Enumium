@@ -316,6 +316,16 @@ async function model(el) {
   // shows every model file. Either can be grouped by folder, sorted newest first (dates shown) or by name, and filtered.
   const LOADABLE = ['stl', 'obj', '3mf', 'glb'];
   const asm = await findAssembly();
+  const FINAL = new Set(asm ? asm.parts.map(x => x.f.path) : []);   // nothing is hidden: files outside the final assembly are only marked
+  // Another format or a print split of a final part (its STEP, quadrant LD-1c of LD-1, a sliced 3MF), saved no more than
+  // 30 min before the final part, counts as a copy of it. Older files with the same name or part code are earlier versions.
+  const pstem = p => stem(p).toLowerCase().replace(/-(petg|pla|abs|asa|tpu|pa|pc)\b.*$/, '').replace(/_mm$/, '');
+  const finalStem = new Map();
+  const pcode = p => 'code:' + pstem(p).split('_')[0].replace(/(\d)[a-z]$/, '$1');
+  const note = (k, t) => finalStem.set(k, Math.max(finalStem.get(k) || 0, t || 0));
+  if (asm) for (const x of asm.parts) { note(pstem(x.f.path), x.f.mtime); note(pcode(x.f.path), x.f.mtime); }
+  const fresh = (k, f) => finalStem.has(k) && (f.mtime || 0) >= finalStem.get(k) - 30 * 60e3;
+  const status = f => FINAL.has(f.path) ? 'final' : fresh(pstem(f.path), f) || fresh(pcode(f.path), f) ? 'copy' : 'old';
   const view = { mode: asm ? 'asm' : 'all', sort: 'folder', q: '' };
   try { const v = JSON.parse(localStorage.getItem('anatomy.mview.' + S.id) || '{}'); if (v.mode) view.mode = v.mode; if (v.sort) view.sort = v.sort; } catch {}
   if (view.mode === 'asm' && !asm) view.mode = 'all';
@@ -326,10 +336,11 @@ async function model(el) {
     .pi span small { color: var(--faint); margin-left: 6px; }
     .pi em.dt { min-width: 44px; text-align: right; }
     .pi em.kd { color: var(--accent2); }
+    .pi em.fin { color: var(--ok); } .pi em.old { color: var(--faint); } .pi.notfinal span { opacity: .55; }
     .asmnote { color: var(--faint); font-size: 11px; padding: 6px 4px 0; line-height: 1.4; }
   </style>`);
   pl.innerHTML = `<div class="ptools">
-      <select id="pmode" title="Which files to list">${asm ? `<option value="asm">Final assembly (${asm.parts.length})</option>` : ''}<option value="all">All 3D files (${parts.length})</option></select>
+      <select id="pmode" title="Which files to list">${asm ? `<option value="asm">Final assembly (${asm.parts.length})</option>` : ''}<option value="all">All 3D files (${parts.length})</option>${asm ? `<option value="old">Not in final assembly (${parts.length - parts.filter(f => status(f) !== 'old').length})</option>` : ''}</select>
       <select id="psort" title="Order"><option value="folder">By folder</option><option value="new">Newest first</option><option value="name">By name</option></select>
       <input id="pq" type="search" placeholder="Filter by part or file name">
     </div><div id="plistb"></div>`;
@@ -343,12 +354,13 @@ async function model(el) {
   const loads = [];   // path lists behind each "Load" button
   function render() {
     try { localStorage.setItem('anatomy.mview.' + S.id, JSON.stringify({ mode: view.mode, sort: view.sort })); } catch {}
-    const rows = view.mode === 'asm' ? asm.parts.map(x => ({ f: x.f, name: x.name, kind: x.kind })) : parts.map(f => ({ f, name: '', kind: '' }));
+    const rows = view.mode === 'asm' ? asm.parts.map(x => ({ f: x.f, name: x.name, kind: x.kind })) : parts.filter(f => view.mode !== 'old' || status(f) === 'old').map(f => ({ f, name: '', kind: '' }));
     const q = view.q.trim().toLowerCase();
     const shown = q ? rows.filter(r => (r.f.path + ' ' + r.name).toLowerCase().includes(q)) : rows;
-    const row = (r, withDir) => `<div class="pi" data-p="${esc(r.f.path)}" title="${esc((r.name ? r.name + '\n' : '') + r.f.path + (r.f.mtime ? '\nSaved ' + new Date(r.f.mtime).toLocaleString() : ''))}">`
+    const tag = r => !asm || view.mode === 'asm' ? '' : { final: '<em class="fin">final</em>', copy: '<em class="fin">final copy</em>', old: '<em class="old">not in final</em>' }[status(r.f)];
+    const row = (r, withDir) => `<div class="pi${asm && view.mode !== 'asm' && status(r.f) === 'old' ? ' notfinal' : ''}" data-p="${esc(r.f.path)}" title="${esc((asm && view.mode !== 'asm' ? ({ final: 'In the final assembly\n', copy: 'Another format of a final part (STEP, print file)\n', old: 'Not in the final assembly: an earlier concept, an older copy, a demo or a reference file\n' }[status(r.f)]) : '') + (r.name ? r.name + '\n' : '') + r.f.path + (r.f.mtime ? '\nSaved ' + new Date(r.f.mtime).toLocaleString() : ''))}">`
       + `<span>${esc(base(r.f.path))}${r.name ? ` <small>${esc(r.name)}</small>` : withDir ? ` <small>${esc(shortDir(dirOf(r.f.path)))}</small>` : ''}</span>`
-      + `${r.kind && r.kind !== 'build' ? `<em class="kd">${esc(r.kind)}</em>` : ''}<em class="dt">${when(r.f.mtime)}</em><em>${ext(r.f.path).toUpperCase()}</em></div>`;
+      + `${tag(r)}${r.kind && r.kind !== 'build' ? `<em class="kd">${esc(r.kind)}</em>` : ''}<em class="dt">${when(r.f.mtime)}</em><em>${ext(r.f.path).toUpperCase()}</em></div>`;
     const head = (label, title, list) => {
       const ok = list.filter(r => LOADABLE.includes(ext(r.f.path))).map(r => r.f.path);
       loads.push(ok);
@@ -356,6 +368,7 @@ async function model(el) {
     };
     loads.length = 0;
     let html = '';
+    if (view.mode === 'old') html += `<p class="asmnote">Files that are not part of the final assembly in any format: earlier concepts, older copies, section cuts, demo kits and reference shapes. Kept for the record, nothing is deleted.</p>`;
     if (view.mode === 'asm') html += `<p class="asmnote">${esc(asm.product || 'Final assembly')}: the parts placed by ${esc(shortDir(asm.path))}, saved ${esc(new Date(asm.mtime).toLocaleString())}.</p>`;
     if (view.sort === 'folder') {
       const g = new Map();
