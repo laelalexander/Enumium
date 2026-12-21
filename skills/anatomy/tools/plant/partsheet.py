@@ -98,9 +98,15 @@ class View:
         t = f"translate({self.ox - self.x0 * self.s:.3f},{self.oy + self.y1 * self.s:.3f}) scale({self.s:.5f},{-self.s:.5f})"
         hid = "" if self.iso else "".join(f'<path d="{p}"/>' for p in self.hid)
         vis = "".join(f'<path d="{p}"/>' for p in self.vis)
-        return (f'<g transform="{t}" fill="none" stroke-linecap="round">'
-                f'<g stroke="{HID}" stroke-width="0.8" stroke-dasharray="5,3" vector-effect="non-scaling-stroke">{hid}</g>'
-                f'<g stroke="{INK}" stroke-width="{1.0 if self.iso else 1.3}" vector-effect="non-scaling-stroke">{vis}</g></g>')
+        # Line weights are set in sheet px and divided by the view scale. vector-effect="non-scaling-stroke" is not
+        # used: PyMuPDF/MuPDF ignores it, so a 4:1 view printed 1.3 px lines as ~10 px bars in the PDF.
+        # ISO 128 pairs on A3: visible 0.5 mm, hidden 0.25 mm dashed 3 / 1.5 mm.
+        k = 1.0 / self.s
+        vw, hw = (0.35 if self.iso else 0.5) * PXMM, 0.25 * PXMM
+        dash = f"{3 * PXMM * k:.4f},{1.5 * PXMM * k:.4f}"
+        return (f'<g transform="{t}" fill="none" stroke-linecap="round" stroke-linejoin="round">'
+                f'<g stroke="{HID}" stroke-width="{hw * k:.5f}" stroke-dasharray="{dash}">{hid}</g>'
+                f'<g stroke="{INK}" stroke-width="{vw * k:.5f}">{vis}</g></g>')
 
 
 # ------------------------------------------------------------------ feature recognition
@@ -502,7 +508,7 @@ def section_view(sv, feats, F, T, S, bb):
         return ""
     V.place(x0, y0, S)
     # hatch every cut face that lies in the plane: one path of tessellated triangles -> no seams
-    tri = ""
+    tri, tris = "", []
     for f in cut.Faces():
         if f.geomType() != "PLANE":
             continue
@@ -515,9 +521,27 @@ def section_view(sv, feats, F, T, S, bb):
         vs, ts = f.tessellate(0.05)
         P = [V.pt((q.x, q.y, q.z)) for q in vs]
         tri += "".join(f"M{P[a][0]:.2f},{P[a][1]:.2f}L{P[b][0]:.2f},{P[b][1]:.2f}L{P[c2][0]:.2f},{P[c2][1]:.2f}Z" for a, b, c2 in ts)
-    hatch = ('<defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">'
-             f'<line x1="0" y1="0" x2="0" y2="7" stroke="{INK}" stroke-width="0.7"/></pattern></defs>'
-             f'<path d="{tri}" fill="url(#hatch)" stroke="none"/>')
+        tris += [(P[a], P[b], P[c2]) for a, b, c2 in ts]
+    # 45 degree hatch as real lines clipped to the cut faces. An SVG <pattern> fill is not used: PyMuPDF renders it
+    # as a solid black fill in the PDF.
+    # clip-path is not honoured by PyMuPDF either, so each hatch line x + y = c is cut against every triangle here.
+    sp = 2.5 * PXMM * 2 ** 0.5                        # 2.5 mm pitch on paper, measured square to the lines
+    segs = []
+    for tr in tris:
+        s = [p[0] + p[1] for p in tr]
+        for k in range(int(min(s) // sp) + 1, int(max(s) // sp) + 1):
+            hc, hit = k * sp, []
+            for i in range(3):
+                (x1, y1), (x2, y2) = tr[i], tr[(i + 1) % 3]
+                d1, d2 = x1 + y1 - hc, x2 + y2 - hc
+                if d1 * d2 < 0 or (d1 == 0 and d2 != 0):
+                    t = d1 / (d1 - d2); hit.append((x1 + t * (x2 - x1), y1 + t * (y2 - y1)))
+            if len(hit) >= 2:
+                (ax, ay), (bx, by) = hit[0], hit[-1]
+                if abs(ax - bx) + abs(ay - by) > 0.05:
+                    segs.append(f"M{ax:.2f},{ay:.2f}L{bx:.2f},{by:.2f}")
+    hatch = f'<path d="{"".join(segs)}" stroke="{INK}" stroke-width="{0.18 * PXMM:.3f}" fill="none"/>'
+    V.hid = []                                       # a section shows the cut and what lies beyond it, never hidden lines
     out = hatch + V.svg() + f'<text x="{x0}" y="{y0 - 14}" font-size="13" font-weight="bold">SECTION A-A</text>'
     out += hdim(V.ox, V.ox + V.pw, V.oy + V.ph + 26, mm_in(V.w, 1), V.oy + V.ph + 4)
     # cutting-plane line on the parent view with arrows pointing in the viewing direction
