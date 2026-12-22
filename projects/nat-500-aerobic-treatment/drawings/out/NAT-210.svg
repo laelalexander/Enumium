@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3456" height="2304" viewBox="0 0 3456 2304" font-family="Helvetica,Arial,sans-serif">
+<rect width="100%" height="100%" fill="#fff"/>
+<defs><pattern id="hA" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#546e7a" stroke-width="1"/></pattern><pattern id="hB" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(135)"><line x1="0" y1="0" x2="0" y2="8" stroke="#546e7a" stroke-width="1"/></pattern><pattern id="hC" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" stroke="#546e7a" stroke-width="0.9"/></pattern><pattern id="hS" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="14" stroke="#546e7a" stroke-width="0.8"/><line x1="4" y1="0" x2="4" y2="14" stroke="#546e7a" stroke-width="0.8"/></pattern></defs>
+<rect x="24" y="24" width="3408" height="2256" fill="none" stroke="#111" stroke-width="3"/>
+<text x="237.0" y="18" font-size="14" text-anchor="middle">8</text><text x="237.0" y="2298" font-size="14" text-anchor="middle">8</text>
+<text x="663.0" y="18" font-size="14" text-anchor="middle">7</text><text x="663.0" y="2298" font-size="14" text-anchor="middle">7</text>
+<text x="1089.0" y="18" font-size="14" text-anchor="middle">6</text><text x="1089.0" y="2298" font-size="14" text-anchor="middle">6</text>
+<text x="1515.0" y="18" font-size="14" text-anchor="middle">5</text><text x="1515.0" y="2298" font-size="14" text-anchor="middle">5</text>
+<text x="1941.0" y="18" font-size="14" text-anchor="middle">4</text><text x="1941.0" y="2298" font-size="14" text-anchor="middle">4</text>
+<text x="2367.0" y="18" font-size="14" text-anchor="middle">3</text><text x="2367.0" y="2298" font-size="14" text-anchor="middle">3</text>
+<text x="2793.0" y="18" font-size="14" text-anchor="middle">2</text><text x="2793.0" y="2298" font-size="14" text-anchor="middle">2</text>
+<text x="3219.0" y="18" font-size="14" text-anchor="middle">1</text><text x="3219.0" y="2298" font-size="14" text-anchor="middle">1</text>
+<text x="12" y="212.0" font-size="14" text-anchor="middle">F</text><text x="3444" y="212.0" font-size="14" text-anchor="middle">F</text>
+<text x="12" y="588.0" font-size="14" text-anchor="middle">E</text><text x="3444" y="588.0" font-size="14" text-anchor="middle">E</text>
+<text x="12" y="964.0" font-size="14" text-anchor="middle">D</text><text x="3444" y="964.0" font-size="14" text-anchor="middle">D</text>
+<text x="12" y="1340.0" font-size="14" text-anchor="middle">C</text><text x="3444" y="1340.0" font-size="14" text-anchor="middle">C</text>
+<text x="12" y="1716.0" font-size="14" text-anchor="middle">B</text><text x="3444" y="1716.0" font-size="14" text-anchor="middle">B</text>
+<text x="12" y="2092.0" font-size="14" text-anchor="middle">A</text><text x="3444" y="2092.0" font-size="14" text-anchor="middle">A</text>
+<g><rect x="2312" y="1850" width="1120" height="430" fill="#fff" stroke="#111" stroke-width="2"/>
+<text x="2324" y="1884" font-size="26" font-weight="bold">AIRLIFTS AND RECYCLE HEADER</text>
+<text x="2324" y="1910" font-size="16">NAT-500 aerobic treatment unit, 500 gpd</text>
+<line x1="2312" y1="1922" x2="3432" y2="1922" stroke="#111"/>
+<rect x="2312.0" y="1922" width="560.0" height="50" fill="none" stroke="#90a4ae" stroke-width="0.8"/><text x="2318.0" y="1938" font-size="14" fill="#555">DRAWING NO.</text>
+<text x="2318.0" y="1962" font-size="18" font-weight="bold">NAT-210</text>
+<rect x="2872.0" y="1922" width="280.0" height="50" fill="none" stroke="#90a4ae" stroke-width="0.8"/><text x="2878.0" y="1938" font-size="14" fill="#555">REV</text>
+<text x="2878.0" y="1962" font-size="18" font-weight="bold">A</text>
+<rect x="3152.0" y="1922" width="280.0" height="50" fill="none" stroke="#90a4ae" stroke-width="0.8"/><text x="3158.0" y="1938" font-size="14" fill="#555">SCALE</text>
+<text x="3158.0" y="1962" font-size="18" font-weight="normal">1:7</text>
+<rect x="2312.0" y="1972" width="1120.0" height="50" fill="none" stroke="#90a4ae" stroke-width="0.8"/><text x="2318.0" y="1988" font-size="14" fill="#555">MATERIAL</text>
+<text x="2318.0" y="2012" font-size="18" font-weight="normal">PVC SCH 40, 2 in, ASTM D1785</text>
+<rect x="2312.0" y="2022" width="1120.0" height="50" fill="none" stroke="#90a4ae" stroke-width="0.8"/><text x="2318.0" y="2038" font-size="14" fill="#555">FINISH</text>
+<text x="2318.0" y="2062" font-size="18" font-weight="normal">-</text>
+<rect x="2312.0" y="2072" width="280.0" height="50" fill="none" stroke="#90a4ae" stroke-width="0.8"/><text x="2318.0" y="2088" font-size="14" fill="#555">MASS (CALC.)</text>
+<text x="2318.0" y="2112" font-size="18" font-weight="normal">7.0 kg [15.5 lb]</text>
+<rect x="2592.0" y="2072" width="280.0" height="50" fill="none" stroke="#90a4ae" stroke-width="0.8"/><text x="2598.0" y="2088" font-size="14" fill="#555">QTY PER UNIT</text>
+<text x="2598.0" y="2112" font-size="18" font-weight="normal">1 SET</text>
+<rect x="2872.0" y="2072" width="280.0" height="50" fill="none" stroke="#90a4ae" stroke-width="0.8"/><text x="2878.0" y="2088" font-size="14" fill="#555">UNITS</text>
+<text x="2878.0" y="2112" font-size="18" font-weight="normal">mm [in]</text>
+<rect x="3152.0" y="2072" width="280.0" height="50" fill="none" stroke="#90a4ae" stroke-width="0.8"/><text x="3158.0" y="2088" font-size="14" fill="#555">SHEET</text>
+<text x="3158.0" y="2112" font-size="18" font-weight="normal">ARCH D · 11 of 21</text>
+<rect x="2312.0" y="2122" width="560.0" height="50" fill="none" stroke="#90a4ae" stroke-width="0.8"/><text x="2318.0" y="2138" font-size="14" fill="#555">DRAWN</text>
+<text x="2318.0" y="2162" font-size="18" font-weight="normal">NERO Design Studios</text>
+<rect x="2872.0" y="2122" width="280.0" height="50" fill="none" stroke="#90a4ae" stroke-width="0.8"/><text x="2878.0" y="2138" font-size="14" fill="#555">DATE</text>
+<text x="2878.0" y="2162" font-size="18" font-weight="normal">2026-12-22</text>
+<rect x="3152.0" y="2122" width="280.0" height="50" fill="none" stroke="#90a4ae" stroke-width="0.8"/><text x="3158.0" y="2138" font-size="14" fill="#555">STATUS</text>
+<text x="3158.0" y="2162" font-size="18" font-weight="normal">PROTOTYPE, FOR REVIEW</text>
+<text x="2324" y="2192" font-size="14">UNLESS NOTED: FABRICATION: LINEAR ±1.5 [±.06] · HOLES ±0.5 [±.02] · ANGLES ±1° · THIRD-ANGLE PROJECTION · BREAK EDGES 0.5 [.02] · ASME Y14.5</text>
+<text x="2324" y="2210" font-size="14" fill="#333">Noitavonne Manufacturing | NERO Design Studios CAD (Prototype / Mechanical / CAD / Industrial Design) | Noitavonne on-prem engineering</text>
+<text x="2324" y="2228" font-size="14" fill="#333">system. Nero and Anatomy are built by Noitavonne.</text>
+</g>
+<polygon points="267.01,1400.00 330.00,1400.00 330.00,297.64 267.01,297.64" stroke="#111" stroke-width="2" fill="url(#hC)" fill-opacity="1.0" stroke-linejoin="round"/>
+<polygon points="1085.90,1400.00 1148.90,1400.00 1148.90,297.64 1085.90,297.64" stroke="#111" stroke-width="2" fill="url(#hC)" fill-opacity="1.0" stroke-linejoin="round"/>
+<polygon points="1778.82,1400.00 1841.81,1400.00 1841.81,297.64 1778.82,297.64" stroke="#111" stroke-width="2" fill="url(#hC)" fill-opacity="1.0" stroke-linejoin="round"/>
+<polygon points="2314.25,1400.00 2377.24,1400.00 2377.24,297.64 2314.25,297.64" stroke="#111" stroke-width="2" fill="url(#hC)" fill-opacity="1.0" stroke-linejoin="round"/>
+<polygon points="267.01,1462.99 2377.24,1462.99 2377.24,1400.00 267.01,1400.00" stroke="#111" stroke-width="2" fill="url(#hC)" fill-opacity="1.0" stroke-linejoin="round"/>
+<polygon points="2030.91,1368.50 2125.15,1368.50 2310.53,1047.63 1845.53,1047.63" stroke="#111" stroke-width="2" fill="none" fill-opacity="1.0" stroke-linejoin="round"/>
+<polygon points="2059.34,1340.60 2096.72,1340.60 2096.72,344.88 2059.34,344.88" stroke="#111" stroke-width="2" fill="#fff" fill-opacity="1.0" stroke-linejoin="round"/>
+<line x1="2078.03" y1="1359.20" x2="2078.03" y2="326.28" stroke="#2e7d32" stroke-width="0.9" stroke-dasharray="22,4,4,4" fill="none"/>
+<polygon points="424.49,377.22 1879.01,363.58 2078.03,363.58 2078.03,326.19 1879.01,326.19 424.49,339.83" stroke="#111" stroke-width="2" fill="#fff" fill-opacity="1.0" stroke-linejoin="round"/>
+<polygon points="405.79,502.36 443.18,502.36 443.18,339.83 405.79,339.83" stroke="#111" stroke-width="2" fill="#fff" fill-opacity="1.0" stroke-linejoin="round"/>
+<line x1="424.49" y1="520.96" x2="424.49" y2="321.23" stroke="#2e7d32" stroke-width="0.9" stroke-dasharray="22,4,4,4" fill="none"/>
+<line x1="2040.83" y1="1258.27" x2="2040.83" y2="470.00" stroke="#111" stroke-width="2" fill="none"/>
+<line x1="2040.83" y1="1258.27" x2="2059.34" y2="1258.27" stroke="#111" stroke-width="2" fill="none"/>
+<line x1="590.40" y1="439.37" x2="888.00" y2="439.37" stroke="#111" stroke-width="1" fill="none"/>
+<polygon points="787.31,414.57 822.03,414.57 804.67,439.37" stroke="#111" stroke-width="1" fill="none" fill-opacity="1.0" stroke-linejoin="round"/>
+<line x1="793.51" y1="448.05" x2="815.83" y2="448.05" stroke="#111" stroke-width="1" fill="none"/>
+<line x1="799.09" y1="455.49" x2="810.25" y2="455.49" stroke="#111" stroke-width="1" fill="none"/>
+<line x1="2115.23" y1="455.12" x2="2301.23" y2="455.12" stroke="#111" stroke-width="1" fill="none"/>
+<polygon points="2231.79,430.32 2266.51,430.32 2249.15,455.12" stroke="#111" stroke-width="1" fill="none" fill-opacity="1.0" stroke-linejoin="round"/>
+<line x1="2237.99" y1="463.80" x2="2260.31" y2="463.80" stroke="#111" stroke-width="1" fill="none"/>
+<line x1="2243.57" y1="471.24" x2="2254.73" y2="471.24" stroke="#111" stroke-width="1" fill="none"/>
+<g stroke="#b00020" fill="#b00020" stroke-width="0.9"><line x1="2380.2" y1="1400.0" x2="2443.2" y2="1400.0" stroke-width="0.7"/><line x1="2380.2" y1="1258.3" x2="2443.2" y2="1258.3" stroke-width="0.7"/><line x1="2437.2" y1="1400.0" x2="2437.2" y2="1258.3"/><path d="M2437.2,1400.0 L2440.7,1389.0 L2433.7,1389.0 z" stroke="none"/><path d="M2437.2,1258.3 L2433.7,1269.3 L2440.7,1269.3 z" stroke="none"/><text transform="translate(2437.2,1329.1) rotate(-270.0)" y="-6" font-size="14" text-anchor="middle" stroke="none">228.6 [9.0] AIR IN</text></g>
+<g stroke="#b00020" fill="#b00020" stroke-width="0.9"><line x1="2380.2" y1="1400.0" x2="2503.2" y2="1400.0" stroke-width="0.7"/><line x1="2380.2" y1="344.9" x2="2503.2" y2="344.9" stroke-width="0.7"/><line x1="2497.2" y1="1400.0" x2="2497.2" y2="344.9"/><path d="M2497.2,1400.0 L2500.7,1389.0 L2493.7,1389.0 z" stroke="none"/><path d="M2497.2,344.9 L2493.7,355.9 L2500.7,355.9 z" stroke="none"/><text transform="translate(2497.2,872.4) rotate(-270.0)" y="-6" font-size="14" text-anchor="middle" stroke="none">1701.8 [67.0]</text></g>
+<g stroke="#b00020" fill="#b00020" stroke-width="0.9"><line x1="2099.7" y1="1368.5" x2="2142.7" y2="1368.5" stroke-width="0.7"/><line x1="2099.7" y1="1340.6" x2="2142.7" y2="1340.6" stroke-width="0.7"/><line x1="2136.7" y1="1368.5" x2="2136.7" y2="1340.6"/><path d="M2136.7,1368.5 L2140.2,1357.5 L2133.2,1357.5 z" stroke="none"/><path d="M2136.7,1340.6 L2133.2,1351.6 L2140.2,1351.6 z" stroke="none"/><text transform="translate(2136.7,1354.6) rotate(-270.0)" y="-6" font-size="14" text-anchor="middle" stroke="none">45 [1.77] SUCTION GAP</text></g>
+<g stroke="#b00020" fill="#b00020" stroke-width="0.9"><line x1="424.5" y1="294.6" x2="424.5" y2="231.6" stroke-width="0.7"/><line x1="1879.0" y1="294.6" x2="1879.0" y2="231.6" stroke-width="0.7"/><line x1="424.5" y1="237.6" x2="1879.0" y2="237.6"/><path d="M424.5,237.6 L435.5,241.1 L435.5,234.1 z" stroke="none"/><path d="M1879.0,237.6 L1868.0,234.1 L1868.0,241.1 z" stroke="none"/><text transform="translate(1151.7,237.6) rotate(0.0)" y="-6" font-size="14" text-anchor="middle" stroke="none">2346 [92.36], FALLS 22 [.87] TO THE INLET END</text></g>
+<g stroke="#b00020" fill="#b00020" stroke-width="0.9"><line x1="330.0" y1="505.4" x2="330.0" y2="558.4" stroke-width="0.7"/><line x1="424.5" y1="505.4" x2="424.5" y2="558.4" stroke-width="0.7"/><line x1="330.0" y1="552.4" x2="424.5" y2="552.4"/><path d="M330.0,552.4 L341.0,555.9 L341.0,548.9 z" stroke="none"/><path d="M424.5,552.4 L413.5,548.9 L413.5,555.9 z" stroke="none"/><text transform="translate(377.2,552.4) rotate(0.0)" y="-6" font-size="14" text-anchor="middle" stroke="none">152.4 [6.0]</text></g>
+<g stroke="#b00020" fill="#b00020" stroke-width="0.9"><line x1="424.5" y1="486.6" x2="578.0" y2="687.0"/><line x1="578.0" y1="687.0" x2="596.0" y2="687.0"/><path d="M424.5,486.6 L434.6,494.0 L429.0,498.3 z" stroke="none"/><text x="602.0" y="692.0" font-size="15" text-anchor="start" stroke="none">ENDS 102 [4.0] UNDER WATER</text><text x="602.0" y="710.0" font-size="15" text-anchor="start" stroke="none">SO IT DOES NOT SPLASH AIR IN</text></g>
+<text x="330" y="150" font-size="22" text-anchor="start" fill="#111" font-weight="bold">ELEVATION, ONE AIRLIFT SHOWN</text>
+<polygon points="2780.00,1482.44 3252.44,1482.44 3252.44,537.56 2780.00,537.56" stroke="#111" stroke-width="2" fill="none" fill-opacity="1.0" stroke-linejoin="round"/>
+<polygon points="2783.72,1006.28 3248.72,1006.28 3248.72,541.28 2783.72,541.28" stroke="#111" stroke-width="1" fill="none" fill-opacity="1.0" stroke-linejoin="round"/>
+<circle cx="3016.22" cy="773.78" r="18.69" stroke="#111" stroke-width="2" fill="none"/>
+<polygon points="2817.20,792.47 3016.22,792.47 3016.22,755.09 2817.20,755.09" stroke="#111" stroke-width="2" fill="#fff" fill-opacity="1.0" stroke-linejoin="round"/>
+<polygon points="2783.72,1478.72 3248.72,1478.72 3248.72,1013.72 2783.72,1013.72" stroke="#111" stroke-width="1" fill="none" fill-opacity="1.0" stroke-linejoin="round"/>
+<circle cx="3016.22" cy="1246.22" r="18.69" stroke="#111" stroke-width="2" fill="none"/>
+<polygon points="2817.20,1264.91 3016.22,1264.91 3016.22,1227.53 2817.20,1227.53" stroke="#111" stroke-width="2" fill="#fff" fill-opacity="1.0" stroke-linejoin="round"/>
+<polygon points="2798.51,1264.91 2835.89,1264.91 2835.89,707.84 2798.51,707.84" stroke="#111" stroke-width="2" fill="#fff" fill-opacity="1.0" stroke-linejoin="round"/>
+<polygon points="2593.01,745.23 2817.20,745.23 2817.20,707.84 2593.01,707.84" stroke="#111" stroke-width="2" fill="#fff" fill-opacity="1.0" stroke-linejoin="round"/>
+<circle cx="3024.09" cy="1010.00" r="188.98" stroke="#607d8b" stroke-width="1.1" stroke-dasharray="20,4,4,4,4,4" fill="none"/>
+<g stroke="#b00020" fill="#b00020" stroke-width="0.9"><line x1="2777.0" y1="1246.2" x2="2714.0" y2="1246.2" stroke-width="0.7"/><line x1="2777.0" y1="773.8" x2="2714.0" y2="773.8" stroke-width="0.7"/><line x1="2720.0" y1="1246.2" x2="2720.0" y2="773.8"/><path d="M2720.0,1246.2 L2723.5,1235.2 L2716.5,1235.2 z" stroke="none"/><path d="M2720.0,773.8 L2716.5,784.8 L2723.5,784.8 z" stroke="none"/><text transform="translate(2720.0,1010.0) rotate(-270.0)" y="-6" font-size="14" text-anchor="middle" stroke="none">762 [30.0]</text></g>
+<g stroke="#b00020" fill="#b00020" stroke-width="0.9"><line x1="2780.0" y1="1485.4" x2="2780.0" y2="1538.4" stroke-width="0.7"/><line x1="3016.2" y1="1249.2" x2="3016.2" y2="1538.4" stroke-width="0.7"/><line x1="2780.0" y1="1532.4" x2="3016.2" y2="1532.4"/><path d="M2780.0,1532.4 L2791.0,1535.9 L2791.0,1528.9 z" stroke="none"/><path d="M3016.2,1532.4 L3005.2,1528.9 L3005.2,1535.9 z" stroke="none"/><text transform="translate(2898.1,1532.4) rotate(0.0)" y="-6" font-size="14" text-anchor="middle" stroke="none">381 [15.0]</text></g>
+<g stroke="#b00020" fill="#b00020" stroke-width="0.9"><line x1="3179.1" y1="901.5" x2="2873.0" y2="582.2"/><line x1="2873.0" y1="582.2" x2="2891.0" y2="582.2"/><path d="M3179.1,901.5 L3168.3,895.3 L3173.3,890.4 z" stroke="none"/><text x="2897.0" y="587.2" font-size="15" text-anchor="start" stroke="none">MH-3 OPENING ABOVE</text><text x="2897.0" y="605.2" font-size="15" text-anchor="start" stroke="none">FILTER, AIRLIFTS IN REACH</text></g>
+<text x="2560" y="460" font-size="22" text-anchor="start" fill="#111" font-weight="bold">PLAN, CLARIFIER</text>
+<rect x="330" y="1580" width="1500" height="118" fill="#fff" stroke="#111"/><text x="340" y="1604" font-size="19" font-weight="bold">NOTES</text><text x="340" y="1626" font-size="16">1. Air enters each pipe through a 1/2 in saddle 9 in above the floor. The lift is only 6 in, so 5 L/min of air each is plenty.</text><text x="340" y="1647" font-size="16">2. Set 1.97 L/min [0.52 gpm] from each airlift, 3.94 L/min together, which is 3 times the rated flow.</text><text x="340" y="1668" font-size="16">3. If one airlift plugs, close the other for a minute: full air clears it. Rod through the cap on top of the riser.</text><text x="340" y="1689" font-size="16">4. Threaded cleanout cap on each riser and on the inlet-end tee.</text>
+<text x="2560" y="1591" font-size="20" font-weight="bold">PIECE LIST</text><rect x="2560" y="1600" width="670" height="28" fill="#eceff1" stroke="#111"/><text x="2565" y="1621" font-size="14" font-weight="bold">PIECE, 2 in</text><text x="2985" y="1621" font-size="14" font-weight="bold">QTY</text><text x="3045" y="1621" font-size="14" font-weight="bold">LENGTH</text><rect x="2560" y="1628" width="670" height="28" fill="#fff" stroke="#b0bec5" stroke-width="0.6"/><text x="2565" y="1649" font-size="14">Airlift riser</text><text x="2985" y="1649" font-size="14">2</text><text x="3045" y="1649" font-size="14">1606 [63.23]</text><rect x="2560" y="1656" width="670" height="28" fill="#fafafa" stroke="#b0bec5" stroke-width="0.6"/><text x="2565" y="1677" font-size="14">Cross arm to header</text><text x="2985" y="1677" font-size="14">2</text><text x="3045" y="1677" font-size="14">321 [12.64]</text><rect x="2560" y="1684" width="670" height="28" fill="#fff" stroke="#b0bec5" stroke-width="0.6"/><text x="2565" y="1705" font-size="14">Header along wall</text><text x="2985" y="1705" font-size="14">1</text><text x="3045" y="1705" font-size="14">838.2 [33.0]</text><rect x="2560" y="1712" width="670" height="28" fill="#fafafa" stroke="#b0bec5" stroke-width="0.6"/><text x="2565" y="1733" font-size="14">Header to inlet end</text><text x="2985" y="1733" font-size="14">1</text><text x="3045" y="1733" font-size="14">2346 [92.36]</text><rect x="2560" y="1740" width="670" height="28" fill="#fff" stroke="#b0bec5" stroke-width="0.6"/><text x="2565" y="1761" font-size="14">Down leg</text><text x="2985" y="1761" font-size="14">1</text><text x="3045" y="1761" font-size="14">232 [9.13]</text><rect x="2560" y="1768" width="670" height="28" fill="#fafafa" stroke="#b0bec5" stroke-width="0.6"/><text x="2565" y="1789" font-size="14">Tees with cleanout cap</text><text x="2985" y="1789" font-size="14">3</text><text x="3045" y="1789" font-size="14">-</text><rect x="2560" y="1796" width="670" height="28" fill="#fff" stroke="#b0bec5" stroke-width="0.6"/><text x="2565" y="1817" font-size="14">90° elbows</text><text x="2985" y="1817" font-size="14">3</text><text x="3045" y="1817" font-size="14">-</text>
+</svg>
