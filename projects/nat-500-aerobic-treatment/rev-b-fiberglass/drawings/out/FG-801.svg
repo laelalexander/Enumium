@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3456" height="2304" viewBox="0 0 3456 2304" font-family="Helvetica,Arial,sans-serif">
+<rect width="100%" height="100%" fill="#fff"/>
+<defs><pattern id="hA" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#546e7a" stroke-width="1"/></pattern><pattern id="hB" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(135)"><line x1="0" y1="0" x2="0" y2="8" stroke="#546e7a" stroke-width="1"/></pattern><pattern id="hC" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" stroke="#546e7a" stroke-width="0.9"/></pattern><pattern id="hS" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="14" stroke="#546e7a" stroke-width="0.8"/><line x1="4" y1="0" x2="4" y2="14" stroke="#546e7a" stroke-width="0.8"/></pattern></defs>
+<rect x="24" y="24" width="3408" height="2256" fill="none" stroke="#111" stroke-width="3"/>
+<text x="237.0" y="18" font-size="14" text-anchor="middle">8</text><text x="237.0" y="2298" font-size="14" text-anchor="middle">8</text>
+<text x="663.0" y="18" font-size="14" text-anchor="middle">7</text><text x="663.0" y="2298" font-size="14" text-anchor="middle">7</text>
+<text x="1089.0" y="18" font-size="14" text-anchor="middle">6</text><text x="1089.0" y="2298" font-size="14" text-anchor="middle">6</text>
+<text x="1515.0" y="18" font-size="14" text-anchor="middle">5</text><text x="1515.0" y="2298" font-size="14" text-anchor="middle">5</text>
+<text x="1941.0" y="18" font-size="14" text-anchor="middle">4</text><text x="1941.0" y="2298" font-size="14" text-anchor="middle">4</text>
+<text x="2367.0" y="18" font-size="14" text-anchor="middle">3</text><text x="2367.0" y="2298" font-size="14" text-anchor="middle">3</text>
+<text x="2793.0" y="18" font-size="14" text-anchor="middle">2</text><text x="2793.0" y="2298" font-size="14" text-anchor="middle">2</text>
+<text x="3219.0" y="18" font-size="14" text-anchor="middle">1</text><text x="3219.0" y="2298" font-size="14" text-anchor="middle">1</text>
+<text x="12" y="212.0" font-size="14" text-anchor="middle">F</text><text x="3444" y="212.0" font-size="14" text-anchor="middle">F</text>
+<text x="12" y="588.0" font-size="14" text-anchor="middle">E</text><text x="3444" y="588.0" font-size="14" text-anchor="middle">E</text>
+<text x="12" y="964.0" font-size="14" text-anchor="middle">D</text><text x="3444" y="964.0" font-size="14" text-anchor="middle">D</text>
+<text x="12" y="1340.0" font-size="14" text-anchor="middle">C</text><text x="3444" y="1340.0" font-size="14" text-anchor="middle">C</text>
+<text x="12" y="1716.0" font-size="14" text-anchor="middle">B</text><text x="3444" y="1716.0" font-size="14" text-anchor="middle">B</text>
+<text x="12" y="2092.0" font-size="14" text-anchor="middle">A</text><text x="3444" y="2092.0" font-size="14" text-anchor="middle">A</text>
+<g><rect x="2312" y="1850" width="1120" height="430" fill="#fff" stroke="#111" stroke-width="2"/>
+<text x="2324" y="1884" font-size="26" font-weight="bold">DATA PLATE AND SERVICE LABEL</text>
+<text x="2324" y="1910" font-size="16">NAT-500 rev B aerobic treatment system, fiberglass</text>
+<line x1="2312" y1="1922" x2="3432" y2="1922" stroke="#111"/>
+<rect x="2312.0" y="1922" width="560.0" height="50" fill="none" stroke="#90a4ae" stroke-width="0.8"/><text x="2318.0" y="1938" font-size="14" fill="#555">DRAWING NO.</text>
+<text x="2318.0" y="1962" font-size="18" font-weight="bold">FG-801</text>
+<rect x="2872.0" y="1922" width="280.0" height="50" fill="none" stroke="#90a4ae" stroke-width="0.8"/><text x="2878.0" y="1938" font-size="14" fill="#555">REV</text>
+<text x="2878.0" y="1962" font-size="18" font-weight="bold">B</text>
+<rect x="3152.0" y="1922" width="280.0" height="50" fill="none" stroke="#90a4ae" stroke-width="0.8"/><text x="3158.0" y="1938" font-size="14" fill="#555">SCALE</text>
+<text x="3158.0" y="1962" font-size="18" font-weight="normal">1:1</text>
+<rect x="2312.0" y="1972" width="1120.0" height="50" fill="none" stroke="#90a4ae" stroke-width="0.8"/><text x="2318.0" y="1988" font-size="14" fill="#555">MATERIAL</text>
+<text x="2318.0" y="2012" font-size="18" font-weight="normal">PLATE: 316 SS 1.5 [16 GA], ENGRAVED · LABEL: UV-STABLE POLYESTER</text>
+<rect x="2312.0" y="2022" width="1120.0" height="50" fill="none" stroke="#90a4ae" stroke-width="0.8"/><text x="2318.0" y="2038" font-size="14" fill="#555">FINISH</text>
+<text x="2318.0" y="2062" font-size="18" font-weight="normal">-</text>
+<rect x="2312.0" y="2072" width="280.0" height="50" fill="none" stroke="#90a4ae" stroke-width="0.8"/><text x="2318.0" y="2088" font-size="14" fill="#555">MASS (CALC.)</text>
+<text x="2318.0" y="2112" font-size="18" font-weight="normal">-</text>
+<rect x="2592.0" y="2072" width="280.0" height="50" fill="none" stroke="#90a4ae" stroke-width="0.8"/><text x="2598.0" y="2088" font-size="14" fill="#555">QTY PER UNIT</text>
+<text x="2598.0" y="2112" font-size="18" font-weight="normal">4 PLATES, 2 LABELS</text>
+<rect x="2872.0" y="2072" width="280.0" height="50" fill="none" stroke="#90a4ae" stroke-width="0.8"/><text x="2878.0" y="2088" font-size="14" fill="#555">UNITS</text>
+<text x="2878.0" y="2112" font-size="18" font-weight="normal">mm [in]</text>
+<rect x="3152.0" y="2072" width="280.0" height="50" fill="none" stroke="#90a4ae" stroke-width="0.8"/><text x="3158.0" y="2088" font-size="14" fill="#555">SHEET</text>
+<text x="3158.0" y="2112" font-size="18" font-weight="normal">ARCH D · 17 of 24</text>
+<rect x="2312.0" y="2122" width="560.0" height="50" fill="none" stroke="#90a4ae" stroke-width="0.8"/><text x="2318.0" y="2138" font-size="14" fill="#555">DRAWN</text>
+<text x="2318.0" y="2162" font-size="18" font-weight="normal">NERO Design Studios</text>
+<rect x="2872.0" y="2122" width="280.0" height="50" fill="none" stroke="#90a4ae" stroke-width="0.8"/><text x="2878.0" y="2138" font-size="14" fill="#555">DATE</text>
+<text x="2878.0" y="2162" font-size="18" font-weight="normal">2026-12-22</text>
+<rect x="3152.0" y="2122" width="280.0" height="50" fill="none" stroke="#90a4ae" stroke-width="0.8"/><text x="3158.0" y="2138" font-size="14" fill="#555">STATUS</text>
+<text x="3158.0" y="2162" font-size="18" font-weight="normal">PROTOTYPE, FOR REVIEW</text>
+<text x="2324" y="2192" font-size="14">UNLESS NOTED: FABRICATION: LINEAR ±1.5 [±.06] · HOLES ±0.5 [±.02] · ANGLES ±1° · THIRD-ANGLE PROJECTION · BREAK EDGES 0.5 [.02] · ASME Y14.5</text>
+<text x="2324" y="2210" font-size="14" fill="#333">Noitavonne Manufacturing | NERO Design Studios CAD (Prototype / Mechanical / CAD / Industrial Design) | Noitavonne on-prem engineering</text>
+<text x="2324" y="2228" font-size="14" fill="#333">system. Nero and Anatomy are built by Noitavonne.</text>
+</g>
+<polygon points="300.00,950.00 1140.00,950.00 1140.00,362.00 300.00,362.00" stroke="#111" stroke-width="2" fill="none" fill-opacity="1.0" stroke-linejoin="round"/>
+<circle cx="333.60" cy="916.40" r="10.08" stroke="#111" stroke-width="2" fill="none"/>
+<circle cx="333.60" cy="395.60" r="10.08" stroke="#111" stroke-width="2" fill="none"/>
+<circle cx="1106.40" cy="916.40" r="10.08" stroke="#111" stroke-width="2" fill="none"/>
+<circle cx="1106.40" cy="395.60" r="10.08" stroke="#111" stroke-width="2" fill="none"/>
+<text x="720.0" y="450.2" font-size="24" text-anchor="middle" fill="#111" font-weight="bold">NOITAVONNE MANUFACTURING</text>
+<text x="720.0" y="504.8" font-size="24" text-anchor="middle" fill="#111" font-weight="bold">MODEL NAT-500 REV B, FIBERGLASS</text>
+<text x="720.0" y="559.4" font-size="19" text-anchor="middle" fill="#111">RATED CAPACITY 500 GPD  BOD5 1.25 LB/DAY</text>
+<text x="720.0" y="614.0" font-size="19" text-anchor="middle" fill="#111">TRASH 1,237  AERATION 987  CLARIFIER 202  PUMP 1,216 GAL</text>
+<text x="720.0" y="668.6" font-size="19" text-anchor="middle" fill="#111">SERIAL NO. ____________   DATE OF MANUFACTURE ________</text>
+<text x="720.0" y="723.2" font-size="19" text-anchor="middle" fill="#111">120 V  60 Hz  1 PH   AIR PUMP HP-200  200 L/MIN</text>
+<text x="720.0" y="777.8" font-size="19" text-anchor="middle" fill="#111">MAX SOIL COVER 24 IN.  MAX TOP LOAD 500 LB/FT²</text>
+<text x="720.0" y="832.4" font-size="19" text-anchor="middle" fill="#111">ANCHOR SLAB REQUIRED.  NO VEHICLE TRAFFIC</text>
+<text x="720.0" y="887.0" font-size="19" text-anchor="middle" fill="#111">LISTING MARKS: LEAVE BLANK UNTIL CERTIFIED</text>
+<g stroke="#b00020" fill="#b00020" stroke-width="0.9"><line x1="300.0" y1="359.0" x2="300.0" y2="316.0" stroke-width="0.7"/><line x1="1140.0" y1="359.0" x2="1140.0" y2="316.0" stroke-width="0.7"/><line x1="300.0" y1="322.0" x2="1140.0" y2="322.0"/><path d="M300.0,322.0 L311.0,325.5 L311.0,318.5 z" stroke="none"/><path d="M1140.0,322.0 L1129.0,318.5 L1129.0,325.5 z" stroke="none"/><text transform="translate(720.0,322.0) rotate(0.0)" y="-6" font-size="14" text-anchor="middle" stroke="none">200 [7.87]</text></g>
+<g stroke="#b00020" fill="#b00020" stroke-width="0.9"><line x1="297.0" y1="950.0" x2="254.0" y2="950.0" stroke-width="0.7"/><line x1="297.0" y1="362.0" x2="254.0" y2="362.0" stroke-width="0.7"/><line x1="260.0" y1="950.0" x2="260.0" y2="362.0"/><path d="M260.0,950.0 L263.5,939.0 L256.5,939.0 z" stroke="none"/><path d="M260.0,362.0 L256.5,373.0 L263.5,373.0 z" stroke="none"/><text transform="translate(260.0,656.0) rotate(-270.0)" y="-6" font-size="14" text-anchor="middle" stroke="none">140 [5.51]</text></g>
+<g stroke="#b00020" fill="#b00020" stroke-width="0.9"><line x1="1106.4" y1="916.4" x2="1203.0" y2="866.0"/><line x1="1203.0" y1="866.0" x2="1221.0" y2="866.0"/><path d="M1106.4,916.4 L1115.4,907.7 L1118.7,914.0 z" stroke="none"/><text x="1227.0" y="871.0" font-size="15" text-anchor="start" stroke="none">4x Ø4.8 [.19]</text></g>
+<text x="240" y="250" font-size="22" text-anchor="start" fill="#111" font-weight="bold">DATA PLATE, ONE PER TANK LID, ONE INSIDE THE PANEL DOOR</text>
+<polygon points="1750.00,950.00 2430.00,950.00 2430.00,440.00 1750.00,440.00" stroke="#111" stroke-width="2" fill="#fffbe6" fill-opacity="1.0" stroke-linejoin="round"/>
+<text x="2090.0" y="508.0" font-size="25" text-anchor="middle" fill="#b00020" font-weight="bold">DANGER: DO NOT ENTER TANK. GAS CAN KILL.</text>
+<text x="2090.0" y="565.8" font-size="21" text-anchor="middle" fill="#111">Alarm on? Press MUTE, then call the number below.</text>
+<text x="2090.0" y="623.6" font-size="21" text-anchor="middle" fill="#111">Service company: ______________________</text>
+<text x="2090.0" y="681.4" font-size="21" text-anchor="middle" fill="#111">24-hour phone: _______________________</text>
+<text x="2090.0" y="739.2" font-size="21" text-anchor="middle" fill="#111">Service visits every 6 months for 2 years: included</text>
+<text x="2090.0" y="797.0" font-size="21" text-anchor="middle" fill="#111">Do not pump out in wet ground: the tank can float</text>
+<text x="2090.0" y="854.8" font-size="21" text-anchor="middle" fill="#111">Chlorine: calcium hypochlorite wastewater tablets ONLY</text>
+<text x="2090.0" y="912.6" font-size="21" text-anchor="middle" fill="#111">Never flush wipes, grease, paint or bleach by the gallon</text>
+<g stroke="#b00020" fill="#b00020" stroke-width="0.9"><line x1="1750.0" y1="437.0" x2="1750.0" y2="394.0" stroke-width="0.7"/><line x1="2430.0" y1="437.0" x2="2430.0" y2="394.0" stroke-width="0.7"/><line x1="1750.0" y1="400.0" x2="2430.0" y2="400.0"/><path d="M1750.0,400.0 L1761.0,403.5 L1761.0,396.5 z" stroke="none"/><path d="M2430.0,400.0 L2419.0,396.5 L2419.0,403.5 z" stroke="none"/><text transform="translate(2090.0,400.0) rotate(0.0)" y="-6" font-size="14" text-anchor="middle" stroke="none">200 [7.87]</text></g>
+<g stroke="#b00020" fill="#b00020" stroke-width="0.9"><line x1="1747.0" y1="950.0" x2="1704.0" y2="950.0" stroke-width="0.7"/><line x1="1747.0" y1="440.0" x2="1704.0" y2="440.0" stroke-width="0.7"/><line x1="1710.0" y1="950.0" x2="1710.0" y2="440.0"/><path d="M1710.0,950.0 L1713.5,939.0 L1706.5,939.0 z" stroke="none"/><path d="M1710.0,440.0 L1706.5,451.0 L1713.5,451.0 z" stroke="none"/><text transform="translate(1710.0,695.0) rotate(-270.0)" y="-6" font-size="14" text-anchor="middle" stroke="none">150 [5.91]</text></g>
+<text x="1690" y="250" font-size="22" text-anchor="start" fill="#111" font-weight="bold">SERVICE LABEL, PANEL DOOR AND MH-3 LID</text>
+<rect x="300" y="1110" width="1700" height="100" fill="#fff" stroke="#111"/><text x="310" y="1134" font-size="20" font-weight="bold">NOTES</text><text x="310" y="1156" font-size="17">1. Oklahoma requires the maker, capacity and date of manufacture on the lid (OAC 252:641-7-1(e)). IAPMO Z1000 adds model, working volume, maximum load and maximum burial depth.</text><text x="310" y="1178" font-size="17">2. The certifiers supply their marks. Do not print any NSF, IAPMO, UPC, CSA or GCT mark before the listing is issued.</text><text x="310" y="1200" font-size="17">3. Mark INLET and OUTLET in 25 [1.0] letters beside holes A and B of each body.</text>
+</svg>

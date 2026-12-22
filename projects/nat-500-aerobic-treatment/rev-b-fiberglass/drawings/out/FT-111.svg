@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3456" height="2304" viewBox="0 0 3456 2304" font-family="Helvetica,Arial,sans-serif">
+<rect width="100%" height="100%" fill="#fff"/>
+<defs><pattern id="hA" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#546e7a" stroke-width="1"/></pattern><pattern id="hB" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(135)"><line x1="0" y1="0" x2="0" y2="8" stroke="#546e7a" stroke-width="1"/></pattern><pattern id="hC" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" stroke="#546e7a" stroke-width="0.9"/></pattern><pattern id="hS" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="14" stroke="#546e7a" stroke-width="0.8"/><line x1="4" y1="0" x2="4" y2="14" stroke="#546e7a" stroke-width="0.8"/></pattern></defs>
+<rect x="24" y="24" width="3408" height="2256" fill="none" stroke="#111" stroke-width="3"/>
+<text x="237.0" y="18" font-size="14" text-anchor="middle">8</text><text x="237.0" y="2298" font-size="14" text-anchor="middle">8</text>
+<text x="663.0" y="18" font-size="14" text-anchor="middle">7</text><text x="663.0" y="2298" font-size="14" text-anchor="middle">7</text>
+<text x="1089.0" y="18" font-size="14" text-anchor="middle">6</text><text x="1089.0" y="2298" font-size="14" text-anchor="middle">6</text>
+<text x="1515.0" y="18" font-size="14" text-anchor="middle">5</text><text x="1515.0" y="2298" font-size="14" text-anchor="middle">5</text>
+<text x="1941.0" y="18" font-size="14" text-anchor="middle">4</text><text x="1941.0" y="2298" font-size="14" text-anchor="middle">4</text>
+<text x="2367.0" y="18" font-size="14" text-anchor="middle">3</text><text x="2367.0" y="2298" font-size="14" text-anchor="middle">3</text>
+<text x="2793.0" y="18" font-size="14" text-anchor="middle">2</text><text x="2793.0" y="2298" font-size="14" text-anchor="middle">2</text>
+<text x="3219.0" y="18" font-size="14" text-anchor="middle">1</text><text x="3219.0" y="2298" font-size="14" text-anchor="middle">1</text>
+<text x="12" y="212.0" font-size="14" text-anchor="middle">F</text><text x="3444" y="212.0" font-size="14" text-anchor="middle">F</text>
+<text x="12" y="588.0" font-size="14" text-anchor="middle">E</text><text x="3444" y="588.0" font-size="14" text-anchor="middle">E</text>
+<text x="12" y="964.0" font-size="14" text-anchor="middle">D</text><text x="3444" y="964.0" font-size="14" text-anchor="middle">D</text>
+<text x="12" y="1340.0" font-size="14" text-anchor="middle">C</text><text x="3444" y="1340.0" font-size="14" text-anchor="middle">C</text>
+<text x="12" y="1716.0" font-size="14" text-anchor="middle">B</text><text x="3444" y="1716.0" font-size="14" text-anchor="middle">B</text>
+<text x="12" y="2092.0" font-size="14" text-anchor="middle">A</text><text x="3444" y="2092.0" font-size="14" text-anchor="middle">A</text>
+<g><rect x="2312" y="1850" width="1120" height="430" fill="#fff" stroke="#111" stroke-width="2"/>
+<text x="2324" y="1884" font-size="26" font-weight="bold">DOME MOLD, MALE, WITH MOVABLE NECK PLUGS</text>
+<text x="2324" y="1910" font-size="16">Molds and jigs for NAT-500 rev B</text>
+<line x1="2312" y1="1922" x2="3432" y2="1922" stroke="#111"/>
+<rect x="2312.0" y="1922" width="560.0" height="50" fill="none" stroke="#90a4ae" stroke-width="0.8"/><text x="2318.0" y="1938" font-size="14" fill="#555">DRAWING NO.</text>
+<text x="2318.0" y="1962" font-size="18" font-weight="bold">FT-111</text>
+<rect x="2872.0" y="1922" width="280.0" height="50" fill="none" stroke="#90a4ae" stroke-width="0.8"/><text x="2878.0" y="1938" font-size="14" fill="#555">REV</text>
+<text x="2878.0" y="1962" font-size="18" font-weight="bold">B</text>
+<rect x="3152.0" y="1922" width="280.0" height="50" fill="none" stroke="#90a4ae" stroke-width="0.8"/><text x="3158.0" y="1938" font-size="14" fill="#555">SCALE</text>
+<text x="3158.0" y="1962" font-size="18" font-weight="normal">1:7</text>
+<rect x="2312.0" y="1972" width="1120.0" height="50" fill="none" stroke="#90a4ae" stroke-width="0.8"/><text x="2318.0" y="1988" font-size="14" fill="#555">MATERIAL</text>
+<text x="2318.0" y="2012" font-size="18" font-weight="normal">FRP 12 [1/2] ON STEEL FRAME · PLUGS: FRP OR TURNED HDPE</text>
+<rect x="2312.0" y="2022" width="1120.0" height="50" fill="none" stroke="#90a4ae" stroke-width="0.8"/><text x="2318.0" y="2038" font-size="14" fill="#555">FINISH</text>
+<text x="2318.0" y="2062" font-size="18" font-weight="normal">AS FT-101</text>
+<rect x="2312.0" y="2072" width="280.0" height="50" fill="none" stroke="#90a4ae" stroke-width="0.8"/><text x="2318.0" y="2088" font-size="14" fill="#555">MASS (CALC.)</text>
+<text x="2318.0" y="2112" font-size="18" font-weight="normal">-</text>
+<rect x="2592.0" y="2072" width="280.0" height="50" fill="none" stroke="#90a4ae" stroke-width="0.8"/><text x="2598.0" y="2088" font-size="14" fill="#555">QTY PER UNIT</text>
+<text x="2598.0" y="2112" font-size="18" font-weight="normal">1</text>
+<rect x="2872.0" y="2072" width="280.0" height="50" fill="none" stroke="#90a4ae" stroke-width="0.8"/><text x="2878.0" y="2088" font-size="14" fill="#555">UNITS</text>
+<text x="2878.0" y="2112" font-size="18" font-weight="normal">mm [in]</text>
+<rect x="3152.0" y="2072" width="280.0" height="50" fill="none" stroke="#90a4ae" stroke-width="0.8"/><text x="3158.0" y="2088" font-size="14" fill="#555">SHEET</text>
+<text x="3158.0" y="2112" font-size="18" font-weight="normal">ARCH D · 22 of 24</text>
+<rect x="2312.0" y="2122" width="560.0" height="50" fill="none" stroke="#90a4ae" stroke-width="0.8"/><text x="2318.0" y="2138" font-size="14" fill="#555">DRAWN</text>
+<text x="2318.0" y="2162" font-size="18" font-weight="normal">NERO Design Studios</text>
+<rect x="2872.0" y="2122" width="280.0" height="50" fill="none" stroke="#90a4ae" stroke-width="0.8"/><text x="2878.0" y="2138" font-size="14" fill="#555">DATE</text>
+<text x="2878.0" y="2162" font-size="18" font-weight="normal">2026-12-22</text>
+<rect x="3152.0" y="2122" width="280.0" height="50" fill="none" stroke="#90a4ae" stroke-width="0.8"/><text x="3158.0" y="2138" font-size="14" fill="#555">STATUS</text>
+<text x="3158.0" y="2162" font-size="18" font-weight="normal">PROTOTYPE, FOR REVIEW</text>
+<text x="2324" y="2192" font-size="14">UNLESS NOTED: MOLD: RADIUS ±1.5 [±.06] · NECK POSITION ±1.5 [±.06] · THIRD-ANGLE PROJECTION · BREAK EDGES 0.5 [.02] · ASME Y14.5</text>
+<text x="2324" y="2210" font-size="14" fill="#333">Noitavonne Manufacturing | NERO Design Studios CAD (Prototype / Mechanical / CAD / Industrial Design) | Noitavonne on-prem engineering</text>
+<text x="2324" y="2228" font-size="14" fill="#333">system. Nero and Anatomy are built by Noitavonne.</text>
+</g>
+<polygon points="278.18,900.00 296.58,887.98 314.97,876.53 333.37,865.63 351.76,855.25 370.15,845.38 388.55,836.00 406.94,827.09 425.34,818.65 443.73,810.65 462.12,803.09 480.52,795.96 498.91,789.24 517.30,782.93 535.70,777.02 554.09,771.50 572.49,766.37 590.88,761.61 609.27,757.23 627.67,753.21 646.06,749.56 664.46,746.27 682.85,743.33 701.24,740.75 719.64,738.52 738.03,736.63 756.42,735.09 774.82,733.90 793.21,733.04 811.61,732.53 830.00,732.36 848.39,732.53 866.79,733.04 885.18,733.90 903.58,735.09 921.97,736.63 940.36,738.52 958.76,740.75 977.15,743.33 995.54,746.27 1013.94,749.56 1032.33,753.21 1050.73,757.23 1069.12,761.61 1087.51,766.37 1105.91,771.50 1124.30,777.02 1142.70,782.93 1161.09,789.24 1179.48,795.96 1197.88,803.09 1216.27,810.65 1234.66,818.65 1253.06,827.09 1271.45,836.00 1289.85,845.38 1308.24,855.25 1326.63,865.63 1345.03,876.53 1363.42,887.98 1381.82,900.00 1381.82,906.60 278.18,906.60" stroke="#111" stroke-width="2" fill="#e3eef7" fill-opacity="1.0" stroke-linejoin="round"/>
+<polygon points="140.68,913.20 1519.32,913.20 1519.32,906.60 140.68,906.60" stroke="#111" stroke-width="2" fill="#ccc" fill-opacity="1.0" stroke-linejoin="round"/>
+<polygon points="168.18,982.50 1491.82,982.50 1491.82,913.20 168.18,913.20" stroke="#111" stroke-width="2" fill="#eee" fill-opacity="1.0" stroke-linejoin="round"/>
+<polygon points="382.96,838.80 718.24,838.80 718.24,665.48 382.96,665.48" stroke="#111" stroke-width="2" fill="#f6efdc" fill-opacity="1.0" stroke-linejoin="round"/>
+<line x1="550.60" y1="922.00" x2="550.60" y2="614.00" stroke="#2e7d32" stroke-width="0.9" stroke-dasharray="22,4,4,4" fill="none"/>
+<polygon points="871.91,806.87 1207.19,806.87 1207.19,665.48 871.91,665.48" stroke="#111" stroke-width="2" fill="#f6efdc" fill-opacity="1.0" stroke-linejoin="round"/>
+<line x1="1039.55" y1="922.00" x2="1039.55" y2="614.00" stroke="#2e7d32" stroke-width="0.9" stroke-dasharray="22,4,4,4" fill="none"/>
+<g stroke="#b00020" fill="#b00020" stroke-width="0.9"><line x1="278.2" y1="903.0" x2="278.2" y2="1036.0" stroke-width="0.7"/><line x1="1381.8" y1="903.0" x2="1381.8" y2="1036.0" stroke-width="0.7"/><line x1="278.2" y1="1030.0" x2="1381.8" y2="1030.0"/><path d="M278.2,1030.0 L289.2,1033.5 L289.2,1026.5 z" stroke="none"/><path d="M1381.8,1030.0 L1370.8,1026.5 L1370.8,1033.5 z" stroke="none"/><text transform="translate(830.0,1030.0) rotate(0.0)" y="-6" font-size="14" text-anchor="middle" stroke="none">Ø2006.6 [79.0]</text></g>
+<g stroke="#b00020" fill="#b00020" stroke-width="0.9"><line x1="550.6" y1="655.0" x2="550.6" y2="612.0" stroke-width="0.7"/><line x1="1039.5" y1="655.0" x2="1039.5" y2="612.0" stroke-width="0.7"/><line x1="550.6" y1="618.0" x2="1039.5" y2="618.0"/><path d="M550.6,618.0 L561.6,621.5 L561.6,614.5 z" stroke="none"/><path d="M1039.5,618.0 L1028.5,614.5 L1028.5,621.5 z" stroke="none"/><text transform="translate(795.1,618.0) rotate(0.0)" y="-6" font-size="14" text-anchor="middle" stroke="none">889 [35.0]</text></g>
+<g stroke="#b00020" fill="#b00020" stroke-width="0.9"><line x1="1522.3" y1="906.6" x2="1585.3" y2="906.6" stroke-width="0.7"/><line x1="1522.3" y1="732.4" x2="1585.3" y2="732.4" stroke-width="0.7"/><line x1="1579.3" y1="906.6" x2="1579.3" y2="732.4"/><path d="M1579.3,906.6 L1582.8,895.6 L1575.8,895.6 z" stroke="none"/><path d="M1579.3,732.4 L1575.8,743.4 L1582.8,743.4 z" stroke="none"/><text transform="translate(1579.3,819.5) rotate(-270.0)" y="-6" font-size="14" text-anchor="middle" stroke="none">316.8 [12.47]</text></g>
+<g stroke="#b00020" fill="#b00020" stroke-width="0.9"><line x1="1271.5" y1="836.0" x2="1414.8" y2="636.0"/><line x1="1414.8" y1="636.0" x2="1432.8" y2="636.0"/><path d="M1271.5,836.0 L1275.6,824.2 L1281.3,828.3 z" stroke="none"/><text x="1438.8" y="641.0" font-size="16" text-anchor="start" stroke="none">SPHERE R1803.7 [71.01]</text></g>
+<g stroke="#b00020" fill="#b00020" stroke-width="0.9"><line x1="775.0" y1="718.5" x2="500.0" y2="559.0"/><line x1="500.0" y1="559.0" x2="482.0" y2="559.0"/><path d="M775.0,718.5 L762.9,715.5 L766.4,709.5 z" stroke="none"/><text x="476.0" y="564.0" font-size="16" text-anchor="end" stroke="none">NECK PLUG, 2° DRAFT,</text><text x="476.0" y="583.0" font-size="16" text-anchor="end" stroke="none">2 DOWELS + 4 BOLTS FROM INSIDE</text></g>
+<text x="90" y="120" font-size="22" text-anchor="start" fill="#111" font-weight="bold">SECTION, SET UP FOR FG-112</text>
+<circle cx="830.00" cy="1550.00" r="375.99" stroke="#111" stroke-width="2" fill="none"/>
+<circle cx="830.00" cy="1550.00" r="300.99" stroke="#111" stroke-width="2" fill="none"/>
+<line x1="427.01" y1="1550.00" x2="1232.99" y2="1550.00" stroke="#2e7d32" stroke-width="0.9" stroke-dasharray="22,4,4,4" fill="none"/>
+<line x1="830.00" y1="1952.99" x2="830.00" y2="1147.01" stroke="#2e7d32" stroke-width="0.9" stroke-dasharray="22,4,4,4" fill="none"/>
+<circle cx="830.00" cy="1550.00" r="91.44" stroke="#607d8b" stroke-width="1.1" stroke-dasharray="20,4,4,4,4,4" fill="none"/>
+<circle cx="677.60" cy="1550.00" r="91.44" stroke="#111" stroke-width="2" fill="none"/>
+<circle cx="944.30" cy="1550.00" r="91.44" stroke="#111" stroke-width="2" fill="none"/>
+<circle cx="593.78" cy="1550.00" r="22.80" stroke="#607d8b" stroke-width="1.1" stroke-dasharray="20,4,4,4,4,4" fill="none"/>
+<text x="90" y="1180" font-size="22" text-anchor="start" fill="#111" font-weight="bold">PLAN</text>
+<text x="90" y="1202" font-size="15" text-anchor="start" fill="#111">Phantom: plug places for FG-111</text>
+<text x="1950" y="191" font-size="22" font-weight="bold">PLUG SETTINGS FROM CENTRE</text><rect x="1950" y="200" width="920" height="36" fill="#eceff1" stroke="#111"/><text x="1955" y="229" font-size="16" font-weight="bold">PART MADE</text><text x="2195" y="229" font-size="16" font-weight="bold">24 in PLUGS AT x</text><text x="2615" y="229" font-size="16" font-weight="bold">6 in PLUG AT x</text><rect x="1950" y="236" width="920" height="36" fill="#fff" stroke="#b0bec5" stroke-width="0.6"/><text x="1955" y="265" font-size="16">FG-111</text><text x="2195" y="265" font-size="16">0</text><text x="2615" y="265" font-size="16">-787.4 [-31.0]</text><rect x="1950" y="272" width="920" height="36" fill="#fafafa" stroke="#b0bec5" stroke-width="0.6"/><text x="1955" y="301" font-size="16">FG-112</text><text x="2195" y="301" font-size="16">-508 [-20.0] and 381 [15.0]</text><text x="2615" y="301" font-size="16">None</text>
+<rect x="1950" y="420" width="1150" height="122" fill="#fff" stroke="#111"/><text x="1960" y="444" font-size="20" font-weight="bold">NOTES</text><text x="1960" y="466" font-size="17">1. Blank off unused dowel holes with wax plugs.</text><text x="1960" y="488" font-size="17">2. The turntable plate molds the lower face of the flange, which is the seal face. Keep it flat within 1.5 [.06].</text><text x="1960" y="510" font-size="17">3. Lay the necks and dome together, no secondary bond at the root.</text><text x="1960" y="532" font-size="17">4. Trim the neck tops square after cure, before the part leaves the mold.</text>
+</svg>

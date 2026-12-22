@@ -1,5 +1,12 @@
 # NAT-500 aerobic treatment system
 
+> **Final design: [rev B, fiberglass](rev-b-fiberglass/README.md).** Everything below and in the other folders here is rev A, precast concrete. It is kept on file and is **not in final**.
+
+| Rev | Date | Design | Status |
+| --- | --- | --- | --- |
+| B | 2026-12-22 | Three round fiberglass tanks, cone clarifier. Owner chose fiberglass | Final, for review |
+| A | 2026-12-22 | Two precast concrete tanks | Not in final, replaced by rev B |
+
 A 500 gallon-per-day aerobic septic system in precast concrete, designed to be tested to NSF/ANSI 40 and 245 for Oklahoma (OAC 252:641). Noitavonne Manufacturing, NERO Design Studios. Revision A, 2026-12-22.
 
 **Not certified.** It may not be sold or installed as a certified unit until an ANSI-accredited body lists it. The concrete design is preliminary and needs a Professional Engineer's seal.

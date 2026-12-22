@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3456" height="2304" viewBox="0 0 3456 2304" font-family="Helvetica,Arial,sans-serif">
+<rect width="100%" height="100%" fill="#fff"/>
+<defs><pattern id="hA" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#546e7a" stroke-width="1"/></pattern><pattern id="hB" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(135)"><line x1="0" y1="0" x2="0" y2="8" stroke="#546e7a" stroke-width="1"/></pattern><pattern id="hC" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" stroke="#546e7a" stroke-width="0.9"/></pattern><pattern id="hS" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="14" stroke="#546e7a" stroke-width="0.8"/><line x1="4" y1="0" x2="4" y2="14" stroke="#546e7a" stroke-width="0.8"/></pattern></defs>
+<rect x="24" y="24" width="3408" height="2256" fill="none" stroke="#111" stroke-width="3"/>
+<text x="237.0" y="18" font-size="14" text-anchor="middle">8</text><text x="237.0" y="2298" font-size="14" text-anchor="middle">8</text>
+<text x="663.0" y="18" font-size="14" text-anchor="middle">7</text><text x="663.0" y="2298" font-size="14" text-anchor="middle">7</text>
+<text x="1089.0" y="18" font-size="14" text-anchor="middle">6</text><text x="1089.0" y="2298" font-size="14" text-anchor="middle">6</text>
+<text x="1515.0" y="18" font-size="14" text-anchor="middle">5</text><text x="1515.0" y="2298" font-size="14" text-anchor="middle">5</text>
+<text x="1941.0" y="18" font-size="14" text-anchor="middle">4</text><text x="1941.0" y="2298" font-size="14" text-anchor="middle">4</text>
+<text x="2367.0" y="18" font-size="14" text-anchor="middle">3</text><text x="2367.0" y="2298" font-size="14" text-anchor="middle">3</text>
+<text x="2793.0" y="18" font-size="14" text-anchor="middle">2</text><text x="2793.0" y="2298" font-size="14" text-anchor="middle">2</text>
+<text x="3219.0" y="18" font-size="14" text-anchor="middle">1</text><text x="3219.0" y="2298" font-size="14" text-anchor="middle">1</text>
+<text x="12" y="212.0" font-size="14" text-anchor="middle">F</text><text x="3444" y="212.0" font-size="14" text-anchor="middle">F</text>
+<text x="12" y="588.0" font-size="14" text-anchor="middle">E</text><text x="3444" y="588.0" font-size="14" text-anchor="middle">E</text>
+<text x="12" y="964.0" font-size="14" text-anchor="middle">D</text><text x="3444" y="964.0" font-size="14" text-anchor="middle">D</text>
+<text x="12" y="1340.0" font-size="14" text-anchor="middle">C</text><text x="3444" y="1340.0" font-size="14" text-anchor="middle">C</text>
+<text x="12" y="1716.0" font-size="14" text-anchor="middle">B</text><text x="3444" y="1716.0" font-size="14" text-anchor="middle">B</text>
+<text x="12" y="2092.0" font-size="14" text-anchor="middle">A</text><text x="3444" y="2092.0" font-size="14" text-anchor="middle">A</text>
+<g><rect x="2312" y="1850" width="1120" height="430" fill="#fff" stroke="#111" stroke-width="2"/>
+<text x="2324" y="1884" font-size="26" font-weight="bold">SERVICE PEDESTAL, RAIN CAP AND PAD (FG-401, 402, 403)</text>
+<text x="2324" y="1910" font-size="16">NAT-500 rev B aerobic treatment system, fiberglass</text>
+<line x1="2312" y1="1922" x2="3432" y2="1922" stroke="#111"/>
+<rect x="2312.0" y="1922" width="560.0" height="50" fill="none" stroke="#90a4ae" stroke-width="0.8"/><text x="2318.0" y="1938" font-size="14" fill="#555">DRAWING NO.</text>
+<text x="2318.0" y="1962" font-size="18" font-weight="bold">FG-401</text>
+<rect x="2872.0" y="1922" width="280.0" height="50" fill="none" stroke="#90a4ae" stroke-width="0.8"/><text x="2878.0" y="1938" font-size="14" fill="#555">REV</text>
+<text x="2878.0" y="1962" font-size="18" font-weight="bold">B</text>
+<rect x="3152.0" y="1922" width="280.0" height="50" fill="none" stroke="#90a4ae" stroke-width="0.8"/><text x="3158.0" y="1938" font-size="14" fill="#555">SCALE</text>
+<text x="3158.0" y="1962" font-size="18" font-weight="normal">1:5</text>
+<rect x="2312.0" y="1972" width="1120.0" height="50" fill="none" stroke="#90a4ae" stroke-width="0.8"/><text x="2318.0" y="1988" font-size="14" fill="#555">MATERIAL</text>
+<text x="2318.0" y="2012" font-size="18" font-weight="normal">FRP 6 [1/4], LAMINATE C · PAD: 4,000 PSI CONCRETE</text>
+<rect x="2312.0" y="2022" width="1120.0" height="50" fill="none" stroke="#90a4ae" stroke-width="0.8"/><text x="2318.0" y="2038" font-size="14" fill="#555">FINISH</text>
+<text x="2318.0" y="2062" font-size="18" font-weight="normal">GEL COAT, UV STABLE</text>
+<rect x="2312.0" y="2072" width="280.0" height="50" fill="none" stroke="#90a4ae" stroke-width="0.8"/><text x="2318.0" y="2088" font-size="14" fill="#555">MASS (CALC.)</text>
+<text x="2318.0" y="2112" font-size="18" font-weight="normal">401: 20.5 kg [45 lb]</text>
+<rect x="2592.0" y="2072" width="280.0" height="50" fill="none" stroke="#90a4ae" stroke-width="0.8"/><text x="2598.0" y="2088" font-size="14" fill="#555">QTY PER UNIT</text>
+<text x="2598.0" y="2112" font-size="18" font-weight="normal">1 EACH</text>
+<rect x="2872.0" y="2072" width="280.0" height="50" fill="none" stroke="#90a4ae" stroke-width="0.8"/><text x="2878.0" y="2088" font-size="14" fill="#555">UNITS</text>
+<text x="2878.0" y="2112" font-size="18" font-weight="normal">mm [in]</text>
+<rect x="3152.0" y="2072" width="280.0" height="50" fill="none" stroke="#90a4ae" stroke-width="0.8"/><text x="3158.0" y="2088" font-size="14" fill="#555">SHEET</text>
+<text x="3158.0" y="2112" font-size="18" font-weight="normal">ARCH D · 16 of 24</text>
+<rect x="2312.0" y="2122" width="560.0" height="50" fill="none" stroke="#90a4ae" stroke-width="0.8"/><text x="2318.0" y="2138" font-size="14" fill="#555">DRAWN</text>
+<text x="2318.0" y="2162" font-size="18" font-weight="normal">NERO Design Studios</text>
+<rect x="2872.0" y="2122" width="280.0" height="50" fill="none" stroke="#90a4ae" stroke-width="0.8"/><text x="2878.0" y="2138" font-size="14" fill="#555">DATE</text>
+<text x="2878.0" y="2162" font-size="18" font-weight="normal">2026-12-22</text>
+<rect x="3152.0" y="2122" width="280.0" height="50" fill="none" stroke="#90a4ae" stroke-width="0.8"/><text x="3158.0" y="2138" font-size="14" fill="#555">STATUS</text>
+<text x="3158.0" y="2162" font-size="18" font-weight="normal">PROTOTYPE, FOR REVIEW</text>
+<text x="2324" y="2192" font-size="14">UNLESS NOTED: FABRICATION: LINEAR ±1.5 [±.06] · HOLES ±0.5 [±.02] · ANGLES ±1° · THIRD-ANGLE PROJECTION · BREAK EDGES 0.5 [.02] · ASME Y14.5</text>
+<text x="2324" y="2210" font-size="14" fill="#333">Noitavonne Manufacturing | NERO Design Studios CAD (Prototype / Mechanical / CAD / Industrial Design) | Noitavonne on-prem engineering</text>
+<text x="2324" y="2228" font-size="14" fill="#333">system. Nero and Anatomy are built by Noitavonne.</text>
+</g>
+<polygon points="340.00,1450.00 900.00,1450.00 900.00,1330.00 340.00,1330.00" stroke="#111" stroke-width="2" fill="url(#hC)" fill-opacity="1.0" stroke-linejoin="round"/>
+<polygon points="396.00,1330.00 844.00,1330.00 844.00,490.00 396.00,490.00" stroke="#111" stroke-width="2" fill="#f4f8f8" fill-opacity="1.0" stroke-linejoin="round"/>
+<polygon points="372.00,490.00 868.00,490.00 868.00,467.60 792.00,423.60 448.00,423.60 372.00,467.60" stroke="#111" stroke-width="2" fill="#dfe3e6" fill-opacity="1.0" stroke-linejoin="round"/>
+<polygon points="593.60,423.60 646.40,423.60 646.40,359.60 593.60,359.60" stroke="#111" stroke-width="2" fill="#f6b3b3" fill-opacity="1.0" stroke-linejoin="round"/>
+<polygon points="492.00,896.40 748.00,896.40 748.00,599.60 492.00,599.60" stroke="#111" stroke-width="2" fill="#fff" fill-opacity="1.0" stroke-linejoin="round"/>
+<text x="620.0" y="746.0" font-size="20" text-anchor="middle" fill="#111" font-weight="bold">E-CP1</text>
+<polygon points="468.00,1322.00 772.00,1322.00 772.00,1130.00 468.00,1130.00" stroke="#7b8288" stroke-width="1.2" stroke-dasharray="8,4" fill="none" fill-opacity="1.0" stroke-linejoin="round"/>
+<text x="620.0" y="1234.0" font-size="18" text-anchor="middle" fill="#111">B-01</text>
+<g stroke="#b00020" fill="#b00020" stroke-width="0.9"><line x1="396.0" y1="1333.0" x2="396.0" y2="1486.0" stroke-width="0.7"/><line x1="844.0" y1="1333.0" x2="844.0" y2="1486.0" stroke-width="0.7"/><line x1="396.0" y1="1480.0" x2="844.0" y2="1480.0"/><path d="M396.0,1480.0 L407.0,1483.5 L407.0,1476.5 z" stroke="none"/><path d="M844.0,1480.0 L833.0,1476.5 L833.0,1483.5 z" stroke="none"/><text transform="translate(620.0,1480.0) rotate(0.0)" y="-6" font-size="14" text-anchor="middle" stroke="none">560 [22.05]</text></g>
+<g stroke="#b00020" fill="#b00020" stroke-width="0.9"><line x1="340.0" y1="1453.0" x2="340.0" y2="1516.0" stroke-width="0.7"/><line x1="900.0" y1="1453.0" x2="900.0" y2="1516.0" stroke-width="0.7"/><line x1="340.0" y1="1510.0" x2="900.0" y2="1510.0"/><path d="M340.0,1510.0 L351.0,1513.5 L351.0,1506.5 z" stroke="none"/><path d="M900.0,1510.0 L889.0,1506.5 L889.0,1513.5 z" stroke="none"/><text transform="translate(620.0,1510.0) rotate(0.0)" y="-6" font-size="14" text-anchor="middle" stroke="none">700 [27.56]</text></g>
+<g stroke="#b00020" fill="#b00020" stroke-width="0.9"><line x1="903.0" y1="1450.0" x2="976.0" y2="1450.0" stroke-width="0.7"/><line x1="903.0" y1="490.0" x2="976.0" y2="490.0" stroke-width="0.7"/><line x1="970.0" y1="1450.0" x2="970.0" y2="490.0"/><path d="M970.0,1450.0 L973.5,1439.0 L966.5,1439.0 z" stroke="none"/><path d="M970.0,490.0 L966.5,501.0 L973.5,501.0 z" stroke="none"/><text transform="translate(970.0,970.0) rotate(-270.0)" y="-6" font-size="14" text-anchor="middle" stroke="none">1200 [47.24]</text></g>
+<g stroke="#b00020" fill="#b00020" stroke-width="0.9"><line x1="393.0" y1="1330.0" x2="330.0" y2="1330.0" stroke-width="0.7"/><line x1="393.0" y1="896.4" x2="330.0" y2="896.4" stroke-width="0.7"/><line x1="336.0" y1="1330.0" x2="336.0" y2="896.4"/><path d="M336.0,1330.0 L339.5,1319.0 L332.5,1319.0 z" stroke="none"/><path d="M336.0,896.4 L332.5,907.4 L339.5,907.4 z" stroke="none"/><text transform="translate(336.0,1113.2) rotate(-270.0)" y="-6" font-size="14" text-anchor="middle" stroke="none">542 [21.34]</text></g>
+<g stroke="#b00020" fill="#b00020" stroke-width="0.9"><line x1="636.0" y1="386.0" x2="764.0" y2="338.0"/><line x1="764.0" y1="338.0" x2="782.0" y2="338.0"/><path d="M636.0,386.0 L646.0,378.5 L648.5,385.1 z" stroke="none"/><text x="788.0" y="343.0" font-size="16" text-anchor="start" stroke="none">PL1 BEACON</text></g>
+<text x="200" y="150" font-size="22" text-anchor="start" fill="#111" font-weight="bold">FRONT</text>
+<polygon points="1360.00,1450.00 1840.00,1450.00 1840.00,1330.00 1360.00,1330.00" stroke="#111" stroke-width="2" fill="url(#hC)" fill-opacity="1.0" stroke-linejoin="round"/>
+<polygon points="1428.00,1330.00 1772.00,1330.00 1772.00,490.00 1428.00,490.00" stroke="#111" stroke-width="2" fill="#f4f8f8" fill-opacity="1.0" stroke-linejoin="round"/>
+<polygon points="1404.00,490.00 1796.00,490.00 1796.00,467.60 1720.00,423.60 1480.00,423.60 1404.00,467.60" stroke="#111" stroke-width="2" fill="#dfe3e6" fill-opacity="1.0" stroke-linejoin="round"/>
+<polygon points="1308.00,896.40 1428.00,896.40 1428.00,599.60 1308.00,599.60" stroke="#111" stroke-width="2" fill="#fff" fill-opacity="1.0" stroke-linejoin="round"/>
+<polygon points="1512.00,1274.00 1688.00,1274.00 1688.00,1264.40 1512.00,1264.40" stroke="#111" stroke-width="2" fill="none" fill-opacity="1.0" stroke-linejoin="round"/>
+<polygon points="1512.00,1246.80 1688.00,1246.80 1688.00,1237.20 1512.00,1237.20" stroke="#111" stroke-width="2" fill="none" fill-opacity="1.0" stroke-linejoin="round"/>
+<polygon points="1512.00,1219.60 1688.00,1219.60 1688.00,1210.00 1512.00,1210.00" stroke="#111" stroke-width="2" fill="none" fill-opacity="1.0" stroke-linejoin="round"/>
+<polygon points="1512.00,1192.40 1688.00,1192.40 1688.00,1182.80 1512.00,1182.80" stroke="#111" stroke-width="2" fill="none" fill-opacity="1.0" stroke-linejoin="round"/>
+<polygon points="1512.00,1165.20 1688.00,1165.20 1688.00,1155.60 1512.00,1155.60" stroke="#111" stroke-width="2" fill="none" fill-opacity="1.0" stroke-linejoin="round"/>
+<polygon points="1512.00,1138.00 1688.00,1138.00 1688.00,1128.40 1512.00,1128.40" stroke="#111" stroke-width="2" fill="none" fill-opacity="1.0" stroke-linejoin="round"/>
+<polygon points="1512.00,1110.80 1688.00,1110.80 1688.00,1101.20 1512.00,1101.20" stroke="#111" stroke-width="2" fill="none" fill-opacity="1.0" stroke-linejoin="round"/>
+<g stroke="#b00020" fill="#b00020" stroke-width="0.9"><line x1="1428.0" y1="1333.0" x2="1428.0" y2="1486.0" stroke-width="0.7"/><line x1="1772.0" y1="1333.0" x2="1772.0" y2="1486.0" stroke-width="0.7"/><line x1="1428.0" y1="1480.0" x2="1772.0" y2="1480.0"/><path d="M1428.0,1480.0 L1439.0,1483.5 L1439.0,1476.5 z" stroke="none"/><path d="M1772.0,1480.0 L1761.0,1476.5 L1761.0,1483.5 z" stroke="none"/><text transform="translate(1600.0,1480.0) rotate(0.0)" y="-6" font-size="14" text-anchor="middle" stroke="none">430 [16.93]</text></g>
+<g stroke="#b00020" fill="#b00020" stroke-width="0.9"><line x1="1360.0" y1="1453.0" x2="1360.0" y2="1516.0" stroke-width="0.7"/><line x1="1840.0" y1="1453.0" x2="1840.0" y2="1516.0" stroke-width="0.7"/><line x1="1360.0" y1="1510.0" x2="1840.0" y2="1510.0"/><path d="M1360.0,1510.0 L1371.0,1513.5 L1371.0,1506.5 z" stroke="none"/><path d="M1840.0,1510.0 L1829.0,1506.5 L1829.0,1513.5 z" stroke="none"/><text transform="translate(1600.0,1510.0) rotate(0.0)" y="-6" font-size="14" text-anchor="middle" stroke="none">600 [23.62]</text></g>
+<g stroke="#b00020" fill="#b00020" stroke-width="0.9"><line x1="1648.0" y1="1186.0" x2="1864.0" y2="994.0"/><line x1="1864.0" y1="994.0" x2="1882.0" y2="994.0"/><path d="M1648.0,1186.0 L1654.6,1175.4 L1659.3,1180.6 z" stroke="none"/><text x="1888.0" y="999.0" font-size="16" text-anchor="start" stroke="none">7 LOUVRES 220 x 12 [8.7 x .5],</text><text x="1888.0" y="1018.0" font-size="16" text-anchor="start" stroke="none">BOTH SIDES, INSECT SCREEN BEHIND</text></g>
+<text x="1280" y="150" font-size="22" text-anchor="start" fill="#111" font-weight="bold">SIDE</text>
+<rect x="2160" y="200" width="1080" height="166" fill="#fff" stroke="#111"/><text x="2170" y="224" font-size="20" font-weight="bold">NOTES</text><text x="2170" y="246" font-size="17">1. Air pump stands on the pad inside, on rubber feet. Lift the pedestal off by four 1/4 in 316 screws in the base flange.</text><text x="2170" y="268" font-size="17">2. Louvre open area is 370 cm² [57 in²], several times what the pump needs.</text><text x="2170" y="290" font-size="17">3. Panel door faces the walk. Beacon must be visible from the house.</text><text x="2170" y="312" font-size="17">4. Pad top at least 100 [4] above grade and above any known flood level.</text><text x="2170" y="334" font-size="17">5. Air pump is rated 48 dBA by its maker. NSF/ANSI 40 allows 60 dBA at 20 ft. Measure on the prototype.</text><text x="2170" y="356" font-size="17">6. Sleeves in the pad: one 2 in for air, two 1-1/4 in for wiring. Seal the wiring conduits against sewer gas.</text>
+</svg>

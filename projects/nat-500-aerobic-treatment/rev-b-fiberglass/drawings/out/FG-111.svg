@@ -1,0 +1,167 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3456" height="2304" viewBox="0 0 3456 2304" font-family="Helvetica,Arial,sans-serif">
+<rect width="100%" height="100%" fill="#fff"/>
+<defs><pattern id="hA" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#546e7a" stroke-width="1"/></pattern><pattern id="hB" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(135)"><line x1="0" y1="0" x2="0" y2="8" stroke="#546e7a" stroke-width="1"/></pattern><pattern id="hC" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" stroke="#546e7a" stroke-width="0.9"/></pattern><pattern id="hS" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="14" stroke="#546e7a" stroke-width="0.8"/><line x1="4" y1="0" x2="4" y2="14" stroke="#546e7a" stroke-width="0.8"/></pattern></defs>
+<rect x="24" y="24" width="3408" height="2256" fill="none" stroke="#111" stroke-width="3"/>
+<text x="237.0" y="18" font-size="14" text-anchor="middle">8</text><text x="237.0" y="2298" font-size="14" text-anchor="middle">8</text>
+<text x="663.0" y="18" font-size="14" text-anchor="middle">7</text><text x="663.0" y="2298" font-size="14" text-anchor="middle">7</text>
+<text x="1089.0" y="18" font-size="14" text-anchor="middle">6</text><text x="1089.0" y="2298" font-size="14" text-anchor="middle">6</text>
+<text x="1515.0" y="18" font-size="14" text-anchor="middle">5</text><text x="1515.0" y="2298" font-size="14" text-anchor="middle">5</text>
+<text x="1941.0" y="18" font-size="14" text-anchor="middle">4</text><text x="1941.0" y="2298" font-size="14" text-anchor="middle">4</text>
+<text x="2367.0" y="18" font-size="14" text-anchor="middle">3</text><text x="2367.0" y="2298" font-size="14" text-anchor="middle">3</text>
+<text x="2793.0" y="18" font-size="14" text-anchor="middle">2</text><text x="2793.0" y="2298" font-size="14" text-anchor="middle">2</text>
+<text x="3219.0" y="18" font-size="14" text-anchor="middle">1</text><text x="3219.0" y="2298" font-size="14" text-anchor="middle">1</text>
+<text x="12" y="212.0" font-size="14" text-anchor="middle">F</text><text x="3444" y="212.0" font-size="14" text-anchor="middle">F</text>
+<text x="12" y="588.0" font-size="14" text-anchor="middle">E</text><text x="3444" y="588.0" font-size="14" text-anchor="middle">E</text>
+<text x="12" y="964.0" font-size="14" text-anchor="middle">D</text><text x="3444" y="964.0" font-size="14" text-anchor="middle">D</text>
+<text x="12" y="1340.0" font-size="14" text-anchor="middle">C</text><text x="3444" y="1340.0" font-size="14" text-anchor="middle">C</text>
+<text x="12" y="1716.0" font-size="14" text-anchor="middle">B</text><text x="3444" y="1716.0" font-size="14" text-anchor="middle">B</text>
+<text x="12" y="2092.0" font-size="14" text-anchor="middle">A</text><text x="3444" y="2092.0" font-size="14" text-anchor="middle">A</text>
+<g><rect x="2312" y="1850" width="1120" height="430" fill="#fff" stroke="#111" stroke-width="2"/>
+<text x="2324" y="1884" font-size="26" font-weight="bold">DOMES: FG-111 ONE MANWAY, FG-112 TWO MANWAYS</text>
+<text x="2324" y="1910" font-size="16">NAT-500 rev B aerobic treatment system, fiberglass</text>
+<line x1="2312" y1="1922" x2="3432" y2="1922" stroke="#111"/>
+<rect x="2312.0" y="1922" width="560.0" height="50" fill="none" stroke="#90a4ae" stroke-width="0.8"/><text x="2318.0" y="1938" font-size="14" fill="#555">DRAWING NO.</text>
+<text x="2318.0" y="1962" font-size="18" font-weight="bold">FG-111</text>
+<rect x="2872.0" y="1922" width="280.0" height="50" fill="none" stroke="#90a4ae" stroke-width="0.8"/><text x="2878.0" y="1938" font-size="14" fill="#555">REV</text>
+<text x="2878.0" y="1962" font-size="18" font-weight="bold">B</text>
+<rect x="3152.0" y="1922" width="280.0" height="50" fill="none" stroke="#90a4ae" stroke-width="0.8"/><text x="3158.0" y="1938" font-size="14" fill="#555">SCALE</text>
+<text x="3158.0" y="1962" font-size="18" font-weight="normal">1:8</text>
+<rect x="2312.0" y="1972" width="1120.0" height="50" fill="none" stroke="#90a4ae" stroke-width="0.8"/><text x="2318.0" y="1988" font-size="14" fill="#555">MATERIAL</text>
+<text x="2318.0" y="2012" font-size="18" font-weight="normal">ISOPHTHALIC POLYESTER, C-VEIL + CSM INNER BARRIER, CSM / WOVEN ROVING STRUCTURE, GLASS 30-35 % BY WEIGHT</text>
+<rect x="2312.0" y="2022" width="1120.0" height="50" fill="none" stroke="#90a4ae" stroke-width="0.8"/><text x="2318.0" y="2038" font-size="14" fill="#555">FINISH</text>
+<text x="2318.0" y="2062" font-size="18" font-weight="normal">INSIDE: SMOOTH · OUTSIDE: WAXED TOPCOAT</text>
+<rect x="2312.0" y="2072" width="280.0" height="50" fill="none" stroke="#90a4ae" stroke-width="0.8"/><text x="2318.0" y="2088" font-size="14" fill="#555">MASS (CALC.)</text>
+<text x="2318.0" y="2112" font-size="18" font-weight="normal">75 / 80 kg [165 / 176 lb]</text>
+<rect x="2592.0" y="2072" width="280.0" height="50" fill="none" stroke="#90a4ae" stroke-width="0.8"/><text x="2598.0" y="2088" font-size="14" fill="#555">QTY PER UNIT</text>
+<text x="2598.0" y="2112" font-size="18" font-weight="normal">111: 2 · 112: 1</text>
+<rect x="2872.0" y="2072" width="280.0" height="50" fill="none" stroke="#90a4ae" stroke-width="0.8"/><text x="2878.0" y="2088" font-size="14" fill="#555">UNITS</text>
+<text x="2878.0" y="2112" font-size="18" font-weight="normal">mm [in]</text>
+<rect x="3152.0" y="2072" width="280.0" height="50" fill="none" stroke="#90a4ae" stroke-width="0.8"/><text x="3158.0" y="2088" font-size="14" fill="#555">SHEET</text>
+<text x="3158.0" y="2112" font-size="18" font-weight="normal">ARCH D · 7 of 24</text>
+<rect x="2312.0" y="2122" width="560.0" height="50" fill="none" stroke="#90a4ae" stroke-width="0.8"/><text x="2318.0" y="2138" font-size="14" fill="#555">DRAWN</text>
+<text x="2318.0" y="2162" font-size="18" font-weight="normal">NERO Design Studios</text>
+<rect x="2872.0" y="2122" width="280.0" height="50" fill="none" stroke="#90a4ae" stroke-width="0.8"/><text x="2878.0" y="2138" font-size="14" fill="#555">DATE</text>
+<text x="2878.0" y="2162" font-size="18" font-weight="normal">2026-12-22</text>
+<rect x="3152.0" y="2122" width="280.0" height="50" fill="none" stroke="#90a4ae" stroke-width="0.8"/><text x="3158.0" y="2138" font-size="14" fill="#555">STATUS</text>
+<text x="3158.0" y="2162" font-size="18" font-weight="normal">PROTOTYPE, FOR REVIEW</text>
+<text x="2324" y="2192" font-size="14">UNLESS NOTED: LAMINATE: DIAMETERS ±6 [±.25] · HEIGHTS ±6 [±.25] · THICKNESS -0/+3 [+.12] · NOZZLE HEIGHTS ±3 [±.12] · BOLT CIRCLE ±1.5</text>
+<text x="2324" y="2210" font-size="14">[±.06] · THIRD-ANGLE PROJECTION · BREAK EDGES 0.5 [.02] · ASME Y14.5</text>
+<text x="2324" y="2228" font-size="14" fill="#333">Noitavonne Manufacturing | NERO Design Studios CAD (Prototype / Mechanical / CAD / Industrial Design) | Noitavonne on-prem engineering</text>
+<text x="2324" y="2246" font-size="14" fill="#333">system. Nero and Anatomy are built by Noitavonne.</text>
+</g>
+<polygon points="368.48,950.12 383.87,940.07 399.25,930.49 414.63,921.37 430.02,912.69 432.84,911.15 432.84,905.08 430.02,906.61 414.63,915.21 399.25,924.25 383.87,933.75 368.48,943.71" stroke="#111" stroke-width="2" fill="#cfe3e6" fill-opacity="1.0" stroke-linejoin="round"/>
+<polygon points="502.76,877.17 506.94,875.39 522.32,869.07 537.71,863.10 553.09,857.49 568.47,852.21 583.86,847.26 599.24,842.65 614.62,838.35 630.01,834.38 645.39,830.71 660.78,827.35 676.16,824.30 689.79,821.84 689.79,816.43 676.16,818.87 660.78,821.90 645.39,825.24 630.01,828.88 614.62,832.83 599.24,837.09 583.86,841.68 568.47,846.59 553.09,851.83 537.71,857.41 522.32,863.33 506.94,869.60 502.76,871.37" stroke="#111" stroke-width="2" fill="#cfe3e6" fill-opacity="1.0" stroke-linejoin="round"/>
+<polygon points="970.21,821.84 983.84,824.30 999.22,827.35 1014.61,830.71 1029.99,834.38 1045.38,838.35 1060.76,842.65 1076.14,847.26 1091.53,852.21 1106.91,857.49 1122.29,863.10 1137.68,869.07 1153.06,875.39 1168.45,882.08 1183.83,889.14 1199.21,896.59 1214.60,904.44 1229.98,912.69 1245.37,921.37 1260.75,930.49 1276.13,940.07 1291.52,950.12 1291.52,943.71 1276.13,933.75 1260.75,924.25 1245.37,915.21 1229.98,906.61 1214.60,898.42 1199.21,890.64 1183.83,883.25 1168.45,876.24 1153.06,869.60 1137.68,863.33 1122.29,857.41 1106.91,851.83 1091.53,846.59 1076.14,841.68 1060.76,837.09 1045.38,832.83 1029.99,828.88 1014.61,825.24 999.22,821.90 983.84,818.87 970.21,816.43" stroke="#111" stroke-width="2" fill="#cfe3e6" fill-opacity="1.0" stroke-linejoin="round"/>
+<polygon points="1291.52,950.12 1330.99,950.12 1330.99,944.28 1284.60,944.28" stroke="#111" stroke-width="2" fill="#cfe3e6" fill-opacity="1.0" stroke-linejoin="round"/>
+<polygon points="368.48,950.12 329.01,950.12 329.01,944.28 375.40,944.28" stroke="#111" stroke-width="2" fill="#cfe3e6" fill-opacity="1.0" stroke-linejoin="round"/>
+<polygon points="684.46,821.84 689.79,821.84 689.79,763.18 684.46,763.18" stroke="#111" stroke-width="2" fill="#cfe3e6" fill-opacity="1.0" stroke-linejoin="round"/>
+<polygon points="970.21,821.84 975.54,821.84 975.54,763.18 970.21,763.18" stroke="#111" stroke-width="2" fill="#cfe3e6" fill-opacity="1.0" stroke-linejoin="round"/>
+<polygon points="427.50,911.15 432.84,911.15 432.84,763.18 427.50,763.18" stroke="#111" stroke-width="2" fill="#cfe3e6" fill-opacity="1.0" stroke-linejoin="round"/>
+<polygon points="502.76,877.17 508.09,877.17 508.09,763.18 502.76,763.18" stroke="#111" stroke-width="2" fill="#cfe3e6" fill-opacity="1.0" stroke-linejoin="round"/>
+<line x1="830.00" y1="977.72" x2="830.00" y2="726.38" stroke="#2e7d32" stroke-width="0.9" stroke-dasharray="22,4,4,4" fill="none"/>
+<g stroke="#b00020" fill="#b00020" stroke-width="0.9"><line x1="329.0" y1="953.1" x2="329.0" y2="1046.1" stroke-width="0.7"/><line x1="1331.0" y1="953.1" x2="1331.0" y2="1046.1" stroke-width="0.7"/><line x1="329.0" y1="1040.1" x2="1331.0" y2="1040.1"/><path d="M329.0,1040.1 L340.0,1043.6 L340.0,1036.6 z" stroke="none"/><path d="M1331.0,1040.1 L1320.0,1036.6 L1320.0,1043.6 z" stroke="none"/><text transform="translate(830.0,1040.1) rotate(0.0)" y="-6" font-size="14" text-anchor="middle" stroke="none">Ø2178.2 [85.76]</text></g>
+<g stroke="#b00020" fill="#b00020" stroke-width="0.9"><line x1="689.8" y1="760.2" x2="689.8" y2="712.2" stroke-width="0.7"/><line x1="970.2" y1="760.2" x2="970.2" y2="712.2" stroke-width="0.7"/><line x1="689.8" y1="718.2" x2="970.2" y2="718.2"/><path d="M689.8,718.2 L700.8,721.7 L700.8,714.7 z" stroke="none"/><path d="M970.2,718.2 L959.2,714.7 L959.2,721.7 z" stroke="none"/><text transform="translate(830.0,718.2) rotate(0.0)" y="-6" font-size="14" text-anchor="middle" stroke="none">Ø609.6 [24.0]</text></g>
+<g stroke="#b00020" fill="#b00020" stroke-width="0.9"><line x1="432.8" y1="760.2" x2="432.8" y2="712.2" stroke-width="0.7"/><line x1="502.8" y1="760.2" x2="502.8" y2="712.2" stroke-width="0.7"/><line x1="432.8" y1="718.2" x2="502.8" y2="718.2"/><path d="M432.8,718.2 L443.8,721.7 L443.8,714.7 z" stroke="none"/><path d="M502.8,718.2 L491.8,714.7 L491.8,721.7 z" stroke="none"/><text transform="translate(467.8,718.2) rotate(0.0)" y="-6" font-size="14" text-anchor="middle" stroke="none">Ø152.4 [6.0]</text></g>
+<g stroke="#b00020" fill="#b00020" stroke-width="0.9"><line x1="467.8" y1="953.1" x2="467.8" y2="1001.1" stroke-width="0.7"/><line x1="830.0" y1="953.1" x2="830.0" y2="1001.1" stroke-width="0.7"/><line x1="467.8" y1="995.1" x2="830.0" y2="995.1"/><path d="M467.8,995.1 L478.8,998.6 L478.8,991.6 z" stroke="none"/><path d="M830.0,995.1 L819.0,991.6 L819.0,998.6 z" stroke="none"/><text transform="translate(648.9,995.1) rotate(0.0)" y="-6" font-size="14" text-anchor="middle" stroke="none">787.4 [31.0]</text></g>
+<g stroke="#b00020" fill="#b00020" stroke-width="0.9"><line x1="1334.0" y1="950.1" x2="1387.0" y2="950.1" stroke-width="0.7"/><line x1="1334.0" y1="809.9" x2="1387.0" y2="809.9" stroke-width="0.7"/><line x1="1381.0" y1="950.1" x2="1381.0" y2="809.9"/><path d="M1381.0,950.1 L1384.5,939.1 L1377.5,939.1 z" stroke="none"/><path d="M1381.0,809.9 L1377.5,820.9 L1384.5,820.9 z" stroke="none"/><text transform="translate(1381.0,880.0) rotate(-270.0)" y="-6" font-size="14" text-anchor="middle" stroke="none">304.8 [12.0] RISE INSIDE</text></g>
+<g stroke="#b00020" fill="#b00020" stroke-width="0.9"><line x1="1334.0" y1="950.1" x2="1437.0" y2="950.1" stroke-width="0.7"/><line x1="1334.0" y1="763.2" x2="1437.0" y2="763.2" stroke-width="0.7"/><line x1="1431.0" y1="950.1" x2="1431.0" y2="763.2"/><path d="M1431.0,950.1 L1434.5,939.1 L1427.5,939.1 z" stroke="none"/><path d="M1431.0,763.2 L1427.5,774.2 L1434.5,774.2 z" stroke="none"/><text transform="translate(1431.0,856.6) rotate(-270.0)" y="-6" font-size="14" text-anchor="middle" stroke="none">406.4 [16.0]</text></g>
+<g stroke="#b00020" fill="#b00020" stroke-width="0.9"><line x1="1145.5" y1="866.9" x2="1182.3" y2="657.4"/><line x1="1182.3" y1="657.4" x2="1200.3" y2="657.4"/><path d="M1145.5,866.9 L1144.1,854.5 L1151.0,855.7 z" stroke="none"/><text x="1206.3" y="662.4" font-size="16" text-anchor="start" stroke="none">LAMINATE D, 11.6 [.46] MIN</text><text x="1206.3" y="681.4" font-size="16" text-anchor="start" stroke="none">INSIDE SPHERE R1803.7 [71.01]</text></g>
+<text x="230" y="560" font-size="22" text-anchor="start" fill="#111" font-weight="bold">FG-111, TRASH AND PUMP TANKS, SECTION</text>
+<circle cx="650.00" cy="1590.00" r="217.82" stroke="#111" stroke-width="2" fill="none"/>
+<circle cx="650.00" cy="1590.00" r="200.66" stroke="#111" stroke-width="1" fill="none"/>
+<line x1="407.34" y1="1590.00" x2="892.66" y2="1590.00" stroke="#2e7d32" stroke-width="0.9" stroke-dasharray="22,4,4,4" fill="none"/>
+<line x1="650.00" y1="1832.66" x2="650.00" y2="1347.34" stroke="#2e7d32" stroke-width="0.9" stroke-dasharray="22,4,4,4" fill="none"/>
+<circle cx="650.00" cy="1590.00" r="60.96" stroke="#111" stroke-width="2" fill="none"/>
+<circle cx="492.52" cy="1590.00" r="15.20" stroke="#111" stroke-width="2" fill="none"/>
+<circle cx="859.95" cy="1569.32" r="1.80" stroke="#111" stroke-width="2" fill="none"/>
+<circle cx="851.88" cy="1528.76" r="1.80" stroke="#111" stroke-width="2" fill="none"/>
+<circle cx="836.05" cy="1490.55" r="1.80" stroke="#111" stroke-width="2" fill="none"/>
+<circle cx="813.08" cy="1456.17" r="1.80" stroke="#111" stroke-width="2" fill="none"/>
+<circle cx="783.83" cy="1426.92" r="1.80" stroke="#111" stroke-width="2" fill="none"/>
+<circle cx="749.45" cy="1403.95" r="1.80" stroke="#111" stroke-width="2" fill="none"/>
+<circle cx="711.24" cy="1388.12" r="1.80" stroke="#111" stroke-width="2" fill="none"/>
+<circle cx="670.68" cy="1380.05" r="1.80" stroke="#111" stroke-width="2" fill="none"/>
+<circle cx="629.32" cy="1380.05" r="1.80" stroke="#111" stroke-width="2" fill="none"/>
+<circle cx="588.76" cy="1388.12" r="1.80" stroke="#111" stroke-width="2" fill="none"/>
+<circle cx="550.55" cy="1403.95" r="1.80" stroke="#111" stroke-width="2" fill="none"/>
+<circle cx="516.17" cy="1426.92" r="1.80" stroke="#111" stroke-width="2" fill="none"/>
+<circle cx="486.92" cy="1456.17" r="1.80" stroke="#111" stroke-width="2" fill="none"/>
+<circle cx="463.95" cy="1490.55" r="1.80" stroke="#111" stroke-width="2" fill="none"/>
+<circle cx="448.12" cy="1528.76" r="1.80" stroke="#111" stroke-width="2" fill="none"/>
+<circle cx="440.05" cy="1569.32" r="1.80" stroke="#111" stroke-width="2" fill="none"/>
+<circle cx="440.05" cy="1610.68" r="1.80" stroke="#111" stroke-width="2" fill="none"/>
+<circle cx="448.12" cy="1651.24" r="1.80" stroke="#111" stroke-width="2" fill="none"/>
+<circle cx="463.95" cy="1689.45" r="1.80" stroke="#111" stroke-width="2" fill="none"/>
+<circle cx="486.92" cy="1723.83" r="1.80" stroke="#111" stroke-width="2" fill="none"/>
+<circle cx="516.17" cy="1753.08" r="1.80" stroke="#111" stroke-width="2" fill="none"/>
+<circle cx="550.55" cy="1776.05" r="1.80" stroke="#111" stroke-width="2" fill="none"/>
+<circle cx="588.76" cy="1791.88" r="1.80" stroke="#111" stroke-width="2" fill="none"/>
+<circle cx="629.32" cy="1799.95" r="1.80" stroke="#111" stroke-width="2" fill="none"/>
+<circle cx="670.68" cy="1799.95" r="1.80" stroke="#111" stroke-width="2" fill="none"/>
+<circle cx="711.24" cy="1791.88" r="1.80" stroke="#111" stroke-width="2" fill="none"/>
+<circle cx="749.45" cy="1776.05" r="1.80" stroke="#111" stroke-width="2" fill="none"/>
+<circle cx="783.83" cy="1753.08" r="1.80" stroke="#111" stroke-width="2" fill="none"/>
+<circle cx="813.08" cy="1723.83" r="1.80" stroke="#111" stroke-width="2" fill="none"/>
+<circle cx="836.05" cy="1689.45" r="1.80" stroke="#111" stroke-width="2" fill="none"/>
+<circle cx="851.88" cy="1651.24" r="1.80" stroke="#111" stroke-width="2" fill="none"/>
+<circle cx="859.95" cy="1610.68" r="1.80" stroke="#111" stroke-width="2" fill="none"/>
+<polygon points="1958.48,950.12 1973.87,940.07 1989.25,930.49 2004.63,921.37 2020.02,912.69 2035.40,904.44 2046.11,898.93 2046.11,892.96 2035.40,898.42 2020.02,906.61 2004.63,915.21 1989.25,924.25 1973.87,933.75 1958.48,943.71" stroke="#111" stroke-width="2" fill="#cfe3e6" fill-opacity="1.0" stroke-linejoin="round"/>
+<polygon points="2326.53,815.19 2327.70,815.06 2343.08,813.49 2358.46,812.20 2373.85,811.20 2389.23,810.48 2404.62,810.05 2420.00,809.91 2435.38,810.05 2450.77,810.48 2455.05,810.65 2455.05,805.31 2450.77,805.14 2435.38,804.72 2420.00,804.58 2404.62,804.72 2389.23,805.14 2373.85,805.85 2358.46,806.85 2343.08,808.13 2327.70,809.69 2326.53,809.82" stroke="#111" stroke-width="2" fill="#cfe3e6" fill-opacity="1.0" stroke-linejoin="round"/>
+<polygon points="2735.47,872.23 2743.06,875.39 2758.45,882.08 2773.83,889.14 2789.21,896.59 2804.60,904.44 2819.98,912.69 2835.37,921.37 2850.75,930.49 2866.13,940.07 2881.52,950.12 2881.52,943.71 2866.13,933.75 2850.75,924.25 2835.37,915.21 2819.98,906.61 2804.60,898.42 2789.21,890.64 2773.83,883.25 2758.45,876.24 2743.06,869.60 2735.47,866.46" stroke="#111" stroke-width="2" fill="#cfe3e6" fill-opacity="1.0" stroke-linejoin="round"/>
+<polygon points="2881.52,950.12 2920.99,950.12 2920.99,944.28 2874.60,944.28" stroke="#111" stroke-width="2" fill="#cfe3e6" fill-opacity="1.0" stroke-linejoin="round"/>
+<polygon points="1958.48,950.12 1919.01,950.12 1919.01,944.28 1965.40,944.28" stroke="#111" stroke-width="2" fill="#cfe3e6" fill-opacity="1.0" stroke-linejoin="round"/>
+<polygon points="2040.78,898.93 2046.11,898.93 2046.11,763.18 2040.78,763.18" stroke="#111" stroke-width="2" fill="#cfe3e6" fill-opacity="1.0" stroke-linejoin="round"/>
+<polygon points="2326.53,815.19 2331.86,815.19 2331.86,763.18 2326.53,763.18" stroke="#111" stroke-width="2" fill="#cfe3e6" fill-opacity="1.0" stroke-linejoin="round"/>
+<polygon points="2449.72,810.65 2455.05,810.65 2455.05,763.18 2449.72,763.18" stroke="#111" stroke-width="2" fill="#cfe3e6" fill-opacity="1.0" stroke-linejoin="round"/>
+<polygon points="2735.47,872.23 2740.80,872.23 2740.80,763.18 2735.47,763.18" stroke="#111" stroke-width="2" fill="#cfe3e6" fill-opacity="1.0" stroke-linejoin="round"/>
+<line x1="2420.00" y1="977.72" x2="2420.00" y2="726.38" stroke="#2e7d32" stroke-width="0.9" stroke-dasharray="22,4,4,4" fill="none"/>
+<g stroke="#b00020" fill="#b00020" stroke-width="0.9"><line x1="1919.0" y1="953.1" x2="1919.0" y2="1046.1" stroke-width="0.7"/><line x1="2921.0" y1="953.1" x2="2921.0" y2="1046.1" stroke-width="0.7"/><line x1="1919.0" y1="1040.1" x2="2921.0" y2="1040.1"/><path d="M1919.0,1040.1 L1930.0,1043.6 L1930.0,1036.6 z" stroke="none"/><path d="M2921.0,1040.1 L2910.0,1036.6 L2910.0,1043.6 z" stroke="none"/><text transform="translate(2420.0,1040.1) rotate(0.0)" y="-6" font-size="14" text-anchor="middle" stroke="none">Ø2178.2 [85.76]</text></g>
+<g stroke="#b00020" fill="#b00020" stroke-width="0.9"><line x1="2046.1" y1="760.2" x2="2046.1" y2="712.2" stroke-width="0.7"/><line x1="2326.5" y1="760.2" x2="2326.5" y2="712.2" stroke-width="0.7"/><line x1="2046.1" y1="718.2" x2="2326.5" y2="718.2"/><path d="M2046.1,718.2 L2057.1,721.7 L2057.1,714.7 z" stroke="none"/><path d="M2326.5,718.2 L2315.5,714.7 L2315.5,721.7 z" stroke="none"/><text transform="translate(2186.3,718.2) rotate(0.0)" y="-6" font-size="14" text-anchor="middle" stroke="none">Ø609.6 [24.0]</text></g>
+<g stroke="#b00020" fill="#b00020" stroke-width="0.9"><line x1="2455.1" y1="760.2" x2="2455.1" y2="712.2" stroke-width="0.7"/><line x1="2735.5" y1="760.2" x2="2735.5" y2="712.2" stroke-width="0.7"/><line x1="2455.1" y1="718.2" x2="2735.5" y2="718.2"/><path d="M2455.1,718.2 L2466.1,721.7 L2466.1,714.7 z" stroke="none"/><path d="M2735.5,718.2 L2724.5,714.7 L2724.5,721.7 z" stroke="none"/><text transform="translate(2595.3,718.2) rotate(0.0)" y="-6" font-size="14" text-anchor="middle" stroke="none">Ø609.6 [24.0]</text></g>
+<g stroke="#b00020" fill="#b00020" stroke-width="0.9"><line x1="2186.3" y1="953.1" x2="2186.3" y2="1001.1" stroke-width="0.7"/><line x1="2420.0" y1="953.1" x2="2420.0" y2="1001.1" stroke-width="0.7"/><line x1="2186.3" y1="995.1" x2="2420.0" y2="995.1"/><path d="M2186.3,995.1 L2197.3,998.6 L2197.3,991.6 z" stroke="none"/><path d="M2420.0,995.1 L2409.0,991.6 L2409.0,998.6 z" stroke="none"/><text transform="translate(2303.2,995.1) rotate(0.0)" y="-6" font-size="14" text-anchor="middle" stroke="none">508 [20.0]</text></g>
+<g stroke="#b00020" fill="#b00020" stroke-width="0.9"><line x1="2420.0" y1="953.1" x2="2420.0" y2="1001.1" stroke-width="0.7"/><line x1="2595.3" y1="953.1" x2="2595.3" y2="1001.1" stroke-width="0.7"/><line x1="2420.0" y1="995.1" x2="2595.3" y2="995.1"/><path d="M2420.0,995.1 L2431.0,998.6 L2431.0,991.6 z" stroke="none"/><path d="M2595.3,995.1 L2584.3,991.6 L2584.3,998.6 z" stroke="none"/><text transform="translate(2507.6,995.1) rotate(0.0)" y="-6" font-size="14" text-anchor="middle" stroke="none">381 [15.0]</text></g>
+<g stroke="#b00020" fill="#b00020" stroke-width="0.9"><line x1="2924.0" y1="950.1" x2="2977.0" y2="950.1" stroke-width="0.7"/><line x1="2924.0" y1="809.9" x2="2977.0" y2="809.9" stroke-width="0.7"/><line x1="2971.0" y1="950.1" x2="2971.0" y2="809.9"/><path d="M2971.0,950.1 L2974.5,939.1 L2967.5,939.1 z" stroke="none"/><path d="M2971.0,809.9 L2967.5,820.9 L2974.5,820.9 z" stroke="none"/><text transform="translate(2971.0,880.0) rotate(-270.0)" y="-6" font-size="14" text-anchor="middle" stroke="none">304.8 [12.0] RISE INSIDE</text></g>
+<g stroke="#b00020" fill="#b00020" stroke-width="0.9"><line x1="2924.0" y1="950.1" x2="3027.0" y2="950.1" stroke-width="0.7"/><line x1="2924.0" y1="763.2" x2="3027.0" y2="763.2" stroke-width="0.7"/><line x1="3021.0" y1="950.1" x2="3021.0" y2="763.2"/><path d="M3021.0,950.1 L3024.5,939.1 L3017.5,939.1 z" stroke="none"/><path d="M3021.0,763.2 L3017.5,774.2 L3024.5,774.2 z" stroke="none"/><text transform="translate(3021.0,856.6) rotate(-270.0)" y="-6" font-size="14" text-anchor="middle" stroke="none">406.4 [16.0]</text></g>
+<g stroke="#b00020" fill="#b00020" stroke-width="0.9"><line x1="2793.9" y1="893.6" x2="2830.7" y2="657.4"/><line x1="2830.7" y1="657.4" x2="2848.7" y2="657.4"/><path d="M2793.9,893.6 L2792.3,881.2 L2799.2,882.3 z" stroke="none"/><text x="2854.7" y="662.4" font-size="16" text-anchor="start" stroke="none">LAMINATE D, 11.6 [.46] MIN</text><text x="2854.7" y="681.4" font-size="16" text-anchor="start" stroke="none">INSIDE SPHERE R1803.7 [71.01]</text></g>
+<text x="1820" y="560" font-size="22" text-anchor="start" fill="#111" font-weight="bold">FG-112, AERATION TANK, SECTION</text>
+<circle cx="2420.00" cy="1590.00" r="217.82" stroke="#111" stroke-width="2" fill="none"/>
+<circle cx="2420.00" cy="1590.00" r="200.66" stroke="#111" stroke-width="1" fill="none"/>
+<line x1="2177.34" y1="1590.00" x2="2662.66" y2="1590.00" stroke="#2e7d32" stroke-width="0.9" stroke-dasharray="22,4,4,4" fill="none"/>
+<line x1="2420.00" y1="1832.66" x2="2420.00" y2="1347.34" stroke="#2e7d32" stroke-width="0.9" stroke-dasharray="22,4,4,4" fill="none"/>
+<circle cx="2318.40" cy="1590.00" r="60.96" stroke="#111" stroke-width="2" fill="none"/>
+<circle cx="2496.20" cy="1590.00" r="60.96" stroke="#111" stroke-width="2" fill="none"/>
+<circle cx="2629.95" cy="1569.32" r="1.80" stroke="#111" stroke-width="2" fill="none"/>
+<circle cx="2621.88" cy="1528.76" r="1.80" stroke="#111" stroke-width="2" fill="none"/>
+<circle cx="2606.05" cy="1490.55" r="1.80" stroke="#111" stroke-width="2" fill="none"/>
+<circle cx="2583.08" cy="1456.17" r="1.80" stroke="#111" stroke-width="2" fill="none"/>
+<circle cx="2553.83" cy="1426.92" r="1.80" stroke="#111" stroke-width="2" fill="none"/>
+<circle cx="2519.45" cy="1403.95" r="1.80" stroke="#111" stroke-width="2" fill="none"/>
+<circle cx="2481.24" cy="1388.12" r="1.80" stroke="#111" stroke-width="2" fill="none"/>
+<circle cx="2440.68" cy="1380.05" r="1.80" stroke="#111" stroke-width="2" fill="none"/>
+<circle cx="2399.32" cy="1380.05" r="1.80" stroke="#111" stroke-width="2" fill="none"/>
+<circle cx="2358.76" cy="1388.12" r="1.80" stroke="#111" stroke-width="2" fill="none"/>
+<circle cx="2320.55" cy="1403.95" r="1.80" stroke="#111" stroke-width="2" fill="none"/>
+<circle cx="2286.17" cy="1426.92" r="1.80" stroke="#111" stroke-width="2" fill="none"/>
+<circle cx="2256.92" cy="1456.17" r="1.80" stroke="#111" stroke-width="2" fill="none"/>
+<circle cx="2233.95" cy="1490.55" r="1.80" stroke="#111" stroke-width="2" fill="none"/>
+<circle cx="2218.12" cy="1528.76" r="1.80" stroke="#111" stroke-width="2" fill="none"/>
+<circle cx="2210.05" cy="1569.32" r="1.80" stroke="#111" stroke-width="2" fill="none"/>
+<circle cx="2210.05" cy="1610.68" r="1.80" stroke="#111" stroke-width="2" fill="none"/>
+<circle cx="2218.12" cy="1651.24" r="1.80" stroke="#111" stroke-width="2" fill="none"/>
+<circle cx="2233.95" cy="1689.45" r="1.80" stroke="#111" stroke-width="2" fill="none"/>
+<circle cx="2256.92" cy="1723.83" r="1.80" stroke="#111" stroke-width="2" fill="none"/>
+<circle cx="2286.17" cy="1753.08" r="1.80" stroke="#111" stroke-width="2" fill="none"/>
+<circle cx="2320.55" cy="1776.05" r="1.80" stroke="#111" stroke-width="2" fill="none"/>
+<circle cx="2358.76" cy="1791.88" r="1.80" stroke="#111" stroke-width="2" fill="none"/>
+<circle cx="2399.32" cy="1799.95" r="1.80" stroke="#111" stroke-width="2" fill="none"/>
+<circle cx="2440.68" cy="1799.95" r="1.80" stroke="#111" stroke-width="2" fill="none"/>
+<circle cx="2481.24" cy="1791.88" r="1.80" stroke="#111" stroke-width="2" fill="none"/>
+<circle cx="2519.45" cy="1776.05" r="1.80" stroke="#111" stroke-width="2" fill="none"/>
+<circle cx="2553.83" cy="1753.08" r="1.80" stroke="#111" stroke-width="2" fill="none"/>
+<circle cx="2583.08" cy="1723.83" r="1.80" stroke="#111" stroke-width="2" fill="none"/>
+<circle cx="2606.05" cy="1689.45" r="1.80" stroke="#111" stroke-width="2" fill="none"/>
+<circle cx="2621.88" cy="1651.24" r="1.80" stroke="#111" stroke-width="2" fill="none"/>
+<circle cx="2629.95" cy="1610.68" r="1.80" stroke="#111" stroke-width="2" fill="none"/>
+<rect x="90" y="130" width="1500" height="139" fill="#fff" stroke="#111"/><text x="100" y="154" font-size="19" font-weight="bold">NOTES</text><text x="100" y="176" font-size="16">1. Both domes come from one mold. The neck plugs bolt to the mold face where needed (FT-111).</text><text x="100" y="197" font-size="16">2. Drill 32x Ø14.3 [.56] in the flange through the body flange as a pair, or with the FT-201 ring. Holes straddle the centrelines.</text><text x="100" y="218" font-size="16">3. Neck to dome: 4 extra CSM / WR pairs, 150 [6.0] up the neck and out on the dome. Inside corner R12 [.5].</text><text x="100" y="239" font-size="16">4. Risers slip over the necks and seal with butyl rope and six 316 stainless screws.</text><text x="100" y="260" font-size="16">5. On FG-112 the service-bay neck sits over the air drops, and the second neck sits over the cone and filter.</text>
+<rect x="1700" y="130" width="1000" height="97" fill="#fff" stroke="#111"/><text x="1710" y="154" font-size="19" font-weight="bold">NOTES</text><text x="1710" y="176" font-size="16">1. Dome holds 24 in of wet soil plus 300 lb/ft² with a buckling factor of 2.9.</text><text x="1710" y="197" font-size="16">2. IAPMO Z1000 asks for 500 lb/ft² on top. This dome is designed for that load in total.</text><text x="1710" y="218" font-size="16">3. Mold the maker, capacity, date, maximum cover and maximum load into the flange or fix plate FG-801 on the lid.</text>
+</svg>

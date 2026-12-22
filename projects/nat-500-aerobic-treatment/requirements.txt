@@ -5,3 +5,5 @@ openpyxl==3.1.5
 pymupdf==2.3
 svgwrite==1.4.3
 trimesh==5.2.6
+shapely==2.2.0
+mapbox_earcut==2.1.0

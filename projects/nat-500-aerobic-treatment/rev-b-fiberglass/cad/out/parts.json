@@ -1,0 +1,882 @@
+[
+ {
+  "node": "00_FG-101-1",
+  "no": "FG-101-1",
+  "name": "Trash tank body",
+  "mat": "FRP",
+  "kg": 292.34,
+  "made": true,
+  "vol": 410570569,
+  "n": 1
+ },
+ {
+  "node": "01_FG-101-2",
+  "no": "FG-101-2",
+  "name": "Aeration tank body",
+  "mat": "FRP",
+  "kg": 292.34,
+  "made": true,
+  "vol": 410557925,
+  "n": 1
+ },
+ {
+  "node": "02_FG-101-3",
+  "no": "FG-101-3",
+  "name": "Pump tank body",
+  "mat": "FRP",
+  "kg": 292.34,
+  "made": true,
+  "vol": 410717877,
+  "n": 1
+ },
+ {
+  "node": "03_FG-111",
+  "no": "FG-111",
+  "name": "Dome, one manway",
+  "mat": "FRP",
+  "kg": 67.77,
+  "made": true,
+  "vol": 45180684,
+  "n": 1
+ },
+ {
+  "node": "04_FG-112",
+  "no": "FG-112",
+  "name": "Dome, two manways",
+  "mat": "FRP",
+  "kg": 68.15,
+  "made": true,
+  "vol": 45435064,
+  "n": 1
+ },
+ {
+  "node": "05_FG-111",
+  "no": "FG-111",
+  "name": "Dome, one manway",
+  "mat": "FRP",
+  "kg": 67.77,
+  "made": true,
+  "vol": 45180684,
+  "n": 1
+ },
+ {
+  "node": "06_FG-120",
+  "no": "FG-120",
+  "name": "Cone clarifier",
+  "mat": "FRP",
+  "kg": 48.83,
+  "made": true,
+  "vol": 32555876,
+  "n": 1
+ },
+ {
+  "node": "07_FG-121",
+  "no": "FG-121",
+  "name": "Cone beam, pultruded channel 4 in",
+  "mat": "pultruded",
+  "kg": 2.58,
+  "made": true,
+  "vol": 1433252,
+  "n": 1
+ },
+ {
+  "node": "08_FG-122",
+  "no": "FG-122",
+  "name": "Beam bracket",
+  "mat": "FRP",
+  "kg": 0.52,
+  "made": true,
+  "vol": 345154,
+  "n": 1
+ },
+ {
+  "node": "09_FG-122",
+  "no": "FG-122",
+  "name": "Beam bracket",
+  "mat": "FRP",
+  "kg": 0.52,
+  "made": true,
+  "vol": 345154,
+  "n": 1
+ },
+ {
+  "node": "10_FG-121",
+  "no": "FG-121",
+  "name": "Cone beam, pultruded channel 4 in",
+  "mat": "pultruded",
+  "kg": 2.58,
+  "made": true,
+  "vol": 1433252,
+  "n": 1
+ },
+ {
+  "node": "11_FG-122",
+  "no": "FG-122",
+  "name": "Beam bracket",
+  "mat": "FRP",
+  "kg": 0.52,
+  "made": true,
+  "vol": 345154,
+  "n": 1
+ },
+ {
+  "node": "12_FG-122",
+  "no": "FG-122",
+  "name": "Beam bracket",
+  "mat": "FRP",
+  "kg": 0.52,
+  "made": true,
+  "vol": 345154,
+  "n": 1
+ },
+ {
+  "node": "13_FG-205",
+  "no": "FG-205",
+  "name": "Carrier screen basket",
+  "mat": "304 SS",
+  "kg": 2.98,
+  "made": true,
+  "vol": 375235,
+  "n": 1
+ },
+ {
+  "node": "14_FG-206",
+  "no": "FG-206",
+  "name": "Inlet downcomer, 8 in",
+  "mat": "PVC",
+  "kg": 2.17,
+  "made": true,
+  "vol": 1550143,
+  "n": 1
+ },
+ {
+  "node": "15_FG-203",
+  "no": "FG-203",
+  "name": "Inlet tee",
+  "mat": "PVC",
+  "kg": 2.75,
+  "made": true,
+  "vol": 1967234,
+  "n": 1
+ },
+ {
+  "node": "16_FG-204",
+  "no": "FG-204",
+  "name": "Trash outlet tee and transfer",
+  "mat": "PVC",
+  "kg": 5.7,
+  "made": true,
+  "vol": 4071291,
+  "n": 1
+ },
+ {
+  "node": "17_FG-207",
+  "no": "FG-207",
+  "name": "Outlet tee with effluent filter",
+  "mat": "PVC",
+  "kg": 3.19,
+  "made": true,
+  "vol": 2279979,
+  "n": 1
+ },
+ {
+  "node": "18_B-07",
+  "no": "B-07",
+  "name": "Tablet chlorinator",
+  "mat": "bought",
+  "kg": 8,
+  "made": false,
+  "vol": 30842034,
+  "n": 1
+ },
+ {
+  "node": "19_PL-01",
+  "no": "PL-01",
+  "name": "4 in line, unit to pump tank",
+  "mat": "PVC",
+  "kg": 1.81,
+  "made": true,
+  "vol": 1294182,
+  "n": 1
+ },
+ {
+  "node": "20_FG-208",
+  "no": "FG-208",
+  "name": "Air drop, 1 in",
+  "mat": "PVC",
+  "kg": 0.72,
+  "made": true,
+  "vol": 513509,
+  "n": 1
+ },
+ {
+  "node": "21_B-02",
+  "no": "B-02",
+  "name": "Membrane disc 9 in",
+  "mat": "EPDM",
+  "kg": 0.9,
+  "made": false,
+  "vol": 648720,
+  "n": 1
+ },
+ {
+  "node": "22_FG-208",
+  "no": "FG-208",
+  "name": "Air drop, 1 in",
+  "mat": "PVC",
+  "kg": 0.72,
+  "made": true,
+  "vol": 513509,
+  "n": 1
+ },
+ {
+  "node": "23_B-02",
+  "no": "B-02",
+  "name": "Membrane disc 9 in",
+  "mat": "EPDM",
+  "kg": 0.9,
+  "made": false,
+  "vol": 648720,
+  "n": 1
+ },
+ {
+  "node": "24_FG-208",
+  "no": "FG-208",
+  "name": "Air drop, 1 in",
+  "mat": "PVC",
+  "kg": 0.72,
+  "made": true,
+  "vol": 513509,
+  "n": 1
+ },
+ {
+  "node": "25_B-02",
+  "no": "B-02",
+  "name": "Membrane disc 9 in",
+  "mat": "EPDM",
+  "kg": 0.9,
+  "made": false,
+  "vol": 648720,
+  "n": 1
+ },
+ {
+  "node": "26_FG-208",
+  "no": "FG-208",
+  "name": "Air drop, 1 in",
+  "mat": "PVC",
+  "kg": 0.72,
+  "made": true,
+  "vol": 513509,
+  "n": 1
+ },
+ {
+  "node": "27_B-02",
+  "no": "B-02",
+  "name": "Membrane disc 9 in",
+  "mat": "EPDM",
+  "kg": 0.9,
+  "made": false,
+  "vol": 648720,
+  "n": 1
+ },
+ {
+  "node": "28_FG-208",
+  "no": "FG-208",
+  "name": "Air drop, 1 in",
+  "mat": "PVC",
+  "kg": 0.72,
+  "made": true,
+  "vol": 513509,
+  "n": 1
+ },
+ {
+  "node": "29_B-02",
+  "no": "B-02",
+  "name": "Membrane disc 9 in",
+  "mat": "EPDM",
+  "kg": 0.9,
+  "made": false,
+  "vol": 648720,
+  "n": 1
+ },
+ {
+  "node": "30_FG-208",
+  "no": "FG-208",
+  "name": "Air drop, 1 in",
+  "mat": "PVC",
+  "kg": 0.72,
+  "made": true,
+  "vol": 513509,
+  "n": 1
+ },
+ {
+  "node": "31_B-02",
+  "no": "B-02",
+  "name": "Membrane disc 9 in",
+  "mat": "EPDM",
+  "kg": 0.9,
+  "made": false,
+  "vol": 648720,
+  "n": 1
+ },
+ {
+  "node": "32_FG-209",
+  "no": "FG-209",
+  "name": "Air manifold, 1 in",
+  "mat": "PVC",
+  "kg": 1.68,
+  "made": true,
+  "vol": 1203108,
+  "n": 1
+ },
+ {
+  "node": "33_FG-210",
+  "no": "FG-210",
+  "name": "Airlift and recycle line, 2 in",
+  "mat": "PVC",
+  "kg": 5.25,
+  "made": true,
+  "vol": 3748864,
+  "n": 1
+ },
+ {
+  "node": "34_FG-211",
+  "no": "FG-211",
+  "name": "Airlift air line, 1/2 in",
+  "mat": "PVC",
+  "kg": 0.46,
+  "made": true,
+  "vol": 330451,
+  "n": 1
+ },
+ {
+  "node": "35_B-04",
+  "no": "B-04",
+  "name": "Riser and lid MH-1",
+  "mat": "HDPE",
+  "kg": 17,
+  "made": false,
+  "vol": 31792906,
+  "n": 1
+ },
+ {
+  "node": "36_B-04",
+  "no": "B-04",
+  "name": "Riser and lid MH-2",
+  "mat": "HDPE",
+  "kg": 17,
+  "made": false,
+  "vol": 31792906,
+  "n": 1
+ },
+ {
+  "node": "37_B-04",
+  "no": "B-04",
+  "name": "Riser and lid MH-3",
+  "mat": "HDPE",
+  "kg": 17,
+  "made": false,
+  "vol": 31792906,
+  "n": 1
+ },
+ {
+  "node": "38_B-04",
+  "no": "B-04",
+  "name": "Riser and lid MH-4",
+  "mat": "HDPE",
+  "kg": 17,
+  "made": false,
+  "vol": 35251986,
+  "n": 1
+ },
+ {
+  "node": "39_B-05",
+  "no": "B-05",
+  "name": "Cleanout riser 6 in",
+  "mat": "HDPE",
+  "kg": 3,
+  "made": false,
+  "vol": 6704422,
+  "n": 1
+ },
+ {
+  "node": "40_B-05",
+  "no": "B-05",
+  "name": "Cleanout riser 6 in",
+  "mat": "HDPE",
+  "kg": 3,
+  "made": false,
+  "vol": 7755628,
+  "n": 1
+ },
+ {
+  "node": "41_B-08",
+  "no": "B-08",
+  "name": "Effluent pump 1/2 hp",
+  "mat": "bought",
+  "kg": 14,
+  "made": false,
+  "vol": 4678224,
+  "n": 1
+ },
+ {
+  "node": "42_FG-212",
+  "no": "FG-212",
+  "name": "Pump discharge, 1-1/4 in",
+  "mat": "PVC",
+  "kg": 1.34,
+  "made": true,
+  "vol": 958351,
+  "n": 1
+ },
+ {
+  "node": "43_FG-301",
+  "no": "FG-301",
+  "name": "Anchor slab",
+  "mat": "concrete",
+  "kg": 2300.74,
+  "made": true,
+  "vol": 958643244,
+  "n": 1
+ },
+ {
+  "node": "44_FG-302",
+  "no": "FG-302",
+  "name": "Hold-down clip",
+  "mat": "steel",
+  "kg": 1.86,
+  "made": true,
+  "vol": 236640,
+  "n": 1
+ },
+ {
+  "node": "45_FG-302",
+  "no": "FG-302",
+  "name": "Hold-down clip",
+  "mat": "steel",
+  "kg": 1.86,
+  "made": true,
+  "vol": 236640,
+  "n": 1
+ },
+ {
+  "node": "46_FG-302",
+  "no": "FG-302",
+  "name": "Hold-down clip",
+  "mat": "steel",
+  "kg": 1.86,
+  "made": true,
+  "vol": 236640,
+  "n": 1
+ },
+ {
+  "node": "47_FG-302",
+  "no": "FG-302",
+  "name": "Hold-down clip",
+  "mat": "steel",
+  "kg": 1.86,
+  "made": true,
+  "vol": 236640,
+  "n": 1
+ },
+ {
+  "node": "48_FG-302",
+  "no": "FG-302",
+  "name": "Hold-down clip",
+  "mat": "steel",
+  "kg": 1.86,
+  "made": true,
+  "vol": 236640,
+  "n": 1
+ },
+ {
+  "node": "49_FG-302",
+  "no": "FG-302",
+  "name": "Hold-down clip",
+  "mat": "steel",
+  "kg": 1.86,
+  "made": true,
+  "vol": 236640,
+  "n": 1
+ },
+ {
+  "node": "50_FG-302",
+  "no": "FG-302",
+  "name": "Hold-down clip",
+  "mat": "steel",
+  "kg": 1.86,
+  "made": true,
+  "vol": 236640,
+  "n": 1
+ },
+ {
+  "node": "51_FG-302",
+  "no": "FG-302",
+  "name": "Hold-down clip",
+  "mat": "steel",
+  "kg": 1.86,
+  "made": true,
+  "vol": 236640,
+  "n": 1
+ },
+ {
+  "node": "52_FG-302",
+  "no": "FG-302",
+  "name": "Hold-down clip",
+  "mat": "steel",
+  "kg": 1.86,
+  "made": true,
+  "vol": 236640,
+  "n": 1
+ },
+ {
+  "node": "53_FG-302",
+  "no": "FG-302",
+  "name": "Hold-down clip",
+  "mat": "steel",
+  "kg": 1.86,
+  "made": true,
+  "vol": 236640,
+  "n": 1
+ },
+ {
+  "node": "54_FG-302",
+  "no": "FG-302",
+  "name": "Hold-down clip",
+  "mat": "steel",
+  "kg": 1.86,
+  "made": true,
+  "vol": 236640,
+  "n": 1
+ },
+ {
+  "node": "55_FG-302",
+  "no": "FG-302",
+  "name": "Hold-down clip",
+  "mat": "steel",
+  "kg": 1.86,
+  "made": true,
+  "vol": 236640,
+  "n": 1
+ },
+ {
+  "node": "56_FG-301",
+  "no": "FG-301",
+  "name": "Anchor slab",
+  "mat": "concrete",
+  "kg": 2300.74,
+  "made": true,
+  "vol": 958643244,
+  "n": 1
+ },
+ {
+  "node": "57_FG-302",
+  "no": "FG-302",
+  "name": "Hold-down clip",
+  "mat": "steel",
+  "kg": 1.86,
+  "made": true,
+  "vol": 236640,
+  "n": 1
+ },
+ {
+  "node": "58_FG-302",
+  "no": "FG-302",
+  "name": "Hold-down clip",
+  "mat": "steel",
+  "kg": 1.86,
+  "made": true,
+  "vol": 236640,
+  "n": 1
+ },
+ {
+  "node": "59_FG-302",
+  "no": "FG-302",
+  "name": "Hold-down clip",
+  "mat": "steel",
+  "kg": 1.86,
+  "made": true,
+  "vol": 236640,
+  "n": 1
+ },
+ {
+  "node": "60_FG-302",
+  "no": "FG-302",
+  "name": "Hold-down clip",
+  "mat": "steel",
+  "kg": 1.86,
+  "made": true,
+  "vol": 236640,
+  "n": 1
+ },
+ {
+  "node": "61_FG-302",
+  "no": "FG-302",
+  "name": "Hold-down clip",
+  "mat": "steel",
+  "kg": 1.86,
+  "made": true,
+  "vol": 236640,
+  "n": 1
+ },
+ {
+  "node": "62_FG-302",
+  "no": "FG-302",
+  "name": "Hold-down clip",
+  "mat": "steel",
+  "kg": 1.86,
+  "made": true,
+  "vol": 236640,
+  "n": 1
+ },
+ {
+  "node": "63_FG-302",
+  "no": "FG-302",
+  "name": "Hold-down clip",
+  "mat": "steel",
+  "kg": 1.86,
+  "made": true,
+  "vol": 236640,
+  "n": 1
+ },
+ {
+  "node": "64_FG-302",
+  "no": "FG-302",
+  "name": "Hold-down clip",
+  "mat": "steel",
+  "kg": 1.86,
+  "made": true,
+  "vol": 236640,
+  "n": 1
+ },
+ {
+  "node": "65_FG-302",
+  "no": "FG-302",
+  "name": "Hold-down clip",
+  "mat": "steel",
+  "kg": 1.86,
+  "made": true,
+  "vol": 236640,
+  "n": 1
+ },
+ {
+  "node": "66_FG-302",
+  "no": "FG-302",
+  "name": "Hold-down clip",
+  "mat": "steel",
+  "kg": 1.86,
+  "made": true,
+  "vol": 236640,
+  "n": 1
+ },
+ {
+  "node": "67_FG-302",
+  "no": "FG-302",
+  "name": "Hold-down clip",
+  "mat": "steel",
+  "kg": 1.86,
+  "made": true,
+  "vol": 236640,
+  "n": 1
+ },
+ {
+  "node": "68_FG-302",
+  "no": "FG-302",
+  "name": "Hold-down clip",
+  "mat": "steel",
+  "kg": 1.86,
+  "made": true,
+  "vol": 236640,
+  "n": 1
+ },
+ {
+  "node": "69_FG-301",
+  "no": "FG-301",
+  "name": "Anchor slab",
+  "mat": "concrete",
+  "kg": 2300.74,
+  "made": true,
+  "vol": 958643244,
+  "n": 1
+ },
+ {
+  "node": "70_FG-302",
+  "no": "FG-302",
+  "name": "Hold-down clip",
+  "mat": "steel",
+  "kg": 1.86,
+  "made": true,
+  "vol": 236640,
+  "n": 1
+ },
+ {
+  "node": "71_FG-302",
+  "no": "FG-302",
+  "name": "Hold-down clip",
+  "mat": "steel",
+  "kg": 1.86,
+  "made": true,
+  "vol": 236640,
+  "n": 1
+ },
+ {
+  "node": "72_FG-302",
+  "no": "FG-302",
+  "name": "Hold-down clip",
+  "mat": "steel",
+  "kg": 1.86,
+  "made": true,
+  "vol": 236640,
+  "n": 1
+ },
+ {
+  "node": "73_FG-302",
+  "no": "FG-302",
+  "name": "Hold-down clip",
+  "mat": "steel",
+  "kg": 1.86,
+  "made": true,
+  "vol": 236640,
+  "n": 1
+ },
+ {
+  "node": "74_FG-302",
+  "no": "FG-302",
+  "name": "Hold-down clip",
+  "mat": "steel",
+  "kg": 1.86,
+  "made": true,
+  "vol": 236640,
+  "n": 1
+ },
+ {
+  "node": "75_FG-302",
+  "no": "FG-302",
+  "name": "Hold-down clip",
+  "mat": "steel",
+  "kg": 1.86,
+  "made": true,
+  "vol": 236640,
+  "n": 1
+ },
+ {
+  "node": "76_FG-302",
+  "no": "FG-302",
+  "name": "Hold-down clip",
+  "mat": "steel",
+  "kg": 1.86,
+  "made": true,
+  "vol": 236640,
+  "n": 1
+ },
+ {
+  "node": "77_FG-302",
+  "no": "FG-302",
+  "name": "Hold-down clip",
+  "mat": "steel",
+  "kg": 1.86,
+  "made": true,
+  "vol": 236640,
+  "n": 1
+ },
+ {
+  "node": "78_FG-302",
+  "no": "FG-302",
+  "name": "Hold-down clip",
+  "mat": "steel",
+  "kg": 1.86,
+  "made": true,
+  "vol": 236640,
+  "n": 1
+ },
+ {
+  "node": "79_FG-302",
+  "no": "FG-302",
+  "name": "Hold-down clip",
+  "mat": "steel",
+  "kg": 1.86,
+  "made": true,
+  "vol": 236640,
+  "n": 1
+ },
+ {
+  "node": "80_FG-302",
+  "no": "FG-302",
+  "name": "Hold-down clip",
+  "mat": "steel",
+  "kg": 1.86,
+  "made": true,
+  "vol": 236640,
+  "n": 1
+ },
+ {
+  "node": "81_FG-302",
+  "no": "FG-302",
+  "name": "Hold-down clip",
+  "mat": "steel",
+  "kg": 1.86,
+  "made": true,
+  "vol": 236640,
+  "n": 1
+ },
+ {
+  "node": "82_FG-401",
+  "no": "FG-401",
+  "name": "Service pedestal: air pump below, panel above",
+  "mat": "FRP",
+  "kg": 19.13,
+  "made": true,
+  "vol": 12756381,
+  "n": 1
+ },
+ {
+  "node": "83_FG-403",
+  "no": "FG-403",
+  "name": "Pedestal rain cap",
+  "mat": "FRP",
+  "kg": 20.52,
+  "made": true,
+  "vol": 13680086,
+  "n": 1
+ },
+ {
+  "node": "84_FG-402",
+  "no": "FG-402",
+  "name": "Pedestal pad",
+  "mat": "concrete",
+  "kg": 151.2,
+  "made": true,
+  "vol": 63000000,
+  "n": 1
+ },
+ {
+  "node": "85_B-01",
+  "no": "B-01",
+  "name": "Air pump HP-200",
+  "mat": "bought",
+  "kg": 9,
+  "made": false,
+  "vol": 20064000,
+  "n": 1
+ },
+ {
+  "node": "86_E-CP1",
+  "no": "E-CP1",
+  "name": "Control panel NEMA 4X",
+  "mat": "bought",
+  "kg": 8,
+  "made": false,
+  "vol": 16350049,
+  "n": 1
+ },
+ {
+  "node": "87_PL1",
+  "no": "PL1",
+  "name": "Alarm beacon",
+  "mat": "bought",
+  "kg": 0.4,
+  "made": false,
+  "vol": 330612,
+  "n": 1
+ }
+]

@@ -1,0 +1,20 @@
+wire,from,to,awg,color,use
+L1,TB1-1,CB1 line,12,BK,"Alarm and air circuit, 15 A feed"
+L2,TB1-2,CB2 line,12,BK,"Pump circuit, 20 A feed"
+N,TB1-3,Neutral bar,12,WH,Neutral
+PE,TB1-4,Ground bar,12,GN,Equipment ground
+10,CB1 load,"TB2-1, S3, PS1, FS2, FS3",14,RD,Protected alarm and air supply
+11,TB2-1,B-01 air pump,14,BK,"Air pump, 200 W, via weatherproof outlet"
+12,PS1 NC,K1 coil,14,RD,Low air pressure (closes on fall under 1.2 psi)
+13,FS3,K2 coil,14,RD,"High water, aeration compartment"
+14,FS2,K3 coil,14,RD,Pump tank half full
+15,"K1, K2, K3 NO",PL1 beacon,14,RD,Any alarm: red beacon stays on
+16,K4 NC,AH1 horn,14,RD,"Horn, muted by S2"
+17,S2,K4 coil,14,RD,"Mute relay, seals in until alarm clears"
+20,CB2 load,S1 HOA,12,BK,Protected pump supply
+21,S1 AUTO,"TR1, K3 NO",14,RD,Auto supply
+22,TR1,FS1,14,RD,1 to 6 am window
+23,K3 NO via J1,FS1,14,RD,"Half-full override, link J1"
+24,FS1,M1 coil,14,RD,"Low-level cut-off, opens at 4.5 in"
+25,S1 HAND,M1 coil,14,RD,"Hand, spring return"
+26,M1 NO,B-08 pump,12,BK,"Pump, 115 V, 10 A"
