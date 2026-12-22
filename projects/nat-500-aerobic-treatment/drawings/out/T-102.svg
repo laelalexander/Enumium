@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3456" height="2304" viewBox="0 0 3456 2304" font-family="Helvetica,Arial,sans-serif">
+<rect width="100%" height="100%" fill="#fff"/>
+<defs><pattern id="hA" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#546e7a" stroke-width="1"/></pattern><pattern id="hB" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(135)"><line x1="0" y1="0" x2="0" y2="8" stroke="#546e7a" stroke-width="1"/></pattern><pattern id="hC" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" stroke="#546e7a" stroke-width="0.9"/></pattern><pattern id="hS" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="14" stroke="#546e7a" stroke-width="0.8"/><line x1="4" y1="0" x2="4" y2="14" stroke="#546e7a" stroke-width="0.8"/></pattern></defs>
+<rect x="24" y="24" width="3408" height="2256" fill="none" stroke="#111" stroke-width="3"/>
+<text x="237.0" y="18" font-size="14" text-anchor="middle">8</text><text x="237.0" y="2298" font-size="14" text-anchor="middle">8</text>
+<text x="663.0" y="18" font-size="14" text-anchor="middle">7</text><text x="663.0" y="2298" font-size="14" text-anchor="middle">7</text>
+<text x="1089.0" y="18" font-size="14" text-anchor="middle">6</text><text x="1089.0" y="2298" font-size="14" text-anchor="middle">6</text>
+<text x="1515.0" y="18" font-size="14" text-anchor="middle">5</text><text x="1515.0" y="2298" font-size="14" text-anchor="middle">5</text>
+<text x="1941.0" y="18" font-size="14" text-anchor="middle">4</text><text x="1941.0" y="2298" font-size="14" text-anchor="middle">4</text>
+<text x="2367.0" y="18" font-size="14" text-anchor="middle">3</text><text x="2367.0" y="2298" font-size="14" text-anchor="middle">3</text>
+<text x="2793.0" y="18" font-size="14" text-anchor="middle">2</text><text x="2793.0" y="2298" font-size="14" text-anchor="middle">2</text>
+<text x="3219.0" y="18" font-size="14" text-anchor="middle">1</text><text x="3219.0" y="2298" font-size="14" text-anchor="middle">1</text>
+<text x="12" y="212.0" font-size="14" text-anchor="middle">F</text><text x="3444" y="212.0" font-size="14" text-anchor="middle">F</text>
+<text x="12" y="588.0" font-size="14" text-anchor="middle">E</text><text x="3444" y="588.0" font-size="14" text-anchor="middle">E</text>
+<text x="12" y="964.0" font-size="14" text-anchor="middle">D</text><text x="3444" y="964.0" font-size="14" text-anchor="middle">D</text>
+<text x="12" y="1340.0" font-size="14" text-anchor="middle">C</text><text x="3444" y="1340.0" font-size="14" text-anchor="middle">C</text>
+<text x="12" y="1716.0" font-size="14" text-anchor="middle">B</text><text x="3444" y="1716.0" font-size="14" text-anchor="middle">B</text>
+<text x="12" y="2092.0" font-size="14" text-anchor="middle">A</text><text x="3444" y="2092.0" font-size="14" text-anchor="middle">A</text>
+<g><rect x="2312" y="1850" width="1120" height="430" fill="#fff" stroke="#111" stroke-width="2"/>
+<text x="2324" y="1884" font-size="26" font-weight="bold">FORM JACKET PANELS AND DECK</text>
+<text x="2324" y="1910" font-size="16">Casting forms for NAT-500 and PT-1300</text>
+<line x1="2312" y1="1922" x2="3432" y2="1922" stroke="#111"/>
+<rect x="2312.0" y="1922" width="560.0" height="50" fill="none" stroke="#90a4ae" stroke-width="0.8"/><text x="2318.0" y="1938" font-size="14" fill="#555">DRAWING NO.</text>
+<text x="2318.0" y="1962" font-size="18" font-weight="bold">T-102</text>
+<rect x="2872.0" y="1922" width="280.0" height="50" fill="none" stroke="#90a4ae" stroke-width="0.8"/><text x="2878.0" y="1938" font-size="14" fill="#555">REV</text>
+<text x="2878.0" y="1962" font-size="18" font-weight="bold">A</text>
+<rect x="3152.0" y="1922" width="280.0" height="50" fill="none" stroke="#90a4ae" stroke-width="0.8"/><text x="3158.0" y="1938" font-size="14" fill="#555">SCALE</text>
+<text x="3158.0" y="1962" font-size="18" font-weight="normal">1:10</text>
+<rect x="2312.0" y="1972" width="1120.0" height="50" fill="none" stroke="#90a4ae" stroke-width="0.8"/><text x="2318.0" y="1988" font-size="14" fill="#555">MATERIAL</text>
+<text x="2318.0" y="2012" font-size="18" font-weight="normal">SKIN A36 6.4 [1/4] · RIBS C5x6.7 · DECK A36 9.5 [3/8] ON W6x9</text>
+<rect x="2312.0" y="2022" width="1120.0" height="50" fill="none" stroke="#90a4ae" stroke-width="0.8"/><text x="2318.0" y="2038" font-size="14" fill="#555">FINISH</text>
+<text x="2318.0" y="2062" font-size="18" font-weight="normal">INSIDE FACE FREE OF SPATTER, OIL</text>
+<rect x="2312.0" y="2072" width="280.0" height="50" fill="none" stroke="#90a4ae" stroke-width="0.8"/><text x="2318.0" y="2088" font-size="14" fill="#555">MASS (CALC.)</text>
+<text x="2318.0" y="2112" font-size="18" font-weight="normal">-</text>
+<rect x="2592.0" y="2072" width="280.0" height="50" fill="none" stroke="#90a4ae" stroke-width="0.8"/><text x="2598.0" y="2088" font-size="14" fill="#555">QTY PER UNIT</text>
+<text x="2598.0" y="2112" font-size="18" font-weight="normal">1 SET</text>
+<rect x="2872.0" y="2072" width="280.0" height="50" fill="none" stroke="#90a4ae" stroke-width="0.8"/><text x="2878.0" y="2088" font-size="14" fill="#555">UNITS</text>
+<text x="2878.0" y="2112" font-size="18" font-weight="normal">mm [in]</text>
+<rect x="3152.0" y="2072" width="280.0" height="50" fill="none" stroke="#90a4ae" stroke-width="0.8"/><text x="3158.0" y="2088" font-size="14" fill="#555">SHEET</text>
+<text x="3158.0" y="2112" font-size="18" font-weight="normal">ARCH D · 21 of 21</text>
+<rect x="2312.0" y="2122" width="560.0" height="50" fill="none" stroke="#90a4ae" stroke-width="0.8"/><text x="2318.0" y="2138" font-size="14" fill="#555">DRAWN</text>
+<text x="2318.0" y="2162" font-size="18" font-weight="normal">NERO Design Studios</text>
+<rect x="2872.0" y="2122" width="280.0" height="50" fill="none" stroke="#90a4ae" stroke-width="0.8"/><text x="2878.0" y="2138" font-size="14" fill="#555">DATE</text>
+<text x="2878.0" y="2162" font-size="18" font-weight="normal">2026-12-22</text>
+<rect x="3152.0" y="2122" width="280.0" height="50" fill="none" stroke="#90a4ae" stroke-width="0.8"/><text x="3158.0" y="2138" font-size="14" fill="#555">STATUS</text>
+<text x="3158.0" y="2162" font-size="18" font-weight="normal">PROTOTYPE, FOR REVIEW</text>
+<text x="2324" y="2192" font-size="14">UNLESS NOTED: FORM: LENGTHS ±3 [±.12] · DIAGONALS WITHIN 3 [.12] · THIRD-ANGLE PROJECTION · BREAK EDGES 0.5 [.02] · ASME Y14.5</text>
+<text x="2324" y="2210" font-size="14" fill="#333">Noitavonne Manufacturing | NERO Design Studios CAD (Prototype / Mechanical / CAD / Industrial Design) | Noitavonne on-prem engineering</text>
+<text x="2324" y="2228" font-size="14" fill="#333">system. Nero and Anatomy are built by Noitavonne.</text>
+</g>
+<polygon points="200.00,900.00 1086.97,900.00 1086.97,259.92 200.00,259.92" stroke="#111" stroke-width="2" fill="none" fill-opacity="1.0" stroke-linejoin="round"/>
+<polygon points="200.00,259.92 1086.97,259.92 1086.97,223.34 200.00,223.34" stroke="#111" stroke-width="2" fill="#eef" fill-opacity="1.0" stroke-linejoin="round"/>
+<polygon points="200.00,900.00 218.00,900.00 218.00,262.08 200.00,262.08" stroke="#111" stroke-width="2" fill="#e8eaed" fill-opacity="1.0" stroke-linejoin="round"/>
+<polygon points="301.87,900.00 319.87,900.00 319.87,262.08 301.87,262.08" stroke="#111" stroke-width="2" fill="#e8eaed" fill-opacity="1.0" stroke-linejoin="round"/>
+<polygon points="412.74,900.00 430.74,900.00 430.74,262.08 412.74,262.08" stroke="#111" stroke-width="2" fill="#e8eaed" fill-opacity="1.0" stroke-linejoin="round"/>
+<polygon points="523.61,900.00 541.61,900.00 541.61,262.08 523.61,262.08" stroke="#111" stroke-width="2" fill="#e8eaed" fill-opacity="1.0" stroke-linejoin="round"/>
+<polygon points="634.48,900.00 652.48,900.00 652.48,262.08 634.48,262.08" stroke="#111" stroke-width="2" fill="#e8eaed" fill-opacity="1.0" stroke-linejoin="round"/>
+<polygon points="745.35,900.00 763.35,900.00 763.35,262.08 745.35,262.08" stroke="#111" stroke-width="2" fill="#e8eaed" fill-opacity="1.0" stroke-linejoin="round"/>
+<polygon points="856.23,900.00 874.23,900.00 874.23,262.08 856.23,262.08" stroke="#111" stroke-width="2" fill="#e8eaed" fill-opacity="1.0" stroke-linejoin="round"/>
+<polygon points="967.10,900.00 985.10,900.00 985.10,262.08 967.10,262.08" stroke="#111" stroke-width="2" fill="#e8eaed" fill-opacity="1.0" stroke-linejoin="round"/>
+<polygon points="1068.97,900.00 1086.97,900.00 1086.97,262.08 1068.97,262.08" stroke="#111" stroke-width="2" fill="#e8eaed" fill-opacity="1.0" stroke-linejoin="round"/>
+<circle cx="209.00" cy="846.00" r="3.24" stroke="#111" stroke-width="2" fill="#fff"/>
+<circle cx="1077.97" cy="846.00" r="3.24" stroke="#111" stroke-width="2" fill="#fff"/>
+<circle cx="209.00" cy="684.00" r="3.24" stroke="#111" stroke-width="2" fill="#fff"/>
+<circle cx="1077.97" cy="684.00" r="3.24" stroke="#111" stroke-width="2" fill="#fff"/>
+<circle cx="209.00" cy="504.00" r="3.24" stroke="#111" stroke-width="2" fill="#fff"/>
+<circle cx="1077.97" cy="504.00" r="3.24" stroke="#111" stroke-width="2" fill="#fff"/>
+<circle cx="209.00" cy="324.00" r="3.24" stroke="#111" stroke-width="2" fill="#fff"/>
+<circle cx="1077.97" cy="324.00" r="3.24" stroke="#111" stroke-width="2" fill="#fff"/>
+<g stroke="#b00020" fill="#b00020" stroke-width="0.9"><line x1="200.0" y1="903.0" x2="200.0" y2="952.0" stroke-width="0.7"/><line x1="1087.0" y1="903.0" x2="1087.0" y2="952.0" stroke-width="0.7"/><line x1="200.0" y1="946.0" x2="1087.0" y2="946.0"/><path d="M200.0,946.0 L211.0,949.5 L211.0,942.5 z" stroke="none"/><path d="M1087.0,946.0 L1076.0,942.5 L1076.0,949.5 z" stroke="none"/><text transform="translate(643.5,946.0) rotate(0.0)" y="-6" font-size="14" text-anchor="middle" stroke="none">2463.8 [97.0]</text></g>
+<g stroke="#b00020" fill="#b00020" stroke-width="0.9"><line x1="200.0" y1="256.9" x2="200.0" y2="193.9" stroke-width="0.7"/><line x1="310.9" y1="256.9" x2="310.9" y2="193.9" stroke-width="0.7"/><line x1="200.0" y1="199.9" x2="310.9" y2="199.9"/><path d="M200.0,199.9 L211.0,203.4 L211.0,196.4 z" stroke="none"/><path d="M310.9,199.9 L299.9,196.4 L299.9,203.4 z" stroke="none"/><text transform="translate(255.4,199.9) rotate(0.0)" y="-6" font-size="14" text-anchor="middle" stroke="none">308 [12.12] RIB PITCH</text></g>
+<text x="200" y="110" font-size="22" text-anchor="start" fill="#111" font-weight="bold">PANEL A SIDE</text>
+<text x="200" y="132" font-size="15" text-anchor="start" fill="#111">2 OFF · used on both tanks</text>
+<g stroke="#b00020" fill="#b00020" stroke-width="0.9"><line x1="197.0" y1="900.0" x2="134.0" y2="900.0" stroke-width="0.7"/><line x1="197.0" y1="259.9" x2="134.0" y2="259.9" stroke-width="0.7"/><line x1="140.0" y1="900.0" x2="140.0" y2="259.9"/><path d="M140.0,900.0 L143.5,889.0 L136.5,889.0 z" stroke="none"/><path d="M140.0,259.9 L136.5,270.9 L143.5,270.9 z" stroke="none"/><text transform="translate(140.0,580.0) rotate(-270.0)" y="-6" font-size="14" text-anchor="middle" stroke="none">1778 [70.0]</text></g>
+<g stroke="#b00020" fill="#b00020" stroke-width="0.9"><line x1="197.0" y1="259.9" x2="134.0" y2="259.9" stroke-width="0.7"/><line x1="197.0" y1="223.3" x2="134.0" y2="223.3" stroke-width="0.7"/><line x1="140.0" y1="259.9" x2="140.0" y2="223.3"/><path d="M140.0,259.9 L143.5,248.9 L136.5,248.9 z" stroke="none"/><path d="M140.0,223.3 L136.5,234.3 L143.5,234.3 z" stroke="none"/><text transform="translate(140.0,241.6) rotate(-270.0)" y="-6" font-size="14" text-anchor="middle" stroke="none">101.6 [4.0]</text></g>
+<g stroke="#4a148c" fill="none" stroke-width="1.4"><line x1="643.5" y1="648.0" x2="693.9" y2="540.0"/><line x1="693.9" y1="540.0" x2="813.9" y2="540.0"/><path d="M643.5,648.0 L645.4,634.5 L652.6,637.9 z" fill="#4a148c"/><path d="M735.3,540.0 L735.3,557.0 L753.3,540.0"/><path d="M735.3,540.0 L735.3,523.0 L753.3,540.0"/><text x="728.3" y="556.0" font-size="14" fill="#4a148c" stroke="none" text-anchor="end">5</text><text x="728.3" y="535.0" font-size="14" fill="#4a148c" stroke="none" text-anchor="end">5</text><text x="760.3" y="556.0" font-size="14" fill="#4a148c" stroke="none">75-150</text><path d="M813.9,540.0 l10,-9 M813.9,540.0 l10,9"/><text x="829.9" y="545.0" font-size="14" fill="#4a148c" stroke="none" text-anchor="start">RIB TO SKIN</text></g>
+<polygon points="1330.00,900.00 1668.33,900.00 1668.33,259.92 1330.00,259.92" stroke="#111" stroke-width="2" fill="none" fill-opacity="1.0" stroke-linejoin="round"/>
+<polygon points="1330.00,259.92 1668.33,259.92 1668.33,223.34 1330.00,223.34" stroke="#111" stroke-width="2" fill="#eef" fill-opacity="1.0" stroke-linejoin="round"/>
+<polygon points="1330.00,900.00 1348.00,900.00 1348.00,262.08 1330.00,262.08" stroke="#111" stroke-width="2" fill="#e8eaed" fill-opacity="1.0" stroke-linejoin="round"/>
+<polygon points="1433.78,900.00 1451.78,900.00 1451.78,262.08 1433.78,262.08" stroke="#111" stroke-width="2" fill="#e8eaed" fill-opacity="1.0" stroke-linejoin="round"/>
+<polygon points="1546.55,900.00 1564.55,900.00 1564.55,262.08 1546.55,262.08" stroke="#111" stroke-width="2" fill="#e8eaed" fill-opacity="1.0" stroke-linejoin="round"/>
+<polygon points="1650.33,900.00 1668.33,900.00 1668.33,262.08 1650.33,262.08" stroke="#111" stroke-width="2" fill="#e8eaed" fill-opacity="1.0" stroke-linejoin="round"/>
+<circle cx="1339.00" cy="846.00" r="3.24" stroke="#111" stroke-width="2" fill="#fff"/>
+<circle cx="1659.33" cy="846.00" r="3.24" stroke="#111" stroke-width="2" fill="#fff"/>
+<circle cx="1339.00" cy="684.00" r="3.24" stroke="#111" stroke-width="2" fill="#fff"/>
+<circle cx="1659.33" cy="684.00" r="3.24" stroke="#111" stroke-width="2" fill="#fff"/>
+<circle cx="1339.00" cy="504.00" r="3.24" stroke="#111" stroke-width="2" fill="#fff"/>
+<circle cx="1659.33" cy="504.00" r="3.24" stroke="#111" stroke-width="2" fill="#fff"/>
+<circle cx="1339.00" cy="324.00" r="3.24" stroke="#111" stroke-width="2" fill="#fff"/>
+<circle cx="1659.33" cy="324.00" r="3.24" stroke="#111" stroke-width="2" fill="#fff"/>
+<g stroke="#b00020" fill="#b00020" stroke-width="0.9"><line x1="1330.0" y1="903.0" x2="1330.0" y2="952.0" stroke-width="0.7"/><line x1="1668.3" y1="903.0" x2="1668.3" y2="952.0" stroke-width="0.7"/><line x1="1330.0" y1="946.0" x2="1668.3" y2="946.0"/><path d="M1330.0,946.0 L1341.0,949.5 L1341.0,942.5 z" stroke="none"/><path d="M1668.3,946.0 L1657.3,942.5 L1657.3,949.5 z" stroke="none"/><text transform="translate(1499.2,946.0) rotate(0.0)" y="-6" font-size="14" text-anchor="middle" stroke="none">939.8 [37.0]</text></g>
+<g stroke="#b00020" fill="#b00020" stroke-width="0.9"><line x1="1330.0" y1="256.9" x2="1330.0" y2="193.9" stroke-width="0.7"/><line x1="1442.8" y1="256.9" x2="1442.8" y2="193.9" stroke-width="0.7"/><line x1="1330.0" y1="199.9" x2="1442.8" y2="199.9"/><path d="M1330.0,199.9 L1341.0,203.4 L1341.0,196.4 z" stroke="none"/><path d="M1442.8,199.9 L1431.8,196.4 L1431.8,203.4 z" stroke="none"/><text transform="translate(1386.4,199.9) rotate(0.0)" y="-6" font-size="14" text-anchor="middle" stroke="none">313 [12.33] RIB PITCH</text></g>
+<text x="1330" y="110" font-size="22" text-anchor="start" fill="#111" font-weight="bold">PANEL B SIDE</text>
+<text x="1330" y="132" font-size="15" text-anchor="start" fill="#111">2 OFF · NAT-500 only</text>
+<polygon points="1920.00,900.00 2541.79,900.00 2541.79,259.92 1920.00,259.92" stroke="#111" stroke-width="2" fill="none" fill-opacity="1.0" stroke-linejoin="round"/>
+<polygon points="1920.00,259.92 2541.79,259.92 2541.79,223.34 1920.00,223.34" stroke="#111" stroke-width="2" fill="#eef" fill-opacity="1.0" stroke-linejoin="round"/>
+<polygon points="1920.00,900.00 1938.00,900.00 1938.00,262.08 1920.00,262.08" stroke="#111" stroke-width="2" fill="#e8eaed" fill-opacity="1.0" stroke-linejoin="round"/>
+<polygon points="2014.63,900.00 2032.63,900.00 2032.63,262.08 2014.63,262.08" stroke="#111" stroke-width="2" fill="#e8eaed" fill-opacity="1.0" stroke-linejoin="round"/>
+<polygon points="2118.26,900.00 2136.26,900.00 2136.26,262.08 2118.26,262.08" stroke="#111" stroke-width="2" fill="#e8eaed" fill-opacity="1.0" stroke-linejoin="round"/>
+<polygon points="2221.90,900.00 2239.90,900.00 2239.90,262.08 2221.90,262.08" stroke="#111" stroke-width="2" fill="#e8eaed" fill-opacity="1.0" stroke-linejoin="round"/>
+<polygon points="2325.53,900.00 2343.53,900.00 2343.53,262.08 2325.53,262.08" stroke="#111" stroke-width="2" fill="#e8eaed" fill-opacity="1.0" stroke-linejoin="round"/>
+<polygon points="2429.16,900.00 2447.16,900.00 2447.16,262.08 2429.16,262.08" stroke="#111" stroke-width="2" fill="#e8eaed" fill-opacity="1.0" stroke-linejoin="round"/>
+<polygon points="2523.79,900.00 2541.79,900.00 2541.79,262.08 2523.79,262.08" stroke="#111" stroke-width="2" fill="#e8eaed" fill-opacity="1.0" stroke-linejoin="round"/>
+<circle cx="1929.00" cy="846.00" r="3.24" stroke="#111" stroke-width="2" fill="#fff"/>
+<circle cx="2532.79" cy="846.00" r="3.24" stroke="#111" stroke-width="2" fill="#fff"/>
+<circle cx="1929.00" cy="684.00" r="3.24" stroke="#111" stroke-width="2" fill="#fff"/>
+<circle cx="2532.79" cy="684.00" r="3.24" stroke="#111" stroke-width="2" fill="#fff"/>
+<circle cx="1929.00" cy="504.00" r="3.24" stroke="#111" stroke-width="2" fill="#fff"/>
+<circle cx="2532.79" cy="504.00" r="3.24" stroke="#111" stroke-width="2" fill="#fff"/>
+<circle cx="1929.00" cy="324.00" r="3.24" stroke="#111" stroke-width="2" fill="#fff"/>
+<circle cx="2532.79" cy="324.00" r="3.24" stroke="#111" stroke-width="2" fill="#fff"/>
+<g stroke="#b00020" fill="#b00020" stroke-width="0.9"><line x1="1920.0" y1="903.0" x2="1920.0" y2="952.0" stroke-width="0.7"/><line x1="2541.8" y1="903.0" x2="2541.8" y2="952.0" stroke-width="0.7"/><line x1="1920.0" y1="946.0" x2="2541.8" y2="946.0"/><path d="M1920.0,946.0 L1931.0,949.5 L1931.0,942.5 z" stroke="none"/><path d="M2541.8,946.0 L2530.8,942.5 L2530.8,949.5 z" stroke="none"/><text transform="translate(2230.9,946.0) rotate(0.0)" y="-6" font-size="14" text-anchor="middle" stroke="none">1727.2 [68.0]</text></g>
+<g stroke="#b00020" fill="#b00020" stroke-width="0.9"><line x1="1920.0" y1="256.9" x2="1920.0" y2="193.9" stroke-width="0.7"/><line x1="2023.6" y1="256.9" x2="2023.6" y2="193.9" stroke-width="0.7"/><line x1="1920.0" y1="199.9" x2="2023.6" y2="199.9"/><path d="M1920.0,199.9 L1931.0,203.4 L1931.0,196.4 z" stroke="none"/><path d="M2023.6,199.9 L2012.6,196.4 L2012.6,203.4 z" stroke="none"/><text transform="translate(1971.8,199.9) rotate(0.0)" y="-6" font-size="14" text-anchor="middle" stroke="none">288 [11.33] RIB PITCH</text></g>
+<text x="1920" y="110" font-size="22" text-anchor="start" fill="#111" font-weight="bold">END PANEL</text>
+<text x="1920" y="132" font-size="15" text-anchor="start" fill="#111">2 OFF · both tanks</text>
+<g stroke="#b00020" fill="#b00020" stroke-width="0.9"><line x1="2532.8" y1="504.0" x2="2340.2" y2="993.6"/><line x1="2340.2" y1="993.6" x2="2322.2" y2="993.6"/><path d="M2532.8,504.0 L2531.7,516.4 L2525.1,513.9 z" stroke="none"/><text x="2316.2" y="998.6" font-size="15" text-anchor="end" stroke="none">8x Ø18 [.71] FOR 5/8-11 BOLTS</text><text x="2316.2" y="1016.6" font-size="15" text-anchor="end" stroke="none">4 EACH VERTICAL EDGE,</text><text x="2316.2" y="1034.6" font-size="15" text-anchor="end" stroke="none">EPDM STRIP IN THE JOINT</text></g>
+<polygon points="420.00,2035.00 426.67,2035.00 426.67,1720.00 420.00,1720.00" stroke="#111" stroke-width="2" fill="#667" fill-opacity="1.0" stroke-linejoin="round"/>
+<polygon points="426.67,2035.00 560.02,2035.00 560.02,1735.75 426.67,1735.75" stroke="#111" stroke-width="2" fill="#e8eaed" fill-opacity="1.0" stroke-linejoin="round"/>
+<polygon points="420.00,1726.67 586.69,1726.67 586.69,1720.00 420.00,1720.00" stroke="#111" stroke-width="2" fill="#667" fill-opacity="1.0" stroke-linejoin="round"/>
+<polygon points="580.02,1720.00 586.69,1720.00 586.69,1613.32 580.02,1613.32" stroke="#111" stroke-width="2" fill="#667" fill-opacity="1.0" stroke-linejoin="round"/>
+<polygon points="560.02,1741.00 580.02,1726.67 560.02,1726.67" stroke="#111" stroke-width="2" fill="#ccc" fill-opacity="1.0" stroke-linejoin="round"/>
+<polygon points="262.50,2035.00 420.00,2035.00 420.00,1720.00 580.02,1720.00 580.02,1613.32 262.50,1613.32" stroke="#111" stroke-width="2" fill="url(#hC)" fill-opacity="1.0" stroke-linejoin="round"/>
+<g stroke="#b00020" fill="#b00020" stroke-width="0.9"><line x1="420.0" y1="1610.3" x2="420.0" y2="1567.3" stroke-width="0.7"/><line x1="580.0" y1="1610.3" x2="580.0" y2="1567.3" stroke-width="0.7"/><line x1="420.0" y1="1573.3" x2="580.0" y2="1573.3"/><path d="M420.0,1573.3 L431.0,1576.8 L431.0,1569.8 z" stroke="none"/><path d="M580.0,1573.3 L569.0,1569.8 L569.0,1576.8 z" stroke="none"/><text transform="translate(500.0,1573.3) rotate(0.0)" y="-6" font-size="14" text-anchor="middle" stroke="none">152.4 [6.0]</text></g>
+<g stroke="#b00020" fill="#b00020" stroke-width="0.9"><line x1="589.7" y1="1720.0" x2="632.7" y2="1720.0" stroke-width="0.7"/><line x1="589.7" y1="1613.3" x2="632.7" y2="1613.3" stroke-width="0.7"/><line x1="626.7" y1="1720.0" x2="626.7" y2="1613.3"/><path d="M626.7,1720.0 L630.2,1709.0 L623.2,1709.0 z" stroke="none"/><path d="M626.7,1613.3 L623.2,1624.3 L630.2,1624.3 z" stroke="none"/><text transform="translate(626.7,1666.7) rotate(-270.0)" y="-6" font-size="14" text-anchor="middle" stroke="none">101.6 [4.0]</text></g>
+<g stroke="#b00020" fill="#b00020" stroke-width="0.9"><line x1="483.0" y1="1726.7" x2="693.0" y2="1835.5"/><line x1="693.0" y1="1835.5" x2="711.0" y2="1835.5"/><path d="M483.0,1726.7 L495.3,1729.1 L492.0,1735.3 z" stroke="none"/><text x="717.0" y="1840.5" font-size="15" text-anchor="start" stroke="none">TOE SHELF 6.4 [1/4], GUSSET AT EVERY RIB</text><text x="717.0" y="1858.5" font-size="15" text-anchor="start" stroke="none">BOLTED ON, COMES OFF WITH THE PANEL</text></g>
+<text x="240" y="1450" font-size="22" text-anchor="start" fill="#111" font-weight="bold">SECTION: TOE SHELF AT THE TOP OF THE JACKET</text>
+<text x="240" y="1472" font-size="15" text-anchor="start" fill="#111">The shelf forms the 6 in anti-flotation toe</text>
+<polygon points="1120.00,1930.00 2227.97,1930.00 2227.97,1274.66 1120.00,1274.66" stroke="#111" stroke-width="2" fill="none" fill-opacity="1.0" stroke-linejoin="round"/>
+<polygon points="1136.20,1930.00 1147.00,1930.00 1147.00,1274.66 1136.20,1274.66" stroke="#7b8288" stroke-width="1.2" stroke-dasharray="8,4" fill="none" fill-opacity="1.0" stroke-linejoin="round"/>
+<polygon points="1313.66,1930.00 1324.46,1930.00 1324.46,1274.66 1313.66,1274.66" stroke="#7b8288" stroke-width="1.2" stroke-dasharray="8,4" fill="none" fill-opacity="1.0" stroke-linejoin="round"/>
+<polygon points="1491.12,1930.00 1501.92,1930.00 1501.92,1274.66 1491.12,1274.66" stroke="#7b8288" stroke-width="1.2" stroke-dasharray="8,4" fill="none" fill-opacity="1.0" stroke-linejoin="round"/>
+<polygon points="1668.59,1930.00 1679.39,1930.00 1679.39,1274.66 1668.59,1274.66" stroke="#7b8288" stroke-width="1.2" stroke-dasharray="8,4" fill="none" fill-opacity="1.0" stroke-linejoin="round"/>
+<polygon points="1846.05,1930.00 1856.85,1930.00 1856.85,1274.66 1846.05,1274.66" stroke="#7b8288" stroke-width="1.2" stroke-dasharray="8,4" fill="none" fill-opacity="1.0" stroke-linejoin="round"/>
+<polygon points="2023.51,1930.00 2034.31,1930.00 2034.31,1274.66 2023.51,1274.66" stroke="#7b8288" stroke-width="1.2" stroke-dasharray="8,4" fill="none" fill-opacity="1.0" stroke-linejoin="round"/>
+<polygon points="2200.97,1930.00 2211.77,1930.00 2211.77,1274.66 2200.97,1274.66" stroke="#7b8288" stroke-width="1.2" stroke-dasharray="8,4" fill="none" fill-opacity="1.0" stroke-linejoin="round"/>
+<g stroke="#b00020" fill="#b00020" stroke-width="0.9"><line x1="1120.0" y1="1933.0" x2="1120.0" y2="1976.0" stroke-width="0.7"/><line x1="2228.0" y1="1933.0" x2="2228.0" y2="1976.0" stroke-width="0.7"/><line x1="1120.0" y1="1970.0" x2="2228.0" y2="1970.0"/><path d="M1120.0,1970.0 L1131.0,1973.5 L1131.0,1966.5 z" stroke="none"/><path d="M2228.0,1970.0 L2217.0,1966.5 L2217.0,1973.5 z" stroke="none"/><text transform="translate(1674.0,1970.0) rotate(0.0)" y="-6" font-size="14" text-anchor="middle" stroke="none">4104 [161.56]</text></g>
+<g stroke="#b00020" fill="#b00020" stroke-width="0.9"><line x1="1117.0" y1="1930.0" x2="1070.0" y2="1930.0" stroke-width="0.7"/><line x1="1117.0" y1="1274.7" x2="1070.0" y2="1274.7" stroke-width="0.7"/><line x1="1076.0" y1="1930.0" x2="1076.0" y2="1274.7"/><path d="M1076.0,1930.0 L1079.5,1919.0 L1072.5,1919.0 z" stroke="none"/><path d="M1076.0,1274.7 L1072.5,1285.7 L1079.5,1285.7 z" stroke="none"/><text transform="translate(1076.0,1602.3) rotate(-270.0)" y="-6" font-size="14" text-anchor="middle" stroke="none">2427 [95.56]</text></g>
+<text x="1120" y="1190" font-size="22" text-anchor="start" fill="#111" font-weight="bold">DECK, PLAN</text>
+<text x="1120" y="1212" font-size="15" text-anchor="start" fill="#111">W6x9 beams under at 610 [24]. Drill studs through the core tabs at first assembly</text>
+<text x="2640" y="151" font-size="20" font-weight="bold">FORM STRENGTH</text><rect x="2640" y="160" width="670" height="29" fill="#eceff1" stroke="#111"/><text x="2645" y="182" font-size="14" font-weight="bold">FORM CHECK</text><text x="2995" y="182" font-size="14" font-weight="bold">RESULT</text><text x="3155" y="182" font-size="14" font-weight="bold">LIMIT</text><rect x="2640" y="189" width="670" height="29" fill="#fff" stroke="#b0bec5" stroke-width="0.6"/><text x="2645" y="211" font-size="14">Pour pressure at deck</text><text x="2995" y="211" font-size="14">45 kPa</text><text x="3155" y="211" font-size="14">-</text><rect x="2640" y="218" width="670" height="29" fill="#fafafa" stroke="#b0bec5" stroke-width="0.6"/><text x="2645" y="240" font-size="14">Rib bending, C5x6.7</text><text x="2995" y="240" font-size="14">57 MPa</text><text x="3155" y="240" font-size="14">150 MPa</text><rect x="2640" y="247" width="670" height="29" fill="#fff" stroke="#b0bec5" stroke-width="0.6"/><text x="2645" y="269" font-size="14">Skin bending</text><text x="2995" y="269" font-size="14">63 MPa</text><text x="3155" y="269" font-size="14">150 MPa</text><rect x="2640" y="276" width="670" height="29" fill="#fafafa" stroke="#b0bec5" stroke-width="0.6"/><text x="2645" y="298" font-size="14">Skin deflection</text><text x="2995" y="298" font-size="14">0.6 mm</text><text x="3155" y="298" font-size="14">1 mm</text>
+<rect x="2640" y="400" width="700" height="118" fill="#fff" stroke="#111"/><text x="2650" y="424" font-size="19" font-weight="bold">NOTES</text><text x="2650" y="446" font-size="16">1. Two 3x3x1/4 angle yokes with 5/8 in tie rods cross over the top at quarter points to</text><text x="2668" y="467" font-size="16">stop the jacket spreading.</text><text x="2650" y="488" font-size="16">2. Match-drill panels A and B with the ends bolted up square.</text><text x="2650" y="509" font-size="16">3. Cut files for the three skins are in dxf/.</text>
+</svg>

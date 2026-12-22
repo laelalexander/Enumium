@@ -1,0 +1,308 @@
+[
+ {
+  "node": "00_NAT-101",
+  "no": "NAT-101",
+  "name": "Tank body, precast",
+  "mat": "concrete",
+  "kg": 7199.47,
+  "cz": 638.6,
+  "made": true
+ },
+ {
+  "node": "01_NAT-103",
+  "no": "NAT-103",
+  "name": "Top slab, precast",
+  "mat": "concrete",
+  "kg": 1519.39,
+  "cz": 1841.5,
+  "made": true
+ },
+ {
+  "node": "02_NAT-201",
+  "no": "NAT-201",
+  "name": "Clarifier hopper A",
+  "mat": "PP",
+  "kg": 9.24,
+  "cz": 363.1,
+  "made": true
+ },
+ {
+  "node": "03_NAT-201",
+  "no": "NAT-201",
+  "name": "Clarifier hopper B",
+  "mat": "PP",
+  "kg": 9.24,
+  "cz": 363.1,
+  "made": true
+ },
+ {
+  "node": "04_NAT-202",
+  "no": "NAT-202",
+  "name": "Hopper backing fill, flowable grout",
+  "mat": "grout",
+  "kg": 829.45,
+  "cz": 212.1,
+  "made": false
+ },
+ {
+  "node": "05_NAT-203",
+  "no": "NAT-203",
+  "name": "Inlet tee and drop leg",
+  "mat": "PVC",
+  "kg": 2.5,
+  "cz": 1560.2,
+  "made": true
+ },
+ {
+  "node": "06_NAT-204",
+  "no": "NAT-204",
+  "name": "Trash outlet tee and transfer",
+  "mat": "PVC",
+  "kg": 3.65,
+  "cz": 1470.7,
+  "made": true
+ },
+ {
+  "node": "07_NAT-205",
+  "no": "NAT-205",
+  "name": "Media screen basket",
+  "mat": "304 SS",
+  "kg": 4.1,
+  "cz": 939.8,
+  "made": true
+ },
+ {
+  "node": "08_NAT-206",
+  "no": "NAT-206",
+  "name": "Clarifier inlet downcomer",
+  "mat": "PP",
+  "kg": 2.46,
+  "cz": 928.0,
+  "made": true
+ },
+ {
+  "node": "09_NAT-207",
+  "no": "NAT-207",
+  "name": "Outlet tee with effluent filter",
+  "mat": "PVC",
+  "kg": 2.68,
+  "cz": 1440.6,
+  "made": true
+ },
+ {
+  "node": "10_NAT-208",
+  "no": "NAT-208",
+  "name": "Air rack 1",
+  "mat": "PVC",
+  "kg": 1.29,
+  "cz": 779.1,
+  "made": true
+ },
+ {
+  "node": "11_B-02",
+  "no": "B-02",
+  "name": "Membrane disc diffuser 9 in",
+  "mat": "EPDM",
+  "kg": 1.98,
+  "cz": 111.6,
+  "made": false
+ },
+ {
+  "node": "12_B-02",
+  "no": "B-02",
+  "name": "Membrane disc diffuser 9 in",
+  "mat": "EPDM",
+  "kg": 1.98,
+  "cz": 111.6,
+  "made": false
+ },
+ {
+  "node": "13_NAT-208",
+  "no": "NAT-208",
+  "name": "Air rack 2",
+  "mat": "PVC",
+  "kg": 1.29,
+  "cz": 779.1,
+  "made": true
+ },
+ {
+  "node": "14_B-02",
+  "no": "B-02",
+  "name": "Membrane disc diffuser 9 in",
+  "mat": "EPDM",
+  "kg": 1.98,
+  "cz": 111.6,
+  "made": false
+ },
+ {
+  "node": "15_B-02",
+  "no": "B-02",
+  "name": "Membrane disc diffuser 9 in",
+  "mat": "EPDM",
+  "kg": 1.98,
+  "cz": 111.6,
+  "made": false
+ },
+ {
+  "node": "16_NAT-209",
+  "no": "NAT-209",
+  "name": "Air manifold",
+  "mat": "PVC",
+  "kg": 0.5,
+  "cz": 1689.1,
+  "made": true
+ },
+ {
+  "node": "17_NAT-210",
+  "no": "NAT-210",
+  "name": "Airlift and recycle header",
+  "mat": "PVC",
+  "kg": 7.01,
+  "cz": 1337.9,
+  "made": true
+ },
+ {
+  "node": "18_NAT-211",
+  "no": "NAT-211",
+  "name": "Airlift air lines, 1/2 in",
+  "mat": "PVC",
+  "kg": 1.07,
+  "cz": 1214.9,
+  "made": true
+ },
+ {
+  "node": "19_B-05",
+  "no": "B-05",
+  "name": "Riser + lid CO-1",
+  "mat": "HDPE",
+  "kg": 2.06,
+  "cz": 2172.4,
+  "made": false
+ },
+ {
+  "node": "20_B-04",
+  "no": "B-04",
+  "name": "Riser + lid MH-1",
+  "mat": "HDPE",
+  "kg": 34.0,
+  "cz": 2194.9,
+  "made": false
+ },
+ {
+  "node": "21_B-04",
+  "no": "B-04",
+  "name": "Riser + lid MH-2",
+  "mat": "HDPE",
+  "kg": 34.0,
+  "cz": 2194.9,
+  "made": false
+ },
+ {
+  "node": "22_B-04",
+  "no": "B-04",
+  "name": "Riser + lid MH-3",
+  "mat": "HDPE",
+  "kg": 34.0,
+  "cz": 2194.9,
+  "made": false
+ },
+ {
+  "node": "23_PT-101",
+  "no": "PT-101",
+  "name": "Pump tank body",
+  "mat": "concrete",
+  "kg": 5532.32,
+  "cz": 573.6,
+  "made": true
+ },
+ {
+  "node": "24_PT-103",
+  "no": "PT-103",
+  "name": "Pump tank slab",
+  "mat": "concrete",
+  "kg": 1202.55,
+  "cz": 1765.3,
+  "made": true
+ },
+ {
+  "node": "25_B-04",
+  "no": "B-04",
+  "name": "Riser + lid MH-4",
+  "mat": "HDPE",
+  "kg": 34.0,
+  "cz": 2118.7,
+  "made": false
+ },
+ {
+  "node": "26_B-05",
+  "no": "B-05",
+  "name": "Riser + lid CO-2",
+  "mat": "HDPE",
+  "kg": 2.06,
+  "cz": 2096.2,
+  "made": false
+ },
+ {
+  "node": "27_B-08",
+  "no": "B-08",
+  "name": "Effluent pump, 1/2 hp bottom suction",
+  "mat": "bought",
+  "kg": 4.68,
+  "cz": 273.8,
+  "made": false
+ },
+ {
+  "node": "28_PT-201",
+  "no": "PT-201",
+  "name": "Pump discharge",
+  "mat": "PVC",
+  "kg": 1.26,
+  "cz": 1304.0,
+  "made": true
+ },
+ {
+  "node": "29_B-07",
+  "no": "B-07",
+  "name": "Tablet chlorinator",
+  "mat": "bought",
+  "kg": 28.01,
+  "cz": 1687.2,
+  "made": false
+ },
+ {
+  "node": "30_PL-01",
+  "no": "PL-01",
+  "name": "4 in line, unit to pump tank",
+  "mat": "PVC",
+  "kg": 2.98,
+  "cz": 1538.3,
+  "made": true
+ },
+ {
+  "node": "31_NAT-301",
+  "no": "NAT-301",
+  "name": "Air pump pad",
+  "mat": "concrete",
+  "kg": 72.0,
+  "cz": 2199.8,
+  "made": true
+ },
+ {
+  "node": "32_B-01",
+  "no": "B-01",
+  "name": "Air pump HP-150 in vented housing",
+  "mat": "HDPE",
+  "kg": 38.96,
+  "cz": 2399.8,
+  "made": false
+ },
+ {
+  "node": "33_E-CP1",
+  "no": "E-CP1",
+  "name": "Control panel NEMA 4X on post",
+  "mat": "bought",
+  "kg": 34.0,
+  "cz": 2827.4,
+  "made": false
+ }
+]
